@@ -8,53 +8,27 @@ import { isProtectedAccount } from '@/lib/auth/account-policy'
 import { useState, useMemo, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
-import { Icon } from '@/components/ui/Icon'
-import { formatDate } from '@/lib/constants'
 import { useModalBodyLock } from '@/lib/hooks/useModalBodyLock'
 import { usePermissions } from '@/lib/context/UserRoleContext'
 import type { ProfileWithStats } from '@/lib/data/profiles'
 import type { UserRole } from '@/types/database'
 import {
-  saveUserAction,
-  toggleUserActiveAction,
-  deleteUserAction,
-  permanentDeleteUserAction,
-  resetUserPasswordAction,
-  getUserAuditLogsAction,
-  type UserAuditRecord,
+saveUserAction,
+toggleUserActiveAction,
+deleteUserAction,
+permanentDeleteUserAction,
+resetUserPasswordAction,
+getUserAuditLogsAction,
+type UserAuditRecord,
 } from '@/app/(app)/settings/users/actions'
+import ResetPasswordModal from './users/ResetPasswordModal'
+import UserFormModal from './users/UserFormModal'
+import UserViewModal from './users/UserViewModal'
+import UsersTable from './users/UsersTable'
 
 interface Props {
   initialProfiles: ProfileWithStats[]
   currentUserRole?: UserRole
-}
-
-const ROLE_BADGES: Record<UserRole, { label: string; badgeClass: string; desc: string }> = {
-  super_admin: {
-    label: 'مدير النظام الأعلى',
-    badgeClass: 'bg-red-500/15 text-red-500 border border-red-500/30',
-    desc: 'تحكم مطلق بإدارة المستخدمين ومنح الأدوار والصلاحيات واستعادة الأرشيف',
-  },
-  admin: {
-    label: 'مدير النظام',
-    badgeClass: 'bg-[var(--accent-soft)] text-[var(--accent)] border border-[color:color-mix(in_srgb,var(--coral)_30%,transparent)]',
-    desc: 'إشراف شامل على كافة الأقسام والمستخدمين والعمليات',
-  },
-  manager: {
-    label: 'مدير العمليات',
-    badgeClass: 'bg-emerald-500/15 text-emerald-500 border border-emerald-500/30',
-    desc: 'إدارة وتوجيه المعاملات وسير العمل وفرق المحامين والموظفين',
-  },
-  lawyer: {
-    label: 'محامي ومستشار',
-    badgeClass: 'bg-amber-500/15 text-amber-500 border border-amber-500/30',
-    desc: 'تولّي وتنفيذ المعاملات والمهام الموكلة إليه حصراً',
-  },
-  staff: {
-    label: 'موظف إداري',
-    badgeClass: 'bg-[var(--surface-3)] text-[var(--text-3)] border border-[var(--line-soft)]',
-    desc: 'صلاحيات استعراض وإدخال بيانات بيئية مخصصة',
-  },
 }
 
 export default function UsersClient({ initialProfiles }: Props) {
@@ -348,7 +322,7 @@ export default function UsersClient({ initialProfiles }: Props) {
           {canManagePermissions && (
             <Link
               href="/settings/permissions"
-              className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold border border-[var(--glass-border)] bg-[var(--surface-2)] text-[var(--text)] hover:bg-[var(--surface-3)] transition shadow-sm"
+              className="btn btn-ghost"
             >
               <span className="material-symbols-outlined text-[18px]">key</span>
               <span>مصفوفة الصلاحيات</span>
@@ -359,7 +333,7 @@ export default function UsersClient({ initialProfiles }: Props) {
             <button
               type="button"
               onClick={openAddModal}
-              className="flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold bg-[var(--accent)] text-white shadow-lg hover:opacity-95 transition cursor-pointer"
+              className="btn btn-primary"
             >
               <span className="material-symbols-outlined text-[18px]">person_add</span>
               <span>إضافة مستخدم جديد</span>
@@ -375,7 +349,7 @@ export default function UsersClient({ initialProfiles }: Props) {
         <div
           className={`p-4 rounded-2xl text-sm font-bold flex items-center justify-between backdrop-blur-md shadow-md border ${
             message.type === 'ok'
-              ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
+              ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20'
               : 'bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20'
           }`}
         >
@@ -404,28 +378,30 @@ export default function UsersClient({ initialProfiles }: Props) {
         </div>
 
         {/* Filter Dropdowns */}
-        <div className="flex items-center gap-3 w-full lg:w-auto flex-wrap">
+        <div className="flex items-center gap-2.5 flex-wrap [&>select]:w-auto [&>select]:flex-1 [&>select]:min-w-[130px]">
           {/* Role Filter */}
           <select
-            className="px-4 py-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--glass-border)] text-[var(--text)] text-xs font-semibold focus:outline-none transition cursor-pointer"
+            className="input"
+            aria-label="تصفية حسب الدور"
             value={roleFilter}
             onChange={e => setRoleFilter(e.target.value)}
           >
-            <option value="all">كل الأدوار (All Roles)</option>
-            <option value="super_admin">Super Admin</option>
-            <option value="admin">Admin</option>
-            <option value="manager">Manager</option>
-            <option value="lawyer">Lawyer</option>
-            <option value="staff">Staff</option>
+            <option value="all">كل الأدوار</option>
+            <option value="super_admin">مدير النظام الأعلى</option>
+            <option value="admin">مدير النظام</option>
+            <option value="manager">مدير العمليات</option>
+            <option value="lawyer">محامي</option>
+            <option value="staff">موظف</option>
           </select>
 
           {/* Department Filter */}
           <select
-            className="px-4 py-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--glass-border)] text-[var(--text)] text-xs font-semibold focus:outline-none transition cursor-pointer"
+            className="input"
+            aria-label="تصفية حسب القسم"
             value={deptFilter}
             onChange={e => setDeptFilter(e.target.value)}
           >
-            <option value="all">كل الأقسام (All Depts)</option>
+            <option value="all">كل الأقسام</option>
             {departments.map(d => (
               <option key={d} value={d}>
                 {d}
@@ -435,13 +411,14 @@ export default function UsersClient({ initialProfiles }: Props) {
 
           {/* Status Filter */}
           <select
-            className="px-4 py-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--glass-border)] text-[var(--text)] text-xs font-semibold focus:outline-none transition cursor-pointer"
+            className="input"
+            aria-label="تصفية حسب الحالة"
             value={statusFilter}
             onChange={e => setStatusFilter(e.target.value)}
           >
-            <option value="all">كل الحالات (All Statuses)</option>
-            <option value="active">نشط (Active)</option>
-            <option value="inactive">معطّل (Inactive)</option>
+            <option value="all">كل الحالات</option>
+            <option value="active">نشط</option>
+            <option value="inactive">معطّل</option>
           </select>
 
           {/* Counter Badge */}
@@ -454,133 +431,12 @@ export default function UsersClient({ initialProfiles }: Props) {
       {/* 3. Modern Glassmorphism Users Table */}
       <div className="glass-card rounded-[28px] shadow-xl w-full border border-[var(--glass-border)]">
         <div className="overflow-x-auto">
-          <table className="stackable w-full text-right text-sm border-collapse">
-            <thead>
-              <tr className="bg-[var(--surface-2)] text-[var(--text-3)] text-xs font-bold uppercase tracking-wider border-b border-[var(--glass-border)]">
-                <th className="py-4 px-6">الاسم الكامل (Full Name)</th>
-                <th className="py-4 px-6">البريد الإلكتروني (Email)</th>
-                <th className="py-4 px-6">الدور الوظيفي (Role)</th>
-                <th className="py-4 px-6">القسم (Department)</th>
-                <th className="py-4 px-6">الهاتف (Phone)</th>
-                <th className="py-4 px-6 text-center">الحالة (Status)</th>
-                <th className="py-4 px-6">آخر دخول (Last Login)</th>
-                <th className="py-4 px-6">تاريخ الإنشاء</th>
-                <th className="py-4 px-6 text-center">الإجراءات</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[color:color-mix(in_srgb,var(--glass-border)_50%,transparent)]">
-              {filteredProfiles.map((u, idx) => {
-                const roleBadge = ROLE_BADGES[u.role] || ROLE_BADGES.lawyer
-                const userEmail = u.email || `${u.name.toLowerCase()}@khazraji-law.com`
-                const isBottomRow = idx >= Math.max(0, filteredProfiles.length - 2)
-
-                return (
-                  <tr
-                    key={u.id}
-                    className={`hover:bg-[var(--surface-3)] transition-colors ${
-                      u.active ? 'opacity-100' : 'opacity-60 bg-[color:color-mix(in_srgb,var(--surface-2)_40%,transparent)]'
-                    }`}
-                  >
-                    {/* Full Name & Avatar */}
-                    <td className="py-4 px-6">
-                      <div className="flex items-center gap-3">
-                        <div
-                          className={`w-10 h-10 rounded-full flex items-center justify-center font-extrabold text-base flex-none ${
-                            u.role === 'super_admin'
-                              ? 'bg-red-500/20 text-red-500 border border-red-500/30'
-                              : u.active
-                              ? 'bg-[var(--accent-soft)] text-[var(--accent)] border border-[color:color-mix(in_srgb,var(--accent)_30%,transparent)]'
-                              : 'bg-[var(--surface-3)] text-[var(--text-3)]'
-                          }`}
-                        >
-                          {u.name.slice(0, 1)}
-                        </div>
-                        <div className="flex flex-col min-w-0">
-                          <span className="font-bold text-[var(--text)] truncate">{u.name}</span>
-                          <span className="text-xs text-[var(--text-3)] truncate">{u.title || 'عضو فريق'}</span>
-                        </div>
-                      </div>
-                    </td>
-
-                    {/* Email */}
-                    <td className="py-4 px-6 text-xs text-[var(--text-2)] font-mono ltr text-right">
-                      {userEmail}
-                    </td>
-
-                    {/* Role Badge */}
-                    <td className="py-4 px-6">
-                      <span className={`px-3 py-1 rounded-full text-xs font-extrabold shadow-sm ${roleBadge.badgeClass}`}>
-                        {roleBadge.label}
-                      </span>
-                    </td>
-
-                    {/* Department */}
-                    <td className="py-4 px-6 text-xs font-medium text-[var(--text-2)]">
-                      {u.dept || 'عام'}
-                    </td>
-
-                    {/* Phone */}
-                    <td className="py-4 px-6 text-xs font-semibold text-[var(--text-2)] num">
-                      {u.phone || '—'}
-                    </td>
-
-                    {/* Status */}
-                    <td className="py-4 px-6 text-center">
-                      <span
-                        className={`px-3 py-1 rounded-full text-xs font-bold inline-flex items-center gap-1.5 ${
-                          u.active
-                            ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
-                            : 'bg-slate-500/15 text-slate-400 border border-slate-500/30'
-                        }`}
-                      >
-                        <span className={`w-1.5 h-1.5 rounded-full ${u.active ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]' : 'bg-slate-400'}`} />
-                        <span>{u.active ? 'نشط' : 'معطّل'}</span>
-                      </span>
-                    </td>
-
-                    {/* Last Login */}
-                    <td className="py-4 px-6 text-xs text-[var(--text-3)]">
-                      {u.last_login ? formatDate(u.last_login, true) : 'لم يسجّل بعد'}
-                    </td>
-
-                    {/* Created Date */}
-                    <td className="py-4 px-6 text-xs text-[var(--text-3)]">
-                      {formatDate(u.created_at)}
-                    </td>
-
-                    {/* Actions Menu */}
-                    <td className="py-4 px-6 text-center">
-                      <button
-                        type="button"
-                        className="w-8 h-8 rounded-xl bg-[var(--surface-2)] border border-[var(--glass-border)] text-[var(--text)] hover:bg-[var(--surface-3)] transition flex items-center justify-center mx-auto cursor-pointer"
-                        onClick={e => {
-                          e.stopPropagation()
-                          if (activeMenuUser?.id === u.id) {
-                            setActiveMenuUser(null)
-                            setMenuCoords(null)
-                            return
-                          }
-                          const rect = e.currentTarget.getBoundingClientRect()
-                          const menuHeight = 240
-                          const menuWidth = 205
-                          let top = rect.bottom + 4
-                          if (top + menuHeight > window.innerHeight - 10) {
-                            top = Math.max(10, rect.top - menuHeight - 4)
-                          }
-                          const right = Math.max(12, Math.min(window.innerWidth - menuWidth - 12, window.innerWidth - rect.right))
-                          setMenuCoords({ top, right })
-                          setActiveMenuUser(u)
-                        }}
-                        aria-label="خيارات المستخدم"
-                      >
-                        <span className="material-symbols-outlined text-[18px]">more_vert</span>
-                      </button>
-                    </td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
+          <UsersTable
+            filteredProfiles={filteredProfiles}
+            activeMenuUser={activeMenuUser}
+            setActiveMenuUser={setActiveMenuUser}
+            setMenuCoords={setMenuCoords}
+          />
         </div>
       </div>
 
@@ -710,323 +566,45 @@ export default function UsersClient({ initialProfiles }: Props) {
 
       {/* MODAL 1: View User Details */}
       {viewingUser && (
-        <div id="modal-root" className="on">
-          <div className="modal-veil" onClick={() => setViewingUser(null)} role="presentation" aria-hidden="true" />
-          <div className="modal" style={{ '--modal-max-w': 'var(--modal-md, 560px)' } as React.CSSProperties}>
-            <div className="modal-head">
-              <div
-                style={{
-                  width: '38px',
-                  height: '38px',
-                  borderRadius: '12px',
-                  background: 'var(--accent-soft)',
-                  color: 'var(--accent)',
-                  display: 'grid',
-                  placeItems: 'center',
-                  flexShrink: 0,
-                }}
-              >
-                <Icon name="badge" />
-              </div>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800 }}>بيانات المستخدم: {viewingUser.name}</h3>
-                <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>عرض بطاقة العضو وسجل التدقيق والنشاط</span>
-              </div>
-              <button type="button" onClick={() => setViewingUser(null)} className="icon-btn" aria-label="إغلاق">
-                <Icon name="x" />
-              </button>
-            </div>
-
-            <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '16px', padding: '20px' }}>
-              <div className="p-4 rounded-xl bg-[var(--surface-2)] border border-[var(--line-soft)] flex flex-col gap-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs text-[var(--text-3)] font-semibold">اسم البروفايل:</span>
-                  <span className="text-sm font-bold text-[var(--text)]">{viewingUser.name}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-xs text-[var(--text-3)] font-semibold">البريد الإلكتروني:</span>
-                  <span className="text-sm font-bold text-[var(--accent)] font-mono">{viewingUser.email || '—'}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-xs text-[var(--text-3)] font-semibold">الدور الوظيفي:</span>
-                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
-                    {viewingUser.role}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-xs text-[var(--text-3)] font-semibold">القسم والمسمى:</span>
-                  <span className="text-sm font-medium text-[var(--text-2)]">{viewingUser.dept || 'عام'} • {viewingUser.title || 'عضو فريق'}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-xs text-[var(--text-3)] font-semibold">رقم الهاتف:</span>
-                  <span className="text-sm font-semibold text-[var(--text)] num">{viewingUser.phone || '—'}</span>
-                </div>
-              </div>
-
-              <div>
-                <h4 className="text-xs font-bold tracking-tight text-[var(--text-2)] mb-2.5 flex items-center gap-1.5">
-                  <Icon name="log" style={{ width: '15px', height: '15px' }} />
-                  <span>سجل تدقيق النشاط والتعديلات (Audit Log):</span>
-                </h4>
-                <div className="flex flex-col gap-2 max-h-48 overflow-y-auto pr-1">
-                  {auditLogs
-                    .filter(a => a.targetUserId === viewingUser.id)
-                    .map(a => (
-                      <div key={a.id} className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line-soft)] text-xs flex flex-col gap-1">
-                        <span className="font-bold text-[var(--accent)]">{a.action}</span>
-                        <span className="text-[var(--text-2)]">{a.details}</span>
-                        <span className="text-[10px] text-[var(--text-3)] mt-1">
-                          بواسطة: {a.performedBy} • {formatDate(a.timestamp, true)}
-                        </span>
-                      </div>
-                    ))}
-                  {auditLogs.filter(a => a.targetUserId === viewingUser.id).length === 0 && (
-                    <div className="text-xs text-[var(--text-3)] p-3 rounded-xl bg-[var(--surface-2)] text-center">
-                      لا توجد سجلات تدقيق سابقة لهذا الحساب.
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            <div className="modal-foot">
-              <button
-                type="button"
-                onClick={() => setViewingUser(null)}
-                className="btn btn-ghost"
-              >
-                إغلاق
-              </button>
-            </div>
-          </div>
-        </div>
+        <UserViewModal setViewingUser={setViewingUser} viewingUser={viewingUser} auditLogs={auditLogs} />
       )}
 
       {/* MODAL 2: Add / Edit User Profile Modal */}
       {isAddModalOpen && (
-        <div id="modal-root" className="on">
-          <div className="modal-veil" onClick={() => setIsAddModalOpen(false)} role="presentation" aria-hidden="true" />
-          <div className="modal" style={{ '--modal-max-w': 'var(--modal-md, 580px)' } as React.CSSProperties}>
-            <div className="modal-head">
-              <div
-                style={{
-                  width: '38px',
-                  height: '38px',
-                  borderRadius: '12px',
-                  background: 'var(--accent-soft)',
-                  color: 'var(--accent)',
-                  display: 'grid',
-                  placeItems: 'center',
-                  flexShrink: 0,
-                }}
-              >
-                <Icon name="user" />
-              </div>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800 }}>
-                  {editingUser ? 'تعديل بيانات وصلاحيات المستخدم' : 'إضافة مستخدم جديد وتحديد الصلاحيات'}
-                </h3>
-                <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>
-                  إدارة حسابات فريق العمل ورتب الأمان بالنظام
-                </span>
-              </div>
-              <button type="button" onClick={() => setIsAddModalOpen(false)} className="icon-btn" aria-label="إغلاق">
-                <Icon name="x" />
-              </button>
-            </div>
-
-            <form onSubmit={handleSaveUser} style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden' }}>
-              <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '14px', padding: '20px' }}>
-                {/* User ID (Read-only if editing) */}
-                {editingUser && (
-                  <div className="field">
-                    <label>معرف المستخدم (User ID - قراءة فقط)</label>
-                    <input
-                      type="text"
-                      disabled
-                      value={editingUser.id}
-                      className="input num font-mono opacity-70"
-                    />
-                  </div>
-                )}
-
-                {/* Email (Read-only if editing) */}
-                <div className="field">
-                  <label>البريد الإلكتروني (Email - حساب الدخول) *</label>
-                  <input
-                    type="email"
-                    required
-                    disabled={!!editingUser}
-                    placeholder="name@khazraji-law.com"
-                    value={email}
-                    onChange={e => setEmail(e.target.value)}
-                    className="input font-medium"
-                    dir="ltr"
-                  />
-                </div>
-
-                {!editingUser && <div className="field">
-                  <label htmlFor="initial-password">كلمة مرور حساب الدخول (12 حرفاً على الأقل) *</label>
-                  <input id="initial-password" type="password" autoComplete="new-password" required minLength={12}
-                    value={initialPassword} onChange={e => setInitialPassword(e.target.value)} className="input" dir="ltr" />
-                </div>}
-                {/* Full Name */}
-                <div className="field">
-                  <label>الاسم الكامل *</label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="مثال: أحمد الخزرجي"
-                    value={name}
-                    onChange={e => setName(e.target.value)}
-                    className="input font-bold"
-                  />
-                </div>
-
-                {/* Role & Dept Grid */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-                  <div className="field">
-                    <label>الدور الوظيفي والرتبة *</label>
-                    <select
-                      value={role}
-                      onChange={e => setRole(e.target.value as UserRole)}
-                      disabled={!!editingUser && protectedUser(editingUser)}
-                      className="input font-bold"
-                    >
-                      {isSuperAdmin && <option value="super_admin">Super Admin (مدير النظام الأعلى)</option>}
-                      <option value="admin">Admin (مدير النظام)</option>
-                      <option value="manager">Manager (مدير)</option>
-                      <option value="lawyer">Lawyer (محامي)</option>
-                      <option value="staff">Staff (موظف)</option>
-                    </select>
-                  </div>
-
-                  <div className="field">
-                    <label>القسم</label>
-                    <input
-                      type="text"
-                      placeholder="مثال: قسم تأسيس الشركات"
-                      value={dept}
-                      onChange={e => setDept(e.target.value)}
-                      className="input"
-                    />
-                  </div>
-                </div>
-
-                {/* Phone */}
-                <div className="field">
-                  <label>رقم الهاتف</label>
-                  <input
-                    type="text"
-                    placeholder="07700000000"
-                    value={phone}
-                    onChange={e => setPhone(e.target.value)}
-                    className="input num"
-                  />
-                </div>
-
-                {/* Active Toggle */}
-                <div className="p-3.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line-soft)] flex items-center justify-between">
-                  <span className="text-xs font-bold text-[var(--text)]">حالة الحساب (Active / Inactive)</span>
-                  <input
-                    type="checkbox"
-                    checked={active}
-                    onChange={e => setActive(e.target.checked)}
-                    className="w-5 h-5 cursor-pointer accent-[var(--accent)]"
-                  />
-                </div>
-              </div>
-
-              <div className="modal-foot">
-                <button
-                  type="button"
-                  onClick={() => setIsAddModalOpen(false)}
-                  className="btn btn-ghost"
-                >
-                  إلغاء
-                </button>
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="btn btn-primary"
-                >
-                  {loading ? 'جاري الحفظ...' : editingUser ? 'تحديث البروفايل' : 'إكمال وتفعيل الحساب'}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
+        <UserFormModal
+          setIsAddModalOpen={setIsAddModalOpen}
+          editingUser={editingUser}
+          handleSaveUser={handleSaveUser}
+          email={email}
+          setEmail={setEmail}
+          initialPassword={initialPassword}
+          setInitialPassword={setInitialPassword}
+          name={name}
+          setName={setName}
+          role={role}
+          setRole={setRole}
+          protectedUser={protectedUser}
+          isSuperAdmin={isSuperAdmin}
+          dept={dept}
+          setDept={setDept}
+          phone={phone}
+          setPhone={setPhone}
+          active={active}
+          setActive={setActive}
+          loading={loading}
+        />
       )}
 
       {/* MODAL 3: Reset Password Modal */}
       {resetPassUser && (
-        <div id="modal-root" className="on">
-          <div className="modal-veil" onClick={() => setResetPassUser(null)} role="presentation" aria-hidden="true" />
-          <div className="modal" style={{ '--modal-max-w': 'var(--modal-sm, 480px)' } as React.CSSProperties}>
-            <div className="modal-head">
-              <div
-                style={{
-                  width: '38px',
-                  height: '38px',
-                  borderRadius: '12px',
-                  background: 'var(--purple-soft)',
-                  color: 'var(--purple)',
-                  display: 'grid',
-                  placeItems: 'center',
-                  flexShrink: 0,
-                }}
-              >
-                <Icon name="key" />
-              </div>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800 }}>إعادة ضبط كلمة المرور</h3>
-                <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>تحديث كلمة المرور لحساب {resetPassUser.name}</span>
-              </div>
-              <button type="button" onClick={() => setResetPassUser(null)} className="icon-btn" aria-label="إغلاق">
-                <Icon name="x" />
-              </button>
-            </div>
-
-            <form onSubmit={handleResetPassword} style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden' }}>
-              <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '14px', padding: '20px' }}>
-                <p className="text-xs text-[var(--text-2)] leading-relaxed m-0">
-                  أنت تقوم بإعادة ضبط كلمة المرور للحساب: <strong className="text-[var(--text)]">{resetPassUser.name}</strong> ({resetPassUser.email})
-                </p>
-
-                <div className="field">
-                  <label>كلمة المرور الجديدة</label>
-                  <input
-                    type="password"
-                    required
-                    placeholder="••••••••"
-                    minLength={12}
-                    autoComplete="new-password"
-                    value={newPassword}
-                    onChange={e => setNewPassword(e.target.value)}
-                    className="input num"
-                  />
-                </div>
-              </div>
-
-              <div className="modal-foot">
-                <button
-                  type="button"
-                  onClick={() => setResetPassUser(null)}
-                  className="btn btn-ghost"
-                >
-                  إلغاء
-                </button>
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="btn btn-primary"
-                >
-                  {loading ? 'جاري الضبط...' : 'تحديث كلمة المرور'}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
+        <ResetPasswordModal
+          setResetPassUser={setResetPassUser}
+          resetPassUser={resetPassUser}
+          handleResetPassword={handleResetPassword}
+          newPassword={newPassword}
+          setNewPassword={setNewPassword}
+          loading={loading}
+        />
       )}
     </div>
   )

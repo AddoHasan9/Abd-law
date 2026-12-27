@@ -1,0 +1,132 @@
+'use client'
+
+/** معاينة باركود الشركة أو مستند الوديعة */
+import type { Dispatch, SetStateAction } from 'react'
+import type { CompanyWithWorkflow } from '@/types/database'
+
+interface Props {
+  setBarcodePreviewOpen: Dispatch<SetStateAction<boolean>>
+  isBarcodePdf: boolean
+  company: CompanyWithWorkflow
+  barcodeUrl: string
+  handleDownloadBarcode: () => void
+  handleOpenBarcodeTab: () => void
+}
+
+export default function BarcodePreview({ setBarcodePreviewOpen, isBarcodePdf, company, barcodeUrl, handleDownloadBarcode, handleOpenBarcodeTab }: Props) {
+  return (
+    <div
+      id="modal-root"
+      className="on"
+      style={{ position: 'fixed', inset: 0, zIndex: 999999, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+    >
+      <div
+        className="modal-veil"
+        onClick={() => setBarcodePreviewOpen(false)}
+        role="presentation"
+        aria-hidden="true"
+        style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.82)', backdropFilter: 'blur(6px)' }}
+      />
+      <div
+        style={{
+          position: 'relative',
+          zIndex: 10,
+          background: 'var(--surface)',
+          padding: '20px',
+          borderRadius: '18px',
+          maxWidth: isBarcodePdf ? '880px' : '620px',
+          width: '92vw',
+          maxHeight: '92vh',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '14px',
+          boxShadow: '0 25px 60px rgba(0,0,0,0.4)',
+          border: '1px solid var(--line)',
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '12px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <span className="material-symbols-outlined text-emerald-500 text-[22px]">
+              {isBarcodePdf ? 'picture_as_pdf' : 'qr_code_2'}
+            </span>
+            <div>
+              <h3 style={{ margin: 0, fontSize: '15px', fontWeight: 800, color: 'var(--text)' }}>
+                {isBarcodePdf ? 'معاينة مستند PDF الوديعة الرسمي' : 'معاينة باركود / QR الشركة الرسمي'}
+              </h3>
+              <span style={{ fontSize: '11px', color: 'var(--text-3)' }}>
+                {company.name} — المحطة الرابعة لإطلاق الوديعة
+              </span>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setBarcodePreviewOpen(false)}
+            className="icon-btn"
+            aria-label="إغلاق"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div
+          style={{
+            background: isBarcodePdf ? 'var(--surface-2)' : '#ffffff',
+            padding: isBarcodePdf ? 0 : '16px',
+            borderRadius: '12px',
+            display: 'grid',
+            placeItems: 'center',
+            overflow: 'auto',
+            maxHeight: '62vh',
+            border: '1px solid var(--line-soft)',
+          }}
+        >
+          {isBarcodePdf ? (
+            <iframe
+              src={barcodeUrl}
+              style={{ width: '100%', height: '520px', borderRadius: '8px', border: 'none' }}
+              title="PDF Viewer"
+            />
+          ) : (
+            <img
+              src={barcodeUrl}
+              alt="Barcode Large"
+              style={{ maxHeight: '420px', maxWidth: '100%', objectFit: 'contain', display: 'block' }}
+            />
+          )}
+        </div>
+
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', paddingTop: '6px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <button
+              type="button"
+              onClick={handleDownloadBarcode}
+              className="btn btn-primary"
+              style={{ fontSize: '12px', padding: '6px 14px', display: 'flex', alignItems: 'center', gap: '5px' }}
+            >
+              <span className="material-symbols-outlined text-[16px]">download</span>
+              <span>تحميل الملف</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleOpenBarcodeTab}
+              className="btn btn-ghost"
+              style={{ fontSize: '12px', padding: '6px 14px', display: 'flex', alignItems: 'center', gap: '5px' }}
+            >
+              <span className="material-symbols-outlined text-[16px]">open_in_new</span>
+              <span>فتح في نافذة جديدة</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setBarcodePreviewOpen(false)}
+            className="btn btn-ghost"
+          >
+            إغلاق
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}

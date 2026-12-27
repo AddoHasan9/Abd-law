@@ -264,10 +264,10 @@ export function Badge({
     primary: 'bg-primary-soft text-primary border border-primary/25',
     secondary: 'bg-surface-3 text-text-2 border border-line-soft',
     outline: 'bg-transparent text-text-2 border border-border',
-    success: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25',
+    success: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25',
     warning: 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/25',
-    danger: 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/25',
-    destructive: 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/25',
+    danger: 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border border-rose-500/25',
+    destructive: 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border border-rose-500/25',
     info: 'bg-[color:color-mix(in_srgb,var(--accent)_15%,transparent)] text-[var(--accent)] dark:text-[var(--accent)] border border-[color:color-mix(in_srgb,var(--accent)_25%,transparent)]',
     neutral: 'bg-surface-2 text-text-3 border border-border-soft',
   }

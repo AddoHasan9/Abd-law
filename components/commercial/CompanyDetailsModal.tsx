@@ -3,23 +3,30 @@
 import { useState, useEffect, useCallback } from 'react'
 import dynamic from 'next/dynamic'
 import { toast } from 'sonner'
-import { Mi } from '@/components/ui/Mi'
 import { confirmAction, runAction, showError } from '@/components/ui/ConfirmDialog'
-import CompanyFileLink from '@/components/commercial/CompanyFileLink'
 import { useRouter } from 'next/navigation'
 import { createPortal } from 'react-dom'
 import { Icon } from '@/components/ui/Icon'
 import { updateCompanyDetailsAction, launchDepositWorkflowAction, advanceCompanyStepAction, deleteCompanyAction } from '@/app/(app)/commercial/companies/actions'
+import { getCompanyBarcodeAction } from '@/app/(app)/commercial/deposits/actions'
 import { updateCompanyFSSettingsAction } from '@/app/(app)/commercial/financial-statements/actions'
-import { getCompanyIDsAction, deleteCompanyIDAction, type CompanyIDRecord } from '@/app/(app)/commercial/ids/actions'
+import { getCompanyIDsAction, type CompanyIDRecord } from '@/app/(app)/commercial/ids/actions'
 import { getTaxAssessmentsAction } from '@/app/(app)/commercial/tax-assessment/actions'
 import WorkflowTimelineMotion from '@/components/commercial/WorkflowTimelineMotion'
 import type { CompanyWithWorkflow, TaxAssessment } from '@/types/database'
 import { useModalBodyLock } from '@/lib/hooks/useModalBodyLock'
-import { IRAQ_GOVERNORATES, WORKFLOW, formatNumberWithCommas, sanitizeFormationWorkflowSteps } from '@/lib/constants'
+import { withCapital, type ShareholderRow } from '@/lib/shareholders'
+import { formatNumberWithCommas, sanitizeFormationWorkflowSteps } from '@/lib/constants'
 import { usePermissions } from '@/lib/context/UserRoleContext'
 import { useDragScroll } from '@/lib/hooks/useDragScroll'
-import { AttachmentField } from '@/components/ui/AttachmentField'
+import { checkClearance } from '@/components/clearance/ClearanceAlert'
+import CompanyFinancialTab from './company-details/CompanyFinancialTab'
+import CompanyTaxTab from './company-details/CompanyTaxTab'
+import BarcodePreview from './company-details/BarcodePreview'
+import CompanyInfoTab from './company-details/CompanyInfoTab'
+import CompanyCertTab from './company-details/CompanyCertTab'
+import CompanyIdsTab from './company-details/CompanyIdsTab'
+import DetailsTab from './company-details/DetailsTab'
 // نافذة كبيرة: تُحمَّل عند الحاجة فقط (لا تثقل تحميل الصفحة)
 const AddIDModal = dynamic(() => import('@/components/commercial/AddIDModal'), { ssr: false })
 
@@ -29,21 +36,6 @@ interface Props {
   onClose: () => void
   onDelete?: (companyId: string) => void
   initialTab?: 'info' | 'workflow' | 'ids' | 'tax' | 'cert' | 'notes' | 'financial'
-}
-
-function formatStepArabicDate(dateStr?: string | null): string {
-  if (!dateStr) return ''
-  try {
-    const d = new Date(dateStr)
-    if (isNaN(d.getTime())) return dateStr
-    const months = [
-      'كانون الثاني', 'شباط', 'آذار', 'نيسان', 'أيار', 'حزيران',
-      'تموز', 'آب', 'أيلول', 'تشرين الأول', 'تشرين الثاني', 'كانون الأول'
-    ]
-    return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`
-  } catch {
-    return dateStr
-  }
 }
 
 export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete, initialTab }: Props) {
@@ -93,138 +85,37 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
   const [barcodePreviewOpen, setBarcodePreviewOpen] = useState(false)
 
   // قائمة الشركاء والمساهمين مع التحديث التلقائي للأسهم والنسب
-  const [shareholders, setShareholders] = useState<Array<{
-    id: string
-    name: string
-    phone: string
-    share_amount: string
-    share_percentage: string
-  }>>([])
+  const [shareholders, setShareholders] = useState<ShareholderRow[]>([])
 
   // معالجة تغيير رأس المال وتحديث نسب وأسهم الشركاء
   const handleCapitalChange = (rawVal: string) => {
     const formatted = formatNumberWithCommas(rawVal)
     setCapital(formatted)
-    const capNum = parseFloat(formatted.replace(/[^0-9.]/g, '')) || 0
-
-    if (shareholders.length === 1) {
-      setShareholders(prev => [
-        {
-          ...prev[0],
-          share_amount: formatted,
-          share_percentage: capNum > 0 ? '100' : prev[0].share_percentage,
-        }
-      ])
-    } else if (capNum > 0) {
-      setShareholders(prev =>
-        prev.map(sh => {
-          const pct = parseFloat(sh.share_percentage) || 0
-          if (pct > 0) {
-            const calculatedAmount = Math.round((pct / 100) * capNum)
-            return { ...sh, share_amount: formatNumberWithCommas(calculatedAmount) }
-          }
-          return sh
-        })
-      )
-    }
+    setShareholders(rows => withCapital(rows, formatted))
   }
 
-  // إضافة شريك جديد مع حساب الحصة المتبقية تلقائياً
-  const addShareholder = () => {
-    const capNum = parseFloat(capital.replace(/[^0-9.]/g, '')) || 0
-    const totalAllocatedPct = shareholders.reduce((sum, s) => sum + (parseFloat(s.share_percentage) || 0), 0)
-    const remainingPct = Math.max(0, Math.round((100 - totalAllocatedPct) * 100) / 100)
-    const remainingAmount = capNum > 0 && remainingPct > 0 ? Math.round((remainingPct / 100) * capNum) : 0
-
-    setShareholders(prev => [
-      ...prev,
-      {
-        id: Date.now().toString(),
-        name: '',
-        phone: '',
-        share_amount: remainingAmount > 0 ? formatNumberWithCommas(remainingAmount) : '',
-        share_percentage: remainingPct > 0 ? remainingPct.toString() : '',
-      }
-    ])
-  }
-
-  const removeShareholder = (id: string) => {
-    if (shareholders.length <= 1) return
-    setShareholders(prev => {
-      const filtered = prev.filter(s => s.id !== id)
-      if (filtered.length === 1 && capital) {
-        return [{ ...filtered[0], share_amount: capital, share_percentage: '100' }]
-      }
-      return filtered
-    })
-  }
-
-  // تحديث بيانات الشريك مع الحساب التبادلي التلقائي بين عدد الأسهم والنسبة المئوية
-  const updateShareholder = (
-    id: string,
-    field: 'name' | 'phone' | 'share_amount' | 'share_percentage',
-    value: string
-  ) => {
-    const capNum = parseFloat(capital.replace(/[^0-9.]/g, '')) || 0
-
-    setShareholders(prev =>
-      prev.map(sh => {
-        if (sh.id !== id) return sh
-
-        if (field === 'share_amount') {
-          const formattedAmount = formatNumberWithCommas(value)
-          const amountNum = parseFloat(formattedAmount.replace(/[^0-9.]/g, '')) || 0
-          let calculatedPct = sh.share_percentage
-
-          if (capNum > 0 && amountNum > 0) {
-            const rawPct = (amountNum / capNum) * 100
-            calculatedPct = (Math.round(rawPct * 100) / 100).toString()
-          } else if (amountNum === 0) {
-            calculatedPct = '0'
-          }
-
-          return {
-            ...sh,
-            share_amount: formattedAmount,
-            share_percentage: calculatedPct,
-          }
-        }
-
-        if (field === 'share_percentage') {
-          const cleanPct = value.replace(/[^0-9.]/g, '')
-          const pctNum = parseFloat(cleanPct) || 0
-          let calculatedAmount = sh.share_amount
-
-          if (capNum > 0 && pctNum > 0) {
-            const rawAmount = Math.round((pctNum / 100) * capNum)
-            calculatedAmount = formatNumberWithCommas(rawAmount)
-          } else if (pctNum === 0) {
-            calculatedAmount = '0'
-          }
-
-          return {
-            ...sh,
-            share_percentage: cleanPct,
-            share_amount: calculatedAmount,
-          }
-        }
-
-        return { ...sh, [field]: value }
-      })
-    )
-  }
+  // ملف الباركود كبير: يُجلب عند فتح ملف الشركة فقط، لا مع القوائم
+  const [barcodeUrl, setBarcodeUrl] = useState<string | null>(null)
+  const barcodeCompanyId = isOpen ? company?.id : undefined
+  useEffect(() => {
+    setBarcodeUrl(null)
+    if (!barcodeCompanyId) return
+    let alive = true
+    getCompanyBarcodeAction(barcodeCompanyId).then(url => { if (alive) setBarcodeUrl(url) }).catch(() => null)
+    return () => { alive = false }
+  }, [barcodeCompanyId])
 
   const isBarcodePdf = Boolean(
-    company?.barcode_url &&
-    (company.barcode_url.startsWith('data:application/pdf') ||
-     company.barcode_url.toLowerCase().endsWith('.pdf') ||
-     company.barcode_url.includes('application/pdf'))
+    barcodeUrl &&
+    (barcodeUrl.startsWith('data:application/pdf') ||
+     barcodeUrl.toLowerCase().endsWith('.pdf') ||
+     barcodeUrl.includes('application/pdf'))
   )
 
   const handleDownloadBarcode = () => {
-    if (!company?.barcode_url) return
+    if (!company || !barcodeUrl) return
     const a = document.createElement('a')
-    a.href = company.barcode_url
+    a.href = barcodeUrl
     a.download = isBarcodePdf ? `deposit_document_${company.name}.pdf` : `barcode_${company.name}.png`
     document.body.appendChild(a)
     a.click()
@@ -232,8 +123,8 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
   }
 
   const handleOpenBarcodeTab = () => {
-    if (!company?.barcode_url) return
-    if (company.barcode_url.startsWith('data:')) {
+    if (!company || !barcodeUrl) return
+    if (barcodeUrl.startsWith('data:')) {
       const win = window.open()
       if (win) {
         if (isBarcodePdf) {
@@ -241,7 +132,7 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
             <html>
               <head><title>معاينة مستند الوديعة PDF - ${company.name}</title></head>
               <body style="margin:0;padding:0;background:#1e293b;">
-                <iframe src="${company.barcode_url}" frameborder="0" style="border:0; width:100%; height:100vh;" allowfullscreen></iframe>
+                <iframe src="${barcodeUrl}" frameborder="0" style="border:0; width:100%; height:100vh;" allowfullscreen></iframe>
               </body>
             </html>
           `)
@@ -250,14 +141,14 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
             <html>
               <head><title>معاينة باركود الشركة - ${company.name}</title></head>
               <body style="margin:0;padding:40px;background:#0f172a;display:flex;align-items:center;justify-content:center;min-height:100vh;">
-                <img src="${company.barcode_url}" style="max-width:90%;max-height:90vh;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,0.5);" />
+                <img src="${barcodeUrl}" style="max-width:90%;max-height:90vh;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,0.5);" />
               </body>
             </html>
           `)
         }
       }
     } else {
-      window.open(company.barcode_url, '_blank')
+      window.open(barcodeUrl, '_blank')
     }
   }
 
@@ -400,6 +291,7 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
     if (res.success && fsRes.success) {
       setMessage({ type: 'ok', text: '✓ تم حفظ وتحديث بيانات الشركة والمساهمين بنجاح' })
       router.refresh()
+      if (certDate && certDate !== company.cert_date) void checkClearance(company.id)
     } else {
       const errMsg = res.error || fsRes.error
       if (errMsg && (errMsg.includes('schema cache') || errMsg.includes('column'))) {
@@ -444,6 +336,7 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
 
     if (stepOrder >= (steps?.length || 8)) {
       setMessage({ type: 'ok', text: '✓ تم إكمال جميع خطوات تأسيس الشركة بنجاح! يمكنك الآن التحويل لإطلاق الوديعة.' })
+      void checkClearance(company.id)
     }
 
     router.refresh()
@@ -473,15 +366,6 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
     router.refresh()
   }
 
-  const handleStepToggle = async (stepId: string, currentState: 'wait' | 'doing' | 'done', stepOrder?: number) => {
-    const sOrder = stepOrder || steps.find(s => s.id === stepId)?.step_order || 1
-    if (currentState === 'doing') {
-      await handleStepComplete(stepId, sOrder)
-    } else if (currentState === 'done') {
-      await handleStepRevert(stepId, sOrder)
-    }
-  }
-
   const handleReleaseDeposit = async () => {
     setLoading(true)
     setMessage(null)
@@ -502,6 +386,7 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
       setTimeout(() => {
         onClose()
         router.push(`/commercial/deposits?company=${company.id}`)
+        void checkClearance(company.id)
       }, 500)
     } else {
       setMessage({ type: 'err', text: res.error || 'تعذر إطلاق الوديعة' })
@@ -532,8 +417,6 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
       setMessage({ type: 'err', text: res.error || 'تعذر حذف الشركة' })
     }
   }
-
-  const hasCert = Boolean(certDate && certDate.trim())
 
   return createPortal(
     <div id="modal-root" className="on">
@@ -607,39 +490,12 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
           ].map(tab => {
             const isActive = activeTab === tab.id
             return (
-              <button
+              <DetailsTab
                 key={tab.id}
-                type="button"
-                onClick={e => {
-                  setActiveTab(tab.id as typeof activeTab)
-                  e.currentTarget.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' })
-                }}
-                style={{
-                  padding: '12px 12px',
-                  border: 'none',
-                  background: isActive ? 'var(--surface)' : 'transparent',
-                  borderBottom: isActive ? '3px solid var(--accent)' : '3px solid transparent',
-                  color: isActive ? 'var(--accent)' : 'var(--text-2)',
-                  fontWeight: isActive ? 800 : 600,
-                  fontSize: '13.5px',
-                  // تتوزع التبويبات على عرض النافذة كاملاً (ولا تنضغط أصغر من نصها)
-                  flex: '1 0 auto',
-                  justifyContent: 'center',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  whiteSpace: 'nowrap',
-                  borderRadius: '12px 12px 0 0',
-                  boxShadow: isActive ? '0 -3px 12px rgba(0,0,0,0.06)' : 'none',
-                  transition: 'all 0.18s cubic-bezier(0.4, 0, 0.2, 1)',
-                  marginBottom: '-2px',
-                }}
-                className={isActive ? 'font-bold' : 'hover:text-[var(--text)] hover:bg-[var(--surface-3)]'}
-              >
-                <Icon name={tab.icon as 'build' | 'steps' | 'vault' | 'doc' | 'badge'} style={{ width: '18px', height: '18px' }} />
-                <span>{tab.label}</span>
-              </button>
+                tab={tab}
+                onSelect={() => setActiveTab(tab.id as typeof activeTab)}
+                isActive={isActive}
+              />
             )
           })}
         </div>
@@ -655,485 +511,50 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
 
           {/* Tab 1: Info */}
           {activeTab === 'info' && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              
-              {/* شارة إطلاق الوديعة وتاريخ الإكمال والباركود */}
-              {company.deposit_released && (
-                <div
-                  style={{
-                    background: 'rgba(16, 185, 129, 0.08)',
-                    border: '1px solid rgba(16, 185, 129, 0.25)',
-                    padding: '14px 16px',
-                    borderRadius: 'var(--r-md)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '12px',
-                    flexWrap: 'wrap',
-                  }}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <div
-                      style={{
-                        width: '36px',
-                        height: '36px',
-                        borderRadius: '10px',
-                        background: 'var(--ok)',
-                        color: '#fff',
-                        display: 'grid',
-                        placeItems: 'center',
-                      }}
-                    >
-                      <span className="material-symbols-outlined text-[20px]">check_circle</span>
-                    </div>
-                    <div>
-                      <div style={{ fontSize: '13.5px', fontWeight: 800, color: 'var(--ok)' }}>
-                        تم إطلاق الوديعة واكتمال تأسيس الشركة بنجاح ✓
-                      </div>
-                      <div className="flex items-center gap-3 text-xs text-[var(--text-2)] mt-0.5 flex-wrap">
-                        {certNo && (
-                          <span>
-                            رقم الشهادة: <strong className="num text-[var(--text)]">{certNo}</strong>
-                          </span>
-                        )}
-                        {certDate && (
-                          <span>
-                            تاريخ الشهادة: <strong className="num text-[var(--text)]">{certDate}</strong>
-                          </span>
-                        )}
-                        <span>
-                          تاريخ إطلاق الوديعة: <strong className="num text-emerald-600 dark:text-emerald-400">{depositReleasedAt ? depositReleasedAt.slice(0, 10) : (company.deposit_released_at ? company.deposit_released_at.slice(0, 10) : 'أُطلقت')}</strong>
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {company.barcode_url && (
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', background: 'var(--surface)', padding: '8px 12px', borderRadius: '8px', border: '1px solid var(--line-soft)', flexWrap: 'wrap' }}>
-                      <div
-                        onClick={() => setBarcodePreviewOpen(true)}
-                        style={{
-                          cursor: 'pointer',
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '8px',
-                        }}
-                        title="اضغط للمعاينة والتكبير"
-                      >
-                        {isBarcodePdf ? (
-                          <div style={{ width: '34px', height: '34px', borderRadius: '6px', background: 'rgba(239, 68, 68, 0.12)', color: '#ef4444', display: 'grid', placeItems: 'center' }}>
-                            <span className="material-symbols-outlined text-[20px]">picture_as_pdf</span>
-                          </div>
-                        ) : (
-                          <img
-                            src={company.barcode_url}
-                            alt="Company Barcode"
-                            style={{ height: '36px', maxWidth: '60px', objectFit: 'contain', borderRadius: '4px', border: '1px solid var(--line-soft)' }}
-                          />
-                        )}
-                        <span style={{ fontSize: '12px', color: 'var(--text)', fontWeight: 700 }}>
-                          {isBarcodePdf ? 'مستند PDF الوديعة الرسمي' : 'باركود / QR الشركة الرسمي'}
-                        </span>
-                      </div>
-
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginRight: 'auto' }}>
-                        <button
-                          type="button"
-                          onClick={() => setBarcodePreviewOpen(true)}
-                          className="btn btn-ghost"
-                          style={{ fontSize: '11px', padding: '3px 8px', color: 'var(--accent)' }}
-                        >
-                          <span className="material-symbols-outlined text-[14px]">visibility</span>
-                          <span>معاينة</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={handleDownloadBarcode}
-                          className="btn btn-ghost"
-                          style={{ fontSize: '11px', padding: '3px 8px', color: 'var(--ok)' }}
-                        >
-                          <span className="material-symbols-outlined text-[14px]">download</span>
-                          <span>تحميل</span>
-                        </button>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              )}
-
-              <div className="field">
-                <label htmlFor="modal-name">اسم الشركة الرسمي (بالعربي) *</label>
-                <input id="modal-name" type="text" className="input" value={name} onChange={e => setName(e.target.value)} required />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="field">
-                  <label htmlFor="modal-kind">نوع الشركة</label>
-                  <select id="modal-kind" className="input" value={kind} onChange={e => setKind(e.target.value)}>
-                    <option value="محدودة">محدودة (م.م)</option>
-                    <option value="فردية">فردية (شخص واحد)</option>
-                    <option value="تضامنية">تضامنية</option>
-                    <option value="مساهِمة">مساهِمة</option>
-                  </select>
-                </div>
-
-                <div className="field">
-                  <label htmlFor="modal-capital">رأس المال (د.ع) *</label>
-                  <input
-                    id="modal-capital"
-                    type="text"
-                    className="input num"
-                    value={capital}
-                    onChange={e => handleCapitalChange(e.target.value)}
-                    placeholder="50,000,000"
-                  />
-                </div>
-              </div>
-
-              {/* 2. بيانات الشركاء / المساهمين مع الحساب التلقائي للأسهم والنسب */}
-              <div className="p-4 rounded-2xl bg-[var(--surface-2)] border border-[var(--line-soft)] flex flex-col gap-3">
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <Icon name="users" />
-                    <span style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--accent)' }}>
-                      الشركاء والمساهمون ({shareholders.length})
-                    </span>
-                    <span style={{ fontSize: '11px', color: 'var(--text-3)' }}>(حساب تلقائي لنسبة وعدد الأسهم)</span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={addShareholder}
-                    className="btn btn-ghost"
-                    style={{ fontSize: '11.5px', padding: '4px 10px', display: 'flex', alignItems: 'center', gap: '6px', border: '1px dashed var(--accent)', color: 'var(--accent)' }}
-                  >
-                    <Icon name="plus" />
-                    <span>أضف شريكاً مساهماً</span>
-                  </button>
-                </div>
-
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                  {shareholders.map((sh, idx) => (
-                    <div
-                      key={sh.id}
-                      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 items-end bg-[var(--surface)] p-2.5 rounded-xl border border-[var(--line-soft)]"
-                    >
-                      <div className="field" style={{ marginBottom: 0 }}>
-                        <label htmlFor={`edit-sh-name-${sh.id}`} style={{ fontSize: '11px', color: 'var(--text-3)', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                          <span className="w-4 h-4 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] text-[10.5px] font-bold inline-flex items-center justify-center">{idx + 1}</span>
-                          <span>اسم الشريك / المساهم *</span>
-                        </label>
-                        <input
-                          id={`edit-sh-name-${sh.id}`}
-                          name={`edit_shareholder_name_${idx}`}
-                          type="text"
-                          className="input"
-                          autoComplete="name"
-                          style={{ padding: '6px 10px', fontSize: '12.5px' }}
-                          value={sh.name}
-                          onChange={e => updateShareholder(sh.id, 'name', e.target.value)}
-                          placeholder="الاسم الثلاثي"
-                          required
-                        />
-                      </div>
-
-                      <div className="field" style={{ marginBottom: 0 }}>
-                        <label htmlFor={`edit-sh-phone-${sh.id}`} style={{ fontSize: '11px', color: 'var(--text-3)' }}>
-                          رقم الهاتف
-                        </label>
-                        <input
-                          id={`edit-sh-phone-${sh.id}`}
-                          name={`edit_shareholder_phone_${idx}`}
-                          type="text"
-                          className="input num"
-                          autoComplete="tel"
-                          style={{ padding: '6px 10px', fontSize: '12.5px' }}
-                          value={sh.phone}
-                          onChange={e => updateShareholder(sh.id, 'phone', e.target.value)}
-                          placeholder="0770XXXXXXX"
-                        />
-                      </div>
-
-                      <div className="field" style={{ marginBottom: 0 }}>
-                        <label htmlFor={`edit-sh-amount-${sh.id}`} style={{ fontSize: '11px', color: 'var(--text-2)', fontWeight: 600 }}>
-                          عدد الأسهم (د.ع)
-                        </label>
-                        <input
-                          id={`edit-sh-amount-${sh.id}`}
-                          name={`edit_shareholder_amount_${idx}`}
-                          type="text"
-                          className="input num font-bold"
-                          autoComplete="off"
-                          style={{ padding: '6px 10px', fontSize: '12.5px' }}
-                          value={sh.share_amount}
-                          onChange={e => updateShareholder(sh.id, 'share_amount', e.target.value)}
-                          placeholder="25,000,000"
-                        />
-                      </div>
-
-                      <div className="field" style={{ marginBottom: 0 }}>
-                        <label htmlFor={`edit-sh-pct-${sh.id}`} style={{ fontSize: '11px', color: 'var(--accent)', fontWeight: 700 }}>
-                          النسبة (%)
-                        </label>
-                        <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-                          <input
-                            id={`edit-sh-pct-${sh.id}`}
-                            name={`edit_shareholder_percentage_${idx}`}
-                            type="text"
-                            className="input num font-extrabold text-[var(--accent)]"
-                            autoComplete="off"
-                            style={{ padding: '6px 20px 6px 8px', fontSize: '12.5px' }}
-                            value={sh.share_percentage}
-                            onChange={e => updateShareholder(sh.id, 'share_percentage', e.target.value)}
-                            placeholder="50"
-                          />
-                          <span style={{ position: 'absolute', left: '6px', fontSize: '11px', fontWeight: 800, color: 'var(--accent)' }}>%</span>
-                        </div>
-                      </div>
-
-                      {shareholders.length > 1 ? (
-                        <button
-                          type="button"
-                          onClick={() => removeShareholder(sh.id)}
-                          className="btn btn-ghost"
-                          style={{ color: 'var(--bad)', padding: '6px', marginBottom: '2px' }}
-                          title="حذف الشريك"
-                        >
-                          ✕
-                        </button>
-                      ) : (
-                        <div style={{ width: '24px' }} />
-                      )}
-                    </div>
-                  ))}
-
-                  {/* بطاقة ملخص توزيع الأسهم ورأس المال التلقائي */}
-                  {(() => {
-                    const capNum = parseFloat(capital.replace(/[^0-9.]/g, '')) || 0
-                    const totalAllocatedShares = shareholders.reduce((sum, s) => sum + (parseFloat(s.share_amount.replace(/[^0-9.]/g, '')) || 0), 0)
-                    const totalAllocatedPct = Math.round(shareholders.reduce((sum, s) => sum + (parseFloat(s.share_percentage) || 0), 0) * 100) / 100
-                    const remainingShares = Math.max(0, capNum - totalAllocatedShares)
-                    const remainingPct = Math.max(0, Math.round((100 - totalAllocatedPct) * 100) / 100)
-                    const isMatched = capNum > 0 && Math.abs(totalAllocatedPct - 100) < 0.05
-                    const isOver = totalAllocatedPct > 100
-
-                    return (
-                      <div
-                        style={{
-                          background: isMatched
-                            ? 'rgba(16, 185, 129, 0.06)'
-                            : isOver
-                            ? 'rgba(239, 68, 68, 0.06)'
-                            : 'var(--surface-3)',
-                          border: `1px solid ${
-                            isMatched
-                              ? 'rgba(16, 185, 129, 0.25)'
-                              : isOver
-                              ? 'rgba(239, 68, 68, 0.25)'
-                              : 'var(--line-soft)'
-                          }`,
-                          padding: '10px 14px',
-                          borderRadius: 'var(--r-md)',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'space-between',
-                          flexWrap: 'wrap',
-                          gap: '10px',
-                          marginTop: '4px',
-                        }}
-                      >
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-                          <div style={{ fontSize: '11.5px' }}>
-                            <span style={{ color: 'var(--text-3)' }}>إجمالي رأس المال: </span>
-                            <strong className="num" style={{ color: 'var(--text)' }}>{capital || '0'} د.ع</strong>
-                          </div>
-                          <div style={{ fontSize: '11.5px' }}>
-                            <span style={{ color: 'var(--text-3)' }}>الموزع: </span>
-                            <strong className="num" style={{ color: isOver ? 'var(--bad)' : 'var(--accent)' }}>
-                              {formatNumberWithCommas(totalAllocatedShares)} د.ع ({totalAllocatedPct}%)
-                            </strong>
-                          </div>
-                          {remainingShares > 0 && (
-                            <div style={{ fontSize: '11.5px' }}>
-                              <span style={{ color: 'var(--text-3)' }}>المتبقي: </span>
-                              <strong className="num" style={{ color: 'var(--warn, #f59e0b)' }}>
-                                {formatNumberWithCommas(remainingShares)} د.ع ({remainingPct}%)
-                              </strong>
-                            </div>
-                          )}
-                        </div>
-
-                        <div>
-                          {isMatched ? (
-                            <span className="tag tag-ok" style={{ fontSize: '10.5px', fontWeight: 700 }}>
-                              ✓ توزيع الحصص مكتمل 100%
-                            </span>
-                          ) : isOver ? (
-                            <span className="tag tag-bad" style={{ fontSize: '10.5px', fontWeight: 700 }}>
-                              <Mi n="warning" />يتجاوز 100% ({totalAllocatedPct}%)
-                            </span>
-                          ) : (
-                            <span className="tag" style={{ fontSize: '10.5px', background: 'rgba(245, 158, 11, 0.15)', color: '#d97706', border: '1px solid rgba(245, 158, 11, 0.3)' }}>
-                              <Mi n="hourglass_top" />متبقي: {remainingPct}%
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    )
-                  })()}
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="field">
-                  <label htmlFor="modal-reg-no">رقم الشركة في مسجل الشركات</label>
-                  <input id="modal-reg-no" type="text" className="input num" value={registrarNo} onChange={e => setRegistrarNo(e.target.value)} placeholder="مثال: م.ش / 54201" />
-                </div>
-
-                <div className="field">
-                  <label htmlFor="modal-tax-no">رقم الشركة في الهيئة العامة للضرائب</label>
-                  <input id="modal-tax-no" type="text" className="input num" value={taxNo} onChange={e => setTaxNo(e.target.value)} placeholder="مثال: 90034182" />
-                </div>
-              </div>
-
-              {/* بيانات شهادة التأسيس والوديعة الرسمية */}
-              <div className="p-3.5 rounded-2xl bg-[var(--surface-2)] border border-[var(--line-soft)] flex flex-col gap-3">
-                <div className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-[18px] text-[var(--accent)]">workspace_premium</span>
-                  <span className="text-xs font-bold text-[var(--text)]">بيانات شهادة التأسيس والوديعة الرسمية</span>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div className="field" style={{ marginBottom: 0 }}>
-                    <label htmlFor="modal-info-certno">رقم شهادة التأسيس</label>
-                    <input
-                      id="modal-info-certno"
-                      type="text"
-                      className="input num font-bold"
-                      value={certNo}
-                      onChange={e => setCertNo(e.target.value)}
-                      placeholder="مثال: 2026/5108/ت"
-                    />
-                  </div>
-
-                  <div className="field" style={{ marginBottom: 0 }}>
-                    <label htmlFor="modal-info-certdate">تاريخ شهادة التأسيس</label>
-                    <input
-                      id="modal-info-certdate"
-                      type="date"
-                      className="input num font-bold"
-                      value={certDate}
-                      onChange={e => setCertDate(e.target.value)}
-                    />
-                  </div>
-
-                  <div className="field" style={{ marginBottom: 0 }}>
-                    <label htmlFor="modal-info-deposit-date">تاريخ إطلاق الوديعة</label>
-                    <input
-                      id="modal-info-deposit-date"
-                      type="date"
-                      className="input num font-bold"
-                      value={depositReleasedAt ? depositReleasedAt.slice(0, 10) : ''}
-                      onChange={e => setDepositReleasedAt(e.target.value)}
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="field">
-                  <label htmlFor="modal-mgr">المدير المفوض (سجل company_managers)</label>
-                  <input id="modal-mgr" type="text" className="input" value={manager} onChange={e => setManager(e.target.value)} placeholder="أدخل اسم المدير المفوض" />
-                </div>
-
-                <div className="field">
-                  <label htmlFor="modal-phone">رقم هاتف المتابعة</label>
-                  <input id="modal-phone" type="text" className="input num" value={phone} onChange={e => setPhone(e.target.value)} />
-                </div>
-              </div>
-
-              <div className="field">
-                <label htmlFor="modal-act">نشاط الشركة</label>
-                <input id="modal-act" type="text" className="input" value={activity} onChange={e => setActivity(e.target.value)} />
-              </div>
-
-              <div className="field">
-                <label htmlFor="modal-addr">عنوان الشركة</label>
-                <input id="modal-addr" type="text" className="input" value={address} onChange={e => setAddress(e.target.value)} placeholder="مثال: بغداد - الكرادة - شارع العرصات" />
-              </div>
-
-              {/* كتاب حجز الاسم التجاري */}
-              <div className="p-3.5 rounded-2xl bg-[var(--surface-2)] border border-[var(--line-soft)] flex flex-col gap-3">
-                <div className="flex items-center justify-between flex-wrap gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-[18px] text-[var(--accent)]">bookmark</span>
-                    <span className="text-xs font-bold text-[var(--text)]">هل تمتلك الشركة كتاب حجز اسم تجاري؟</span>
-                  </div>
-
-                  {/* Toggle Buttons: نعم / لا */}
-                  <div className="flex items-center gap-1 p-1 rounded-xl bg-[var(--surface-3)] border border-[var(--line-soft)]">
-                    <button
-                      type="button"
-                      onClick={() => setHasReservationLetter(true)}
-                      className={`px-3 py-1 rounded-lg text-xs font-bold transition ${
-                        hasReservationLetter
-                          ? 'bg-[var(--accent-soft)] text-[var(--accent)] dark:text-[var(--accent)] ring-1 ring-inset ring-[color:color-mix(in_srgb,var(--accent)_22%,transparent)]'
-                          : 'text-[var(--text-3)] hover:text-[var(--text)]'
-                      }`}
-                    >
-                      نعم
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setHasReservationLetter(false)}
-                      className={`px-3 py-1 rounded-lg text-xs font-bold transition ${
-                        !hasReservationLetter
-                          ? 'bg-[var(--surface)] text-[var(--text)] shadow-xs'
-                          : 'text-[var(--text-3)] hover:text-[var(--text)]'
-                      }`}
-                    >
-                      لا
-                    </button>
-                  </div>
-                </div>
-
-                {/* حقل محافظات العراق عند اختيار نعم */}
-                {hasReservationLetter && (
-                  <div className="pt-2.5 border-t border-[var(--line-soft)] flex flex-col gap-1.5 animate-fadeIn">
-                    <label htmlFor="details-reservation-gov" className="text-[11.5px] font-bold text-[var(--text-2)] flex items-center gap-1.5">
-                      <span className="material-symbols-outlined text-[15px] text-amber-500">location_on</span>
-                      <span>المحافظة الصادر منها كتاب الحجز *</span>
-                    </label>
-                    <select
-                      id="details-reservation-gov"
-                      value={reservationGovernorate}
-                      onChange={e => setReservationGovernorate(e.target.value)}
-                      className="input"
-                      style={{ padding: '8px 12px', fontSize: '13px' }}
-                    >
-                      {IRAQ_GOVERNORATES.map(gov => (
-                        <option key={gov} value={gov}>
-                          محافظة {gov}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                )}
-              </div>
-              {/* عقد التأسيس (مرفق اختياري) */}
-              <AttachmentField
-                entity="company_contract"
-                entityId={company.id}
-                label="عقد التأسيس"
-                hint="PDF أو صورة — الحد الأقصى 5 ميغابايت"
-              />
-            </div>
+            <CompanyInfoTab
+              company={company}
+              certNo={certNo}
+              certDate={certDate}
+              depositReleasedAt={depositReleasedAt}
+              barcodeUrl={barcodeUrl}
+              setBarcodePreviewOpen={setBarcodePreviewOpen}
+              isBarcodePdf={isBarcodePdf}
+              handleDownloadBarcode={handleDownloadBarcode}
+              name={name}
+              setName={setName}
+              kind={kind}
+              setKind={setKind}
+              capital={capital}
+              handleCapitalChange={handleCapitalChange}
+              shareholders={shareholders}
+              setShareholders={setShareholders}
+              registrarNo={registrarNo}
+              setRegistrarNo={setRegistrarNo}
+              taxNo={taxNo}
+              setTaxNo={setTaxNo}
+              setCertNo={setCertNo}
+              setCertDate={setCertDate}
+              setDepositReleasedAt={setDepositReleasedAt}
+              manager={manager}
+              setManager={setManager}
+              phone={phone}
+              setPhone={setPhone}
+              activity={activity}
+              setActivity={setActivity}
+              address={address}
+              setAddress={setAddress}
+              hasReservationLetter={hasReservationLetter}
+              setHasReservationLetter={setHasReservationLetter}
+              reservationGovernorate={reservationGovernorate}
+              setReservationGovernorate={setReservationGovernorate}
+            />
           )}
 
           {/* Tab 2: Workflow Steps (سير العمل التفاعلي والأنيميشن الحركي) */}
           {activeTab === 'workflow' && (
             <div className="flex flex-col gap-4">
               <WorkflowTimelineMotion
-                steps={(steps || []) as any}
+                steps={steps}
                 onCompleteStep={handleStepComplete}
                 onRevertStep={handleStepRevert}
                 onTransferToDeposit={() => {
@@ -1154,162 +575,23 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
             </div>
           )}
 
-          {/* Tab: IDs & Identity Documents — البيانات الحقيقية تُدار من ملف الشركة الشامل 360° لتفادي ازدواج البيانات */}
-          {activeTab === 'ids' && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-              <div style={{ padding: '20px', background: 'var(--surface-2)', border: '1.5px solid var(--border)', borderRadius: '18px', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: '12px', boxShadow: 'var(--shadow-sm)' }}>
-                <div style={{ width: '40px', height: '40px', borderRadius: '12px', background: 'var(--accent-soft)', color: 'var(--accent)', display: 'grid', placeItems: 'center' }}>
-                  <Icon name="badge" style={{ width: '22px', height: '22px' }} />
-                </div>
-                <div>
-                  <h4 style={{ fontSize: '14px', fontWeight: 800, margin: '0 0 4px 0', color: 'var(--text)' }}>
-                    الهويات والوثائق تُدار من الملف الشامل للشركة
-                  </h4>
-                  <p style={{ fontSize: '12px', color: 'var(--text-3)', margin: 0, maxWidth: '380px' }}>
-                    لتفادي ازدواج البيانات، عرض وإضافة هويات المستورد والضريبة والغرفة التجارية والتخطيط الحقيقية يتم من الملف الشامل للشركة.
-                  </p>
-                </div>
-                <CompanyFileLink companyId={company.id} label="فتح الملف الشامل" />
-              </div>
-            </div>
-          )}
 
           {/* Tab 3: Certificate & Deposit Launch */}
           {activeTab === 'cert' && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-              <div style={{ background: 'var(--surface-2)', padding: '16px', borderRadius: 'var(--r-md)', border: '1px solid var(--line-soft)', display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <div style={{ width: '34px', height: '34px', borderRadius: '10px', background: 'var(--accent-soft)', color: 'var(--accent)', display: 'grid', placeItems: 'center' }}>
-                    <Icon name="doc" />
-                  </div>
-                  <div>
-                    <h4 style={{ fontSize: '14px', fontWeight: 800, margin: 0, color: 'var(--text)' }}>
-                      بيانات شهادة التأسيس وإطلاق مسار الوديعة
-                    </h4>
-                    <span style={{ fontSize: '11.5px', color: 'var(--text-3)' }}>
-                      أدخل رقم وتاريخ شهادة التأسيس للتحويل المباشر إلى قسم إطلاق الوديعة ومتابعة المحطات
-                    </span>
-                  </div>
-                </div>
-
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px' }}>
-                  <div className="field" style={{ marginBottom: 0 }}>
-                    <label htmlFor="modal-certno" style={{ fontWeight: 700, color: 'var(--text-2)' }}>رقم شهادة التأسيس</label>
-                    <input
-                      id="modal-certno"
-                      type="text"
-                      className="input num"
-                      value={certNo}
-                      onChange={e => setCertNo(e.target.value)}
-                      placeholder="مثال: 2026/5108/ت"
-                      autoFocus
-                    />
-                  </div>
-
-                  <div className="field" style={{ marginBottom: 0 }}>
-                    <label htmlFor="modal-certdate" style={{ fontWeight: 700, color: 'var(--text-2)' }}>تاريخ شهادة التأسيس</label>
-                    <input
-                      id="modal-certdate"
-                      type="date"
-                      className="input"
-                      value={certDate}
-                      onChange={e => setCertDate(e.target.value)}
-                    />
-                  </div>
-                </div>
-
-                {/* صورة شهادة التأسيس (مرفق اختياري) */}
-                <AttachmentField
-                  entity="company_certificate"
-                  entityId={company.id}
-                  label="صورة شهادة التأسيس"
-                  hint="JPG أو PNG أو PDF — تُصغَّر الصور تلقائياً"
-                />
-
-                {!company.deposit_released && (
-                  <div style={{ paddingTop: '8px' }}>
-                    <button
-                      type="button"
-                      onClick={handleReleaseDeposit}
-                      disabled={loading}
-                      className="w-full py-3.5 px-6 rounded-2xl font-black text-sm bg-[var(--accent)] hover:bg-[color:color-mix(in_srgb,var(--accent)_86%,#000)] active:scale-98 text-white flex items-center justify-center gap-2 transition cursor-pointer"
-                    >
-                      <span className="material-symbols-outlined text-[20px]">send</span>
-                      <span>{loading ? 'جاري الحفظ والتحويل...' : 'حفظ بيانات الشهادة والتحويل لإطلاق الوديعة الآن ←'}</span>
-                    </button>
-                  </div>
-                )}
-              </div>
-
-              {/* حالة الوديعة وإطلاقها */}
-              {company.deposit_released && (
-                <div style={{ background: 'var(--ok-soft)', border: '1px solid var(--ok)', padding: '16px', borderRadius: 'var(--r-md)', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
-                    <div style={{ fontSize: '13.5px', fontWeight: 800, color: 'var(--ok)' }}>
-                      ✓ تم إطلاق الوديعة بنجاح وأصبحت الشركة ضمن الشركات المؤسسة المعتمدة
-                    </div>
-                    <span className="tag tag-ok" style={{ fontSize: '11px', fontWeight: 700 }}>
-                      تاريخ إطلاق الوديعة: {depositReleasedAt ? depositReleasedAt.slice(0, 10) : (company.deposit_released_at ? company.deposit_released_at.slice(0, 10) : 'أُطلقت')}
-                    </span>
-                  </div>
-                  {company.barcode_url && (
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '6px', background: 'var(--surface)', padding: '10px 14px', borderRadius: '8px', border: '1px solid var(--line-soft)', flexWrap: 'wrap' }}>
-                      <div
-                        onClick={() => setBarcodePreviewOpen(true)}
-                        style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}
-                        title="اضغط للمعاينة والتكبير"
-                      >
-                        {isBarcodePdf ? (
-                          <div style={{ width: '36px', height: '36px', borderRadius: '6px', background: 'rgba(239, 68, 68, 0.12)', color: '#ef4444', display: 'grid', placeItems: 'center' }}>
-                            <span className="material-symbols-outlined text-[22px]">picture_as_pdf</span>
-                          </div>
-                        ) : (
-                          <img
-                            src={company.barcode_url}
-                            alt="Barcode"
-                            style={{ maxHeight: '44px', maxWidth: '70px', objectFit: 'contain', borderRadius: '4px', border: '1px solid var(--line-soft)' }}
-                          />
-                        )}
-                        <div>
-                          <div style={{ fontSize: '12.5px', color: 'var(--text)', fontWeight: 700 }}>
-                            {isBarcodePdf ? 'مستند PDF الوديعة الرسمي' : 'باركود / QR الشركة المسجل'}
-                          </div>
-                          <span style={{ fontSize: '11px', color: 'var(--text-3)' }}>المحطة الرابعة لإطلاق الوديعة</span>
-                        </div>
-                      </div>
-
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginRight: 'auto' }}>
-                        <button
-                          type="button"
-                          onClick={() => setBarcodePreviewOpen(true)}
-                          className="btn btn-ghost"
-                          style={{ fontSize: '11px', padding: '4px 10px', color: 'var(--accent)' }}
-                        >
-                          <span className="material-symbols-outlined text-[14px]">visibility</span>
-                          <span>معاينة</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={handleDownloadBarcode}
-                          className="btn btn-ghost"
-                          style={{ fontSize: '11px', padding: '4px 10px', color: 'var(--ok)' }}
-                        >
-                          <span className="material-symbols-outlined text-[14px]">download</span>
-                          <span>تحميل</span>
-                        </button>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              )}
-              {/* كتاب إطلاق الوديعة (مرفق اختياري) */}
-              <AttachmentField
-                entity="deposit_letter"
-                entityId={company.id}
-                label="كتاب إطلاق الوديعة"
-                hint="صورة أو PDF لكتاب المصرف — تُصغَّر الصور تلقائياً"
-              />
-            </div>
+            <CompanyCertTab
+              certNo={certNo}
+              setCertNo={setCertNo}
+              certDate={certDate}
+              setCertDate={setCertDate}
+              company={company}
+              handleReleaseDeposit={handleReleaseDeposit}
+              loading={loading}
+              depositReleasedAt={depositReleasedAt}
+              barcodeUrl={barcodeUrl}
+              setBarcodePreviewOpen={setBarcodePreviewOpen}
+              isBarcodePdf={isBarcodePdf}
+              handleDownloadBarcode={handleDownloadBarcode}
+            />
           )}
 
           {/* Tab 4: Notes & Lacks */}
@@ -1331,442 +613,35 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
 
           {/* Tab 4: Tax Assessment (التحاسب الضريبي وبراءة الذمة) */}
           {activeTab === 'tax' && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', padding: '6px 0' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
-                <div>
-                  <h4 style={{ margin: 0, fontSize: '15px', fontWeight: 800, color: 'var(--text)' }}>
-                    التحاسب الضريبي وبراءة الذمة للشركة ({taxAssessments.length} ملفات)
-                  </h4>
-                  <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>
-                    متابعة التحاسب السنوي عن العقود والاستيرادات في الهيئة العامة للضرائب
-                  </span>
-                </div>
-
-                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                  <a
-                    href="/commercial/tax-assessment"
-                    className="btn btn-primary"
-                    style={{ fontSize: '12.5px', padding: '6px 14px', fontWeight: 700, textDecoration: 'none' }}
-                  >
-                    <span>فتح قسم التحاسب الضريبي ←</span>
-                  </a>
-                </div>
-              </div>
-
-              {taxAssessments.length === 0 ? (
-                <div
-                  style={{
-                    padding: '30px 20px',
-                    background: 'var(--surface-2)',
-                    border: '1px solid var(--line-soft)',
-                    borderRadius: 'var(--r-md)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    textAlign: 'center',
-                    gap: '12px',
-                  }}
-                >
-                  <div
-                    style={{
-                      width: '48px',
-                      height: '48px',
-                      borderRadius: '14px',
-                      background: 'rgba(245, 158, 11, 0.1)',
-                      color: '#f59e0b',
-                      display: 'grid',
-                      placeItems: 'center',
-                    }}
-                  >
-                    <Icon name="scale" />
-                  </div>
-                  <div>
-                    <h4 style={{ fontSize: '15px', fontWeight: 800, margin: '0 0 4px 0' }}>
-                      لا توجد معاملات تحاسب ضريبي مسجلة لهذه الشركة بعد
-                    </h4>
-                    <p style={{ fontSize: '12.5px', color: 'var(--text-3)', margin: 0, maxWidth: '420px', lineHeight: 1.5 }}>
-                      يمكنك بدء فتح ملف تحاسب ضريبي ومتابعة العقود والاستيرادات وإصدار براءة الذمة الضريبية للشركة مباشرة.
-                    </p>
-                  </div>
-                  <a
-                    href="/commercial/tax-assessment"
-                    className="btn btn-go"
-                    style={{ padding: '6px 18px', fontSize: '12px', fontWeight: 700, textDecoration: 'none' }}
-                  >
-                    <Icon name="plus" />
-                    <span>إضافة تحاسب ضريبي للشركة</span>
-                  </a>
-                </div>
-              ) : (
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '12px' }}>
-                  {taxAssessments.map(t => {
-                    const isCleared = t.status === 'tax_cleared'
-                    return (
-                      <div
-                        key={t.id}
-                        style={{
-                          padding: '14px',
-                          borderRadius: 'var(--r-md)',
-                          background: isCleared ? 'rgba(16, 185, 129, 0.05)' : 'var(--surface-2)',
-                          border: isCleared ? '1.5px solid rgba(16, 185, 129, 0.35)' : '1px solid var(--line-soft)',
-                          display: 'flex',
-                          flexDirection: 'column',
-                          gap: '8px',
-                        }}
-                      >
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                          <strong style={{ fontSize: '14px', color: 'var(--text)' }} className="num">
-                            تحاسب سنة {t.year}
-                          </strong>
-                          {isCleared ? (
-                            <span className="tag tag-ok" style={{ fontSize: '11px', fontWeight: 800 }}>✓ براءة ذمة صادرة</span>
-                          ) : (
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/15 text-amber-400 border border-amber-500/30 shadow-[0_0_12px_rgba(245,158,11,0.15)]">
-                              <span className="w-3 h-3 border-2 border-amber-400/30 border-t-amber-400 rounded-full animate-spin flex-none" />
-                              <span>قيد الإجراء والمراجعة</span>
-                            </span>
-                          )}
-                        </div>
-
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '12px', color: 'var(--text-2)' }}>
-                          <div>الفرع الضريبي: <strong>{t.tax_branch || 'الفرع المختص'}</strong></div>
-                          {t.tax_file_number && <div>رقم الإضبارة: <strong className="num text-[var(--accent)]">{t.tax_file_number}</strong></div>}
-                          {t.assigned_lawyer_name && <div>المحامي المكلف: <span>{t.assigned_lawyer_name}</span></div>}
-                          {t.contracts_info && <div>عقود: <span className="text-amber-400">{t.contracts_info}</span></div>}
-                          {t.imports_info && <div>استيرادات: <span className="text-cyan-400">{t.imports_info}</span></div>}
-                          {t.clearance_letter_no && (
-                            <div style={{ marginTop: '4px', padding: '6px 8px', borderRadius: '6px', background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.2)', fontSize: '11px', color: 'var(--ok)' }}>
-                              كتاب براءة الذمة: <strong className="num">{t.clearance_letter_no}</strong>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    )
-                  })}
-                </div>
-              )}
-            </div>
+            <CompanyTaxTab taxAssessments={taxAssessments} />
           )}
 
           {/* Tab 5: Financial Statements Assignment Workflow */}
           {activeTab === 'financial' && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', padding: '10px 0' }}>
-              <div
-                style={{
-                  padding: '20px',
-                  background: 'var(--surface-2)',
-                  border: '1px solid var(--line-soft)',
-                  borderRadius: 'var(--r-md)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  textAlign: 'center',
-                  gap: '14px',
-                }}
-              >
-                <div
-                  style={{
-                    width: '48px',
-                    height: '48px',
-                    borderRadius: '14px',
-                    background: company.financial_statements_enabled ? 'var(--ok-soft)' : 'var(--line-soft)',
-                    color: company.financial_statements_enabled ? 'var(--ok)' : 'var(--text-3)',
-                    display: 'grid',
-                    placeItems: 'center',
-                  }}
-                >
-                  <Icon name="doc" />
-                </div>
-
-                <div>
-                  <h4 style={{ fontSize: '15px', fontWeight: 800, margin: '0 0 4px 0' }}>
-                    حالة تكليف الحسابات الختامية
-                  </h4>
-                  <div style={{ fontSize: '13px', color: 'var(--text-2)' }}>
-                    الحالة الحالية:{' '}
-                    {company.financial_statements_enabled ? (
-                      <span className="tag tag-ok" style={{ fontWeight: 700 }}>✓ مكلّفة بالحسابات الختامية</span>
-                    ) : (
-                      <span className="tag tag-gray" style={{ fontWeight: 700 }}>● غير مكلّف</span>
-                    )}
-                  </div>
-                </div>
-
-                <p style={{ fontSize: '12px', color: 'var(--text-3)', maxWidth: '420px', margin: 0, lineHeight: 1.6 }}>
-                  {company.financial_statements_enabled
-                    ? 'تم تكليف المكتب بمتابعة الحسابات الختامية والميزانيات السنوية لهذه الشركة. يمكنك إدارة السنوات والغرامات والتذكيرات من مساحة العمل المستقلة.'
-                    : !isCompanyEstablished
-                    ? 'هذه الشركة قيد التأسيس حالياً — التكليف بالحسابات الختامية ممنوع وغير متاح إلا بعد اكتمال التأسيس بالكامل وصدور الشهادة الرسمية.'
-                    : 'إذا قام صاحب الشركة بتكليف المكتب بمتابعة الحسابات الختامية والميزانيات السنوية، اضغط زر التكليف أدناه لفتح وحدة الحسابات الختامية الخاصة بها.'}
-                </p>
-
-                {!company.financial_statements_enabled ? (
-                  !isCompanyEstablished ? (
-                    <div style={{ padding: '10px 20px', background: 'rgba(239, 68, 68, 0.08)', border: '1px solid rgba(239, 68, 68, 0.25)', borderRadius: 'var(--r-md)', fontSize: '12.5px', color: 'var(--bad)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      <span><Mi n="block" />الحسابات الختامية ممنوعة للشركات قيد التأسيس</span>
-                    </div>
-                  ) : (
-                    <button
-                      type="button"
-                      disabled={loading}
-                      onClick={async () => {
-                        if (await confirmAction({ title: 'تكليف المكتب بالحسابات الختامية', message: 'هل تم تكليف المكتب بمتابعة الحسابات الختامية لهذه الشركة؟', tone: 'primary', confirmText: 'نعم، تم التكليف' })) {
-                          setLoading(true)
-                          const res = await updateCompanyFSSettingsAction(company.id, { financial_statements_enabled: true })
-                          setLoading(false)
-                          if (res.success) {
-                            toast.success('تم تحديث إعدادات الحسابات الختامية')
-                            setMessage({ type: 'ok', text: 'تم تكليف المكتب بالحسابات الختامية بنجاح' })
-                            router.refresh()
-                          } else {
-                            setMessage({ type: 'err', text: res.error || 'تعذّر تكليف المكتب بالحسابات الختامية' })
-                          }
-                        }
-                      }}
-                      className="btn btn-go"
-                      style={{ padding: '10px 22px', fontSize: '13.5px', fontWeight: 700 }}
-                    >
-                      ✓ تكليف المكتب بالحسابات الختامية
-                    </button>
-                  )
-                ) : (
-                  <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center' }}>
-                    <a
-                      href={`/commercial/financial-statements?companyId=${company.id}`}
-                      className="btn btn-primary"
-                      style={{ padding: '10px 22px', fontSize: '13.5px', fontWeight: 700, textDecoration: 'none' }}
-                    >
-                      فتح مساحة عمل الحسابات الختامية ←
-                    </a>
-                    <button
-                      type="button"
-                      disabled={loading}
-                      onClick={async () => {
-                        if (await confirmAction({ title: 'إلغاء تكليف الحسابات الختامية', message: 'لن تظهر الشركة بعد الآن في المهل القانونية أو قسم الميزانيات.', tone: 'warn', confirmText: 'إلغاء التكليف', cancelText: 'تراجع' })) {
-                          setLoading(true)
-                          const res = await updateCompanyFSSettingsAction(company.id, { financial_statements_enabled: false })
-                          setLoading(false)
-                          if (res.success) {
-                            toast.success('تم تحديث إعدادات الحسابات الختامية')
-                            setMessage({ type: 'ok', text: 'تم إلغاء تكليف المكتب بالحسابات الختامية' })
-                            router.refresh()
-                          } else {
-                            setMessage({ type: 'err', text: res.error || 'تعذّر إلغاء التكليف' })
-                          }
-                        }
-                      }}
-                      className="btn btn-ghost"
-                      style={{ padding: '10px 18px', fontSize: '12.5px', color: 'var(--bad)' }}
-                    >
-                      إلغاء التكليف
-                    </button>
-                  </div>
-                )}
-              </div>
-            </div>
+            <CompanyFinancialTab
+              company={company}
+              isCompanyEstablished={isCompanyEstablished}
+              loading={loading}
+              setLoading={setLoading}
+              setMessage={setMessage}
+              router={router}
+            />
           )}
 
           {/* Tab 6: Government IDs & Licenses */}
           {activeTab === 'ids' && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', padding: '6px 0' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
-                <div>
-                  <h4 style={{ margin: 0, fontSize: '15px', fontWeight: 800, color: 'var(--text)' }}>
-                    هويات وترخيصات الشركة (4 هويات أساسية)
-                  </h4>
-                  <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>
-                    متابعة دورة حياة إصدار وتجديد هويات الغرفة التجارية، الضريبة، المستورد، والتخطيط
-                  </span>
-                </div>
-
-                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                  {canManageIDs && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setEditingIDRecord(null)
-                        setIdModalType('chamber_id')
-                        setIsAddIDModalOpen(true)
-                      }}
-                      className="btn btn-primary"
-                      style={{ fontSize: '12.5px', padding: '6px 14px', fontWeight: 700 }}
-                    >
-                      <Icon name="plus" />
-                      <span>إصدار هوية جديدة</span>
-                    </button>
-                  )}
-
-                  <a
-                    href={`/commercial/ids?companyId=${company.id}`}
-                    className="btn btn-ghost"
-                    style={{ fontSize: '12.5px', padding: '6px 14px', textDecoration: 'none', border: '1px solid var(--line-soft)', fontWeight: 700 }}
-                  >
-                    <span>فتح مساحة عمل الهويات ←</span>
-                  </a>
-                </div>
-              </div>
-
-              {idLoading ? (
-                <div style={{ padding: '30px', textAlign: 'center', color: 'var(--text-3)' }}>جاري تحميل هويات الشركة...</div>
-              ) : (
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '12px' }}>
-                  {[
-                    { type: 'chamber_id', title: 'هوية الغرفة التجارية', icon: 'badge', color: '#F97316', desc: 'التصنيف والدرجة المعتمدة في غرفة التجارة' },
-                    { type: 'tax_id', title: 'الهوية الضريبية', icon: 'doc', color: '#10B981', desc: 'الرقم الضريبي والتحاسب لدى هيئة الضرائب' },
-                    { type: 'importer_id', title: 'هوية مستورد', icon: 'brief', color: '#0284C7', desc: 'إجازة الاستيراد والتخليص الجمركي' },
-                    { type: 'planning_id', title: 'هوية وزارة التخطيط', icon: 'build', color: '#F59E0B', desc: 'تصنيف وتأهيل الشركات للمقاولات والمناقصات' },
-                  ].map(cat => {
-                    const rec = companyIDs.find(x => x.id_type === cat.type)
-                    const isDone = Boolean(rec && rec.status === 'done' && (rec.id_number || rec.issue_date))
-                    const isLacks = Boolean(rec && rec.status === 'lacks')
-                    const isPaused = Boolean(rec && rec.status === 'paused')
-                    const isInProgress = Boolean(rec && !isDone && !isLacks && !isPaused)
-
-                    return (
-                      <div
-                        key={cat.type}
-                        style={{
-                          padding: '16px',
-                          borderRadius: '18px',
-                          background: isDone
-                            ? 'rgba(16, 185, 129, 0.06)'
-                            : isLacks
-                            ? 'rgba(239, 68, 68, 0.06)'
-                            : isPaused
-                            ? 'rgba(100, 116, 139, 0.06)'
-                            : isInProgress
-                            ? 'rgba(245, 158, 11, 0.06)'
-                            : 'var(--surface-2)',
-                          border: isDone
-                            ? '1.5px solid rgba(16, 185, 129, 0.45)'
-                            : isLacks
-                            ? '1.5px solid rgba(239, 68, 68, 0.45)'
-                            : isPaused
-                            ? '1.5px solid rgba(100, 116, 139, 0.45)'
-                            : isInProgress
-                            ? '1.5px solid rgba(245, 158, 11, 0.55)'
-                            : '1.5px solid var(--border)',
-                          boxShadow: 'var(--shadow-sm)',
-                          display: 'flex',
-                          flexDirection: 'column',
-                          gap: '12px',
-                        }}
-                      >
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                            <div style={{ width: '28px', height: '28px', borderRadius: '8px', background: `${cat.color}18`, display: 'grid', placeItems: 'center' }}>
-                              <Icon name={cat.icon as 'badge' | 'doc' | 'brief' | 'build'} style={{ width: '16px', height: '16px', color: cat.color }} />
-                            </div>
-                            <strong style={{ fontSize: '14px', color: 'var(--text)' }}>{cat.title}</strong>
-                          </div>
-
-                          {isDone ? (
-                            <span className="tag tag-ok" style={{ fontSize: '11px', fontWeight: 800 }}>✓ مكتملة ومُصدرة</span>
-                          ) : isLacks ? (
-                            <span className="tag tag-bad" style={{ fontSize: '11px', fontWeight: 800 }}><Mi n="warning" />بها نواقص</span>
-                          ) : isPaused ? (
-                            <span className="tag tag-gray" style={{ fontSize: '11px', fontWeight: 800 }}><Mi n="pause_circle" />متوقفة مؤقتاً</span>
-                          ) : isInProgress ? (
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/15 text-amber-500 border border-amber-500/30 shadow-xs">
-                              <span className="w-3.5 h-3.5 border-2 border-amber-400/40 border-t-amber-400 rounded-full animate-spin flex-none" />
-                              <span>قيد الإصدار</span>
-                            </span>
-                          ) : (
-                            <span className="tag tag-gray" style={{ fontSize: '11px', fontWeight: 700 }}>● غير مُصدرة</span>
-                          )}
-                        </div>
-
-                        {rec ? (
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', fontSize: '12.5px', color: 'var(--text-2)', background: 'var(--surface-3)', padding: '10px 12px', borderRadius: '12px', border: '1px solid var(--line-soft)' }}>
-                            {rec.id_number ? (
-                              <div>رقم الهوية: <strong className="num text-[var(--accent)]">{rec.id_number}</strong></div>
-                            ) : null}
-                            {rec.grade && cat.type === 'chamber_id' ? (
-                              <div>الدرجة: <strong style={{ color: 'var(--accent)' }}>درجة {rec.grade}</strong></div>
-                            ) : null}
-                            {rec.manager_name ? (
-                              <div>المدير المفوض: <span>{rec.manager_name}</span></div>
-                            ) : null}
-                            {rec.tx_start_date ? (
-                              <div>بدء المعاملة: <span className="num">{rec.tx_start_date}</span></div>
-                            ) : null}
-                            <div>
-                              {isDone ? (
-                                <span>الإصدار: <strong className="num">{rec.issue_date || '—'}</strong> | الانتهاء: <strong className="num">{rec.expiry_date || '—'}</strong></span>
-                              ) : isLacks ? (
-                                <span style={{ color: 'var(--bad)', fontWeight: 700 }}>توجد نواقص أو متطلبات متبقية {rec.notes ? `(${rec.notes})` : ''}</span>
-                              ) : isPaused ? (
-                                <span style={{ color: 'var(--text-3)', fontWeight: 700 }}>المعاملة معلقة / متوقفة مؤقتاً</span>
-                              ) : (
-                                <span style={{ color: 'var(--warn)', fontWeight: 700 }}>المعاملة قيد الإجراء الحكومي</span>
-                              )}
-                            </div>
-                          </div>
-                        ) : (
-                          <div style={{ background: 'var(--surface-3)', padding: '10px 12px', borderRadius: '12px', border: '1px solid var(--line-soft)' }}>
-                            <p style={{ margin: 0, fontSize: '12px', color: 'var(--text-3)', lineHeight: 1.5 }}>
-                              {cat.desc}
-                            </p>
-                          </div>
-                        )}
-
-                        <div style={{ marginTop: 'auto', paddingTop: '8px', borderTop: '1px solid var(--line-soft)', display: 'flex', gap: '8px' }}>
-                          {rec ? (
-                            <>
-                              {canRenewIDs && (
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    setEditingIDRecord(rec)
-                                    setIdModalType(rec.id_type)
-                                    setIsAddIDModalOpen(true)
-                                  }}
-                                  className={isInProgress ? 'btn btn-go' : 'btn btn-ghost'}
-                                  style={{ flex: 1, fontSize: '12px', padding: '7px 10px', borderRadius: '10px' }}
-                                >
-                                  {isInProgress ? 'إكمال وتثبيت الهوية ✓' : 'تعديل / تجديد ✎'}
-                                </button>
-                              )}
-                              {canDeleteIDs && (
-                                <button
-                                  type="button"
-                                  onClick={async () => {
-                                    if (await confirmAction({ title: `حذف هوية «${cat.title}»`, tone: 'danger' })) {
-                                      await runAction(deleteCompanyIDAction(rec.id), 'نافذة تفاصيل الشركة · الحذف')
-                                      loadCompanyIDs()
-                                    }
-                                  }}
-                                  className="btn btn-ghost"
-                                  style={{ fontSize: '12px', padding: '7px 10px', color: 'var(--bad)', borderRadius: '10px' }}
-                                  title="حذف الهوية"
-                                >
-                                  ✕
-                                </button>
-                              )}
-                            </>
-                          ) : (
-                            canManageIDs && (
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  setEditingIDRecord(null)
-                                  setIdModalType(cat.type as 'importer_id' | 'tax_id' | 'planning_id' | 'chamber_id')
-                                  setIsAddIDModalOpen(true)
-                                }}
-                                className="btn btn-primary"
-                                style={{ flex: 1, fontSize: '12.5px', padding: '8px 12px', borderRadius: '10px', fontWeight: 700 }}
-                              >
-                                + بدء إصدار الهوية
-                              </button>
-                            )
-                          )}
-                        </div>
-                      </div>
-                    )
-                  })}
-                </div>
-              )}
-            </div>
+            <CompanyIdsTab
+              canManageIDs={canManageIDs}
+              setEditingIDRecord={setEditingIDRecord}
+              setIdModalType={setIdModalType}
+              setIsAddIDModalOpen={setIsAddIDModalOpen}
+              company={company}
+              idLoading={idLoading}
+              companyIDs={companyIDs}
+              canRenewIDs={canRenewIDs}
+              canDeleteIDs={canDeleteIDs}
+              loadCompanyIDs={loadCompanyIDs}
+            />
           )}
           </div>
 
@@ -1801,7 +676,7 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
             <div style={{ display: 'flex', gap: '8px' }}>
               {activeTab === 'workflow' && (
                 <span className="hidden sm:inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--text-3)]">
-                  <span className="material-symbols-outlined text-[16px] text-emerald-600" aria-hidden>cloud_done</span>
+                  <span className="material-symbols-outlined text-[16px] text-emerald-700" aria-hidden>cloud_done</span>
                   خطوات سير العمل تُحفظ تلقائياً
                 </span>
               )}
@@ -1837,120 +712,15 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
         )}
 
         {/* Lightbox Modal for Barcode / Deposit Document Preview */}
-        {barcodePreviewOpen && company?.barcode_url && (
-          <div
-            id="modal-root"
-            className="on"
-            style={{ position: 'fixed', inset: 0, zIndex: 999999, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-          >
-            <div
-              className="modal-veil"
-              onClick={() => setBarcodePreviewOpen(false)}
-              role="presentation"
-              aria-hidden="true"
-              style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.82)', backdropFilter: 'blur(6px)' }}
-            />
-            <div
-              style={{
-                position: 'relative',
-                zIndex: 10,
-                background: 'var(--surface)',
-                padding: '20px',
-                borderRadius: '18px',
-                maxWidth: isBarcodePdf ? '880px' : '620px',
-                width: '92vw',
-                maxHeight: '92vh',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '14px',
-                boxShadow: '0 25px 60px rgba(0,0,0,0.4)',
-                border: '1px solid var(--line)',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '12px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span className="material-symbols-outlined text-emerald-500 text-[22px]">
-                    {isBarcodePdf ? 'picture_as_pdf' : 'qr_code_2'}
-                  </span>
-                  <div>
-                    <h3 style={{ margin: 0, fontSize: '15px', fontWeight: 800, color: 'var(--text)' }}>
-                      {isBarcodePdf ? 'معاينة مستند PDF الوديعة الرسمي' : 'معاينة باركود / QR الشركة الرسمي'}
-                    </h3>
-                    <span style={{ fontSize: '11px', color: 'var(--text-3)' }}>
-                      {company.name} — المحطة الرابعة لإطلاق الوديعة
-                    </span>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setBarcodePreviewOpen(false)}
-                  className="icon-btn"
-                  aria-label="إغلاق"
-                >
-                  ✕
-                </button>
-              </div>
-
-              <div
-                style={{
-                  background: isBarcodePdf ? 'var(--surface-2)' : '#ffffff',
-                  padding: isBarcodePdf ? 0 : '16px',
-                  borderRadius: '12px',
-                  display: 'grid',
-                  placeItems: 'center',
-                  overflow: 'auto',
-                  maxHeight: '62vh',
-                  border: '1px solid var(--line-soft)',
-                }}
-              >
-                {isBarcodePdf ? (
-                  <iframe
-                    src={company.barcode_url}
-                    style={{ width: '100%', height: '520px', borderRadius: '8px', border: 'none' }}
-                    title="PDF Viewer"
-                  />
-                ) : (
-                  <img
-                    src={company.barcode_url}
-                    alt="Barcode Large"
-                    style={{ maxHeight: '420px', maxWidth: '100%', objectFit: 'contain', display: 'block' }}
-                  />
-                )}
-              </div>
-
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', paddingTop: '6px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <button
-                    type="button"
-                    onClick={handleDownloadBarcode}
-                    className="btn btn-primary"
-                    style={{ fontSize: '12px', padding: '6px 14px', display: 'flex', alignItems: 'center', gap: '5px' }}
-                  >
-                    <span className="material-symbols-outlined text-[16px]">download</span>
-                    <span>تحميل الملف</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={handleOpenBarcodeTab}
-                    className="btn btn-ghost"
-                    style={{ fontSize: '12px', padding: '6px 14px', display: 'flex', alignItems: 'center', gap: '5px' }}
-                  >
-                    <span className="material-symbols-outlined text-[16px]">open_in_new</span>
-                    <span>فتح في نافذة جديدة</span>
-                  </button>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setBarcodePreviewOpen(false)}
-                  className="btn btn-ghost"
-                >
-                  إغلاق
-                </button>
-              </div>
-            </div>
-          </div>
+        {barcodePreviewOpen && barcodeUrl && (
+          <BarcodePreview
+            setBarcodePreviewOpen={setBarcodePreviewOpen}
+            isBarcodePdf={isBarcodePdf}
+            company={company}
+            barcodeUrl={barcodeUrl}
+            handleDownloadBarcode={handleDownloadBarcode}
+            handleOpenBarcodeTab={handleOpenBarcodeTab}
+          />
         )}
       </div>
     </div>,

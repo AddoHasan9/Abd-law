@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react'
 import { toast } from 'sonner'
-import { Mi } from '@/components/ui/Mi'
 import { createPortal } from 'react-dom'
 import { Icon } from '@/components/ui/Icon'
 import { createReminderAction, updateReminderAction, listReminderAssigneesAction } from '@/app/(app)/reminders/actions'

@@ -15,6 +15,7 @@ import QuickHelpGuide from '@/components/ui/QuickHelpGuide'
 import { NavigationProgressBar } from '@/components/ui/NavigationProgressBar'
 import type { DeadlineItem } from './DeadlineCard'
 import { FSAlertBanner } from './FSAlertBanner'
+import { ClearanceHost } from '@/components/clearance/ClearanceAlert'
 import MobileTabBar from './MobileTabBar'
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
 import { useRouter } from 'next/navigation'
@@ -132,6 +133,7 @@ export default function AppShell({
 
         <MobileTabBar onMenu={() => setOpen(v => !v)} />
         <RevealOnScroll />
+        <ClearanceHost />
         {/* Dynamic Page Help & Guidance Guide */}
         <QuickHelpGuide />
       </div>

@@ -10,7 +10,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import { formatDate, formatMoney } from '@/lib/constants'
-import { Icon } from '@/components/ui/Icon'
 
 export interface DeadlineItem {
   id: string
@@ -91,7 +90,6 @@ export default function DeadlineCard({ deadlines = [], item = null }: Props) {
     goToNext()
   }
 
-  const hasLate = items.some(i => i.daysLeft <= 0)
 
   return (
     <div
@@ -105,7 +103,7 @@ export default function DeadlineCard({ deadlines = [], item = null }: Props) {
           href="/commercial/financial-statements"
           className="flex items-center gap-2.5 rounded-2xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] p-3 border border-[var(--line-soft)] transition"
         >
-          <span className="w-8 h-8 rounded-full bg-emerald-500/12 text-emerald-600 dark:text-emerald-400 grid place-items-center shrink-0">
+          <span className="w-8 h-8 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-400 grid place-items-center shrink-0">
             <span className="material-symbols-outlined text-[18px]" aria-hidden>event_available</span>
           </span>
           <span className="flex flex-col min-w-0 leading-tight">

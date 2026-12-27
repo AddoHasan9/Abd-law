@@ -285,7 +285,7 @@ export default function Topbar({ profile, title, subtitle, notifCount = 0, onMen
                     <span className="material-symbols-outlined text-[18px] text-emerald-500 group-hover:scale-105 transition-transform">verified_user</span>
                     <span>إدارة المستخدمين</span>
                   </div>
-                  <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/60 dark:border-emerald-800/50 px-1.5 py-0.5 rounded-full">
+                  <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/60 dark:border-emerald-800/50 px-1.5 py-0.5 rounded-full">
                     مسؤول
                   </span>
                 </Link>
@@ -329,7 +329,7 @@ export default function Topbar({ profile, title, subtitle, notifCount = 0, onMen
                   <span>مركز الإشعارات والتذكيرات</span>
                 </div>
                 {liveNotifCount > 0 && (
-                  <span className="text-[10px] font-bold text-white bg-rose-500 px-1.5 py-0.5 rounded-full num">
+                  <span className="tb-badge num">
                     {liveNotifCount > 99 ? '99+' : liveNotifCount}
                   </span>
                 )}

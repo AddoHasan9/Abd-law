@@ -238,10 +238,11 @@ export default function AddTaxAssessmentModal({
 
             {/* 1. Company Selection (Strictly Registered Companies) */}
             <div className="field">
-              <label>
+              <label htmlFor="tax-f1">
                 الشركة المعنية (الشركات المدرجة بالنظام) <span style={{ color: 'var(--bad)' }}>*</span>
               </label>
               <select
+                id="tax-f1"
                 value={companyId}
                 onChange={e => setCompanyId(e.target.value)}
                 className="input"
@@ -260,10 +261,11 @@ export default function AddTaxAssessmentModal({
             {/* 2. Assessment Year & Start Date Grid */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
               <div className="field">
-                <label>
+                <label htmlFor="tax-f2">
                   سنة التحاسب الضريبي <span style={{ color: 'var(--bad)' }}>*</span>
                 </label>
                 <select
+                id="tax-f2"
                   value={year}
                   onChange={e => setYear(Number(e.target.value))}
                   className="input num"
@@ -279,10 +281,10 @@ export default function AddTaxAssessmentModal({
               </div>
 
               <div className="field">
-                <label>
+                <label htmlFor="tax-f3">
                   تاريخ بدء المهمة والمراجعة <span style={{ color: 'var(--bad)' }}>*</span>
                 </label>
-                <input
+                <input id="tax-f3"
                   type="date"
                   value={txStartDate}
                   onChange={e => setTxStartDate(e.target.value)}
@@ -295,10 +297,11 @@ export default function AddTaxAssessmentModal({
             {/* 3. Lawyer & Tax Branch Grid */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
               <div className="field">
-                <label>
+                <label htmlFor="tax-f4">
                   المحامي المكلّف بمتابعة التحاسب <span style={{ color: 'var(--bad)' }}>*</span>
                 </label>
                 <select
+                id="tax-f4"
                   value={lawyerId}
                   onChange={e => setLawyerId(e.target.value)}
                   className="input"
@@ -314,8 +317,9 @@ export default function AddTaxAssessmentModal({
               </div>
 
               <div className="field">
-                <label>الفرع الضريبي (الهيئة العامة للضرائب)</label>
+                <label htmlFor="tax-f5">الفرع الضريبي (الهيئة العامة للضرائب)</label>
                 <select
+                id="tax-f5"
                   value={taxBranch}
                   onChange={e => setTaxBranch(e.target.value)}
                   className="input"
@@ -329,8 +333,8 @@ export default function AddTaxAssessmentModal({
 
             {/* 4. Tax File Number */}
             <div className="field">
-              <label>رقم الإضبارة / الحساب الضريبي في الهيئة</label>
-              <input
+              <label htmlFor="tax-f6">رقم الإضبارة / الحساب الضريبي في الهيئة</label>
+              <input id="tax-f6"
                 type="text"
                 placeholder="مثال: 90034182 أو رقم إضبارة الفرع"
                 value={taxFileNumber}
@@ -353,8 +357,8 @@ export default function AddTaxAssessmentModal({
 
               <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '10px' }}>
                 <div className="field" style={{ margin: 0 }}>
-                  <label style={{ fontSize: '12px' }}>تفاصيل العقود المبرمة والجهات</label>
-                  <input
+                  <label htmlFor="tax-f7" style={{ fontSize: '12px' }}>تفاصيل العقود المبرمة والجهات</label>
+                  <input id="tax-f7"
                     type="text"
                     placeholder="مثال: عقد تجهيز مع وزارة التجارة، عقد خدمات..."
                     value={contractsInfo}
@@ -364,8 +368,8 @@ export default function AddTaxAssessmentModal({
                   />
                 </div>
                 <div className="field" style={{ margin: 0 }}>
-                  <label style={{ fontSize: '12px' }}>إجمالي مبالغ العقود (د.ع)</label>
-                  <input
+                  <label htmlFor="tax-f8" style={{ fontSize: '12px' }}>إجمالي مبالغ العقود (د.ع)</label>
+                  <input id="tax-f8"
                     type="text"
                     placeholder="مثال: 50,000,000"
                     value={contractsAmount}
@@ -391,8 +395,8 @@ export default function AddTaxAssessmentModal({
 
               <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '10px' }}>
                 <div className="field" style={{ margin: 0 }}>
-                  <label style={{ fontSize: '12px' }}>تفاصيل الإجازات الاستيرادية والمنافذ</label>
-                  <input
+                  <label htmlFor="tax-f9" style={{ fontSize: '12px' }}>تفاصيل الإجازات الاستيرادية والمنافذ</label>
+                  <input id="tax-f9"
                     type="text"
                     placeholder="مثال: استيراد قطع غيار عبر منفذ أم قصر، منفذ سفوان..."
                     value={importsInfo}
@@ -402,8 +406,8 @@ export default function AddTaxAssessmentModal({
                   />
                 </div>
                 <div className="field" style={{ margin: 0 }}>
-                  <label style={{ fontSize: '12px' }}>قيمة الاستيرادات الإجمالية</label>
-                  <input
+                  <label htmlFor="tax-f10" style={{ fontSize: '12px' }}>قيمة الاستيرادات الإجمالية</label>
+                  <input id="tax-f10"
                     type="text"
                     placeholder="مثال: 120,000,000"
                     value={importsAmount}
@@ -418,8 +422,9 @@ export default function AddTaxAssessmentModal({
             {/* 7. Status & Clearance Section */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
               <div className="field">
-                <label>حالة المعاملة الضريبية</label>
+                <label htmlFor="tax-f11">حالة المعاملة الضريبية</label>
                 <select
+                id="tax-f11"
                   value={status}
                   onChange={e => setStatus(e.target.value as typeof status)}
                   className="input"
@@ -433,8 +438,8 @@ export default function AddTaxAssessmentModal({
               </div>
 
               <div className="field">
-                <label>مبلغ الضريبة المقدرة (د.ع)</label>
-                <input
+                <label htmlFor="tax-f12">مبلغ الضريبة المقدرة (د.ع)</label>
+                <input id="tax-f12"
                   type="text"
                   placeholder="مثال: 1,500,000"
                   value={taxAmountAssessed}
@@ -452,8 +457,8 @@ export default function AddTaxAssessmentModal({
                 </span>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                   <div className="field" style={{ margin: 0 }}>
-                    <label style={{ fontSize: '12px' }}>رقم كتاب براءة الذمة</label>
-                    <input
+                    <label htmlFor="tax-f13" style={{ fontSize: '12px' }}>رقم كتاب براءة الذمة</label>
+                    <input id="tax-f13"
                       type="text"
                       placeholder="رقم كتاب البراءة"
                       value={clearanceLetterNo}
@@ -462,8 +467,8 @@ export default function AddTaxAssessmentModal({
                     />
                   </div>
                   <div className="field" style={{ margin: 0 }}>
-                    <label style={{ fontSize: '12px' }}>رقم وصل الدفع الضريبي</label>
-                    <input
+                    <label htmlFor="tax-f14" style={{ fontSize: '12px' }}>رقم وصل الدفع الضريبي</label>
+                    <input id="tax-f14"
                       type="text"
                       placeholder="رقم وصل الدفع"
                       value={receiptNumber}
@@ -485,8 +490,8 @@ export default function AddTaxAssessmentModal({
 
             {/* Notes */}
             <div className="field">
-              <label>ملاحظات التحاسب الضريبي</label>
-              <textarea
+              <label htmlFor="tax-f15">ملاحظات التحاسب الضريبي</label>
+              <textarea id="tax-f15"
                 rows={3}
                 placeholder="أي تفاصيل إضافية عن اللجنة الضريبية أو ملفات الشركة..."
                 value={notes}

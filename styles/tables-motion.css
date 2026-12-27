@@ -1,0 +1,250 @@
+/* ============================================================
+   حاوية الجداول الموحّدة (DataPanel) — رأس مميّز عن صفوف البيانات
+   ============================================================ */
+.data-panel {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: 20px;
+  box-shadow: var(--shadow-1, 0 1px 3px rgba(15, 23, 42, .06));
+  overflow: hidden;
+}
+.data-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 16%, var(--line-soft));
+}
+.data-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.data-panel-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.data-panel-icon .material-symbols-outlined { font-size: 20px; }
+.data-panel-head h2 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--text);
+}
+.data-panel-head p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-3);
+}
+.data-panel-count {
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+/* رأس أعمدة الجدول: أهدأ من رأس القائمة وأوضح من الصفوف */
+.data-panel thead tr {
+  background: var(--surface-2) !important;
+  border-bottom: 1px solid var(--line-soft);
+}
+.data-panel thead th {
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  color: var(--text-3) !important;
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+  white-space: nowrap;
+}
+.data-panel tbody tr { background: var(--surface); }
+@media (max-width: 640px) {
+  .data-panel { border-radius: 16px; }
+  .data-panel-head { padding: 12px 14px; align-items: flex-start; }
+  .data-panel-icon { width: 36px; height: 36px; border-radius: 10px; }
+  .data-panel-head h2 { font-size: 14.5px; }
+  .data-panel-head p { display: none; }
+}
+
+/* شريط تمرير رفيع للقوائم الداخلية (كان الصنف مستخدماً بدون تعريف) */
+.custom-scrollbar { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: var(--line); border-radius: 99px; }
+
+/* ============================================================
+   نظام الحركة الموحّد — CSS فقط، خفيف، ويحترم «تقليل الحركة»
+   ============================================================ */
+:root {
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* 1) دخول الصفحة عند كل تنقّل (app/(app)/template.tsx) */
+.page-enter {
+  animation: pageEnter .32s var(--ease-out) both;
+}
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* 2) القوائم: الحاوية ثم الصفوف تظهر متتابعة */
+.data-panel {
+  animation: panelIn .38s var(--ease-out) both;
+}
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(10px) scale(.995); }
+  to { opacity: 1; transform: none; }
+}
+.data-panel tbody tr {
+  animation: rowIn .36s var(--ease-out) both;
+  animation-delay: .38s;
+  transition: background-color .15s ease;
+}
+.data-panel tbody tr:nth-child(1) { animation-delay: .06s; }
+.data-panel tbody tr:nth-child(2) { animation-delay: .09s; }
+.data-panel tbody tr:nth-child(3) { animation-delay: .12s; }
+.data-panel tbody tr:nth-child(4) { animation-delay: .15s; }
+.data-panel tbody tr:nth-child(5) { animation-delay: .18s; }
+.data-panel tbody tr:nth-child(6) { animation-delay: .21s; }
+.data-panel tbody tr:nth-child(7) { animation-delay: .24s; }
+.data-panel tbody tr:nth-child(8) { animation-delay: .27s; }
+.data-panel tbody tr:nth-child(9) { animation-delay: .30s; }
+.data-panel tbody tr:nth-child(10) { animation-delay: .33s; }
+@keyframes rowIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (hover: hover) {
+  .data-panel tbody tr:hover {
+    background: color-mix(in srgb, var(--accent) 4%, var(--surface));
+  }
+}
+
+/* 3) البطاقات: الحاويات الكبيرة لا «تقفز» عند المرور؛ الرفع للعناصر القابلة للنقر فقط */
+.card:hover,
+.glass-card:hover {
+  transform: none;
+}
+@media (hover: hover) {
+  a.card:hover, a.glass-card:hover, button.card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* 4) الأزرار: ضغطة ملموسة وانتقالات محددة بدل transition: all */
+.btn {
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease, box-shadow .2s ease, transform .12s ease;
+}
+.btn:active:not(:disabled) {
+  transform: scale(.97);
+}
+.icon-btn:active:not(:disabled) {
+  transform: scale(.92);
+}
+
+/* 5) النوافذ المنبثقة: خلفية تتلاشى + نافذة تظهر بتكبير خفيف */
+.modal {
+  animation: modalIn .26s var(--ease-out) both !important;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(12px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+
+/* 6) أداء التمرير على الموبايل: التمويه (blur) داخل المحتوى مكلف ولا يضيف شيئاً فوق خلفية ثابتة */
+@media (max-width: 1024px) {
+  #view-root [class*="backdrop-blur"],
+  #view-root .glass-card {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .data-panel,
+  .data-panel tbody tr,
+  .modal {
+    animation: none !important;
+  }
+  .btn:active,
+  .icon-btn:active {
+    transform: none;
+  }
+}
+
+/* نافذة التأكيد الموحّدة (ConfirmDialog) */
+.confirm-veil {
+  position: fixed;
+  inset: 0;
+  /* فوق كل النوافذ (طبقة النوافذ 999999) — نافذة التأكيد تُفتح دائماً من داخل نافذة أخرى */
+  z-index: 2147483000;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, .45);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  animation: confirmVeilIn .16s ease-out both;
+}
+.confirm-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, .35);
+  animation: confirmIn .22s var(--ease-out, ease-out) both;
+}
+.confirm-veil.is-closing { animation: confirmVeilOut .14s ease-in both; }
+.confirm-veil.is-closing .confirm-card { animation: confirmOut .14s ease-in both; }
+@keyframes confirmVeilIn { from { opacity: 0; } }
+@keyframes confirmVeilOut { to { opacity: 0; } }
+@keyframes confirmIn { from { opacity: 0; transform: translateY(10px) scale(.96); } }
+@keyframes confirmOut { to { opacity: 0; transform: scale(.97); } }
+@media (max-width: 640px) {
+  /* على الموبايل تظهر من الأسفل مثل أوراق iOS */
+  .confirm-veil { place-items: end center; padding: 0; }
+  .confirm-card {
+    max-width: none;
+    border-radius: 22px 22px 0 0;
+    padding: 20px 18px calc(18px + env(safe-area-inset-bottom));
+    animation-name: confirmSheetIn;
+  }
+  @keyframes confirmSheetIn { from { transform: translateY(100%); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .confirm-veil, .confirm-card { animation: none !important; }
+}
+
+/* أيقونة داخل النص (Mi) — بنفس ارتفاع السطر تقريباً */
+.mi {
+  font-size: 1.2em;
+  line-height: 1;
+  vertical-align: -0.22em;
+  margin-inline-end: .3em;
+}
+.mi:only-child { margin: 0; }
+
+/* رأس القائمة مع أدوات (تبويبات/أزرار): يلتفّ للسطر التالي عند ضيق المساحة */
+.data-panel-head { flex-wrap: wrap; }
+@media (max-width: 640px) {
+  .data-panel-actions { width: 100%; justify-content: space-between; }
+  .data-panel-actions > :only-child { flex: 1; }
+}

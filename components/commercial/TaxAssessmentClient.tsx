@@ -256,7 +256,7 @@ export default function TaxAssessmentClient({ assessments = [], companies = [], 
             <table className="stackable w-full border-collapse text-xs">
               <thead>
                 <tr className="bg-[var(--surface-2)] border-b border-[var(--line)] text-[var(--text-3)] font-black text-xs">
-                  <th className="p-4 text-right">اسم الشركة</th>
+                  <th className="p-4 text-right min-w-[210px]">اسم الشركة</th>
                   <th className="p-4 text-center">سنة التحاسب</th>
                   <th className="p-4 text-center">العقود والاستيرادات</th>
                   <th className="p-4 text-center">المحامي المكلف</th>

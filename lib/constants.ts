@@ -6,8 +6,8 @@
  */
 
 import type {
-  TxPriority, WfState, StageState,
-  LeadStage, CommChannel, Company, PenaltyState,
+TxPriority, WfState, StageState,
+LeadStage, CommChannel, Company, PenaltyState,
 } from '@/types/database'
 
 /* ============================================================
@@ -397,7 +397,8 @@ export function penaltyState(
   const daysUntilSubmitAllowed = isMulti && daysPassed < 15 ? 15 - daysPassed : 0
 
   return {
-    due: due.toISOString().slice(0, 10),
+    // بالتاريخ المحلي: toISOString كان يعرض المهلة قبل يوم بتوقيت بغداد
+    due: `${due.getFullYear()}-${String(due.getMonth() + 1).padStart(2, '0')}-${String(due.getDate()).padStart(2, '0')}`,
     daysLeft,
     daysLate,
     amount,

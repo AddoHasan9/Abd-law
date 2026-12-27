@@ -1,8 +1,8 @@
 'use client'
 
-import React, { useState, useRef, useEffect, DragEvent, ChangeEvent } from 'react'
+import { getCompanyBarcodeAction } from '@/app/(app)/commercial/deposits/actions'
+import { useState, useRef, useEffect, DragEvent, ChangeEvent } from 'react'
 import { showError } from '@/components/ui/ConfirmDialog'
-import { toast } from 'sonner'
 import { createPortal } from 'react-dom'
 import { useModalBodyLock } from '@/lib/hooks/useModalBodyLock'
 
@@ -12,6 +12,8 @@ interface Props {
   initialBarcodeUrl?: string | null
   onUpload: (stageId: string, companyId: string, file: File) => Promise<void>
   disabled?: boolean
+  /** يوجد ملف محفوظ لم يُجلب مع القائمة (حجمه كبير): يُحمَّل عند الطلب */
+  stored?: boolean
 }
 
 export default function BarcodeUploader({
@@ -20,7 +22,9 @@ export default function BarcodeUploader({
   initialBarcodeUrl,
   onUpload,
   disabled = false,
+  stored = false,
 }: Props) {
+  const [fetching, setFetching] = useState(false)
   const [fileUrl, setFileUrl] = useState<string | null>(initialBarcodeUrl || null)
   const [isDragging, setIsDragging] = useState(false)
   const [isUploading, setIsUploading] = useState(false)
@@ -243,6 +247,22 @@ export default function BarcodeUploader({
             </div>
           </div>
         </div>
+      ) : stored && !fileUrl ? (
+        <button
+          type="button"
+          className="btn btn-ghost w-full"
+          disabled={fetching}
+          onClick={async () => {
+            setFetching(true)
+            const url = await getCompanyBarcodeAction(companyId).catch(() => null)
+            setFetching(false)
+            if (url) setFileUrl(url)
+            else void showError('تعذّر تحميل الملف المحفوظ. حاول مجدداً', 'الباركود')
+          }}
+        >
+          <span className="material-symbols-outlined text-[18px]" aria-hidden>qr_code_2</span>
+          {fetching ? 'جارٍ التحميل…' : 'عرض الملف المحفوظ'}
+        </button>
       ) : fileUrl ? (
         /* STATE 2: Completed / Uploaded Preview */
         <div

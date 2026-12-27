@@ -4,6 +4,7 @@ import { getCurrentUserProfile, requirePermission, requireUserAdministration } f
 import { readPermissions } from '@/lib/auth/permission-store'
 import { assertManageableAccount } from '@/lib/auth/account-policy'
 import { USER_ROLES } from '@/lib/permissions'
+import { PROFILE_COLUMNS } from '@/lib/data/profile-columns'
 import type { Profile } from '@/types/database'
 
 export interface ProfileWithStats extends Profile {
@@ -65,7 +66,7 @@ export async function listProfiles(includeAuth = false): Promise<ProfileWithStat
     if (denied) throw new Error(denied.error)
   }
   const client = includeAuth ? createAdminClient() : await createClient()
-  const { data, error } = await client.from('profiles').select('*').order('created_at')
+  const { data, error } = await client.from('profiles').select(PROFILE_COLUMNS).order('created_at')
   if (error) throw new Error('تعذر تحميل المستخدمين')
   const profiles = await withWorkload((data || []) as ProfileWithStats[])
   if (!includeAuth) return profiles
@@ -81,7 +82,7 @@ export async function listProfiles(includeAuth = false): Promise<ProfileWithStat
 
 export async function getProfile(id: string): Promise<ProfileWithStats | null> {
   const client = await createClient()
-  const { data, error } = await client.from('profiles').select('*').eq('id', id).maybeSingle()
+  const { data, error } = await client.from('profiles').select(PROFILE_COLUMNS).eq('id', id).maybeSingle()
   if (error) throw new Error('تعذر تحميل المستخدم')
   return data
 }
@@ -95,7 +96,7 @@ export async function authorizeAccountMutation(action: string, targetId?: string
   let target: ProfileWithStats | null = null
   if (targetId) {
     z.string().uuid().parse(targetId)
-    const { data, error } = await client.from('profiles').select('*').eq('id', targetId).single()
+    const { data, error } = await client.from('profiles').select(PROFILE_COLUMNS).eq('id', targetId).single()
     if (error || !data) throw new Error('المستخدم غير موجود')
     target = data as ProfileWithStats
   }
@@ -110,7 +111,7 @@ export async function saveProfile(input: UserInput): Promise<ProfileWithStats> {
   const fields = { name: payload.name, role: payload.role, dept: payload.dept || null, title: payload.title || null, phone: payload.phone || null, active: payload.active }
   if (target) {
     // Identity/email/password are separate operations and cannot be mass-assigned.
-    const { data, error } = await client.from('profiles').update(fields).eq('id', target.id).eq('role', target.role).select('*').single()
+    const { data, error } = await client.from('profiles').update(fields).eq('id', target.id).eq('role', target.role).select(PROFILE_COLUMNS).single()
     if (error || !data) throw new Error('تعذر حفظ المستخدم أو تغيرت رتبته أثناء التعديل. أعد تحميل الصفحة')
     const { data: auth, error: authError } = await client.auth.admin.getUserById(target.id)
     if (authError) return data as ProfileWithStats
@@ -123,7 +124,7 @@ export async function saveProfile(input: UserInput): Promise<ProfileWithStats> {
     user_metadata: { full_name: payload.name },
   })
   if (authError || !auth.user) throw new Error('تعذر إنشاء حساب الدخول. تحقق من البريد وكلمة المرور وأن الحساب غير موجود مسبقاً')
-  const { data, error } = await client.from('profiles').update(fields).eq('id', auth.user.id).select('*').single()
+  const { data, error } = await client.from('profiles').update(fields).eq('id', auth.user.id).select(PROFILE_COLUMNS).single()
   if (error || !data) {
     const cleanup = await client.auth.admin.deleteUser(auth.user.id)
     if (cleanup.error) throw new Error('لم تكتمل إضافة المستخدم وتعذر إزالة حساب الدخول الجزئي. راجع حسابات Auth قبل إعادة المحاولة')

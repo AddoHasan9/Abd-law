@@ -44,6 +44,14 @@ export const NAV: NavGroup[] = [
     ],
   },
 
+  {
+    key: 'g-cases',
+    label: 'القسم القضائي',
+    items: [
+      { key: 'cases', label: 'الدعاوي', href: '/cases', icon: 'gavel' },
+    ],
+  },
+
   // القسم التجاري — يشمل الأقسام المعتمدة
   {
     key: 'g-com',
@@ -53,6 +61,7 @@ export const NAV: NavGroup[] = [
     items: [
       { key: 'companies-registry', label: 'الشركات', href: '/commercial/companies-registry', icon: 'build2' },
       { key: 'companies', label: 'تأسيس الشركات', href: '/commercial/companies', icon: 'build' },
+      { key: 'clearances', label: 'موافقات الداخلية', href: '/commercial/clearances', icon: 'shield' },
       { key: 'deposits',  label: 'إطلاق الوديعة',    href: '/commercial/deposits',  icon: 'vault' },
       { key: 'llc',       label: 'قسم المحدودة',    href: '/commercial/llc',       icon: 'badge' },
       { key: 'company-ids', label: 'قسم الهويات',   href: '/commercial/ids',       icon: 'idcard' },

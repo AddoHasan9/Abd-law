@@ -1,0 +1,83 @@
+/* قسم الدعاوي — يعتمد على متغيرات التصميم وأصناف المهام (.tk-*)، بلا !important */
+.cs-row { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px; border: 0; background: none; font: inherit; color: inherit; text-align: start; cursor: pointer; }
+.cs-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 16px; }
+.cs-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.cs-parties { font-size: 13.5px; color: var(--text-2); line-height: 1.6; }
+.cs-parties b { color: var(--text); font-weight: 700; }
+.cs-parties small { font-size: 12px; color: var(--text-3); }
+.cs-parties i { font-style: normal; color: var(--text-3); margin-inline: 4px; }
+.cs-when { flex: none; width: 216px; display: flex; flex-direction: column; gap: 2px; padding-inline-start: 16px; border-inline-start: 1px solid var(--line-soft); font-size: 12.5px; color: var(--text-2); }
+.cs-when b { font-size: 14.5px; font-weight: 800; color: var(--text); }
+.cs-when small { font-size: 12px; color: var(--text-3); }
+.cs-when.is-near b, .cs-decision .is-near b { color: var(--accent); }
+.cs-when.is-late b { color: var(--bad); }
+
+.cs-form { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; }
+.cs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cs-grid .field { min-width: 0; }
+.cs-fieldset { margin: 0; padding: 12px 14px 14px; border: 1px solid var(--line-soft); border-radius: 16px; background: var(--surface-2); min-width: 0; }
+.cs-fieldset legend { padding: 0 6px; font-size: 13px; font-weight: 800; color: var(--text); }
+
+.cs-head { flex: 1; min-width: 0; }
+.cs-head h3 { margin: 0; }
+.cs-head p { margin: 2px 0 0; font-size: 13px; color: var(--text-2); }
+.cs-next { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 14px 16px; border-radius: 18px; background: var(--accent-soft); }
+.cs-next.is-late { background: color-mix(in srgb, var(--bad) 9%, var(--surface)); }
+.cs-next-info { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--text-2); }
+.cs-next-info small, .cs-decision small { font-size: 12px; font-weight: 700; color: var(--text-2); }
+.cs-next-info b { font-size: 16px; font-weight: 800; color: var(--text); }
+.cs-panel { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; border: 1px solid var(--line-soft); border-radius: 18px; background: var(--surface); }
+.cs-panel .tk-label { margin: 0; }
+.cs-panel-foot { display: flex; gap: 8px; }
+.cs-decision { display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; border-radius: 18px; background: var(--surface-2); font-size: 13px; color: var(--text-2); }
+.cs-decision p { margin: 0; font-size: 14.5px; line-height: 1.7; color: var(--text); white-space: pre-wrap; }
+.cs-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px 16px; margin: 0; }
+.cs-facts dt { font-size: 12px; color: var(--text-3); }
+.cs-facts dd { margin: 2px 0 0; font-size: 14px; font-weight: 700; color: var(--text); }
+.cs-link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.cs-sec-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; min-height: 34px; }
+.cs-sec-h h4 { margin: 0; font-size: 14.5px; font-weight: 800; color: var(--text); }
+.cs-log { list-style: none; margin: 0; padding: 0; }
+.cs-log li { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line-soft); }
+.cs-log div { min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--text-2); }
+.cs-log b { font-size: 13.5px; color: var(--accent); }
+.cs-log .is-done b { color: var(--text); }
+.cs-log p { margin: 2px 0 0; font-size: 14px; line-height: 1.65; color: var(--text); white-space: pre-wrap; }
+.cs-foot { width: 100%; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.cs-del { color: var(--bad); }
+
+@media (max-width: 640px) {
+  .cs-row { flex-direction: column; align-items: stretch; gap: 10px; }
+  .cs-when { width: auto; padding: 10px 0 0; border-inline-start: 0; border-top: 1px solid var(--line-soft); }
+  .cs-grid { grid-template-columns: 1fr; }
+  .cs-next .btn { width: 100%; justify-content: center; }
+  .cs-facts { grid-template-columns: 1fr 1fr; }
+  .cs-foot { display: grid; grid-template-columns: 1fr 1fr; }
+}
+
+/* ملفات الدعوى */
+.cs-files { margin: 0; padding: 0; list-style: none; }
+.cs-files li { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--line-soft); }
+.cs-file { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 6px 0; border: 0; background: none; font: inherit; text-align: start; color: var(--text); cursor: pointer; }
+.cs-file > .material-symbols-outlined { color: var(--accent); }
+.cs-file span { min-width: 0; display: flex; flex-direction: column; }
+.cs-file b { font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cs-file small { font-size: 12px; color: var(--text-2); }
+
+/* ورقة الطباعة: لا يُطبع غيرها عندما تكون موجودة */
+.print-sheet { display: none; }
+@media print {
+  body:has(> .print-sheet) { display: block; height: auto; overflow: visible; background: #fff; }
+  html:root body:has(> .print-sheet)::before, html:root body:has(> .print-sheet) > :not(.print-sheet):not(#_) { display: none !important; }
+  .print-sheet { display: block; color: #000; font-size: 12pt; line-height: 1.7; }
+  .print-sheet header { display: flex; justify-content: space-between; padding-bottom: 8pt; border-bottom: 1.5pt solid #000; }
+  .print-sheet h1 { margin: 16pt 0 10pt; font-size: 18pt; }
+  .print-sheet h2 { margin: 16pt 0 6pt; font-size: 13.5pt; break-after: avoid; }
+  .print-sheet table { width: 100%; border-collapse: collapse; }
+  .print-sheet th, .print-sheet td { padding: 5pt 8pt; border: .5pt solid #999; text-align: start; vertical-align: top; }
+  .print-sheet tr { break-inside: avoid; }
+  .print-sheet tbody th { width: 28%; }
+  .print-sheet p { margin: 0; white-space: pre-wrap; }
+  .print-sheet footer { margin-top: 18pt; font-size: 10pt; color: #444; }
+  @page { size: A4; margin: 16mm; }
+}

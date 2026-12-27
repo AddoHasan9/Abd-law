@@ -7,8 +7,8 @@ import { useRouter } from 'next/navigation'
 import { createPortal } from 'react-dom'
 import { Icon } from '@/components/ui/Icon'
 import {
-  createFinancialStatementsBatchAction,
-  updateFinancialStatementAction
+createFinancialStatementsBatchAction,
+updateFinancialStatementAction
 } from '@/app/(app)/commercial/financial-statements/actions'
 import { getFSYearOptions } from '@/lib/financial-statements/calc'
 import { createClient } from '@/lib/supabase/client'
@@ -597,7 +597,7 @@ export default function AddFinancialStatementModal({
                       <div className="field" style={{ margin: 0 }}>
                         <label style={{ fontSize: '11.5px', fontWeight: 600, color: 'var(--text-2)' }}>تاريخ التسليم للضرائب</label>
                         <div style={{ display: 'flex', gap: '6px' }}>
-                          <input
+                          <input aria-label="تاريخ التسليم للضرائب"
                             type="date"
                             className="input"
                             value={editDateSubmittedTax}
@@ -655,7 +655,7 @@ export default function AddFinancialStatementModal({
                       <div className="field" style={{ margin: 0 }}>
                         <label style={{ fontSize: '11.5px', fontWeight: 600, color: 'var(--text-2)' }}>تاريخ التسليم لمسجل الشركات</label>
                         <div style={{ display: 'flex', gap: '6px' }}>
-                          <input
+                          <input aria-label="تاريخ التسليم لمسجل الشركات"
                             type="date"
                             className="input"
                             value={editDateSubmittedRegistrar}
@@ -740,7 +740,7 @@ export default function AddFinancialStatementModal({
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '14px' }}>
                       <div className="field">
                         <label style={{ fontSize: '12px', fontWeight: 700 }}>سنة الميزانية *</label>
-                        <select
+                        <select aria-label="سنة الميزانية"
                           className="input"
                           value={row.year}
                           onChange={e => handleRowChange(row.rowId, 'year', Number(e.target.value))}
@@ -757,7 +757,7 @@ export default function AddFinancialStatementModal({
                       <div className="field">
                         <label style={{ fontSize: '12px', fontWeight: 700 }}>تاريخ الاستلام من العميل</label>
                         <div style={{ display: 'flex', gap: '6px' }}>
-                          <input
+                          <input aria-label="تاريخ الاستلام من العميل"
                             type="date"
                             className="input"
                             value={row.date_received}
@@ -810,7 +810,7 @@ export default function AddFinancialStatementModal({
                           <div className="field" style={{ margin: 0 }}>
                             <label style={{ fontSize: '11.5px', fontWeight: 600, color: 'var(--text-2)' }}>تاريخ التسليم للضرائب</label>
                             <div style={{ display: 'flex', gap: '6px' }}>
-                              <input
+                              <input aria-label="تاريخ التسليم للضرائب"
                                 type="date"
                                 className="input"
                                 value={row.date_submitted_tax}
@@ -862,7 +862,7 @@ export default function AddFinancialStatementModal({
                           <div className="field" style={{ margin: 0 }}>
                             <label style={{ fontSize: '11.5px', fontWeight: 600, color: 'var(--text-2)' }}>تاريخ التسليم لمسجل الشركات</label>
                             <div style={{ display: 'flex', gap: '6px' }}>
-                              <input
+                              <input aria-label="تاريخ التسليم لمسجل الشركات"
                                 type="date"
                                 className="input"
                                 value={row.date_submitted_registrar}
@@ -887,7 +887,7 @@ export default function AddFinancialStatementModal({
 
                     <div className="field">
                       <label style={{ fontSize: '12px', fontWeight: 700 }}>ملاحظات إضافية (اختياري)</label>
-                      <input
+                      <input aria-label="ملاحظات إضافية (اختياري)"
                         type="text"
                         className="input"
                         value={row.notes}

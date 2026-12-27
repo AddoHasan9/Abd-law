@@ -7,8 +7,10 @@ import { ModalManager } from '@/components/ui/ModalManager'
 import { TableStacker } from '@/components/ui/TableStacker'
 import { BoosthisScript } from '@/components/BoosthisScript'
 import { QueryProvider } from '@/components/providers/QueryProvider'
+// globals = فهرس كل الأجزاء؛ ثم الأقسام الجديدة؛ ثم طبقة الألوان والزجاج (horizon) أخيراً
 import '@/styles/globals.css'
-// طبقة تصميم Horizon — آخر ملف حتى تكون الكلمة الأخيرة (احذف السطر للعودة للتصميم السابق)
+import '@/styles/cases.css'
+import '@/styles/clearance.css'
 import '@/styles/horizon.css'
 
 // IBM Plex Sans Arabic: أوضح للأرقام والنص العربي في الجداول (أوزانه حتى 700؛ الأثقل يُعرض 700)

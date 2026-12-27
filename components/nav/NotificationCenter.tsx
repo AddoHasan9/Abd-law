@@ -1,15 +1,15 @@
 'use client'
 
+import { useVisiblePoll } from '@/lib/hooks/useVisiblePoll'
 import { useState, useEffect, useRef } from 'react'
 import { runAction } from '@/components/ui/ConfirmDialog'
-import { Mi } from '@/components/ui/Mi'
 import { Icon } from '@/components/ui/Icon'
 import { Portal } from '@/components/ui/Portal'
 import { formatDate, formatTime } from '@/lib/constants'
 import {
-  getNotificationsAction,
-  markNotificationReadAction,
-  markAllNotificationsReadAction
+getNotificationsAction,
+markNotificationReadAction,
+markAllNotificationsReadAction
 } from '@/app/(app)/notifications/actions'
 import type { NotificationItem } from '@/types/database'
 
@@ -56,12 +56,8 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
     }
   }
 
-  useEffect(() => {
-    fetchNotifications()
-    // Periodic poll check every 45s for fresh notifications
-    const timer = setInterval(fetchNotifications, 45000)
-    return () => clearInterval(timer)
-  }, [])
+  // تحديث كل 90 ثانية والتبويب ظاهر فقط (التنبيهات العاجلة تصل بإشعارات الدفع أصلاً)
+  useVisiblePoll(fetchNotifications, 90_000)
 
   // Close dropdown on click outside
   useEffect(() => {
@@ -114,25 +110,7 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
       >
         <Icon name="bell" />
         {unreadCount > 0 && (
-          <span
-            className="tb-badge"
-            style={{
-              position: 'absolute',
-              top: '2px',
-              right: '2px',
-              minWidth: '18px',
-              height: '18px',
-              padding: '0 4px',
-              borderRadius: '999px',
-              background: 'var(--bad)',
-              color: '#ffffff',
-              fontSize: '10.5px',
-              fontWeight: 700,
-              display: 'grid',
-              placeItems: 'center',
-              boxShadow: '0 0 0 2px var(--surface)',
-            }}
-          >
+          <span className="tb-badge num">
             {unreadCount > 99 ? '99+' : unreadCount}
           </span>
         )}

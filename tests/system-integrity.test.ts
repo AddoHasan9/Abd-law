@@ -5,8 +5,6 @@ import { buildFallbackProfile } from '../lib/profile-fallback'
 import { canEditCompanyData, canManageDepositWorkflow } from '../lib/rbac'
 import { sanitizeFormationWorkflowSteps } from '../lib/constants'
 import { logUserAuditAction, getAuditLogs } from '../lib/data/audit'
-import { listTransactions } from '../lib/data/transactions'
-import type { TransactionFull } from '../types/database'
 
 describe('Security & RBAC Integrity Tests', () => {
   it('hasPermission enforces fail-closed on null/undefined role', () => {

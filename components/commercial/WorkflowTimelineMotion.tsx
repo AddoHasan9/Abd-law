@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import confetti from 'canvas-confetti'
 import { Check, CheckCheck, ArrowLeft, Lock, Sparkles, CheckCircle2, ShieldCheck, User } from 'lucide-react'
@@ -42,12 +42,14 @@ export default function WorkflowTimelineMotion({
     try {
       const d = new Date(dateStr)
       if (isNaN(d.getTime())) return ''
-      return new Intl.DateTimeFormat('ar-IQ', {
+      // تاريخ بلا وقت (YYYY-MM-DD): لا نعرض ساعة وهمية
+      const hasTime = dateStr.length > 10
+      return new Intl.DateTimeFormat('ar-IQ-u-nu-latn', {
+        timeZone: 'Asia/Baghdad',
         year: 'numeric',
         month: 'short',
         day: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
+        ...(hasTime ? { hour: '2-digit', minute: '2-digit' } : {}),
       }).format(d)
     } catch {
       return ''
@@ -251,7 +253,7 @@ export default function WorkflowTimelineMotion({
                     whileTap={{ scale: 0.94 }}
                     onClick={() => handleComplete(step.id, step.step_order)}
                     disabled={animatingStepId === step.id}
-                    className="px-5 py-2.5 rounded-full font-black text-xs sm:text-sm bg-[var(--accent)] hover:bg-[color:color-mix(in_srgb,var(--accent)_86%,#000)] text-white transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                    className="px-5 py-2.5 rounded-full font-black text-xs sm:text-sm bg-[var(--accent)] hover:bg-[color:color-mix(in_srgb,var(--accent)_86%,#000)] text-white dark:text-slate-950 transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
                   >
                     <span>إكمال الخطوة</span>
                     <CheckCheck className="w-5 h-5 stroke-[2.5]" />

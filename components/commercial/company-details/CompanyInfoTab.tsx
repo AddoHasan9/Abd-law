@@ -1,0 +1,276 @@
+'use client'
+
+/** تبويب البيانات الأساسية */
+import type { Dispatch, SetStateAction } from 'react'
+import type { CompanyWithWorkflow } from '@/types/database'
+import { type ShareholderRow } from '@/lib/shareholders'
+import ShareholdersEditor from '@/components/commercial/ShareholdersEditor'
+import ReservationLetterField from '@/components/commercial/ReservationLetterField'
+import { AttachmentField } from '@/components/ui/AttachmentField'
+
+interface Props {
+  company: CompanyWithWorkflow
+  certNo: string
+  certDate: string
+  depositReleasedAt: string
+  barcodeUrl: string | null
+  setBarcodePreviewOpen: Dispatch<SetStateAction<boolean>>
+  isBarcodePdf: boolean
+  handleDownloadBarcode: () => void
+  name: string
+  setName: Dispatch<SetStateAction<string>>
+  kind: string
+  setKind: Dispatch<SetStateAction<string>>
+  capital: string
+  handleCapitalChange: (rawVal: string) => void
+  shareholders: ShareholderRow[]
+  setShareholders: Dispatch<SetStateAction<ShareholderRow[]>>
+  registrarNo: string
+  setRegistrarNo: Dispatch<SetStateAction<string>>
+  taxNo: string
+  setTaxNo: Dispatch<SetStateAction<string>>
+  setCertNo: Dispatch<SetStateAction<string>>
+  setCertDate: Dispatch<SetStateAction<string>>
+  setDepositReleasedAt: Dispatch<SetStateAction<string>>
+  manager: string
+  setManager: Dispatch<SetStateAction<string>>
+  phone: string
+  setPhone: Dispatch<SetStateAction<string>>
+  activity: string
+  setActivity: Dispatch<SetStateAction<string>>
+  address: string
+  setAddress: Dispatch<SetStateAction<string>>
+  hasReservationLetter: boolean
+  setHasReservationLetter: Dispatch<SetStateAction<boolean>>
+  reservationGovernorate: string
+  setReservationGovernorate: Dispatch<SetStateAction<string>>
+}
+
+export default function CompanyInfoTab({ company, certNo, certDate, depositReleasedAt, barcodeUrl, setBarcodePreviewOpen, isBarcodePdf, handleDownloadBarcode, name, setName, kind, setKind, capital, handleCapitalChange, shareholders, setShareholders, registrarNo, setRegistrarNo, taxNo, setTaxNo, setCertNo, setCertDate, setDepositReleasedAt, manager, setManager, phone, setPhone, activity, setActivity, address, setAddress, hasReservationLetter, setHasReservationLetter, reservationGovernorate, setReservationGovernorate }: Props) {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+      
+      {/* شارة إطلاق الوديعة وتاريخ الإكمال والباركود */}
+      {company.deposit_released && (
+        <div
+          style={{
+            background: 'rgba(16, 185, 129, 0.08)',
+            border: '1px solid rgba(16, 185, 129, 0.25)',
+            padding: '14px 16px',
+            borderRadius: 'var(--r-md)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '12px',
+            flexWrap: 'wrap',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <div
+              style={{
+                width: '36px',
+                height: '36px',
+                borderRadius: '10px',
+                background: 'var(--ok)',
+                color: '#fff',
+                display: 'grid',
+                placeItems: 'center',
+              }}
+            >
+              <span className="material-symbols-outlined text-[20px]">check_circle</span>
+            </div>
+            <div>
+              <div style={{ fontSize: '13.5px', fontWeight: 800, color: 'var(--ok)' }}>
+                تم إطلاق الوديعة واكتمال تأسيس الشركة بنجاح ✓
+              </div>
+              <div className="flex items-center gap-3 text-xs text-[var(--text-2)] mt-0.5 flex-wrap">
+                {certNo && (
+                  <span>
+                    رقم الشهادة: <strong className="num text-[var(--text)]">{certNo}</strong>
+                  </span>
+                )}
+                {certDate && (
+                  <span>
+                    تاريخ الشهادة: <strong className="num text-[var(--text)]">{certDate}</strong>
+                  </span>
+                )}
+                <span>
+                  تاريخ إطلاق الوديعة: <strong className="num text-emerald-700 dark:text-emerald-400">{depositReleasedAt ? depositReleasedAt.slice(0, 10) : (company.deposit_released_at ? company.deposit_released_at.slice(0, 10) : 'أُطلقت')}</strong>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {barcodeUrl && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', background: 'var(--surface)', padding: '8px 12px', borderRadius: '8px', border: '1px solid var(--line-soft)', flexWrap: 'wrap' }}>
+              <div
+                onClick={() => setBarcodePreviewOpen(true)}
+                style={{
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                }}
+                title="اضغط للمعاينة والتكبير"
+              >
+                {isBarcodePdf ? (
+                  <div style={{ width: '34px', height: '34px', borderRadius: '6px', background: 'rgba(239, 68, 68, 0.12)', color: '#ef4444', display: 'grid', placeItems: 'center' }}>
+                    <span className="material-symbols-outlined text-[20px]">picture_as_pdf</span>
+                  </div>
+                ) : (
+                  <img
+                    src={barcodeUrl}
+                    alt="Company Barcode"
+                    style={{ height: '36px', maxWidth: '60px', objectFit: 'contain', borderRadius: '4px', border: '1px solid var(--line-soft)' }}
+                  />
+                )}
+                <span style={{ fontSize: '12px', color: 'var(--text)', fontWeight: 700 }}>
+                  {isBarcodePdf ? 'مستند PDF الوديعة الرسمي' : 'باركود / QR الشركة الرسمي'}
+                </span>
+              </div>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginRight: 'auto' }}>
+                <button
+                  type="button"
+                  onClick={() => setBarcodePreviewOpen(true)}
+                  className="btn btn-ghost"
+                  style={{ fontSize: '11px', padding: '3px 8px', color: 'var(--accent)' }}
+                >
+                  <span className="material-symbols-outlined text-[14px]">visibility</span>
+                  <span>معاينة</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleDownloadBarcode}
+                  className="btn btn-ghost"
+                  style={{ fontSize: '11px', padding: '3px 8px', color: 'var(--ok)' }}
+                >
+                  <span className="material-symbols-outlined text-[14px]">download</span>
+                  <span>تحميل</span>
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      <div className="field">
+        <label htmlFor="modal-name">اسم الشركة الرسمي (بالعربي) *</label>
+        <input id="modal-name" type="text" className="input" value={name} onChange={e => setName(e.target.value)} required />
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="field">
+          <label htmlFor="modal-kind">نوع الشركة</label>
+          <select id="modal-kind" className="input" value={kind} onChange={e => setKind(e.target.value)}>
+            <option value="محدودة">محدودة (م.م)</option>
+            <option value="فردية">فردية (شخص واحد)</option>
+            <option value="تضامنية">تضامنية</option>
+            <option value="مساهِمة">مساهِمة</option>
+          </select>
+        </div>
+
+        <div className="field">
+          <label htmlFor="modal-capital">رأس المال (د.ع) *</label>
+          <input
+            id="modal-capital"
+            type="text"
+            className="input num"
+            value={capital}
+            onChange={e => handleCapitalChange(e.target.value)}
+            placeholder="50,000,000"
+          />
+        </div>
+      </div>
+
+      <ShareholdersEditor idPrefix="edit-sh" rows={shareholders} capital={capital} onChange={setShareholders} requireNames />
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="field">
+          <label htmlFor="modal-reg-no">رقم الشركة في مسجل الشركات</label>
+          <input id="modal-reg-no" type="text" className="input num" value={registrarNo} onChange={e => setRegistrarNo(e.target.value)} placeholder="مثال: م.ش / 54201" />
+        </div>
+
+        <div className="field">
+          <label htmlFor="modal-tax-no">رقم الشركة في الهيئة العامة للضرائب</label>
+          <input id="modal-tax-no" type="text" className="input num" value={taxNo} onChange={e => setTaxNo(e.target.value)} placeholder="مثال: 90034182" />
+        </div>
+      </div>
+
+      {/* بيانات شهادة التأسيس والوديعة الرسمية */}
+      <div className="p-3.5 rounded-2xl bg-[var(--surface-2)] border border-[var(--line-soft)] flex flex-col gap-3">
+        <div className="flex items-center gap-2">
+          <span className="material-symbols-outlined text-[18px] text-[var(--accent)]">workspace_premium</span>
+          <span className="text-xs font-bold text-[var(--text)]">بيانات شهادة التأسيس والوديعة الرسمية</span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="field" style={{ marginBottom: 0 }}>
+            <label htmlFor="modal-info-certno">رقم شهادة التأسيس</label>
+            <input
+              id="modal-info-certno"
+              type="text"
+              className="input num font-bold"
+              value={certNo}
+              onChange={e => setCertNo(e.target.value)}
+              placeholder="مثال: 2026/5108/ت"
+            />
+          </div>
+
+          <div className="field" style={{ marginBottom: 0 }}>
+            <label htmlFor="modal-info-certdate">تاريخ شهادة التأسيس</label>
+            <input
+              id="modal-info-certdate"
+              type="date"
+              className="input num font-bold"
+              value={certDate}
+              onChange={e => setCertDate(e.target.value)}
+            />
+          </div>
+
+          <div className="field" style={{ marginBottom: 0 }}>
+            <label htmlFor="modal-info-deposit-date">تاريخ إطلاق الوديعة</label>
+            <input
+              id="modal-info-deposit-date"
+              type="date"
+              className="input num font-bold"
+              value={depositReleasedAt ? depositReleasedAt.slice(0, 10) : ''}
+              onChange={e => setDepositReleasedAt(e.target.value)}
+            />
+          </div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="field">
+          <label htmlFor="modal-mgr">المدير المفوض</label>
+          <input id="modal-mgr" type="text" className="input" value={manager} onChange={e => setManager(e.target.value)} placeholder="أدخل اسم المدير المفوض" />
+        </div>
+
+        <div className="field">
+          <label htmlFor="modal-phone">رقم هاتف المتابعة</label>
+          <input id="modal-phone" type="text" className="input num" value={phone} onChange={e => setPhone(e.target.value)} />
+        </div>
+      </div>
+
+      <div className="field">
+        <label htmlFor="modal-act">نشاط الشركة</label>
+        <input id="modal-act" type="text" className="input" value={activity} onChange={e => setActivity(e.target.value)} />
+      </div>
+
+      <div className="field">
+        <label htmlFor="modal-addr">عنوان الشركة</label>
+        <input id="modal-addr" type="text" className="input" value={address} onChange={e => setAddress(e.target.value)} placeholder="مثال: بغداد - الكرادة - شارع العرصات" />
+      </div>
+
+      <ReservationLetterField id="details-reservation-gov" has={hasReservationLetter} onHas={setHasReservationLetter} governorate={reservationGovernorate} onGovernorate={setReservationGovernorate} />
+      {/* عقد التأسيس (مرفق اختياري) */}
+      <AttachmentField
+        entity="company_contract"
+        entityId={company.id}
+        label="عقد التأسيس"
+        hint="PDF أو صورة — الحد الأقصى 5 ميغابايت"
+      />
+    </div>
+  )
+}

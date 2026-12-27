@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react'
 import {
-  deleteAttachmentAction,
-  getAttachmentAction,
-  uploadAttachmentAction,
-  type AttachmentEntity,
+deleteAttachmentAction,
+getAttachmentAction,
+uploadAttachmentAction,
+type AttachmentEntity,
 } from '@/app/(app)/commercial/attachments/actions'
 import { confirmAction, runAction, showError } from '@/components/ui/ConfirmDialog'
 
@@ -13,7 +13,7 @@ const MAX_FILE = 4 * 1024 * 1024
 const ACCEPT = 'image/jpeg,image/png,image/webp,application/pdf'
 
 /** تصغير الصورة قبل الرفع (أطول ضلع 1800px، JPEG) — صورة الهاتف تصبح بضع مئات من الكيلوبايت */
-async function imageToBlob(file: File): Promise<Blob> {
+export async function imageToBlob(file: File): Promise<Blob> {
   const url = URL.createObjectURL(file)
   try {
     const img = await new Promise<HTMLImageElement>((res, rej) => {

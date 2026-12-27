@@ -245,7 +245,7 @@ export default function CompaniesRegistryClient({ companies = [] }: Props) {
                       </td>
 
                       {/* Capital */}
-                      <td className="py-2.5 px-2 text-center align-middle font-black text-emerald-600 dark:text-emerald-400 num whitespace-nowrap text-xs">
+                      <td className="py-2.5 px-2 text-center align-middle font-black text-emerald-700 dark:text-emerald-400 num whitespace-nowrap text-xs">
                         {co.capital ? formatMoney(co.capital) : '—'}
                       </td>
 

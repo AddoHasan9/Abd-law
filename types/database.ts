@@ -350,6 +350,8 @@ export interface Reminder {
   assignee_name?: string | null
   last_alert_at?: string | null
   created_at: string
+  /** تذكير موافقة الداخلية: يُدار من خطواتها */
+  clearance_id?: string | null
 }
 
 export type ReminderItem = Reminder

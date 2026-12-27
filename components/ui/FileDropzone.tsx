@@ -95,7 +95,7 @@ export function FileDropzone({
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="flex items-center gap-1 text-[10.5px] font-bold text-emerald-600 dark:text-emerald-400">
+                <span className="flex items-center gap-1 text-[10.5px] font-bold text-emerald-700 dark:text-emerald-400">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   جاهز
                 </span>

@@ -23,6 +23,16 @@ const ROLE_AR_LABELS: Record<string, string> = {
   staff: 'موظف إداري',
 }
 
+/** تصغير الصورة إلى مربع 256 بكسل (حوالي 20 ك.ب بدل ميغابايتات) */
+async function toAvatar(file: File): Promise<string> {
+  const img = await createImageBitmap(file)
+  const side = Math.min(img.width, img.height)
+  const canvas = document.createElement('canvas')
+  canvas.width = canvas.height = 256
+  canvas.getContext('2d')!.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 256, 256)
+  return canvas.toDataURL('image/jpeg', 0.85)
+}
+
 export default function UserProfileModal({ isOpen, onClose, profile }: Props) {
   useModalBodyLock(isOpen)
   const router = useRouter()
@@ -38,6 +48,7 @@ export default function UserProfileModal({ isOpen, onClose, profile }: Props) {
   const [gender, setGender] = useState<'male' | 'female' | string>(profile?.gender || 'male')
   const [birthDate, setBirthDate] = useState(profile?.birth_date || '')
   const [avatarUrl, setAvatarUrl] = useState(profile?.avatar_url || '')
+  const [avatarChanged, setAvatarChanged] = useState(false)
 
   const fileInputRef = useRef<HTMLInputElement>(null)
 
@@ -55,6 +66,7 @@ export default function UserProfileModal({ isOpen, onClose, profile }: Props) {
       setGender(profile.gender || 'male')
       setBirthDate(profile.birth_date || '')
       setAvatarUrl(profile.avatar_url || '')
+      setAvatarChanged(false)
     }
     setError(null)
     setSuccess(null)
@@ -62,17 +74,16 @@ export default function UserProfileModal({ isOpen, onClose, profile }: Props) {
 
   if (!mounted || !isOpen) return null
 
-  const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleAvatarChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     if (!file) return
 
-    const reader = new FileReader()
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        setAvatarUrl(reader.result)
-      }
+    try {
+      setAvatarUrl(await toAvatar(file))
+      setAvatarChanged(true)
+    } catch {
+      setError('تعذّر قراءة الصورة. اختر صورة JPG أو PNG')
     }
-    reader.readAsDataURL(file)
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -87,20 +98,21 @@ export default function UserProfileModal({ isOpen, onClose, profile }: Props) {
     setSuccess(null)
 
     const res = await updateMyProfileAction({
-      id: profile?.id || 'db13125d-3aa1-46ab-9159-8fad18746623',
       name: name.trim(),
       phone: phone.trim() || null,
       age: age ? Number(age) : null,
       gender,
       birth_date: birthDate || null,
-      avatar_url: avatarUrl || null,
+      ...(avatarChanged ? { avatar_url: avatarUrl || null } : {}),
     })
 
     setLoading(false)
 
     if (res.success) {
       setSuccess('تم تحديث الملف الشخصي بنجاح ✓')
+      if (avatarChanged && profile?.avatar_url) await fetch(profile.avatar_url, { cache: 'reload' }).catch(() => null)
       setTimeout(() => {
+        if (avatarChanged) { window.location.reload(); return }
         router.refresh()
         onClose()
       }, 700)
@@ -205,7 +217,7 @@ export default function UserProfileModal({ isOpen, onClose, profile }: Props) {
               >
                 {avatarUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={avatarUrl} alt={displayName} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  <img src={avatarUrl} alt={displayName} onError={() => setAvatarUrl('')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 ) : (
                   <span>{initial}</span>
                 )}

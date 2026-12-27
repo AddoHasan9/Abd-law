@@ -11,7 +11,7 @@ import { Icon } from '@/components/ui/Icon'
 import { Empty } from '@/components/ui/Empty'
 import { WorkflowStatus } from '@/components/ui/WorkflowStatus'
 import type { TransactionFull, Company, CompanyWithWorkflow } from '@/types/database'
-import AddLLCTransactionModal, { LLC_TX_TYPES } from './AddLLCTransactionModal'
+import AddLLCTransactionModal from './AddLLCTransactionModal'
 import { formatDate, formatMoney } from '@/lib/constants'
 import { deleteTransactionAction } from '@/app/(app)/commercial/actions'
 // نافذة كبيرة: تُحمَّل عند الحاجة فقط (لا تثقل تحميل الصفحة)

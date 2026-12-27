@@ -1,5 +1,6 @@
 'use client'
 
+import { useVisiblePoll } from '@/lib/hooks/useVisiblePoll'
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { repeatShort } from '@/lib/push/time'
 import { Mi } from '@/components/ui/Mi'
@@ -7,12 +8,13 @@ import { confirmAction, runAction } from '@/components/ui/ConfirmDialog'
 import { Icon } from '@/components/ui/Icon'
 import { Portal } from '@/components/ui/Portal'
 import {
-  getRemindersAction,
-  toggleReminderCompleteAction,
-  deleteReminderAction
+getRemindersAction,
+toggleReminderCompleteAction,
+deleteReminderAction
 } from '@/app/(app)/reminders/actions'
 import type { ReminderItem } from '@/types/database'
 import ReminderModal from '@/components/reminders/ReminderModal'
+import Link from 'next/link'
 
 export default function ReminderCenter() {
   const [isOpen, setIsOpen] = useState(false)
@@ -49,11 +51,7 @@ export default function ReminderCenter() {
     }
   }, [])
 
-  useEffect(() => {
-    fetchReminders()
-    const timer = setInterval(fetchReminders, 45000)
-    return () => clearInterval(timer)
-  }, [fetchReminders])
+  useVisiblePoll(fetchReminders, 90_000)
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -95,24 +93,7 @@ export default function ReminderCenter() {
       >
         <Icon name="clock" />
         {activeReminders.length > 0 && (
-          <span
-            style={{
-              position: 'absolute',
-              top: '2px',
-              right: '2px',
-              minWidth: '18px',
-              height: '18px',
-              padding: '0 4px',
-              borderRadius: '999px',
-              background: 'var(--accent)',
-              color: '#ffffff',
-              fontSize: '10.5px',
-              fontWeight: 700,
-              display: 'grid',
-              placeItems: 'center',
-              boxShadow: '0 0 0 2px var(--surface)',
-            }}
-          >
+          <span className="tb-badge num">
             {activeReminders.length > 99 ? '99+' : activeReminders.length}
           </span>
         )}
@@ -166,6 +147,7 @@ export default function ReminderCenter() {
             <button
               type="button"
               onClick={() => {
+                setIsOpen(false)
                 setEditingReminder(null)
                 setIsModalOpen(true)
               }}
@@ -207,12 +189,13 @@ export default function ReminderCenter() {
                     transition: 'background 0.15s ease',
                   }}
                 >
-                  <input
+                  {!item.clearance_id && <input
                     type="checkbox"
+                    aria-label={`إنجاز ${item.title}`}
                     checked={item.is_completed}
                     onChange={e => handleToggleComplete(item, e as unknown as React.MouseEvent)}
                     style={{ width: '16px', height: '16px', cursor: 'pointer', accentColor: 'var(--ok)' }}
-                  />
+                  />}
 
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text)' }}>
@@ -232,10 +215,13 @@ export default function ReminderCenter() {
                     </div>
                   </div>
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                  {item.clearance_id ? (
+                    <Link href={`/commercial/clearances?c=${item.clearance_id}`} onClick={() => setIsOpen(false)} className="cl-link">سجّل الخطوة</Link>
+                  ) : <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                     <button
                       type="button"
                       onClick={() => {
+                        setIsOpen(false)
                         setEditingReminder(item)
                         setIsModalOpen(true)
                       }}
@@ -252,7 +238,7 @@ export default function ReminderCenter() {
                     >
                       <Mi n="delete" />
                     </button>
-                  </div>
+                  </div>}
                 </div>
               ))
             )}
@@ -260,6 +246,7 @@ export default function ReminderCenter() {
         </div>
         </Portal>
       )}
+      <ReminderModal isOpen={isModalOpen} editingReminder={editingReminder} onClose={() => { setIsModalOpen(false); void fetchReminders() }} />
     </div>
   )
 }

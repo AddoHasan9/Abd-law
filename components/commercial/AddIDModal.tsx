@@ -7,9 +7,9 @@ import { Mi } from '@/components/ui/Mi'
 import { createPortal } from 'react-dom'
 import { Icon } from '@/components/ui/Icon'
 import {
-  createCompanyIDAction,
-  updateCompanyIDAction,
-  type CompanyIDRecord,
+createCompanyIDAction,
+updateCompanyIDAction,
+type CompanyIDRecord,
 } from '@/app/(app)/commercial/ids/actions'
 import { getActiveLawyersAction } from '@/app/(app)/settings/users/actions'
 import type { Company, CompanyManager, CompanyIDStatus } from '@/types/database'
@@ -469,7 +469,7 @@ export default function AddIDModal({
                   className={cn(
                     'flex items-center justify-center gap-1.5 h-9 px-3 rounded-xl border text-xs font-bold transition cursor-pointer',
                     status === 'done'
-                      ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                      ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
                       : 'border-border bg-surface-2 text-text-3 hover:text-text'
                   )}
                 >
