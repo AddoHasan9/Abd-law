@@ -8,8 +8,8 @@ import { createAdminClient } from '@/lib/supabase/server'
 import { getCurrentUserProfile, requirePermission } from '@/lib/auth/require-permission'
 import { hhmm, reminderDueFor } from '@/lib/tasks/model'
 import {
-CASE_STAGES, CASE_STATUS, CASE_TYPES, CLIENT_ROLES, isOpenCase, openSession,
-type CaseInput, type DecisionInput, type LegalCase, type SessionInput,
+CASE_STAGES, CASE_STATUS, CASE_TYPES, CLIENT_ROLES, COMPLAINTS, EMPLOYEE_STATUS, caseTitle, isOpenCase, openSession,
+type CaseInput, type DecisionInput, type LegalCase, type PaymentInput, type SessionInput,
 } from '@/lib/cases/model'
 
 type Result<T = undefined> = { success: true; data?: T } | { success: false; error: string }
@@ -18,11 +18,13 @@ type Admin = ReturnType<typeof createAdminClient>
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
 const TIME_RE = /^\d{2}:\d{2}(:\d{2})?$/
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
-const COLUMNS = 'id, subject, case_no, court, case_type, stage, status, client_name, client_role, opponent_name, opponent_lawyer, company_id, assignee_id, owner_id, filed_date, claim_amount, notes, decision_text, decision_date, notified_date, appeal_deadline, created_at, sessions:case_sessions(id, case_id, session_date, session_time, purpose, result, remind_before), companies(name), assignee:profiles!cases_assignee_id_fkey(name)'
+const COLUMNS = 'id, subject, case_no, court, case_type, stage, status, client_name, client_role, opponent_name, opponent_lawyer, company_id, assignee_id, owner_id, filed_date, claim_amount, notes, decision_text, decision_date, notified_date, appeal_deadline, created_at, client_kind, complaints, current_state, opponent_phone, employee_status, job_title, work_start, work_end, last_salary, payments:case_payments(id, amount, paid_on, note), sessions:case_sessions(id, case_id, session_date, session_time, purpose, result, remind_before), companies(name), assignee:profiles!cases_assignee_id_fkey(name)'
 
 const text = (v: unknown, max: number) => String(v ?? '').trim().slice(0, max) || null
 const date = (v: unknown) => (typeof v === 'string' && DATE_RE.test(v) ? v : null)
 const pick = <T extends object>(v: unknown, from: T, fallback: keyof T) => (typeof v === 'string' && Object.hasOwn(from, v) ? v as keyof T : fallback)
+
+const money = (v: unknown) => { const n = v == null || v === '' ? NaN : Number(v); return Number.isFinite(n) && n >= 0 ? n : null }
 
 function refresh() {
   revalidatePath('/cases')
@@ -30,7 +32,7 @@ function refresh() {
 }
 
 type Row = Omit<LegalCase, 'company_name' | 'assignee_name'> & { companies: { name: string } | null; assignee: { name: string } | null }
-const toCase = ({ companies, assignee, ...r }: Row): LegalCase => ({ ...r, sessions: r.sessions || [], company_name: companies?.name || null, assignee_name: assignee?.name || null })
+const toCase = ({ companies, assignee, ...r }: Row): LegalCase => ({ ...r, sessions: r.sessions || [], payments: r.payments || [], company_name: companies?.name || null, assignee_name: assignee?.name || null })
 
 async function readCase(admin: Admin, id: string): Promise<LegalCase | null> {
   if (!UUID_RE.test(id)) return null
@@ -45,14 +47,14 @@ async function syncReminders(admin: Admin, c: LegalCase) {
     {
       kind: 'session',
       due: session ? reminderDueFor(session.session_date, session.session_time, session.remind_before) : null,
-      title: `جلسة: ${c.subject}`,
-      notes: session ? [`⚖️ ${c.court || 'المحكمة غير محددة'}`, `📅 ${session.session_date}${session.session_time ? ` · ${hhmm(session.session_time)}` : ''}`, session.purpose ? `📝 ${session.purpose}` : ''] : [],
+      title: `جلسة: ${caseTitle(c)}`,
+      notes: session ? [caseTitle(c) !== c.subject ? `📁 ${c.subject}` : '', `⚖️ ${c.court || 'المحكمة غير محددة'}`, `📅 ${session.session_date}${session.session_time ? ` · ${hhmm(session.session_time)}` : ''}`, session.purpose ? `📝 ${session.purpose}` : ''] : [],
     },
     {
       kind: 'appeal',
       // قبل انتهاء المدة بثلاثة أيام، الساعة 9 صباحاً
       due: c.status === 'decided' && c.appeal_deadline ? reminderDueFor(c.appeal_deadline, '09:00', 3 * 1440) : null,
-      title: `مدة الطعن: ${c.subject}`,
+      title: `مدة الطعن: ${caseTitle(c)}`,
       notes: [`⏳ آخر يوم للطعن ${c.appeal_deadline}`, c.case_no ? `📁 ${c.case_no}` : ''],
     },
   ]
@@ -112,25 +114,37 @@ function sessionRow(s: SessionInput) {
   }
 }
 
-export async function saveCaseAction(input: CaseInput, id?: string, firstSession?: SessionInput | null): Promise<Result<LegalCase>> {
+function paymentRow(p: PaymentInput) {
+  const amount = money(p.amount), paid_on = date(p.paid_on)
+  return amount && paid_on ? { amount, paid_on, note: text(p.note, 300) } : null
+}
+
+export async function saveCaseAction(input: CaseInput, id?: string, firstSession?: SessionInput | null, firstPayment?: PaymentInput | null): Promise<Result<LegalCase>> {
   const denied = await requirePermission('transactions', id ? 'edit' : 'create')
   if (denied) return denied
   const me = await getCurrentUserProfile()
-  const subject = text(input.subject, 300), client_name = text(input.client_name, 200)
-  if (!subject) return { success: false, error: 'اكتب موضوع الدعوى' }
+  const case_type = pick(input.case_type, CASE_TYPES, 'labor'), labor = case_type === 'labor'
+  const complaints = labor ? COMPLAINTS.filter(x => input.complaints?.includes(x)) : []
+  const subject = text(input.subject, 300) || text(complaints.join('، '), 300), client_name = text(input.client_name, 200)
+  const opponent_name = text(input.opponent_name, 200)
+  const work_start = labor ? date(input.work_start) : null, work_end = labor ? date(input.work_end) : null
+  if (labor && !opponent_name) return { success: false, error: 'اكتب اسم الموظف' }
+  if (!subject) return { success: false, error: labor ? 'اختر نوع الشكوى أو اكتب موضوع الدعوى' : 'اكتب موضوع الدعوى' }
+  if (work_start && work_end && work_end < work_start) return { success: false, error: 'تاريخ ترك العمل قبل تاريخ المباشرة' }
   if (!client_name) return { success: false, error: 'اكتب اسم الموكل' }
   if (id && !UUID_RE.test(id)) return { success: false, error: 'الدعوى غير موجودة' }
-  const amount = input.claim_amount == null ? null : Number(input.claim_amount)
   const admin = createAdminClient()
   const row = {
-    subject, client_name,
+    subject, client_name, opponent_name, case_type, complaints, work_start, work_end,
+    client_kind: input.client_kind === 'person' ? 'person' : 'company', current_state: text(input.current_state, 1000), opponent_phone: text(input.opponent_phone, 30),
+    employee_status: labor ? pick(input.employee_status, EMPLOYEE_STATUS, 'former') : null, job_title: labor ? text(input.job_title, 120) : null, last_salary: labor ? money(input.last_salary) : null,
     case_no: text(input.case_no, 100), court: text(input.court, 200),
-    case_type: pick(input.case_type, CASE_TYPES, 'civil'), stage: pick(input.stage, CASE_STAGES, 'first'),
+    stage: pick(input.stage, CASE_STAGES, 'first'),
     client_role: pick(input.client_role, CLIENT_ROLES, 'plaintiff'),
-    opponent_name: text(input.opponent_name, 200), opponent_lawyer: text(input.opponent_lawyer, 200),
-    company_id: input.company_id && UUID_RE.test(input.company_id) ? input.company_id : null,
+    opponent_lawyer: text(input.opponent_lawyer, 200),
+    company_id: input.client_kind !== 'person' && input.company_id && UUID_RE.test(input.company_id) ? input.company_id : null,
     assignee_id: input.assignee_id && UUID_RE.test(input.assignee_id) ? input.assignee_id : me!.id,
-    filed_date: date(input.filed_date), claim_amount: amount != null && Number.isFinite(amount) && amount >= 0 ? amount : null,
+    filed_date: date(input.filed_date), claim_amount: money(input.claim_amount),
     notes: text(input.notes, 4000), updated_at: new Date().toISOString(),
   }
   const { data, error } = id
@@ -142,7 +156,35 @@ export async function saveCaseAction(input: CaseInput, id?: string, firstSession
     const { error: e } = await admin.from('case_sessions').insert({ ...session, case_id: data.id, created_by: me!.id })
     if (e) return { success: false, error: 'حُفظت الدعوى، لكن تعذر حفظ موعد الجلسة. افتحها وأضف الجلسة' }
   }
+  const payment = !id && firstPayment ? paymentRow(firstPayment) : null
+  if (payment) {
+    const { error: e } = await admin.from('case_payments').insert({ ...payment, case_id: data.id, created_by: me!.id })
+    if (e) return { success: false, error: 'حُفظت الدعوى، لكن تعذر حفظ المبلغ المدفوع. افتحها وأضف الدفعة' }
+  }
   return finish(admin, data.id)
+}
+
+/** دفعة دفعناها للموظف (أو للخصم) */
+export async function addPaymentAction(caseId: string, input: PaymentInput): Promise<Result<LegalCase>> {
+  const denied = await requirePermission('transactions', 'edit')
+  if (denied) return denied
+  const row = paymentRow(input)
+  if (!row) return { success: false, error: 'اكتب المبلغ وتاريخ الدفع' }
+  const me = await getCurrentUserProfile()
+  const admin = createAdminClient()
+  if (!await readCase(admin, caseId)) return { success: false, error: 'الدعوى غير موجودة' }
+  const { error } = await admin.from('case_payments').insert({ ...row, case_id: caseId, created_by: me!.id })
+  if (error) return { success: false, error: 'تعذر حفظ الدفعة' }
+  return finish(admin, caseId)
+}
+
+export async function deletePaymentAction(caseId: string, paymentId: string): Promise<Result<LegalCase>> {
+  const denied = await requirePermission('transactions', 'edit')
+  if (denied) return denied
+  const admin = createAdminClient()
+  const { error } = await admin.from('case_payments').delete().eq('id', paymentId).eq('case_id', caseId)
+  if (error) return { success: false, error: 'تعذر حذف الدفعة' }
+  return finish(admin, caseId)
 }
 
 /** موعد جلسة جديد */
@@ -171,6 +213,7 @@ export async function recordResultAction(caseId: string, sessionId: string, resu
   const admin = createAdminClient()
   const { data, error } = await admin.from('case_sessions').update({ result: outcome }).eq('id', sessionId).eq('case_id', caseId).select('id').maybeSingle()
   if (error || !data) return { success: false, error: 'تعذر حفظ نتيجة الجلسة' }
+  await admin.from('cases').update({ current_state: outcome.slice(0, 1000), updated_at: new Date().toISOString() }).eq('id', caseId) // آخر نتيجة = وين وصلت
   if (nextRow) {
     const { error: e } = await admin.from('case_sessions').insert({ ...nextRow, case_id: caseId, created_by: me!.id })
     if (e) return { success: false, error: 'حُفظت النتيجة، لكن تعذر حفظ الجلسة التالية. أضفها يدوياً' }

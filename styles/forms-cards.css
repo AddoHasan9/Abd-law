@@ -786,9 +786,9 @@
 
     .modal-foot .btn {
       flex: 1 1 auto !important;
-      min-width: 110px !important;
+      min-width: 110px;
       min-height: 44px !important;
-      font-size: 13.5px !important;
+      font-size: 13.5px;
     }
 
     /* ---- تحسين وتوحيد مقاييس حقول الإدخال القياسية (Mobile Form Fields Standardization) ---- */

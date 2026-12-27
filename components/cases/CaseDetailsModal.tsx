@@ -9,16 +9,16 @@ import { Mi } from '@/components/ui/Mi'
 import { confirmAction, runAction } from '@/components/ui/ConfirmDialog'
 import { useModalBodyLock } from '@/lib/hooks/useModalBodyLock'
 import { usePermissions } from '@/lib/context/UserRoleContext'
-import { fmtCurrency } from './format'
 import {
-APPEAL_TERMS, CASE_STAGES, CASE_STATUS, CASE_TYPES, CLIENT_ROLES, daysBetween, deadlineFrom, isOpenCase, openSession, sortedSessions,
+APPEAL_TERMS, CASE_STATUS, CLIENT_ROLES, caseTitle, daysBetween, deadlineFrom, isOpenCase, openSession, sortedSessions,
 type CaseStatus, type DecisionInput, type LegalCase, type SessionInput,
 } from '@/lib/cases/model'
 import { addSessionAction, deleteCaseAction, deleteSessionAction, recordResultAction, setDecisionAction } from '@/app/(app)/cases/actions'
 import CaseFiles from './CaseFiles'
+import CaseMoney from './CaseMoney'
 import CasePrint from './CasePrint'
 import SessionFields, { emptySession } from './SessionFields'
-import { fullDate, leftLabel, time12 } from './format'
+import { caseFacts, fullDate, leftLabel, time12 } from './format'
 
 type Panel = 'result' | 'session' | 'decision' | null
 interface Props { item: LegalCase; today: string; onClose: () => void; onChange: (c: LegalCase) => void; onEdit: () => void; onDeleted: (id: string) => void }
@@ -39,18 +39,19 @@ export default function CaseDetailsModal({ item: c, today, onClose, onChange, on
   const status = CASE_STATUS[c.status]
 
   const show = (p: Panel) => { setPanel(p); setResult(''); setNext(emptySession) }
-  const run = async (promise: Promise<{ success: true; data?: LegalCase } | { success: false; error: string }>, where: string, ok: string) => {
+  const run = async (promise: Promise<{ success: true; data?: LegalCase } | { success: false; error: string }>, where: string, ok: string): Promise<boolean> => {
     setBusy(true)
     const r = await runAction(promise, `الدعاوي · ${where}`)
     setBusy(false)
-    if (!r?.success) return
+    if (!r?.success) return false
     if (r.data) onChange(r.data)
     toast.success(ok)
     show(null)
+    return true
   }
   const setStatus = (s: CaseStatus, ok: string) => run(setDecisionAction(c.id, { status: s }), 'الحالة', ok)
   const remove = async () => {
-    if (!(await confirmAction({ title: 'حذف الدعوى', message: `ستُحذف «${c.subject}» مع كل جلساتها نهائياً.`, tone: 'danger' }))) return
+    if (!(await confirmAction({ title: 'حذف الدعوى', message: `ستُحذف «${caseTitle(c)}» مع كل جلساتها ودفعاتها وملفاتها نهائياً.`, tone: 'danger' }))) return
     const r = await runAction(deleteCaseAction(c.id), 'الدعاوي · الحذف')
     if (r?.success) { toast.success('حُذفت الدعوى'); onDeleted(c.id) }
   }
@@ -58,14 +59,6 @@ export default function CaseDetailsModal({ item: c, today, onClose, onChange, on
     if (!(await confirmAction({ title: 'حذف الجلسة', message: `ستُحذف جلسة ${fullDate(date)} من السجل.`, tone: 'danger' }))) return
     run(deleteSessionAction(c.id, id), 'الجلسات', 'حُذفت الجلسة')
   }
-
-  const facts: [string, React.ReactNode][] = ([
-    ['المحكمة', c.court], ['رقم الدعوى', c.case_no && <span className="num" dir="auto">{c.case_no}</span>],
-    ['النوع', CASE_TYPES[c.case_type]], ['المرحلة', CASE_STAGES[c.stage]],
-    ['وكيل الخصم', c.opponent_lawyer], ['المحامي المسؤول', c.assignee_name],
-    ['تاريخ الإقامة', c.filed_date && fullDate(c.filed_date)], ['مبلغ المطالبة', c.claim_amount != null && fmtCurrency(c.claim_amount)],
-    ['ملف الشركة', c.company_id && c.company_name && <Link href={`/commercial/companies/${c.company_id}`} className="cs-link">{c.company_name}</Link>],
-  ] as [string, React.ReactNode][]).filter(([, v]) => v)
 
   if (typeof document === 'undefined') return null
   return createPortal(
@@ -75,8 +68,10 @@ export default function CaseDetailsModal({ item: c, today, onClose, onChange, on
         <div className="modal-head">
           <div className="tk-head-ic"><Icon name="gavel" /></div>
           <div className="cs-head">
-            <h3 id="cs-title">{c.subject}</h3>
-            <p><b>{c.client_name}</b> ({CLIENT_ROLES[c.client_role]}){c.opponent_name && <> ضد {c.opponent_name}</>}</p>
+            <h3 id="cs-title">{caseTitle(c)}</h3>
+            {c.case_type === 'labor'
+              ? <p>{c.subject} · ضد <b>{c.client_name}</b></p>
+              : <p><b>{c.client_name}</b> ({CLIENT_ROLES[c.client_role]}){c.opponent_name && <> ضد {c.opponent_name}</>}</p>}
           </div>
           <span className={`tag tag-${status.tone === 'neutral' ? 'gray' : status.tone}`}>{status.label}</span>
           <button type="button" onClick={onClose} className="icon-btn" aria-label="إغلاق"><Icon name="x" /></button>
@@ -153,7 +148,14 @@ export default function CaseDetailsModal({ item: c, today, onClose, onChange, on
             </section>
           )}
 
-          <dl className="cs-facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          {c.current_state && <section className="cs-decision"><small>وين وصلت</small><p>{c.current_state}</p></section>}
+
+          <CaseMoney c={c} today={today} canEdit={canEdit} busy={busy} run={run} />
+
+          <dl className="cs-facts">
+            {caseFacts(c).map(([k, v]) => <div key={k}><dt>{k}</dt><dd><bdi>{v}</bdi></dd></div>)}
+            {c.company_id && c.company_name && <div><dt>ملف الشركة</dt><dd><Link href={`/commercial/companies/${c.company_id}`} className="cs-link">{c.company_name}</Link></dd></div>}
+          </dl>
           {c.notes && <p className="tk-notes">{c.notes}</p>}
 
           <section>

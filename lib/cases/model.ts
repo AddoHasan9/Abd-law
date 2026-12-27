@@ -1,7 +1,7 @@
 /** نموذج الدعاوي — أنواع وخيارات وحساب المدد (مشترك بين الخادم والواجهة) */
 
 export const CASE_TYPES = {
-  civil: 'مدنية (بداءة)', personal: 'أحوال شخصية', commercial: 'تجارية', labor: 'عمل',
+  labor: 'عمالية', civil: 'مدنية (بداءة)', personal: 'أحوال شخصية', commercial: 'تجارية',
   criminal: 'جزائية', admin: 'إدارية', execution: 'تنفيذ', other: 'أخرى',
 } as const
 export const CASE_STAGES = { first: 'أول درجة', appeal: 'استئناف', cassation: 'تمييز', correction: 'تصحيح القرار', execution: 'تنفيذ' } as const
@@ -11,6 +11,15 @@ export const CASE_STATUS = {
 } as const
 export const CLIENT_ROLES = { plaintiff: 'مدعي', defendant: 'مدعى عليه', third: 'شخص ثالث', complainant: 'مشتكي', accused: 'متهم' } as const
 
+export const EMPLOYEE_STATUS = { former: 'موظف سابق', current: 'موظف حالي' } as const
+/** أنواع شكوى الموظف في الدعوى العمالية (يمكن اختيار أكثر من نوع) */
+export const COMPLAINTS = ['عدم التسجيل بالضمان', 'رواتب متأخرة', 'مكافأة نهاية الخدمة', 'فصل تعسفي', 'إجازات وساعات إضافية', 'إصابة عمل', 'أخرى']
+export const LABOR_COURT = 'محكمة العمل'
+/** الشركة التي تُقام عليها أغلب الدعاوي؛ بعد أول دعوى يُقترح آخر موكل مستعمل */
+export const DEFAULT_EMPLOYER = 'شركة الأوسط'
+
+export type EmployeeStatus = keyof typeof EMPLOYEE_STATUS
+export type ClientKind = 'company' | 'person'
 export type CaseType = keyof typeof CASE_TYPES
 export type CaseStage = keyof typeof CASE_STAGES
 export type CaseStatus = keyof typeof CASE_STATUS
@@ -26,7 +35,23 @@ export interface CaseSession {
   remind_before: number | null
 }
 
-export interface LegalCase {
+export interface CasePayment { id: string; amount: number; paid_on: string; note: string | null }
+export interface PaymentInput { amount: number; paid_on: string; note?: string | null }
+
+/** حقول الدعوى العمالية وما يخص الموظف */
+interface LaborFields {
+  client_kind: ClientKind
+  complaints: string[]
+  current_state: string | null
+  opponent_phone: string | null
+  employee_status: EmployeeStatus | null
+  job_title: string | null
+  work_start: string | null
+  work_end: string | null
+  last_salary: number | null
+}
+
+export interface LegalCase extends LaborFields {
   id: string
   subject: string
   case_no: string | null
@@ -50,11 +75,12 @@ export interface LegalCase {
   appeal_deadline: string | null
   created_at: string
   sessions: CaseSession[]
+  payments: CasePayment[]
   company_name?: string | null
   assignee_name?: string | null
 }
 
-export interface CaseInput {
+export interface CaseInput extends Partial<LaborFields> {
   subject: string
   case_no?: string | null
   court?: string | null
@@ -101,6 +127,15 @@ export const APPEAL_TERMS = [
   { days: 30, label: 'تمييز · 30 يوماً' },
 ]
 
+/** عنوان الدعوى في القوائم والتذكيرات: العمالية تُعرف باسم الموظف */
+export const caseTitle = (c: Pick<LegalCase, 'case_type' | 'opponent_name' | 'subject'>) =>
+  c.case_type === 'labor' && c.opponent_name ? c.opponent_name : c.subject
+/** مجموع المدفوع، والفرق بينه وبين المطلوب (لا ينزل تحت الصفر) */
+export function caseMoney(c: Pick<LegalCase, 'claim_amount' | 'payments'>) {
+  const paid = c.payments.reduce((n, p) => n + Number(p.amount), 0)
+  return { paid, left: c.claim_amount == null ? null : Math.max(0, Number(c.claim_amount) - paid) }
+}
+
 export function addDays(iso: string, n: number): string {
   const [y, m, d] = iso.split('-').map(Number)
   return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10)
@@ -119,6 +154,8 @@ export function openSession(c: Pick<LegalCase, 'sessions'>): CaseSession | null 
   return [...c.sessions].filter(s => !s.result).sort(byDate)[0] || null
 }
 export const sortedSessions = (c: Pick<LegalCase, 'sessions'>) => [...c.sessions].sort(byDate).reverse()
+
+export const sortedPayments = (c: Pick<LegalCase, 'payments'>) => [...c.payments].sort((a, b) => a.paid_on.localeCompare(b.paid_on))
 
 export type CaseBucket = 'result' | 'today' | 'tomorrow' | 'week' | 'later' | 'none'
 export function bucketOf(c: Pick<LegalCase, 'sessions'>, today: string): CaseBucket {

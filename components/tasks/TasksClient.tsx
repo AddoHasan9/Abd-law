@@ -147,8 +147,7 @@ export default function TasksClient({ initial }: { initial: Task[] }) {
         <motion.div className="tk-empty" initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
           <div className="tk-empty-ic"><Icon name="tasks" /></div>
           <b>{q ? 'لا نتائج لبحثك' : filter === 'done' ? 'لا مهام منجزة بعد' : 'لا مهام هنا'}</b>
-          <span>{q ? 'جرّب كلمة أخرى.' : 'أضف مراجعة دائرة أو أي عمل تريد تذكّره.'}</span>
-          {!q && filter !== 'done' && <button type="button" className="btn btn-go" onClick={() => setModal({ open: true, task: null })}>+ مهمة جديدة</button>}
+          <span>{q ? 'جرّب كلمة أخرى.' : 'اضغط «مهمة جديدة» لإضافة مراجعة دائرة أو أي عمل تريد تذكّره.'}</span>
         </motion.div>
       ) : (
         groups.map(g => (

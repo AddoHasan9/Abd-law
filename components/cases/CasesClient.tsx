@@ -11,10 +11,10 @@ import { PageHeader } from '@/components/ui/PageHeader'
 import { usePermissions } from '@/lib/context/UserRoleContext'
 import { baghdadNow } from '@/lib/push/time'
 import {
-CASE_STAGES, CASE_STATUS, CASE_TYPES, CLIENT_ROLES, bucketOf, daysBetween, isOpenCase, openSession, pendingAppeal,
+CASE_STAGES, CASE_STATUS, CASE_TYPES, CLIENT_ROLES, bucketOf, caseMoney, caseTitle, daysBetween, isOpenCase, openSession, pendingAppeal,
 type CaseBucket, type LegalCase,
 } from '@/lib/cases/model'
-import { appealLeft, dayLabel, leftLabel, time12 } from './format'
+import { appealLeft, dayLabel, fmtCurrency, leftLabel, time12 } from './format'
 import CaseFormModal from './CaseFormModal'
 import CaseDetailsModal from './CaseDetailsModal'
 
@@ -58,7 +58,7 @@ export default function CasesClient({ initial, loadError }: { initial: LegalCase
 
   const groups = useMemo(() => {
     const term = q.trim()
-    const list = cases.filter(c => !term || [c.subject, c.case_no, c.court, c.client_name, c.opponent_name, c.company_name, c.assignee_name].some(v => v?.includes(term)))
+    const list = cases.filter(c => !term || [c.subject, c.case_no, c.court, c.client_name, c.opponent_name, c.opponent_phone, c.job_title, c.company_name, c.assignee_name].some(v => v?.includes(term)))
     if (filter === 'appeal') {
       const items = list.filter(c => pendingAppeal(c, today)).sort((a, b) => a.appeal_deadline!.localeCompare(b.appeal_deadline!))
       return items.length ? [{ key: 'appeal', label: 'مدد طعن سارية', tone: 'warn', items }] : []
@@ -87,14 +87,14 @@ export default function CasesClient({ initial, loadError }: { initial: LegalCase
 
   return (
     <div className="view">
-      <PageHeader icon="gavel" title="الدعاوي" subtitle="الجلسات ونتائجها والأحكام ومدد الطعن" actions={addButton} />
+      <PageHeader icon="gavel" title="الدعاوي" subtitle="دعاوي الموظفين وغيرها: الجلسات والمبالغ والأحكام" actions={addButton} />
 
       <div className="tk">
         <div className="tk-toolbar">
           <AnimatedTabs tabs={tabs} activeTab={filter} onChange={setFilter} layoutId="cases-filter" />
           <div className="tk-search">
             <Icon name="search" />
-            <input value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث بالموكل أو الخصم أو رقم الدعوى أو المحكمة" aria-label="بحث في الدعاوي" />
+            <input value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث باسم الموظف أو الشركة أو رقم الدعوى" aria-label="بحث في الدعاوي" />
           </div>
         </div>
 
@@ -104,8 +104,7 @@ export default function CasesClient({ initial, loadError }: { initial: LegalCase
           <div className="tk-empty">
             <div className="tk-empty-ic"><Icon name="gavel" /></div>
             <b>{q ? 'لا نتائج لبحثك' : filter === 'appeal' ? 'لا مدد طعن سارية' : filter === 'done' ? 'لا دعاوي محسومة بعد' : filter === 'soon' ? 'لا جلسات هذا الأسبوع' : 'لا دعاوي بعد'}</b>
-            <span>{q ? 'جرّب اسم الموكل أو جزءاً من رقم الدعوى.' : filter === 'open' ? 'أضف الدعوى وموعد أول جلسة، ويصلك تنبيه قبلها.' : 'ستظهر هنا تلقائياً عند وجودها.'}</span>
-            {!q && filter === 'open' && addButton}
+            <span>{q ? 'جرّب اسم الموظف أو جزءاً من رقم الدعوى.' : filter === 'open' ? canCreate ? 'اضغط «دعوى جديدة» بالأعلى لإضافة أول دعوى، ويصلك تنبيه قبل كل جلسة.' : 'ستظهر هنا الدعاوي عند إضافتها.' : 'ستظهر هنا تلقائياً عند وجودها.'}</span>
           </div>
         ) : groups.map(g => (
           <section key={g.key} className="tk-group" aria-label={g.label}>
@@ -117,7 +116,7 @@ export default function CasesClient({ initial, loadError }: { initial: LegalCase
         ))}
       </div>
 
-      <CaseFormModal open={form.open} item={form.item} onClose={() => setForm({ open: false, item: null })} onSaved={upsert} />
+      <CaseFormModal open={form.open} item={form.item} last={cases.find(c => c.case_type === 'labor') || null} onClose={() => setForm({ open: false, item: null })} onSaved={upsert} />
       {selected && !form.open && (
         <CaseDetailsModal key={selected.id} item={selected} today={today} onClose={() => setOpenId(null)} onChange={upsert}
           onEdit={() => setForm({ open: true, item: selected })}
@@ -130,16 +129,26 @@ export default function CasesClient({ initial, loadError }: { initial: LegalCase
 function CaseRow({ c, today, onOpen }: { c: LegalCase; today: string; onOpen: () => void }) {
   const s = isOpenCase(c) ? openSession(c) : null
   const left = s ? daysBetween(today, s.session_date) : null
+  const { paid } = caseMoney(c)
+  const labor = c.case_type === 'labor'
   const appeal = pendingAppeal(c, today) ? daysBetween(today, c.appeal_deadline!) : null
   return (
     <li className="tk-card">
       <button type="button" className="cs-row" onClick={onOpen}>
         <span className="cs-main">
-          <span className="tk-title-t">{c.subject}</span>
+          <span className="tk-title-t">{caseTitle(c)}</span>
           <span className="cs-parties">
-            <b>{c.client_name}</b> <small>({CLIENT_ROLES[c.client_role]})</small>
-            {c.opponent_name && <><i>ضد</i> <span>{c.opponent_name}</span></>}
+            {labor
+              ? <><b>{c.subject}</b> <i>ضد</i> <span>{c.client_name}</span></>
+              : <><b>{c.client_name}</b> <small>({CLIENT_ROLES[c.client_role]})</small>{c.opponent_name && <><i>ضد</i> <span>{c.opponent_name}</span></>}</>}
           </span>
+          {c.current_state && <span className="cs-state">{c.current_state}</span>}
+          {(c.claim_amount != null || paid > 0) && (
+            <span className="cs-sums">
+              {c.claim_amount != null && <span>المطلوب <b className="num">{fmtCurrency(c.claim_amount)}</b></span>}
+              {paid > 0 && <span>المدفوع <b className="num">{fmtCurrency(paid)}</b></span>}
+            </span>
+          )}
           <span className="tk-meta">
             {c.court && <span className="tk-agency">{c.court}</span>}
             {c.case_no && <span className="tk-chipline num" dir="auto">{c.case_no}</span>}

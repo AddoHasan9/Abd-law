@@ -2,6 +2,7 @@
    قسم المهام
    ============================================================ */
 .tk { display: flex; flex-direction: column; gap: 18px; }
+.page-head + .tk { margin-top: 10px; }
 .tk-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
 .tk-toolbar > :first-child { flex: 0 1 auto; min-width: 0; }
 .tk-search { flex: 1 1 220px; display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line-soft); color: var(--text-3); }

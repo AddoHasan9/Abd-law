@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import { bucketOf, daysBetween, deadlineFrom, isOpenCase, openSession, pendingAppeal, type CaseSession } from '../lib/cases/model'
+import { bucketOf, caseMoney, caseTitle, daysBetween, deadlineFrom, isOpenCase, openSession, pendingAppeal, type CaseSession } from '../lib/cases/model'
 
 const s = (date: string, result: string | null = null, time: string | null = null): CaseSession => ({ id: date, case_id: 'c', session_date: date, session_time: time, purpose: null, result, remind_before: null })
 const T = '2026-12-27'
@@ -26,4 +26,14 @@ describe('cases model', () => {
     assert.equal(pendingAppeal({ status: 'closed', appeal_deadline: T }, T), false)
   })
   it('suspended is still open', () => assert.equal(isOpenCase({ status: 'suspended' }), true))
+  it('money: sums payments and never goes below zero', () => {
+    const pay = (amount: number) => ({ id: String(amount), amount, paid_on: T, note: null })
+    assert.deepEqual(caseMoney({ claim_amount: 5_000_000, payments: [pay(1_000_000), pay(750_000)] }), { paid: 1_750_000, left: 3_250_000 })
+    assert.deepEqual(caseMoney({ claim_amount: 500, payments: [pay(900)] }), { paid: 900, left: 0 })
+    assert.deepEqual(caseMoney({ claim_amount: null, payments: [] }), { paid: 0, left: null })
+  })
+  it('labor case is titled by the employee', () => {
+    assert.equal(caseTitle({ case_type: 'labor', opponent_name: 'علي حسن', subject: 'الضمان' }), 'علي حسن')
+    assert.equal(caseTitle({ case_type: 'civil', opponent_name: 'علي حسن', subject: 'مطالبة' }), 'مطالبة')
+  })
 })
