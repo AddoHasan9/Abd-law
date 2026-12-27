@@ -1,34 +1,42 @@
 /* ==================================================================
    الألوان — المكان الوحيد لتعريفها. القاعدة: ثلاثة ألوان، ولكل لون معنى واحد:
-     accent (برتقالي) = الإجراء الأساسي، المختار، الخطوة الحالية، يحتاج انتباه
+     accent (برتقالي) = لون العلامة، الخطوة الحالية، يحتاج انتباه
      ok     (أخضر)    = مكتمل، ساري
      bad    (أحمر)    = متأخر، حذف، خطأ
    وكل ما عداها محايد (نص، سطح، خط). لا تكتب لوناً مباشراً في أي ملف آخر.
 
    لكل لون ثلاث درجات: ‎--x‎ للنص والأيقونة، ‎--x-fill‎ للتعبئة، ‎--x-soft‎ للخلفية الخفيفة.
+   ‎--accent-solid‎ لتعبئة عليها نص صغير. ‎--btn‎ للزر الأساسي و‎--sel‎ للمختار (كحلي بالنهاري، برتقالي بالليلي).
    النص فوق أي تعبئة يكون دائماً ‎--on-fill‎ (أبيض بالنهاري، داكن بالليلي).
    ================================================================== */
 :root, html:root, html:root[data-theme="light"] {
   color-scheme: light;
-  /* الأسطح: عاجي هادئ بدل الأبيض الصارخ، والبطاقة أفتح من الصفحة */
-  --bg: #E9E5DD; --surface: #F9F7F3; --surface-2: #F0ECE5; --surface-3: #E1DBD0;
-  --input-bg: #FDFCFA; --input-border: rgba(62, 48, 30, .24);
-  --line: rgba(62, 48, 30, .17); --line-soft: rgba(62, 48, 30, .11);
-  --text: #1F1B16; --text-2: #473F36; --text-3: #61594E;
-  --accent: #A33706; --accent-fill: #CA490D; --accent-soft: rgba(202, 73, 13, .11);
-  --ok: #0A6246; --ok-fill: #0C7553; --ok-soft: rgba(12, 117, 83, .12);
-  --bad: #AE1F33; --bad-fill: #C0273C; --bad-soft: rgba(192, 39, 60, .10);
+  /* الأسطح: أبيض ورمادي بارد */
+  --bg: #F8FAFC; --surface: #FFFFFF; --surface-2: #F1F5F9; --surface-3: #E2E8F0;
+  --input-bg: #FFFFFF; --input-border: rgba(15, 23, 42, .12);
+  --line: rgba(15, 23, 42, .09); --line-soft: rgba(15, 23, 42, .06);
+  --text: #0F172A; --text-2: #475569; --text-3: #56657A;
+  --accent: #B53A09; --accent-fill: #F97316; --accent-solid: #B53A09; --accent-soft: rgba(249, 115, 22, .11);
+  --ok: #047857; --ok-fill: #059669; --ok-soft: rgba(16, 185, 129, .12);
+  --bad: #BE123C; --bad-fill: #E11D48; --bad-soft: rgba(225, 29, 72, .09);
   --on-fill: #FFFFFF;
+  /* الزر الأساسي والمختار: كحلي */
+  --btn: #0F172A; --on-btn: #FFFFFF; --sel: #0F172A; --on-sel: #FFFFFF; --sel-line: #0F172A;
   /* الظل والتعتيم */
-  --shade: 48 36 20; --rim: rgba(62, 48, 30, .15); --scrim: rgba(40, 32, 22, .34);
+  --shade: 15 23 42; --rim: rgba(15, 23, 42, .07); --scrim: rgba(15, 23, 42, .22);
   /* الزجاج */
-  --m-thin: rgba(249, 247, 243, .72); --m-reg: rgba(249, 247, 243, .88); --m-thick: rgba(249, 247, 243, .92); --m-card: rgba(249, 247, 243, .90);
-  --sheen: rgba(255, 255, 255, .38);
-  --edge: inset 0 1px 0 rgba(255, 255, 255, .75);
-  --glow-1: rgba(120, 104, 80, .13); --glow-2: rgba(120, 104, 80, .07);
-  --ap-fill: linear-gradient(rgba(252, 250, 247, .86), rgba(247, 244, 239, .74));
-  --ap-rim: 0 0 0 1px rgba(62, 48, 30, .13);
-  --ap-depth: inset 0 1px 0 rgba(255, 255, 255, .85);
+  --m-thin: rgba(255, 255, 255, .54); --m-reg: rgba(255, 255, 255, .82); --m-thick: rgba(255, 255, 255, .82); --m-card: rgba(255, 255, 255, .74);
+  --sheen: rgba(255, 255, 255, .42);
+  --edge: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 0 0 1px rgba(255, 255, 255, .5);
+  --page-glow:
+    radial-gradient(55% 50% at 4% 4%, rgba(100, 116, 139, .30), transparent 72%),
+    radial-gradient(40% 38% at 30% 30%, rgba(148, 163, 184, .18), transparent 72%),
+    radial-gradient(50% 46% at 96% 46%, rgba(148, 163, 184, .22), transparent 72%),
+    radial-gradient(60% 40% at 40% 104%, rgba(100, 116, 139, .16), transparent 70%),
+    radial-gradient(30% 28% at 78% 8%, rgba(203, 213, 225, .30), transparent 70%);
+  --ap-fill: linear-gradient(rgba(255, 255, 255, .72), rgba(255, 255, 255, .40));
+  --ap-rim: -1.25px 0 0 -.75px rgba(219, 219, 219, 1), 1.25px 0 0 -.75px rgba(219, 219, 219, 1), 0 0 .3px .3px rgba(180, 186, 196, .5);
+  --ap-depth: inset 0 2px .25px -1.5px rgba(255, 255, 255, 1), inset 0 1px 1.5px -.5px rgba(39, 39, 39, .10), inset 0 -1px 1.5px -.5px rgba(39, 39, 39, .10), inset 0 4px 8px -4px rgba(39, 39, 39, .10), inset 0 -4px 8px -4px rgba(39, 39, 39, .10);
 }
 html:root[data-theme="dark"] {
   color-scheme: dark;
@@ -36,15 +44,21 @@ html:root[data-theme="dark"] {
   --input-bg: rgba(255, 255, 255, .04); --input-border: rgba(148, 163, 184, .22);
   --line: rgba(148, 163, 184, .17); --line-soft: rgba(148, 163, 184, .11);
   --text: #F1F5F9; --text-2: #CBD5E1; --text-3: #9AA8BC;
-  --accent: #FB9A4B; --accent-fill: #F98B32; --accent-soft: rgba(251, 146, 60, .15);
+  --accent: #FB9A4B; --accent-fill: #F98B32; --accent-solid: #F98B32; --accent-soft: rgba(251, 146, 60, .15);
   --ok: #3FCF9A; --ok-fill: #34C28E; --ok-soft: rgba(52, 194, 142, .15);
   --bad: #FB8493; --bad-fill: #F4697B; --bad-soft: rgba(244, 105, 123, .15);
   --on-fill: #14100B;
+  /* الزر الأساسي برتقالي ممتلئ، والمختار برتقالي خفيف */
+  --btn: var(--accent-fill); --on-btn: var(--on-fill);
+  --sel: color-mix(in srgb, var(--accent-fill) 14%, var(--surface)); --on-sel: var(--accent); --sel-line: color-mix(in srgb, var(--accent-fill) 45%, transparent);
   --shade: 0 0 0; --rim: rgba(148, 163, 184, .13); --scrim: rgba(0, 0, 0, .55);
   --m-thin: rgba(26, 32, 44, .62); --m-reg: rgba(24, 30, 42, .84); --m-thick: rgba(20, 26, 38, .88); --m-card: rgba(22, 29, 42, .82);
   --sheen: rgba(255, 255, 255, .05);
   --edge: inset 0 1px 0 rgba(255, 255, 255, .08);
-  --glow-1: rgba(148, 163, 184, .11); --glow-2: rgba(100, 116, 139, .07);
+  --page-glow:
+    radial-gradient(55% 50% at 4% 4%, rgba(148, 163, 184, .11), transparent 72%),
+    radial-gradient(50% 46% at 96% 46%, rgba(100, 116, 139, .07), transparent 72%),
+    radial-gradient(60% 40% at 40% 104%, rgba(148, 163, 184, .11), transparent 70%);
   --ap-fill: linear-gradient(rgba(120, 128, 146, .20), rgba(70, 76, 92, .18));
   --ap-rim: inset 0 0 0 1px rgba(160, 166, 180, .18);
   --ap-depth: inset 0 1px 0 rgba(255, 255, 255, .08);

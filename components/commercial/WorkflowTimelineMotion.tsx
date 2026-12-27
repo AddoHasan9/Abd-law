@@ -101,7 +101,7 @@ export default function WorkflowTimelineMotion({
           {/* Progress Capsule */}
           <div className="flex items-center gap-2.5 bg-[var(--surface-2)] px-3.5 py-1.5 rounded-full border border-[var(--line-soft)] shadow-xs">
             <span className="relative flex h-2.5 w-2.5">
-                            <span className={`relative inline-flex rounded-full h-2.5 w-2.5 ${isAllDone ? 'bg-ok-fill' : 'bg-accent-fill'}`}></span>
+                            <span className={`relative inline-flex rounded-full h-2.5 w-2.5 ${isAllDone ? 'bg-ok-fill' : 'bg-[var(--accent-fill)]'}`}></span>
             </span>
             <span className="text-xs font-extrabold text-[var(--text)] num">
               {pct}% مكتمل
@@ -115,7 +115,7 @@ export default function WorkflowTimelineMotion({
         {/* Animated Progress Bar */}
         <div className="w-full h-2.5 rounded-full bg-[var(--surface-2)] overflow-hidden p-0.5 border border-[var(--line-soft)] relative">
           <motion.div
-            className={`h-full rounded-full relative overflow-hidden ${isAllDone ? 'bg-ok-fill' : 'bg-accent-fill'}`}
+            className={`h-full rounded-full relative overflow-hidden ${isAllDone ? 'bg-ok-fill' : 'bg-[var(--accent-fill)]'}`}
             initial={{ width: '0%' }}
             animate={{ width: `${Math.max(pct, 3)}%` }}
             transition={{ type: 'spring', stiffness: 100, damping: 20 }}

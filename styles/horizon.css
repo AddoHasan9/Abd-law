@@ -71,17 +71,17 @@ html:root .kpi-card.is-active { border-color: color-mix(in srgb, var(--accent-fi
 html:root .btn { border-radius: 999px !important; font-weight: 700; letter-spacing: 0; transition: background-color .18s ease, color .18s ease, border-color .18s ease, box-shadow .2s ease, transform .12s ease !important; }
 html:root .btn:not(.btn-sm) { min-height: 42px; padding-inline: 20px; }
 html:root .btn.btn-sm { border-radius: 999px !important; padding-inline: 14px; }
-/* الأساسي: برتقالي ممتلئ بالوضعين — زر واحد أساسي بكل شاشة */
-html:root .btn-primary { background: var(--accent-fill) !important; color: var(--on-fill) !important; border: 1px solid var(--accent-fill) !important; box-shadow: 0 8px 20px -12px rgb(var(--shade) / .45) !important; }
-html:root .btn-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--accent-fill) 88%, var(--text)) !important; box-shadow: 0 12px 24px -12px rgb(var(--shade) / .5) !important; transform: translateY(-1px); }
+/* الأساسي: كحلي بالنهاري وبرتقالي بالليلي (tokens.css: btn) */
+html:root .btn-primary { background: var(--btn) !important; color: var(--on-btn) !important; border: 1px solid var(--btn) !important; box-shadow: 0 8px 20px -12px rgb(var(--shade) / .45) !important; }
+html:root .btn-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--btn) 88%, var(--accent)) !important; box-shadow: 0 12px 24px -12px rgb(var(--shade) / .5) !important; transform: translateY(-1px); }
 /* الإجراء المتكرر: برتقالي فاتح */
 html:root .btn-go { background: var(--accent-soft) !important; color: var(--accent) !important; border: 1px solid color-mix(in srgb, var(--accent-fill) 26%, transparent) !important; box-shadow: none !important; }
 html:root .btn-go:hover:not(:disabled) { background: color-mix(in srgb, var(--accent-fill) 22%, var(--surface)) !important; }
 /* الثانوي: زجاجي */
 html:root .btn-ghost { background: color-mix(in srgb, var(--surface) 72%, transparent) !important; border: 1px solid var(--line) !important; color: var(--text) !important; box-shadow: none !important; }
 @media (hover: hover) { html:root .btn-ghost:hover:not(:disabled) { background: var(--surface) !important; border-color: color-mix(in srgb, var(--text) 18%, transparent) !important; } }
-/* المختار (تبويب أو فلتر): برتقالي خفيف، حتى يبقى الممتلئ للزر الأساسي وحده */
-html:root .btn.btn-ghost.is-on { background: color-mix(in srgb, var(--accent-fill) 14%, var(--surface)) !important; border-color: color-mix(in srgb, var(--accent-fill) 45%, transparent) !important; color: var(--accent) !important; }
+/* المختار (تبويب أو فلتر): من tokens.css (sel) */
+html:root .btn.btn-ghost.is-on { background: var(--sel) !important; border-color: var(--sel-line) !important; color: var(--on-sel) !important; }
 html:root .btn.is-danger, html:root .btn-danger { background: color-mix(in srgb, var(--bad-fill) 10%, transparent) !important; color: var(--bad) !important; border: 1px solid color-mix(in srgb, var(--bad-fill) 28%, transparent) !important; }
 html[data-theme="dark"] :is(.btn.is-danger, .btn-danger) { color: var(--bad) !important; }
 html:root .icon-btn { border-radius: 999px !important; }
@@ -192,8 +192,8 @@ html:root #sidebar .side-collapse { background: var(--surface) !important; borde
 /* ---------- 14) الشريط السفلي على الهاتف: حبة عائمة ---------- */
 html:root .tabbar { border-radius: 999px !important; background: var(--surface-glass) !important; border: 1px solid var(--glass-line) !important; box-shadow: 0 14px 34px -14px rgb(var(--shade) / .25) !important; }
 html:root .tabbar-item { border-radius: 999px !important; color: var(--text-3) !important; }
-html:root .tabbar-item.is-on { background: var(--accent-soft) !important; color: var(--accent) !important; }
-html:root .tabbar-item.is-on .icon { color: var(--accent) !important; }
+html:root .tabbar-item.is-on { background: var(--sel) !important; color: var(--on-sel) !important; }
+html:root .tabbar-item.is-on .icon { color: var(--on-sel) !important; }
 
 /* ---------- 15) الساعة ---------- */
 html:root .cr-card { --c1: var(--accent); --c2: var(--accent); --c3: var(--text-2); background: var(--surface-glass) !important; border: 1px solid var(--glass-line) !important; border-radius: 26px !important; box-shadow: var(--glass-shadow) !important; }
@@ -292,7 +292,7 @@ html:root .kpi-card .kpi-value, html:root .kpi-card.is-featured .kpi-value, html
 html:root .kpi-card.is-featured { box-shadow: var(--glass-shadow) !important; }
 html:root .kpi-card.is-featured .kpi-icon { background: color-mix(in srgb, var(--surface) 70%, transparent) !important; color: color-mix(in srgb, var(--tint) 75%, var(--text)) !important; }
 html:root .kpi-card.is-featured .kpi-chips > button { background: color-mix(in srgb, var(--surface) 70%, transparent) !important; color: var(--text-2) !important; border-color: var(--glass-line) !important; }
-html:root .kpi-card.is-featured .kpi-chips > button.is-on, html:root .kpi-chips > button.is-on { background: var(--accent-soft) !important; color: var(--accent) !important; }
+html:root .kpi-card.is-featured .kpi-chips > button.is-on, html:root .kpi-chips > button.is-on { background: var(--sel) !important; color: var(--on-sel) !important; }
 html:root .kpi-chips > button { background: color-mix(in srgb, var(--surface) 70%, transparent); color: var(--text-2); border: 1px solid var(--glass-line); }
 html:root .kpi-card.is-active { background: var(--surface-glass) !important; }
 html:root .kpi-card.is-alert .kpi-value { color: var(--bad) !important; }
@@ -447,7 +447,7 @@ html:root[data-theme="dark"] body .tabbar:not(#_) .tabbar-item:not(.is-on) { col
 
 /* البطاقات: بيضاء صافية بحدود رمادية رفيعة وزوايا 28px */
 html:root :is(.card, .glass-card, .bx-card, .data-panel, .tk-card, .tool-panel) { border-radius: 26px !important; }
-.hz-greet span { color: var(--accent); }
+.hz-greet span { color: var(--accent-fill); }
 html:root #topbar .tb-user .bg-\[var\(--accent-fill\)\], html:root .bx-avatar { background: var(--accent-fill) !important; }
 
 /* المؤشرات: الأيقونة برتقالية، والأخضر للمكتمل والأحمر للمتأخر فقط */
@@ -650,10 +650,7 @@ html:root body .cr-period:not(#_) { color: var(--accent) !important; }
    تبقى ناعمة ومضبّبة حتى يبين الزجاج فوقها بدون لون يتعب العين
    ===================================================================== */
 html:root body::before {
-  background:
-    radial-gradient(55% 50% at 4% 4%, var(--glow-1), transparent 72%),
-    radial-gradient(50% 46% at 96% 46%, var(--glow-2), transparent 72%),
-    radial-gradient(60% 40% at 40% 104%, var(--glow-1), transparent 70%) !important;
+  background: var(--page-glow) !important;
 }
 /* تضبيب إضافي للخلفية نفسها: الحواف بين التدرجات تذوب تماماً (طبقة ثابتة واحدة، خفيفة على الجهاز) */
 @media (min-width: 1025px) { html:root body::before { filter: blur(30px); inset: -60px !important; } }
@@ -756,10 +753,7 @@ html:root body :is(.flyout-panel, [role="menu"]) hr:not(#_) { border: 0 !importa
    32) صفحة الدخول: نفس الخلفية الرصاصية وزجاج أبل بالموقع (كانت بعدها على البرتقالي/البنفسجي القديم)
    ===================================================================== */
 .hz-login-sky {
-  background:
-    radial-gradient(55% 50% at 4% 4%, var(--glow-1), transparent 72%),
-    radial-gradient(50% 46% at 96% 46%, var(--glow-2), transparent 72%),
-    radial-gradient(60% 40% at 40% 104%, var(--glow-1), transparent 70%) !important;
+  background: var(--page-glow) !important;
 }
 @media (min-width: 1025px) { .hz-login-sky { filter: blur(30px); inset: -60px !important; } }
 

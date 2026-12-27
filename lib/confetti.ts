@@ -1,7 +1,7 @@
 import confetti from 'canvas-confetti'
 
 /** مكتبة القصاصات تقبل أرقام ألوان فقط، فهذه نسخة من البرتقالي والأخضر في tokens.css */
-export const BRAND_CONFETTI = ['#F98B32', '#CA490D', '#34C28E', '#0C7553']
+export const BRAND_CONFETTI = ['#F98B32', '#F97316', '#34C28E', '#059669']
 
 /**
  * Triggers a subtle, elegant celebratory confetti burst
