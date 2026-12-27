@@ -81,7 +81,7 @@ export default function AuditLogsClient({ initialLogs }: Props) {
 
         <div className="flex items-center gap-3 w-full sm:w-auto">
           <div className="w-full sm:w-44">
-            <Select value={actionFilter} onChange={e => setActionFilter(e.target.value)}>
+            <Select aria-label="نوع الإجراء" value={actionFilter} onChange={e => setActionFilter(e.target.value)}>
               <option value="all">كافة أنواع الإجراءات</option>
               <option value="login">تسجيل دخول</option>
               <option value="logout">تسجيل خروج</option>
@@ -92,7 +92,7 @@ export default function AuditLogsClient({ initialLogs }: Props) {
           </div>
 
           <div className="w-full sm:w-44">
-            <Select value={categoryFilter} onChange={e => setCategoryFilter(e.target.value)}>
+            <Select aria-label="القسم" value={categoryFilter} onChange={e => setCategoryFilter(e.target.value)}>
               <option value="all">كافة الأقسام</option>
               <option value="auth">الأمان والدخول</option>
               <option value="companies">الشركات</option>
@@ -133,12 +133,12 @@ export default function AuditLogsClient({ initialLogs }: Props) {
                 filteredLogs.map(log => {
                   const actionMeta = ACTION_LABELS[log.action] || { label: log.action, variant: 'neutral' }
                   const dateObj = new Date(log.created_at)
-                  const formattedDate = dateObj.toLocaleDateString('ar-IQ', {
+                  const formattedDate = dateObj.toLocaleDateString('ar-IQ-u-nu-latn', {
                     year: 'numeric',
                     month: 'short',
                     day: 'numeric',
                   })
-                  const formattedTime = dateObj.toLocaleTimeString('ar-IQ', {
+                  const formattedTime = dateObj.toLocaleTimeString('ar-IQ-u-nu-latn', {
                     hour: '2-digit',
                     minute: '2-digit',
                     second: '2-digit',

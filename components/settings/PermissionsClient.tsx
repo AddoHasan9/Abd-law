@@ -219,20 +219,20 @@ export default function PermissionsClient() {
                       }}
                     >
                       <span>
-                        {permKey === 'view' && 'عرض (View)'}
-                        {permKey === 'create' && 'إضافة (Create)'}
-                        {permKey === 'edit' && 'تعديل (Edit)'}
-                        {permKey === 'delete' && 'حذف (Delete)'}
-                        {permKey === 'close' && 'إغلاق المعاملة (Close)'}
-                        {permKey === 'renew' && 'تجديد (Renew)'}
-                        {permKey === 'submit' && 'تقديم الحسابات (Submit)'}
-                        {permKey === 'release' && 'إطلاق الوديعة (Release)'}
-                        {permKey === 'export' && 'تصدير التقارير (Export)'}
-                        {permKey === 'dismiss' && 'إخفاء التنبيهات (Dismiss)'}
-                        {permKey === 'create_users' && 'إضافة مستخدمين (Create Users)'}
-                        {permKey === 'edit_users' && 'تعديل مستخدمين (Edit Users)'}
-                        {permKey === 'delete_users' && 'حذف مستخدمين (Delete Users)'}
-                        {permKey === 'manage_permissions' && 'إدارة الصلاحيات (Manage Permissions)'}
+                        {permKey === 'view' && 'عرض'}
+                        {permKey === 'create' && 'إضافة'}
+                        {permKey === 'edit' && 'تعديل'}
+                        {permKey === 'delete' && 'حذف'}
+                        {permKey === 'close' && 'إغلاق المعاملة'}
+                        {permKey === 'renew' && 'تجديد'}
+                        {permKey === 'submit' && 'تقديم الحسابات'}
+                        {permKey === 'release' && 'إطلاق الوديعة'}
+                        {permKey === 'export' && 'تصدير التقارير'}
+                        {permKey === 'dismiss' && 'إخفاء التنبيهات'}
+                        {permKey === 'create_users' && 'إضافة مستخدمين'}
+                        {permKey === 'edit_users' && 'تعديل مستخدمين'}
+                        {permKey === 'delete_users' && 'حذف مستخدمين'}
+                        {permKey === 'manage_permissions' && 'إدارة الصلاحيات'}
                       </span>
 
                       <input

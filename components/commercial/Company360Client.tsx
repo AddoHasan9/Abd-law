@@ -216,7 +216,7 @@ export default function Company360Client({
     // Confirmed by the server — safe to reflect immediately, button disappears without a page reload
     setIsFsEnabled(true)
     setLoading(false)
-    setMsg({ type: 'ok', text: 'تم تكليف المكتب بالحسابات الختامية بنجاح وبدء مسار الميزانيات (Assigned)' })
+    setMsg({ type: 'ok', text: 'تم تكليف المكتب بالحسابات الختامية بنجاح وبدء مسار الميزانيات' })
     router.refresh()
   }
 
@@ -430,7 +430,7 @@ export default function Company360Client({
                 <span>رقم المهمة: <strong>{company.task_no || '—'}</strong></span>
                 <span>المسؤول عن الشركة: <strong>{personInCharge}</strong></span>
                 <span>رأس المال: <strong>{formatMoney(company.capital || 0)}</strong></span>
-                <span>تثبيت الحسابات: <strong>{isFsEnabled ? 'مكلّف (Assigned) ✓' : 'غير مكلّف (Not Assigned)'}</strong></span>
+                <span>تثبيت الحسابات: <strong>{isFsEnabled ? 'مكلّف ✓' : 'غير مكلّف'}</strong></span>
               </div>
             </div>
           </div>
@@ -1256,13 +1256,13 @@ export default function Company360Client({
               <div className="field">
                 <label>فئة المستند *</label>
                 <select className="input" value={docCategory} onChange={e => setDocCategory(e.target.value)}>
-                  <option value="Formation">تأسيس (Formation)</option>
-                  <option value="Tax">ضرائب (Tax)</option>
-                  <option value="Chamber">غرفة تجارة (Chamber)</option>
-                  <option value="Planning">تخطيط (Planning)</option>
-                  <option value="Importer">مستورد (Importer)</option>
-                  <option value="Financial Statements">حسابات ختامية (Financial Statements)</option>
-                  <option value="Contracts">عقود (Contracts)</option>
+                  <option value="Formation">تأسيس</option>
+                  <option value="Tax">ضرائب</option>
+                  <option value="Chamber">غرفة تجارة</option>
+                  <option value="Planning">تخطيط</option>
+                  <option value="Importer">مستورد</option>
+                  <option value="Financial Statements">حسابات ختامية</option>
+                  <option value="Contracts">عقود</option>
                 </select>
               </div>
               <div className="modal-foot">

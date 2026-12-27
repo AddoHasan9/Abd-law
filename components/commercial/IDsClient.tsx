@@ -222,9 +222,10 @@ export default function IDsClient({ companies = [], initialCompanyId }: Props) {
         <div className="flex items-center gap-2.5 flex-wrap w-full">
           <select
             className="input text-xs"
+            aria-label="نوع الهوية"
             value={typeFilter}
             onChange={e => setTypeFilter(e.target.value)}
-            style={{ minWidth: '150px' }}
+            style={{ flex: '0 1 200px', width: 'auto', minWidth: '150px' }}
           >
             <option value="all">كافة أنواع الهويات</option>
             <option value="chamber_id">هوية الغرفة التجارية</option>
@@ -239,7 +240,7 @@ export default function IDsClient({ companies = [], initialCompanyId }: Props) {
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
             placeholder="بحث باسم الشركة، الرقم، أو المدير..."
-            style={{ flex: '1 1 220px', minWidth: 0 }}
+            style={{ flex: '1 1 220px', width: 'auto', minWidth: 0 }}
           />
         </div>
       </div>

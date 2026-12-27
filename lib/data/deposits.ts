@@ -8,6 +8,7 @@
  * 4. رفع باركود / QR الشركة أو PDF (barcode)
  */
 import { requirePermission } from '@/lib/auth/require-permission'
+import { COMPANY_LIST_COLUMNS } from '@/lib/data/companies'
 import { createClient } from '@/lib/supabase/server'
 import type { DepositWithStages, DepositStage, Company } from '@/types/database'
 
@@ -49,10 +50,18 @@ export async function listDeposits(): Promise<DepositWithStages[]> {
     let dbDeposits: RawDepositItem[] = []
     try {
       const supabase = await createClient()
-      const { data } = await supabase
-        .from('deposits')
-        .select('*, deposit_stages(*), companies(*)')
-        .order('started_at', { ascending: false })
+      // ملف الباركود (قرابة 1 م.ب) مخزّن في notes مرحلة الباركود وفي companies.barcode_url: لا يُجلب مع القائمة
+      const [{ data }, { data: notes }] = await Promise.all([
+        supabase
+          .from('deposits')
+          .select(`*, deposit_stages(id, deposit_id, stage_key, stage_order, label, critical, state, owner_id, at_date), companies(${COMPANY_LIST_COLUMNS})`)
+          .order('started_at', { ascending: false }),
+        supabase.from('deposit_stages').select('id, notes').neq('stage_key', 'barcode').not('notes', 'is', null),
+      ])
+      const noteOf = new Map((notes || []).map(n => [n.id as string, n.notes as string]))
+      for (const d of (data || []) as unknown as RawDepositItem[]) {
+        for (const s of d.deposit_stages || []) s.notes = (s.id && noteOf.get(s.id)) || null
+      }
 
       if (data && Array.isArray(data)) {
         dbDeposits = data as unknown as RawDepositItem[]

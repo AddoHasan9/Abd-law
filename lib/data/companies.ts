@@ -9,6 +9,12 @@ import { createClient } from '@/lib/supabase/server'
 import type { CompanyWithWorkflow, Company, CompanyManager, CompanyShareholder, WorkflowStep } from '@/types/database'
 import { sanitizeFormationWorkflowSteps } from '@/lib/constants'
 
+/**
+ * أعمدة قوائم الشركات بدون barcode_url: ملف الباركود مخزّن نصاً داخل القاعدة (قرابة 1 م.ب للشركة)
+ * وكان يُجلب مع كل فتح لأي قائمة. يُطلب الآن عند فتح ملف الشركة فقط (getCompanyBarcodeAction).
+ */
+export const COMPANY_LIST_COLUMNS = 'id, task_no, client_id, name, name_en, kind, capital, manager, cert_no, cert_date, activity, address, phone, lacks, external, status, created_at, notes, financial_statements_enabled, establishment_date, last_completed_fs_year, fs_first_method, accounting_notes, has_reservation_letter, reservation_letter_governorate, registrar_no, tax_no, deposit_released, deposit_released_at' as const
+
 /** كل الشركات مع مخططاتها، مرتّبة بالأحدث */
 /**
  * نسخة خفيفة للشريط الجانبي: الحقول اللازمة لـ penaltyState ومحرك مهل الحسابات الختامية فقط.
@@ -48,7 +54,7 @@ export async function listCompanies(): Promise<CompanyWithWorkflow[]> {
     const supabase = await createClient()
     const { data: companiesData } = await supabase
       .from('companies')
-      .select('*')
+      .select(COMPANY_LIST_COLUMNS)
       .order('created_at', { ascending: false })
     if (!companiesData?.length) return []
 

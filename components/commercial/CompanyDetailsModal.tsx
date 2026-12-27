@@ -10,6 +10,7 @@ import { useRouter } from 'next/navigation'
 import { createPortal } from 'react-dom'
 import { Icon } from '@/components/ui/Icon'
 import { updateCompanyDetailsAction, launchDepositWorkflowAction, advanceCompanyStepAction, deleteCompanyAction } from '@/app/(app)/commercial/companies/actions'
+import { getCompanyBarcodeAction } from '@/app/(app)/commercial/deposits/actions'
 import { updateCompanyFSSettingsAction } from '@/app/(app)/commercial/financial-statements/actions'
 import { getCompanyIDsAction, deleteCompanyIDAction, type CompanyIDRecord } from '@/app/(app)/commercial/ids/actions'
 import { getTaxAssessmentsAction } from '@/app/(app)/commercial/tax-assessment/actions'
@@ -214,17 +215,28 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
     )
   }
 
+  // ملف الباركود كبير: يُجلب عند فتح ملف الشركة فقط، لا مع القوائم
+  const [barcodeUrl, setBarcodeUrl] = useState<string | null>(null)
+  const barcodeCompanyId = isOpen ? company?.id : undefined
+  useEffect(() => {
+    setBarcodeUrl(null)
+    if (!barcodeCompanyId) return
+    let alive = true
+    getCompanyBarcodeAction(barcodeCompanyId).then(url => { if (alive) setBarcodeUrl(url) }).catch(() => null)
+    return () => { alive = false }
+  }, [barcodeCompanyId])
+
   const isBarcodePdf = Boolean(
-    company?.barcode_url &&
-    (company.barcode_url.startsWith('data:application/pdf') ||
-     company.barcode_url.toLowerCase().endsWith('.pdf') ||
-     company.barcode_url.includes('application/pdf'))
+    barcodeUrl &&
+    (barcodeUrl.startsWith('data:application/pdf') ||
+     barcodeUrl.toLowerCase().endsWith('.pdf') ||
+     barcodeUrl.includes('application/pdf'))
   )
 
   const handleDownloadBarcode = () => {
-    if (!company?.barcode_url) return
+    if (!company || !barcodeUrl) return
     const a = document.createElement('a')
-    a.href = company.barcode_url
+    a.href = barcodeUrl
     a.download = isBarcodePdf ? `deposit_document_${company.name}.pdf` : `barcode_${company.name}.png`
     document.body.appendChild(a)
     a.click()
@@ -232,8 +244,8 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
   }
 
   const handleOpenBarcodeTab = () => {
-    if (!company?.barcode_url) return
-    if (company.barcode_url.startsWith('data:')) {
+    if (!company || !barcodeUrl) return
+    if (barcodeUrl.startsWith('data:')) {
       const win = window.open()
       if (win) {
         if (isBarcodePdf) {
@@ -241,7 +253,7 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
             <html>
               <head><title>معاينة مستند الوديعة PDF - ${company.name}</title></head>
               <body style="margin:0;padding:0;background:#1e293b;">
-                <iframe src="${company.barcode_url}" frameborder="0" style="border:0; width:100%; height:100vh;" allowfullscreen></iframe>
+                <iframe src="${barcodeUrl}" frameborder="0" style="border:0; width:100%; height:100vh;" allowfullscreen></iframe>
               </body>
             </html>
           `)
@@ -250,14 +262,14 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
             <html>
               <head><title>معاينة باركود الشركة - ${company.name}</title></head>
               <body style="margin:0;padding:40px;background:#0f172a;display:flex;align-items:center;justify-content:center;min-height:100vh;">
-                <img src="${company.barcode_url}" style="max-width:90%;max-height:90vh;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,0.5);" />
+                <img src="${barcodeUrl}" style="max-width:90%;max-height:90vh;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,0.5);" />
               </body>
             </html>
           `)
         }
       }
     } else {
-      window.open(company.barcode_url, '_blank')
+      window.open(barcodeUrl, '_blank')
     }
   }
 
@@ -708,7 +720,7 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
                     </div>
                   </div>
 
-                  {company.barcode_url && (
+                  {barcodeUrl && (
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', background: 'var(--surface)', padding: '8px 12px', borderRadius: '8px', border: '1px solid var(--line-soft)', flexWrap: 'wrap' }}>
                       <div
                         onClick={() => setBarcodePreviewOpen(true)}
@@ -726,7 +738,7 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
                           </div>
                         ) : (
                           <img
-                            src={company.barcode_url}
+                            src={barcodeUrl}
                             alt="Company Barcode"
                             style={{ height: '36px', maxWidth: '60px', objectFit: 'contain', borderRadius: '4px', border: '1px solid var(--line-soft)' }}
                           />
@@ -1252,7 +1264,7 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
                       تاريخ إطلاق الوديعة: {depositReleasedAt ? depositReleasedAt.slice(0, 10) : (company.deposit_released_at ? company.deposit_released_at.slice(0, 10) : 'أُطلقت')}
                     </span>
                   </div>
-                  {company.barcode_url && (
+                  {barcodeUrl && (
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '6px', background: 'var(--surface)', padding: '10px 14px', borderRadius: '8px', border: '1px solid var(--line-soft)', flexWrap: 'wrap' }}>
                       <div
                         onClick={() => setBarcodePreviewOpen(true)}
@@ -1265,7 +1277,7 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
                           </div>
                         ) : (
                           <img
-                            src={company.barcode_url}
+                            src={barcodeUrl}
                             alt="Barcode"
                             style={{ maxHeight: '44px', maxWidth: '70px', objectFit: 'contain', borderRadius: '4px', border: '1px solid var(--line-soft)' }}
                           />
@@ -1837,7 +1849,7 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
         )}
 
         {/* Lightbox Modal for Barcode / Deposit Document Preview */}
-        {barcodePreviewOpen && company?.barcode_url && (
+        {barcodePreviewOpen && barcodeUrl && (
           <div
             id="modal-root"
             className="on"
@@ -1905,13 +1917,13 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
               >
                 {isBarcodePdf ? (
                   <iframe
-                    src={company.barcode_url}
+                    src={barcodeUrl}
                     style={{ width: '100%', height: '520px', borderRadius: '8px', border: 'none' }}
                     title="PDF Viewer"
                   />
                 ) : (
                   <img
-                    src={company.barcode_url}
+                    src={barcodeUrl}
                     alt="Barcode Large"
                     style={{ maxHeight: '420px', maxWidth: '100%', objectFit: 'contain', display: 'block' }}
                   />

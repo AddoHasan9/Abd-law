@@ -1,5 +1,6 @@
 'use server'
 
+import { PROFILE_COLUMNS } from '@/lib/data/profile-columns'
 import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 import { listProfiles, saveProfile, toggleProfileActive, deleteProfile, permanentDeleteProfile, resetProfilePassword, type UserInput } from '@/lib/data/profiles'
@@ -147,7 +148,7 @@ export async function updateMyProfileAction(payload: {
       birth_date: z.string().nullable().optional(), avatar_url: z.string().max(2000000).regex(/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/, 'صورة غير صالحة').nullable().optional(),
     }).parse(payload)
     // Explicit non-security fields only. Role, ID and active status never come from the browser.
-    const { data, error } = await createAdminClient().from('profiles').update(fields).eq('id', actor.id).select('*').single()
+    const { data, error } = await createAdminClient().from('profiles').update(fields).eq('id', actor.id).select(PROFILE_COLUMNS).single()
     if (error || !data) throw new Error('تعذر حفظ الملف الشخصي')
     refresh()
     return { success: true as const, data }

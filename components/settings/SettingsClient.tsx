@@ -251,7 +251,7 @@ export default function SettingsClient() {
           }`}
         >
           <span className="material-symbols-outlined text-[18px]">account_tree</span>
-          <span>محرك مسارات سير العمل (Workflow Builder)</span>
+          <span>محرك مسارات سير العمل</span>
         </button>
 
         <button

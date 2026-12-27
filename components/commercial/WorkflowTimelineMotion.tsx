@@ -42,12 +42,14 @@ export default function WorkflowTimelineMotion({
     try {
       const d = new Date(dateStr)
       if (isNaN(d.getTime())) return ''
-      return new Intl.DateTimeFormat('ar-IQ', {
+      // تاريخ بلا وقت (YYYY-MM-DD): لا نعرض ساعة وهمية
+      const hasTime = dateStr.length > 10
+      return new Intl.DateTimeFormat('ar-IQ-u-nu-latn', {
+        timeZone: 'Asia/Baghdad',
         year: 'numeric',
         month: 'short',
         day: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
+        ...(hasTime ? { hour: '2-digit', minute: '2-digit' } : {}),
       }).format(d)
     } catch {
       return ''

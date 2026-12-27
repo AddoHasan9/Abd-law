@@ -146,6 +146,13 @@ export async function updateDepositStageStateAction(
   }
 }
 
+/** ملف الباركود لشركة واحدة — يُطلب عند فتحه فقط */
+export async function getCompanyBarcodeAction(companyId: string): Promise<string | null> {
+  if (await requirePermission('companies', 'view')) return null
+  const { data } = await createAdminClient().from('companies').select('barcode_url').eq('id', companyId).maybeSingle()
+  return data?.barcode_url || null
+}
+
 export async function uploadCompanyBarcodeAction(stageId: string, companyId: string, barcodeFile: Blob | string) {
   if (stageId) {
     const access = await requireRecordAccess('deposit_stages', stageId)

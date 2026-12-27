@@ -611,11 +611,11 @@ export default function NewCompanyModal({ isOpen, onClose }: Props) {
                 <div className="field">
                   <label htmlFor="modal-tx-status">حالة المعاملة</label>
                   <select id="modal-tx-status" name="status" className="input" defaultValue="progress">
-                    <option value="progress">قيد الإنجاز (Under Processing)</option>
-                    <option value="done">مكتملة (Completed)</option>
-                    <option value="hold">معلقة (Pending)</option>
-                    <option value="lacks">نواقص مستندات (Missing Documents)</option>
-                    <option value="fees">أُستلمت الأتعاب (Fees Received)</option>
+                    <option value="progress">قيد الإنجاز</option>
+                    <option value="done">مكتملة</option>
+                    <option value="hold">معلقة</option>
+                    <option value="lacks">نواقص مستندات</option>
+                    <option value="fees">أُستلمت الأتعاب</option>
                   </select>
                 </div>
 
@@ -720,7 +720,7 @@ export default function NewCompanyModal({ isOpen, onClose }: Props) {
             )}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '10px', width: '100%' }}>
               <button type="submit" className="btn btn-primary" disabled={loading} style={{ minWidth: '160px' }}>
-                {loading ? 'جاري التأسيس...' : 'تأسيس الشركة وتوليد سير العمل'}
+                {loading ? 'جاري التأسيس...' : 'تأسيس الشركة'}
               </button>
               <button type="button" onClick={onClose} className="btn btn-ghost" disabled={loading}>
                 إلغاء

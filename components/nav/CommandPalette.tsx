@@ -11,22 +11,9 @@ import {
   CommandItem,
   CommandSeparator,
 } from '@/components/ui/command'
-import {
-  LayoutDashboard,
-  Building2,
-  FileText,
-  BadgeCheck,
-  Calculator,
-  CalendarDays,
-  History,
-  Users,
-  Settings,
-  PlusCircle,
-  Sun,
-  Moon,
-  User,
-  ExternalLink,
-} from 'lucide-react'
+import { Sun, Moon, User } from 'lucide-react'
+import { NAV } from '@/lib/nav'
+import { Icon } from '@/components/ui/Icon'
 
 interface Props {
   open: boolean
@@ -62,127 +49,27 @@ export default function CommandPalette({
 
   return (
     <CommandDialog open={open} onOpenChange={onOpenChange}>
-      <CommandInput placeholder="ابحث عن قسم، معاملة، شركة، أو إجراء سريع... (Ctrl + K)" />
+      <CommandInput placeholder="انتقل إلى قسم أو إجراء…" />
       <CommandList className="custom-scrollbar">
         <CommandEmpty>لم يتم العثور على نتائج مطابقة.</CommandEmpty>
 
-        {/* Quick Navigation */}
-        <CommandGroup heading="الأقسام والصفحات الرئيسية">
-          <CommandItem
-            onSelect={() => runCommand(() => router.push('/'))}
-            className="flex items-center justify-between cursor-pointer"
-          >
-            <div className="flex items-center gap-2">
-              <LayoutDashboard className="h-4 w-4 text-[var(--accent)]" />
-              <span>لوحة التحكم الرئيسية</span>
-            </div>
-            <span className="text-[11px] text-muted-foreground font-mono">/</span>
-          </CommandItem>
-
-          <CommandItem
-            onSelect={() => runCommand(() => router.push('/commercial/companies-registry'))}
-            className="flex items-center justify-between cursor-pointer"
-          >
-            <div className="flex items-center gap-2">
-              <Building2 className="h-4 w-4 text-emerald-500" />
-              <span>سجل الشركات العامة والمؤسسة</span>
-            </div>
-            <span className="text-[11px] text-muted-foreground font-mono">/commercial/companies</span>
-          </CommandItem>
-
-          <CommandItem
-            onSelect={() => runCommand(() => router.push('/commercial/transactions-registry'))}
-            className="flex items-center justify-between cursor-pointer"
-          >
-            <div className="flex items-center gap-2">
-              <FileText className="h-4 w-4 text-[var(--accent)]" />
-              <span>سجل المعاملات والتوكيلات</span>
-            </div>
-            <span className="text-[11px] text-muted-foreground font-mono">/commercial/transactions</span>
-          </CommandItem>
-
-          <CommandItem
-            onSelect={() => runCommand(() => router.push('/commercial/financial-statements'))}
-            className="flex items-center justify-between cursor-pointer"
-          >
-            <div className="flex items-center gap-2">
-              <Calculator className="h-4 w-4 text-amber-500" />
-              <span>الحسابات الختامية والميزانيات</span>
-            </div>
-            <span className="text-[11px] text-muted-foreground font-mono">/commercial/financial</span>
-          </CommandItem>
-
-          <CommandItem
-            onSelect={() => runCommand(() => router.push('/commercial/ids'))}
-            className="flex items-center justify-between cursor-pointer"
-          >
-            <div className="flex items-center gap-2">
-              <BadgeCheck className="h-4 w-4 text-purple-500" />
-              <span>الهويات والرقيمات الصادرة</span>
-            </div>
-            <span className="text-[11px] text-muted-foreground font-mono">/commercial/ids</span>
-          </CommandItem>
-
-          <CommandItem
-            onSelect={() => runCommand(() => router.push('/commercial/tax-assessment'))}
-            className="flex items-center justify-between cursor-pointer"
-          >
-            <div className="flex items-center gap-2">
-              <Calculator className="h-4 w-4 text-[var(--accent)]" />
-              <span>التحاسب والملفات الضريبية</span>
-            </div>
-            <span className="text-[11px] text-muted-foreground font-mono">/commercial/tax</span>
-          </CommandItem>
-
-          <CommandItem
-            onSelect={() => runCommand(() => router.push('/reminders'))}
-            className="flex items-center justify-between cursor-pointer"
-          >
-            <div className="flex items-center gap-2">
-              <CalendarDays className="h-4 w-4 text-rose-500" />
-              <span>المتابعة والتذكيرات والمهام</span>
-            </div>
-            <span className="text-[11px] text-muted-foreground font-mono">/reminders</span>
-          </CommandItem>
-        </CommandGroup>
-
-        <CommandSeparator />
-
-        {/* Administration & Settings */}
-        <CommandGroup heading="الإدارة والرقابة">
-          <CommandItem
-            onSelect={() => runCommand(() => router.push('/settings/audit'))}
-            className="flex items-center justify-between cursor-pointer"
-          >
-            <div className="flex items-center gap-2">
-              <History className="h-4 w-4 text-cyan-500" />
-              <span>سجل العمليات والرقابة الأمنية (Audit Logs)</span>
-            </div>
-            <span className="text-[11px] text-muted-foreground font-mono">/settings/audit</span>
-          </CommandItem>
-
-          <CommandItem
-            onSelect={() => runCommand(() => router.push('/settings/users'))}
-            className="flex items-center justify-between cursor-pointer"
-          >
-            <div className="flex items-center gap-2">
-              <Users className="h-4 w-4 text-orange-500" />
-              <span>إدارة المحامين والمستخدمين والصلاحيات</span>
-            </div>
-            <span className="text-[11px] text-muted-foreground font-mono">/settings/users</span>
-          </CommandItem>
-
-          <CommandItem
-            onSelect={() => runCommand(() => router.push('/settings'))}
-            className="flex items-center justify-between cursor-pointer"
-          >
-            <div className="flex items-center gap-2">
-              <Settings className="h-4 w-4 text-slate-400" />
-              <span>إعدادات النظام العامة</span>
-            </div>
-            <span className="text-[11px] text-muted-foreground font-mono">/settings</span>
-          </CommandItem>
-        </CommandGroup>
+        {/* الأقسام من شجرة التنقل نفسها: لا روابط مكتوبة يدوياً قد تنكسر */}
+        {NAV.map(group => (
+          <CommandGroup key={group.key} heading={group.label || 'الرئيسية'}>
+            {group.href && (
+              <CommandItem onSelect={() => runCommand(() => router.push(group.href!))} className="flex items-center gap-2 cursor-pointer">
+                {group.icon && <Icon name={group.icon} className="icon text-[var(--accent)]" />}
+                <span>كل المعاملات</span>
+              </CommandItem>
+            )}
+            {group.items.map(leaf => (
+              <CommandItem key={leaf.key} onSelect={() => runCommand(() => router.push(leaf.href))} className="flex items-center gap-2 cursor-pointer">
+                {leaf.icon && <Icon name={leaf.icon} className="icon text-[var(--accent)]" />}
+                <span>{leaf.label}</span>
+              </CommandItem>
+            ))}
+          </CommandGroup>
+        ))}
 
         <CommandSeparator />
 

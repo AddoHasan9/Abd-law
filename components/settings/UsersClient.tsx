@@ -404,28 +404,30 @@ export default function UsersClient({ initialProfiles }: Props) {
         </div>
 
         {/* Filter Dropdowns */}
-        <div className="flex items-center gap-3 w-full lg:w-auto flex-wrap">
+        <div className="flex items-center gap-2.5 flex-wrap [&>select]:w-auto [&>select]:flex-1 [&>select]:min-w-[130px]">
           {/* Role Filter */}
           <select
             className="px-4 py-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--glass-border)] text-[var(--text)] text-xs font-semibold focus:outline-none transition cursor-pointer"
+            aria-label="تصفية حسب الدور"
             value={roleFilter}
             onChange={e => setRoleFilter(e.target.value)}
           >
-            <option value="all">كل الأدوار (All Roles)</option>
-            <option value="super_admin">Super Admin</option>
-            <option value="admin">Admin</option>
-            <option value="manager">Manager</option>
-            <option value="lawyer">Lawyer</option>
-            <option value="staff">Staff</option>
+            <option value="all">كل الأدوار</option>
+            <option value="super_admin">مدير النظام الأعلى</option>
+            <option value="admin">مدير النظام</option>
+            <option value="manager">مدير العمليات</option>
+            <option value="lawyer">محامي</option>
+            <option value="staff">موظف</option>
           </select>
 
           {/* Department Filter */}
           <select
             className="px-4 py-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--glass-border)] text-[var(--text)] text-xs font-semibold focus:outline-none transition cursor-pointer"
+            aria-label="تصفية حسب القسم"
             value={deptFilter}
             onChange={e => setDeptFilter(e.target.value)}
           >
-            <option value="all">كل الأقسام (All Depts)</option>
+            <option value="all">كل الأقسام</option>
             {departments.map(d => (
               <option key={d} value={d}>
                 {d}
@@ -436,12 +438,13 @@ export default function UsersClient({ initialProfiles }: Props) {
           {/* Status Filter */}
           <select
             className="px-4 py-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--glass-border)] text-[var(--text)] text-xs font-semibold focus:outline-none transition cursor-pointer"
+            aria-label="تصفية حسب الحالة"
             value={statusFilter}
             onChange={e => setStatusFilter(e.target.value)}
           >
-            <option value="all">كل الحالات (All Statuses)</option>
-            <option value="active">نشط (Active)</option>
-            <option value="inactive">معطّل (Inactive)</option>
+            <option value="all">كل الحالات</option>
+            <option value="active">نشط</option>
+            <option value="inactive">معطّل</option>
           </select>
 
           {/* Counter Badge */}
@@ -457,21 +460,21 @@ export default function UsersClient({ initialProfiles }: Props) {
           <table className="stackable w-full text-right text-sm border-collapse">
             <thead>
               <tr className="bg-[var(--surface-2)] text-[var(--text-3)] text-xs font-bold uppercase tracking-wider border-b border-[var(--glass-border)]">
-                <th className="py-4 px-6">الاسم الكامل (Full Name)</th>
-                <th className="py-4 px-6">البريد الإلكتروني (Email)</th>
-                <th className="py-4 px-6">الدور الوظيفي (Role)</th>
-                <th className="py-4 px-6">القسم (Department)</th>
-                <th className="py-4 px-6">الهاتف (Phone)</th>
-                <th className="py-4 px-6 text-center">الحالة (Status)</th>
-                <th className="py-4 px-6">آخر دخول (Last Login)</th>
-                <th className="py-4 px-6">تاريخ الإنشاء</th>
-                <th className="py-4 px-6 text-center">الإجراءات</th>
+                <th className="whitespace-nowrap py-3.5 px-3.5">الاسم الكامل</th>
+                <th className="whitespace-nowrap py-3.5 px-3.5">البريد الإلكتروني</th>
+                <th className="whitespace-nowrap py-3.5 px-3.5">الدور الوظيفي</th>
+                <th className="whitespace-nowrap py-3.5 px-3.5">القسم</th>
+                <th className="whitespace-nowrap py-3.5 px-3.5">الهاتف</th>
+                <th className="whitespace-nowrap py-3.5 px-3.5 text-center">الحالة</th>
+                <th className="whitespace-nowrap py-3.5 px-3.5">آخر دخول</th>
+                <th className="whitespace-nowrap py-3.5 px-3.5">تاريخ الإنشاء</th>
+                <th className="whitespace-nowrap py-3.5 px-3.5 text-center">الإجراءات</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[color:color-mix(in_srgb,var(--glass-border)_50%,transparent)]">
               {filteredProfiles.map((u, idx) => {
                 const roleBadge = ROLE_BADGES[u.role] || ROLE_BADGES.lawyer
-                const userEmail = u.email || `${u.name.toLowerCase()}@khazraji-law.com`
+                const userEmail = u.email || '—'
                 const isBottomRow = idx >= Math.max(0, filteredProfiles.length - 2)
 
                 return (
@@ -482,7 +485,7 @@ export default function UsersClient({ initialProfiles }: Props) {
                     }`}
                   >
                     {/* Full Name & Avatar */}
-                    <td className="py-4 px-6">
+                    <td className="py-3.5 px-3.5">
                       <div className="flex items-center gap-3">
                         <div
                           className={`w-10 h-10 rounded-full flex items-center justify-center font-extrabold text-base flex-none ${
@@ -503,29 +506,29 @@ export default function UsersClient({ initialProfiles }: Props) {
                     </td>
 
                     {/* Email */}
-                    <td className="py-4 px-6 text-xs text-[var(--text-2)] font-mono ltr text-right">
+                    <td className="py-3.5 px-3.5 text-xs text-[var(--text-2)] font-mono ltr text-right">
                       {userEmail}
                     </td>
 
                     {/* Role Badge */}
-                    <td className="py-4 px-6">
-                      <span className={`px-3 py-1 rounded-full text-xs font-extrabold shadow-sm ${roleBadge.badgeClass}`}>
+                    <td className="py-3.5 px-3.5">
+                      <span className={`inline-block whitespace-nowrap px-3 py-1 rounded-full text-xs font-extrabold shadow-sm ${roleBadge.badgeClass}`}>
                         {roleBadge.label}
                       </span>
                     </td>
 
                     {/* Department */}
-                    <td className="py-4 px-6 text-xs font-medium text-[var(--text-2)]">
+                    <td className="py-3.5 px-3.5 text-xs font-medium text-[var(--text-2)]">
                       {u.dept || 'عام'}
                     </td>
 
                     {/* Phone */}
-                    <td className="py-4 px-6 text-xs font-semibold text-[var(--text-2)] num">
+                    <td className="py-3.5 px-3.5 text-xs font-semibold text-[var(--text-2)] num">
                       {u.phone || '—'}
                     </td>
 
                     {/* Status */}
-                    <td className="py-4 px-6 text-center">
+                    <td className="py-3.5 px-3.5 text-center">
                       <span
                         className={`px-3 py-1 rounded-full text-xs font-bold inline-flex items-center gap-1.5 ${
                           u.active
@@ -539,17 +542,17 @@ export default function UsersClient({ initialProfiles }: Props) {
                     </td>
 
                     {/* Last Login */}
-                    <td className="py-4 px-6 text-xs text-[var(--text-3)]">
+                    <td className="py-3.5 px-3.5 text-xs text-[var(--text-3)]">
                       {u.last_login ? formatDate(u.last_login, true) : 'لم يسجّل بعد'}
                     </td>
 
                     {/* Created Date */}
-                    <td className="py-4 px-6 text-xs text-[var(--text-3)]">
+                    <td className="py-3.5 px-3.5 text-xs text-[var(--text-3)]">
                       {formatDate(u.created_at)}
                     </td>
 
                     {/* Actions Menu */}
-                    <td className="py-4 px-6 text-center">
+                    <td className="py-3.5 px-3.5 text-center">
                       <button
                         type="button"
                         className="w-8 h-8 rounded-xl bg-[var(--surface-2)] border border-[var(--glass-border)] text-[var(--text)] hover:bg-[var(--surface-3)] transition flex items-center justify-center mx-auto cursor-pointer"
@@ -766,7 +769,7 @@ export default function UsersClient({ initialProfiles }: Props) {
               <div>
                 <h4 className="text-xs font-bold tracking-tight text-[var(--text-2)] mb-2.5 flex items-center gap-1.5">
                   <Icon name="log" style={{ width: '15px', height: '15px' }} />
-                  <span>سجل تدقيق النشاط والتعديلات (Audit Log):</span>
+                  <span>سجل تدقيق النشاط والتعديلات:</span>
                 </h4>
                 <div className="flex flex-col gap-2 max-h-48 overflow-y-auto pr-1">
                   {auditLogs
@@ -852,7 +855,7 @@ export default function UsersClient({ initialProfiles }: Props) {
 
                 {/* Email (Read-only if editing) */}
                 <div className="field">
-                  <label>البريد الإلكتروني (Email - حساب الدخول) *</label>
+                  <label>البريد الإلكتروني (حساب الدخول) *</label>
                   <input
                     type="email"
                     required

@@ -9,6 +9,7 @@ import { BoosthisScript } from '@/components/BoosthisScript'
 import { QueryProvider } from '@/components/providers/QueryProvider'
 import '@/styles/globals.css'
 // طبقة تصميم Horizon — آخر ملف حتى تكون الكلمة الأخيرة (احذف السطر للعودة للتصميم السابق)
+import '@/styles/cases.css'
 import '@/styles/horizon.css'
 
 // IBM Plex Sans Arabic: أوضح للأرقام والنص العربي في الجداول (أوزانه حتى 700؛ الأثقل يُعرض 700)

@@ -243,6 +243,7 @@ export default function DepositCard(p: Props) {
             <BarcodeUploader
               stageId={barcode.id}
               companyId={company.id}
+              stored={barcodeDone}
               initialBarcodeUrl={barcode.notes || company.barcode_url || null}
               disabled={!canRelease || loading || (!priorDone && !barcodeDone)}
               onUpload={p.onUpload}

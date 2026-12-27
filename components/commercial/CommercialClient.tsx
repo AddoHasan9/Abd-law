@@ -437,6 +437,7 @@ export default function CommercialClient({ heading = 'المعاملات الت�
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
           <select
             className="h-9 px-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line-soft)] text-xs font-semibold text-[var(--text-2)] hover:text-[var(--text)] focus:border-[var(--accent)] transition outline-none cursor-pointer"
+            aria-label="تصفية حسب نوع الخدمة"
             value={typeFilter}
             onChange={e => setTypeFilter(e.target.value)}
           >
@@ -448,6 +449,7 @@ export default function CommercialClient({ heading = 'المعاملات الت�
 
           <select
             className="h-9 px-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line-soft)] text-xs font-semibold text-[var(--text-2)] hover:text-[var(--text)] focus:border-[var(--accent)] transition outline-none cursor-pointer"
+            aria-label="تصفية حسب الحالة"
             value={statusFilter}
             onChange={e => setStatusFilter(e.target.value)}
           >
@@ -459,6 +461,7 @@ export default function CommercialClient({ heading = 'المعاملات الت�
 
           <select
             className="h-9 px-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line-soft)] text-xs font-semibold text-[var(--text-2)] hover:text-[var(--text)] focus:border-[var(--accent)] transition outline-none cursor-pointer"
+            aria-label="تصفية حسب الأولوية"
             value={priorityFilter}
             onChange={e => setPriorityFilter(e.target.value)}
           >
@@ -470,6 +473,7 @@ export default function CommercialClient({ heading = 'المعاملات الت�
 
           <select
             className="h-9 px-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line-soft)] text-xs font-semibold text-[var(--text-2)] hover:text-[var(--text)] focus:border-[var(--accent)] transition outline-none cursor-pointer"
+            aria-label="تصفية حسب المحامي"
             value={lawyerFilter}
             onChange={e => setLawyerFilter(e.target.value)}
           >
@@ -1134,7 +1138,7 @@ export default function CommercialClient({ heading = 'المعاملات الت�
                       className="input"
                       defaultValue={editTx.lawyer_id || ''}
                     >
-                      <option value="">غير معيّن (Unassigned)</option>
+                      <option value="">غير معيّن</option>
                       {lawyerList.map(l => (
                         <option key={l.id} value={l.id}>
                           {l.name}

@@ -44,6 +44,14 @@ export const NAV: NavGroup[] = [
     ],
   },
 
+  {
+    key: 'g-cases',
+    label: 'القسم القضائي',
+    items: [
+      { key: 'cases', label: 'الدعاوي', href: '/cases', icon: 'gavel' },
+    ],
+  },
+
   // القسم التجاري — يشمل الأقسام المعتمدة
   {
     key: 'g-com',

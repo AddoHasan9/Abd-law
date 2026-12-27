@@ -13,6 +13,7 @@ import React, { type SVGProps } from 'react'
 export type IconName = keyof typeof SYMBOLS
 
 const SYMBOLS = {
+  "gavel": <symbol key="gavel" id="ic-gavel" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M13.5 3.5l7 7M10.5 6.5l7 7M12 5l-1.5 1.5M19 12l-1.5 1.5M14 10l-9.5 9.5a1.4 1.4 0 0 0 2 2L16 12M13 21h8" /></symbol>,
   "tools": <symbol key="tools" id="ic-tools" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5l-8.4 8.4a2.1 2.1 0 0 1-3-3z" /><path d="M14.7 6.3 17 4l3 3-2.3 2.3M4 4l5 5M3.5 7.5l4-4" /></symbol>,
   "scale": <symbol key="scale" id="ic-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v18M7 21h10M6 7l-3 7h6zM18 7l-3 7h6z" /><path d="M3 14a3 3 0 0 0 6 0M15 14a3 3 0 0 0 6 0M5 7h14" /></symbol>,
   "grid": <symbol key="grid" id="ic-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2" /><rect x="13.5" y="3" width="7.5" height="7.5" rx="2" /><rect x="3" y="13.5" width="7.5" height="7.5" rx="2" /><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" /></symbol>,
