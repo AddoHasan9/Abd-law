@@ -40,13 +40,13 @@ export default function BarcodePreview({ setBarcodePreviewOpen, isBarcodePdf, co
           display: 'flex',
           flexDirection: 'column',
           gap: '14px',
-          boxShadow: '0 25px 60px rgba(0,0,0,0.4)',
+          boxShadow: '0 25px 60px rgb(var(--shade) / .4)',
           border: '1px solid var(--line)',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '12px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span className="material-symbols-outlined text-emerald-500 text-[22px]">
+            <span className="material-symbols-outlined text-ok text-[22px]">
               {isBarcodePdf ? 'picture_as_pdf' : 'qr_code_2'}
             </span>
             <div>
@@ -70,7 +70,7 @@ export default function BarcodePreview({ setBarcodePreviewOpen, isBarcodePdf, co
 
         <div
           style={{
-            background: isBarcodePdf ? 'var(--surface-2)' : '#ffffff',
+            background: isBarcodePdf ? 'var(--surface-2)' : 'var(--surface)',
             padding: isBarcodePdf ? 0 : '16px',
             borderRadius: '12px',
             display: 'grid',

@@ -7,6 +7,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { toast } from 'sonner'
 import { Icon } from '@/components/ui/Icon'
+import { Mi } from '@/components/ui/Mi'
 import { AnimatedTabs } from '@/components/ui/AnimatedTabs'
 import { baghdadNow } from '@/lib/push/time'
 import { hhmm, remindLabel, STATUS_META, type Task, type TaskStatus } from '@/lib/tasks/model'
@@ -140,7 +141,7 @@ export default function TasksClient({ initial }: { initial: Task[] }) {
       </div>
 
       {counts.late > 0 && filter !== 'done' && (
-        <div className="tk-late-note" role="status">⚠️ عندك {counts.late} {counts.late === 1 ? 'مهمة متأخرة' : 'مهام متأخرة'} — راجعها أو غيّر موعدها.</div>
+        <div className="tk-late-note" role="status"><Mi n="warning" />عندك {counts.late} {counts.late === 1 ? 'مهمة متأخرة' : 'مهام متأخرة'} — راجعها أو غيّر موعدها.</div>
       )}
 
       {groups.length === 0 ? (
@@ -175,16 +176,16 @@ export default function TasksClient({ initial }: { initial: Task[] }) {
                             <span className="tk-title-t">{t.title}</span>
                           </span>
                           <span className="tk-meta">
-                            {t.agency && <span className="tk-agency">🏛 {t.agency}</span>}
+                            {t.agency && <span className="tk-agency"><Mi n="account_balance" />{t.agency}</span>}
                             {(t.task_date || t.task_time) && (
                               <span className={`tk-when${late ? ' is-late' : t.task_date === today ? ' is-today' : ''}`}>
                                 {t.task_date && t.task_date !== today ? dayLabel(t.task_date) : 'اليوم'}{t.task_time ? ` · ${time12(t.task_time)}` : ''}
                               </span>
                             )}
-                            {t.company_display && <span className="tk-chipline">🏢 {t.company_display}</span>}
-                            {t.assignee_name && <span className="tk-chipline">👤 {t.assignee_name}</span>}
-                            {t.remind_before != null && t.task_date && t.status !== 'done' && <span className="tk-chipline">🔔 {remindLabel(t.remind_before)}</span>}
-                            {t.checklist.length > 0 && <span className={`tk-chipline${docsDone === t.checklist.length ? ' is-ok' : ''}`}>📄 {docsDone}/{t.checklist.length}</span>}
+                            {t.company_display && <span className="tk-chipline"><Mi n="business" />{t.company_display}</span>}
+                            {t.assignee_name && <span className="tk-chipline"><Mi n="person" />{t.assignee_name}</span>}
+                            {t.remind_before != null && t.task_date && t.status !== 'done' && <span className="tk-chipline"><Mi n="notifications" />{remindLabel(t.remind_before)}</span>}
+                            {t.checklist.length > 0 && <span className={`tk-chipline${docsDone === t.checklist.length ? ' is-ok' : ''}`}><Mi n="description" />{docsDone}/{t.checklist.length}</span>}
                             {t.status === 'in_progress' && <span className="tag tag-work">{STATUS_META.in_progress.label}</span>}
                           </span>
                         </button>
@@ -204,8 +205,8 @@ export default function TasksClient({ initial }: { initial: Task[] }) {
                                   ))}
                                 </div>
                               )}
-                              {t.notes && <p className="tk-notes">📝 {t.notes}</p>}
-                              {t.result_notes && <p className="tk-result">✅ النتيجة: {t.result_notes}</p>}
+                              {t.notes && <p className="tk-notes"><Mi n="edit_note" />{t.notes}</p>}
+                              {t.result_notes && <p className="tk-result"><Mi n="check_circle" />النتيجة: {t.result_notes}</p>}
                               <div className="tk-actions">
                                 {t.status === 'todo' && <button type="button" className="btn btn-go btn-sm" onClick={() => setStatus(t, 'in_progress')}>▶ ابدأ</button>}
                                 {t.status !== 'done' && <button type="button" className="btn btn-primary btn-sm" onClick={() => { setFinishing(t); setResult(t.result_notes || '') }}>✓ إنجاز</button>}

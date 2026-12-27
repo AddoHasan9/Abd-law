@@ -42,14 +42,14 @@ export default function TransactionsTable({ filteredRows, companyMap, getPersonI
           return (
             <tr
               key={t.id}
-              className={`hover:bg-[color:color-mix(in_srgb,var(--accent)_4%,transparent)] dark:hover:bg-[color:color-mix(in_srgb,var(--accent)_8%,transparent)] transition-colors duration-200 ${
-                isIncompleteRecord ? 'bg-amber-500/[0.04]' : ''
+              className={`hover:bg-[color:color-mix(in_srgb,var(--accent)_4%,transparent)] transition-colors duration-200 ${
+                isIncompleteRecord ? 'bg-accent/[0.04]' : ''
               }`}
             >
               {/* 1. Company Name */}
               <td className="py-3.5 px-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[var(--accent-soft)] to-[color:color-mix(in_srgb,var(--accent)_10%,transparent)] border border-[color:color-mix(in_srgb,var(--accent)_20%,transparent)] text-[var(--accent)] flex items-center justify-center shrink-0 shadow-xs">
+                  <div className="w-9 h-9 rounded-xl bg-surface-2 border border-line text-text-2 flex items-center justify-center shrink-0 shadow-xs">
                     <span className="material-symbols-outlined text-[19px]">domain</span>
                   </div>
                   <div className="flex flex-col min-w-0">
@@ -88,7 +88,7 @@ export default function TransactionsTable({ filteredRows, companyMap, getPersonI
                     {pic.name === 'سجل غير مكتمل' ? <span className="text-[var(--text-3)] italic">سجل غير مكتمل</span> : pic.name}
                   </span>
                   {pic.roleLabel && (
-                    <span className="text-[10px] font-bold text-[var(--accent)] dark:text-cyan-400 bg-[color:color-mix(in_srgb,var(--accent)_10%,transparent)] border border-[color:color-mix(in_srgb,var(--accent)_15%,transparent)] px-2 py-0.5 rounded-full">
+                    <span className="text-[10px] font-bold text-text-2 bg-surface-2 border border-line px-2 py-0.5 rounded-full">
                       {pic.roleLabel}
                     </span>
                   )}
@@ -99,10 +99,8 @@ export default function TransactionsTable({ filteredRows, companyMap, getPersonI
               <td className="py-3.5 px-3 text-center align-middle">
                 <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold ${
                   t.priority === 'high'
-                    ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/20'
-                    : t.priority === 'medium'
-                    ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/20'
-                    : 'bg-[color:color-mix(in_srgb,var(--accent)_10%,transparent)] text-[var(--accent)] dark:text-[var(--accent)] border border-[color:color-mix(in_srgb,var(--accent)_20%,transparent)]'
+                    ? 'bg-bad/15 text-bad border border-bad/20'
+                    : 'bg-surface-2 text-text-2 border border-line'
                 }`}>
                   {pr.label}
                 </span>
@@ -133,8 +131,8 @@ export default function TransactionsTable({ filteredRows, companyMap, getPersonI
                   onClick={e => { e.stopPropagation(); openTxMenu(e.currentTarget, t) }}
                   className={`w-8 h-8 rounded-full border transition inline-flex items-center justify-center text-sm font-bold shadow-xs cursor-pointer ${
                     activeMenuTx?.id === t.id
-                      ? 'bg-[var(--accent-soft)] text-[var(--accent)] dark:text-[var(--accent)] ring-1 ring-inset ring-[color:color-mix(in_srgb,var(--accent)_22%,transparent)]'
-                      : 'bg-[var(--surface-2)] border-[var(--border)] text-[var(--text-2)] hover:bg-[var(--accent)] hover:text-white dark:text-slate-950 hover:border-[var(--accent)]'
+                      ? 'bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-inset ring-[color:color-mix(in_srgb,var(--accent)_22%,transparent)]'
+                      : 'bg-[var(--surface-2)] border-[var(--border)] text-[var(--text-2)] hover:bg-accent-fill hover:text-on-fill hover:border-[var(--accent)]'
                   }`}
                   aria-label="خيارات المعاملة"
                 >

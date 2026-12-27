@@ -20,7 +20,7 @@ export default function AssignLawyerModal({ setAssignLawyerTx, assignLawyerTx, l
         position: 'fixed',
         inset: 0,
         zIndex: 99999,
-        backgroundColor: 'rgba(15, 23, 42, 0.55)',
+        backgroundColor: 'color-mix(in srgb, var(--text) 55%, transparent)',
         backdropFilter: 'blur(3px)',
         display: 'flex',
         alignItems: 'center',

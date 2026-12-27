@@ -360,14 +360,14 @@ export default function AddFinancialStatementModal({
               gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
               gap: '10px',
               padding: '12px 14px',
-              background: 'rgba(217, 119, 6, 0.08)',
-              border: '1px solid rgba(217, 119, 6, 0.25)',
+              background: 'color-mix(in srgb, var(--accent-fill) 8%, transparent)',
+              border: '1px solid color-mix(in srgb, var(--accent-fill) 25%, transparent)',
               borderRadius: 'var(--r-md)',
               fontSize: '12px',
               color: 'var(--text)',
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span style={{ color: '#d97706', fontSize: '16px' }}><Mi n="account_balance" /></span>
+                <span style={{ color: 'var(--accent)', fontSize: '16px' }}><Mi n="account_balance" /></span>
                 <span>مهلة الضرائب القانونية: <strong>31 تموز (31/7)</strong></span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -562,8 +562,8 @@ export default function AddFinancialStatementModal({
                   
                   {/* Tax Commission Delivery */}
                   <div style={{
-                    background: editTaxSubmitted ? 'rgba(16, 185, 129, 0.06)' : 'var(--surface)',
-                    border: `1px solid ${editTaxSubmitted ? 'rgba(16, 185, 129, 0.3)' : 'var(--line-soft)'}`,
+                    background: editTaxSubmitted ? 'color-mix(in srgb, var(--ok-fill) 6%, transparent)' : 'var(--surface)',
+                    border: `1px solid ${editTaxSubmitted ? 'color-mix(in srgb, var(--ok-fill) 30%, transparent)' : 'var(--line-soft)'}`,
                     borderRadius: 'var(--r-md)',
                     padding: '14px',
                     display: 'flex',
@@ -710,7 +710,7 @@ export default function AddFinancialStatementModal({
                     {/* Card Header */}
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '10px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: 'var(--accent)' }} />
+                        <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: 'var(--accent-fill)' }} />
                         <span style={{ fontSize: '14px', fontWeight: 800, color: 'var(--text)' }}>
                           الحسابات الختامية لسنة {row.year}
                         </span>
@@ -781,8 +781,8 @@ export default function AddFinancialStatementModal({
                       
                       {/* Taxes Delivery Switch */}
                       <div style={{
-                        background: row.tax_submitted ? 'rgba(16, 185, 129, 0.06)' : 'var(--surface)',
-                        border: `1px solid ${row.tax_submitted ? 'rgba(16, 185, 129, 0.3)' : 'var(--line-soft)'}`,
+                        background: row.tax_submitted ? 'color-mix(in srgb, var(--ok-fill) 6%, transparent)' : 'var(--surface)',
+                        border: `1px solid ${row.tax_submitted ? 'color-mix(in srgb, var(--ok-fill) 30%, transparent)' : 'var(--line-soft)'}`,
                         borderRadius: 'var(--r-md)',
                         padding: '12px 14px',
                         display: 'flex',

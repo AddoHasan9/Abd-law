@@ -13,15 +13,14 @@
 .cl-q-text small { font-size: 12.5px; color: var(--text-2); }
 .cl-seg { display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--surface-3); }
 .cl-seg button { min-width: 62px; min-height: 36px; border: 0; border-radius: 11px; background: none; font: inherit; font-size: 14px; font-weight: 700; color: var(--text-2); cursor: pointer; }
-.cl-seg button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px rgba(15, 23, 42, .16); }
+.cl-seg button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px rgb(var(--shade) / .16); }
 .cl-q.is-yes .cl-seg button[aria-pressed="true"] { color: var(--accent); }
 .cl-q-more { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line-soft); }
 .cl-q-more p, .cl-note { margin: 0; font-size: 12.5px; line-height: 1.7; color: var(--text-2); }
 .cl-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .cl-chips button { min-height: 34px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); font: inherit; font-size: 13px; font-weight: 700; color: var(--text-2); cursor: pointer; }
 .cl-chips button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
-.cl-hint { display: flex; align-items: flex-start; gap: 6px; margin: 10px 0 0; font-size: 13px; font-weight: 700; line-height: 1.6; color: var(--warn-text, #92400e); }
-html[data-theme="dark"] .cl-hint { color: #fcd34d; }
+.cl-hint { display: flex; align-items: flex-start; gap: 6px; margin: 10px 0 0; font-size: 13px; font-weight: 700; line-height: 1.6; color: var(--accent); }
 
 /* المسار */
 .cl-track { --t: var(--accent); display: flex; flex-direction: column; gap: 14px; min-width: 0; text-align: start; }
@@ -40,7 +39,7 @@ html[data-theme="dark"] .cl-hint { color: #fcd34d; }
 .cl-steps i .material-symbols-outlined { font-size: 16px; }
 .cl-steps b { font-size: 12.5px; color: var(--text); }
 .cl-steps span { min-height: 17px; }
-.cl-steps .is-done i { border-color: var(--ok); background: var(--ok); color: #fff; }
+.cl-steps .is-done i { border-color: var(--ok); background: var(--ok); color: var(--on-fill); }
 .cl-steps .is-now i { border-color: var(--t); color: var(--t); box-shadow: 0 0 0 4px color-mix(in srgb, var(--t) 16%, transparent); }
 .cl-steps .is-now span { font-weight: 800; color: var(--t); }
 .cl-bar { position: relative; height: 8px; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
@@ -77,8 +76,8 @@ html[data-theme="dark"] .cl-hint { color: #fcd34d; }
 
 /* التنبيه المتحرك */
 .cl-alert { position: fixed; inset: 0; z-index: 1300; display: grid; place-items: center; padding: 16px; overflow-y: auto; }
-.cl-alert-veil { position: fixed; inset: 0; background: rgba(15, 23, 42, .42); animation: clFade .2s ease-out; }
-.cl-alert-card { position: relative; width: min(100%, 460px); padding: 26px 22px 18px; border: 1px solid var(--glass-line); border-radius: 28px; background: var(--surface); box-shadow: 0 30px 80px -20px rgba(15, 23, 42, .45); text-align: center; animation: clPop .42s cubic-bezier(.2, 1.2, .35, 1); }
+.cl-alert-veil { position: fixed; inset: 0; background: var(--scrim); animation: clFade .2s ease-out; }
+.cl-alert-card { position: relative; width: min(100%, 460px); padding: 26px 22px 18px; border: 1px solid var(--glass-line); border-radius: 28px; background: var(--surface); box-shadow: 0 30px 80px -20px rgb(var(--shade) / .45); text-align: center; animation: clPop .42s cubic-bezier(.2, 1.2, .35, 1); }
 .cl-alert h2 { margin: 12px 0 4px; font-size: 19px; font-weight: 800; color: var(--text); }
 .cl-alert-co { margin: 0; font-size: 14.5px; font-weight: 700; color: var(--accent); }
 .cl-alert-sub { margin: 8px 0 0; font-size: 13.5px; line-height: 1.75; color: var(--text-2); }
@@ -90,7 +89,7 @@ html[data-theme="dark"] .cl-hint { color: #fcd34d; }
 .cl-anim > i:nth-child(3) { animation-delay: .9s; }
 .cl-anim svg { position: relative; width: 58px; height: 58px; fill: none; stroke-linecap: round; stroke-linejoin: round; animation: clNod .8s .55s cubic-bezier(.3, .8, .3, 1); }
 .cl-anim .s { fill: var(--bad); stroke: var(--bad); stroke-width: 1; stroke-dasharray: 60; animation: clDraw .7s ease-out both; }
-.cl-anim .m { stroke: #fff; stroke-width: 2.2; animation: clFade .3s .6s ease-out both; }
+.cl-anim .m { stroke: var(--on-fill); stroke-width: 2.2; animation: clFade .3s .6s ease-out both; }
 @keyframes clFade { from { opacity: 0 } }
 @keyframes clPop { from { opacity: 0; transform: translateY(24px) scale(.92) } }
 @keyframes clRing { from { opacity: .9; transform: scale(.6) } to { opacity: 0; transform: scale(1.45) } }

@@ -432,7 +432,7 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
           maxHeight: '92vh',
           overflow: 'hidden',
           borderRadius: '24px',
-          boxShadow: '0 25px 70px rgba(0,0,0,0.35)',
+          boxShadow: '0 25px 70px rgb(var(--shade) / .35)',
         } as React.CSSProperties}
       >
         
@@ -474,7 +474,7 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
             position: 'sticky',
             top: 0,
             zIndex: 30,
-            boxShadow: '0 4px 14px rgba(0,0,0,0.03)',
+            boxShadow: '0 4px 14px rgb(var(--shade) / .03)',
             userSelect: 'none',
           }}
           className="tabs-strip"
@@ -655,8 +655,8 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
                 className="btn btn-ghost"
                 style={{
                   color: 'var(--bad)',
-                  border: '1px solid rgba(239, 68, 68, 0.3)',
-                  background: 'rgba(239, 68, 68, 0.08)',
+                  border: '1px solid color-mix(in srgb, var(--bad-fill) 30%, transparent)',
+                  background: 'color-mix(in srgb, var(--bad-fill) 8%, transparent)',
                   fontSize: '12.5px',
                   fontWeight: 700,
                   display: 'inline-flex',
@@ -676,7 +676,7 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
             <div style={{ display: 'flex', gap: '8px' }}>
               {activeTab === 'workflow' && (
                 <span className="hidden sm:inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--text-3)]">
-                  <span className="material-symbols-outlined text-[16px] text-emerald-700" aria-hidden>cloud_done</span>
+                  <span className="material-symbols-outlined text-[16px] text-ok" aria-hidden>cloud_done</span>
                   خطوات سير العمل تُحفظ تلقائياً
                 </span>
               )}

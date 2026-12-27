@@ -376,7 +376,7 @@ export function WorkflowStatus({
 
       {/* Success Toast */}
       {toastMessage && (
-        <div className="fixed bottom-6 left-6 z-[99999] bg-success text-white px-4 py-2.5 rounded-xl font-bold text-xs shadow-lg animate-fade-in flex items-center gap-2">
+        <div className="fixed bottom-6 left-6 z-[99999] bg-ok-fill text-on-fill px-4 py-2.5 rounded-xl font-bold text-xs shadow-lg animate-fade-in flex items-center gap-2">
           <span className="material-symbols-outlined text-[18px]">check_circle</span>
           <span>{toastMessage}</span>
         </div>
@@ -458,7 +458,7 @@ export function WorkflowStatus({
                         className={cn(
                           'flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium cursor-pointer border transition-colors',
                           isChecked
-                            ? 'bg-amber-500/10 border-amber-500/30 text-amber-700 dark:text-amber-300 font-bold'
+                            ? 'bg-accent/10 border-accent/30 text-accent font-bold'
                             : 'bg-surface-2 border-border-soft text-text-2 hover:bg-surface-3'
                         )}
                       >
@@ -506,7 +506,7 @@ export function WorkflowStatus({
                         className={cn(
                           'flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium cursor-pointer border transition-colors',
                           isSelected
-                            ? 'bg-orange-500/10 border-orange-500/30 text-orange-700 dark:text-orange-300 font-bold'
+                            ? 'bg-accent/10 border-accent/30 text-accent font-bold'
                             : 'bg-surface-2 border-border-soft text-text-2 hover:bg-surface-3'
                         )}
                       >
@@ -579,7 +579,7 @@ export function WorkflowStatus({
               <button
                 type="button"
                 onClick={handleModalSubmit}
-                className="h-9 px-5 rounded-xl bg-primary text-white text-xs font-bold shadow-sm hover:bg-primary/90 transition cursor-pointer"
+                className="h-9 px-5 rounded-xl bg-accent-fill text-on-fill text-xs font-bold shadow-sm hover:brightness-110 transition cursor-pointer"
               >
                 تأكيد التحديث
               </button>

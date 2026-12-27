@@ -5,7 +5,7 @@
   background: var(--surface);
   border: 1px solid var(--line-soft);
   border-radius: 20px;
-  box-shadow: var(--shadow-1, 0 1px 3px rgba(15, 23, 42, .06));
+  box-shadow: var(--shadow-1, 0 1px 3px rgb(var(--shade) / .06));
   overflow: hidden;
 }
 .data-panel-head {
@@ -31,7 +31,7 @@
   display: grid;
   place-items: center;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-fill);
   box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 .data-panel-icon .material-symbols-outlined { font-size: 20px; }
@@ -197,7 +197,7 @@
   display: grid;
   place-items: center;
   padding: 16px;
-  background: rgba(15, 23, 42, .45);
+  background: color-mix(in srgb, var(--text) 45%, transparent);
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   animation: confirmVeilIn .16s ease-out both;
@@ -209,7 +209,7 @@
   border: 1px solid var(--line-soft);
   border-radius: 20px;
   padding: 20px;
-  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, .35);
+  box-shadow: 0 24px 48px -12px rgb(var(--shade) / .35);
   animation: confirmIn .22s var(--ease-out, ease-out) both;
 }
 .confirm-veil.is-closing { animation: confirmVeilOut .14s ease-in both; }

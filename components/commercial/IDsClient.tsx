@@ -28,11 +28,11 @@ interface Props {
   initialCompanyId?: string
 }
 
-const ID_TYPE_CONFIG: Record<string, { label: string; icon: string; tagClass: string; color: string }> = {
-  chamber_id: { label: 'هوية الغرفة التجارية', icon: 'badge', tagClass: 'tag-cat-orange', color: '#F97316' },
-  tax_id: { label: 'هوية ضريبية', icon: 'doc', tagClass: 'tag-cat-green', color: '#10B981' },
-  importer_id: { label: 'هوية مستورد', icon: 'globe', tagClass: 'tag-cat-blue', color: '#0284C7' },
-  planning_id: { label: 'هوية التخطيط', icon: 'build', tagClass: 'tag-cat-amber', color: '#F59E0B' },
+const ID_TYPE_CONFIG: Record<string, { label: string; icon: string; tagClass: string }> = {
+  chamber_id: { label: 'هوية الغرفة التجارية', icon: 'badge', tagClass: 'tag-gray' },
+  tax_id: { label: 'هوية ضريبية', icon: 'doc', tagClass: 'tag-gray' },
+  importer_id: { label: 'هوية مستورد', icon: 'globe', tagClass: 'tag-gray' },
+  planning_id: { label: 'هوية التخطيط', icon: 'build', tagClass: 'tag-gray' },
 }
 
 export default function IDsClient({ companies = [], initialCompanyId }: Props) {
@@ -276,7 +276,7 @@ export default function IDsClient({ companies = [], initialCompanyId }: Props) {
               </thead>
               <tbody className="divide-y divide-[var(--border-soft)]">
                 {filteredRecords.map(r => {
-                  const typeMeta = ID_TYPE_CONFIG[r.id_type] || { label: r.id_type, tagClass: 'tag-gray', color: '#64748B' }
+                  const typeMeta = ID_TYPE_CONFIG[r.id_type] || { label: r.id_type, tagClass: 'tag-gray' }
                   const isDone = r.status === 'done' || Boolean(r.id_number || r.issue_date)
                   const daysRemaining = calculateDaysRemaining(r.expiry_date)
                   const isExpiringSoon = daysRemaining !== null && daysRemaining <= 60 && daysRemaining > 0
@@ -285,14 +285,14 @@ export default function IDsClient({ companies = [], initialCompanyId }: Props) {
                   return (
                     <tr
                       key={r.id}
-                      className="id-row hover:bg-[color:color-mix(in_srgb,var(--accent)_4%,transparent)] dark:hover:bg-[color:color-mix(in_srgb,var(--accent)_8%,transparent)] transition-colors duration-200"
+                      className="id-row hover:bg-[color:color-mix(in_srgb,var(--accent)_4%,transparent)] transition-colors duration-200"
                       onClick={e => { if (!(e.target as HTMLElement).closest('a,button')) openEditModal(r) }}
                       title="فتح الهوية"
                     >
                       {/* Company Name */}
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[var(--accent-soft)] to-[color:color-mix(in_srgb,var(--accent)_10%,transparent)] border border-[color:color-mix(in_srgb,var(--accent)_20%,transparent)] text-[var(--accent)] flex items-center justify-center shrink-0 shadow-xs">
+                          <div className="w-9 h-9 rounded-xl bg-surface-2 border border-line text-text-2 flex items-center justify-center shrink-0 shadow-xs">
                             <span className="material-symbols-outlined text-[19px]">domain</span>
                           </div>
                           {r.company_id ? (
@@ -311,7 +311,7 @@ export default function IDsClient({ companies = [], initialCompanyId }: Props) {
 
                       {/* ID Type */}
                       <td className="py-3.5 px-3 text-center align-middle">
-                        <span className="inline-flex items-center whitespace-nowrap px-3 py-1 rounded-full text-xs font-bold bg-[color:color-mix(in_srgb,var(--accent)_10%,transparent)] text-[var(--accent)] dark:text-[var(--accent)] border border-[color:color-mix(in_srgb,var(--accent)_20%,transparent)]">
+                        <span className="inline-flex items-center whitespace-nowrap px-3 py-1 rounded-full text-xs font-bold bg-[color:color-mix(in_srgb,var(--accent)_10%,transparent)] text-[var(--accent)] border border-[color:color-mix(in_srgb,var(--accent)_20%,transparent)]">
                           {typeMeta.label}
                         </span>
                       </td>
@@ -324,7 +324,7 @@ export default function IDsClient({ companies = [], initialCompanyId }: Props) {
                       {/* Chamber Grade */}
                       <td className="py-3.5 px-3 text-center align-middle">
                         {r.id_type === 'chamber_id' && r.grade ? (
-                          <span className="inline-flex items-center whitespace-nowrap px-3 py-1 rounded-full text-xs font-bold bg-[color:color-mix(in_srgb,var(--accent)_10%,transparent)] text-[var(--accent)] dark:text-[var(--accent)] border border-[color:color-mix(in_srgb,var(--accent)_20%,transparent)]">درجة {r.grade}</span>
+                          <span className="inline-flex items-center whitespace-nowrap px-3 py-1 rounded-full text-xs font-bold bg-[color:color-mix(in_srgb,var(--accent)_10%,transparent)] text-[var(--accent)] border border-[color:color-mix(in_srgb,var(--accent)_20%,transparent)]">درجة {r.grade}</span>
                         ) : (
                           <span className="text-[var(--text-3)]">—</span>
                         )}
@@ -342,7 +342,7 @@ export default function IDsClient({ companies = [], initialCompanyId }: Props) {
                           <div className="flex flex-col gap-0.5 items-center">
                             {r.id_number && <span className="num font-bold text-[var(--text)]">{r.id_number}</span>}
                             {r.expiry_date && (
-                              <span className={`num whitespace-nowrap ${isExpired ? 'text-rose-600 font-bold' : isExpiringSoon ? 'text-amber-600 font-bold' : 'text-[var(--text-3)]'}`}>
+                              <span className={`num whitespace-nowrap ${isExpired ? 'text-bad font-bold' : isExpiringSoon ? 'text-accent font-bold' : 'text-[var(--text-3)]'}`}>
                                 ينتهي {r.expiry_date}
                               </span>
                             )}
@@ -355,28 +355,28 @@ export default function IDsClient({ companies = [], initialCompanyId }: Props) {
                       {/* Status Badge */}
                       <td className="py-3.5 px-3 text-center align-middle">
                         {r.status === 'lacks' ? (
-                          <span className="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/10 text-rose-600 border border-rose-500/20">
+                          <span className="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-bad/10 text-bad border border-bad/20">
                             <Mi n="warning" />بها نواقص
                           </span>
                         ) : r.status === 'paused' ? (
-                          <span className="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/10 text-amber-700 border border-amber-500/20">
+                          <span className="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-accent/10 text-accent border border-accent/20">
                             <Mi n="pause_circle" />متوقفة مؤقتاً
                           </span>
                         ) : !isDone || r.status === 'in_progress' ? (
-                          <span className="inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
-                            <span className="w-2.5 h-2.5 border-2 border-amber-500 border-t-transparent rounded-full animate-spin flex-none" />
+                          <span className="inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-accent/15 text-accent border border-accent/30">
+                            <span className="w-2.5 h-2.5 border-2 border-accent border-t-transparent rounded-full animate-spin flex-none" />
                             <span>قيد الإصدار</span>
                           </span>
                         ) : isExpired ? (
-                          <span className="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/15 text-rose-600 border border-rose-500/30">
+                          <span className="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-bad/15 text-bad border border-bad/30">
                             منتهية الصلاحية
                           </span>
                         ) : isExpiringSoon ? (
-                          <span className="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+                          <span className="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-accent/15 text-accent border border-accent/30">
                             توشك على الانتهاء
                           </span>
                         ) : (
-                          <span className="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+                          <span className="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-ok/15 text-ok border border-ok/20">
                             سارية المفعول
                           </span>
                         )}

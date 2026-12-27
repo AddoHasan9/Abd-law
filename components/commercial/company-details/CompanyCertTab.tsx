@@ -108,7 +108,7 @@ export default function CompanyCertTab({ certNo, setCertNo, certDate, setCertDat
                 title="اضغط للمعاينة والتكبير"
               >
                 {isBarcodePdf ? (
-                  <div style={{ width: '36px', height: '36px', borderRadius: '6px', background: 'rgba(239, 68, 68, 0.12)', color: '#ef4444', display: 'grid', placeItems: 'center' }}>
+                  <div style={{ width: '36px', height: '36px', borderRadius: '6px', background: 'color-mix(in srgb, var(--bad-fill) 12%, transparent)', color: 'var(--bad)', display: 'grid', placeItems: 'center' }}>
                     <span className="material-symbols-outlined text-[22px]">picture_as_pdf</span>
                   </div>
                 ) : (

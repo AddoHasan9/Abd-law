@@ -70,9 +70,9 @@ const subscribe = (l: () => void) => {
 }
 
 const TONE: Record<ConfirmTone, { icon: string; ring: string; btn: string }> = {
-  danger: { icon: 'delete', ring: 'bg-rose-500/12 text-rose-600 dark:text-rose-400', btn: 'bg-rose-600 hover:bg-rose-700 text-white' },
-  warn: { icon: 'warning', ring: 'bg-amber-500/15 text-amber-600 dark:text-amber-400', btn: 'bg-amber-500 hover:bg-amber-600 text-white' },
-  primary: { icon: 'help', ring: 'bg-[var(--accent-soft)] text-[var(--accent)]', btn: 'bg-[var(--accent)] hover:brightness-110 text-white dark:text-slate-950' },
+  danger: { icon: 'delete', ring: 'bg-bad/12 text-bad', btn: 'bg-bad-fill hover:bg-bad-fill text-on-fill' },
+  warn: { icon: 'warning', ring: 'bg-accent/15 text-accent', btn: 'bg-accent-fill hover:bg-accent-fill text-on-fill' },
+  primary: { icon: 'help', ring: 'bg-[var(--accent-soft)] text-[var(--accent)]', btn: 'bg-accent-fill hover:brightness-110 text-on-fill' },
 }
 
 export function ConfirmHost() {

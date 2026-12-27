@@ -193,7 +193,7 @@ export default function DashboardClient({ stats, profiles = [], companies = [] }
           <div className="bx-ring">
             <svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true">
               <circle cx="66" cy="66" r="54" fill="none" stroke="var(--surface-2)" strokeWidth="14" />
-              <circle className="bx-ring-fg" cx="66" cy="66" r="54" fill="none" stroke="var(--brand)" strokeWidth="14" strokeLinecap="round"
+              <circle className="bx-ring-fg" cx="66" cy="66" r="54" fill="none" stroke="var(--accent-fill)" strokeWidth="14" strokeLinecap="round"
                 strokeDasharray={RING} strokeDashoffset={RING * (1 - formRatio)} transform="rotate(-90 66 66)" />
             </svg>
             <div className="bx-ring-center">

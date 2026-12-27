@@ -34,7 +34,7 @@ export default function DetailsTab({ tab, onSelect, isActive }: Props) {
         gap: '8px',
         whiteSpace: 'nowrap',
         borderRadius: '12px 12px 0 0',
-        boxShadow: isActive ? '0 -3px 12px rgba(0,0,0,0.06)' : 'none',
+        boxShadow: isActive ? '0 -3px 12px rgb(var(--shade) / .06)' : 'none',
         transition: 'all 0.18s cubic-bezier(0.4, 0, 0.2, 1)',
         marginBottom: '-2px',
       }}

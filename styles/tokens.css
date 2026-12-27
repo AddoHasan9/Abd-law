@@ -1,0 +1,67 @@
+/* ==================================================================
+   الألوان — المكان الوحيد لتعريفها. القاعدة: ثلاثة ألوان، ولكل لون معنى واحد:
+     accent (برتقالي) = الإجراء الأساسي، المختار، الخطوة الحالية، يحتاج انتباه
+     ok     (أخضر)    = مكتمل، ساري
+     bad    (أحمر)    = متأخر، حذف، خطأ
+   وكل ما عداها محايد (نص، سطح، خط). لا تكتب لوناً مباشراً في أي ملف آخر.
+
+   لكل لون ثلاث درجات: ‎--x‎ للنص والأيقونة، ‎--x-fill‎ للتعبئة، ‎--x-soft‎ للخلفية الخفيفة.
+   النص فوق أي تعبئة يكون دائماً ‎--on-fill‎ (أبيض بالنهاري، داكن بالليلي).
+   ================================================================== */
+:root, html:root, html:root[data-theme="light"] {
+  color-scheme: light;
+  /* الأسطح: عاجي هادئ بدل الأبيض الصارخ، والبطاقة أفتح من الصفحة */
+  --bg: #E9E5DD; --surface: #F9F7F3; --surface-2: #F0ECE5; --surface-3: #E1DBD0;
+  --input-bg: #FDFCFA; --input-border: rgba(62, 48, 30, .24);
+  --line: rgba(62, 48, 30, .17); --line-soft: rgba(62, 48, 30, .11);
+  --text: #1F1B16; --text-2: #473F36; --text-3: #61594E;
+  --accent: #A33706; --accent-fill: #CA490D; --accent-soft: rgba(202, 73, 13, .11);
+  --ok: #0A6246; --ok-fill: #0C7553; --ok-soft: rgba(12, 117, 83, .12);
+  --bad: #AE1F33; --bad-fill: #C0273C; --bad-soft: rgba(192, 39, 60, .10);
+  --on-fill: #FFFFFF;
+  /* الظل والتعتيم */
+  --shade: 48 36 20; --rim: rgba(62, 48, 30, .15); --scrim: rgba(40, 32, 22, .34);
+  /* الزجاج */
+  --m-thin: rgba(249, 247, 243, .72); --m-reg: rgba(249, 247, 243, .88); --m-thick: rgba(249, 247, 243, .92); --m-card: rgba(249, 247, 243, .90);
+  --sheen: rgba(255, 255, 255, .38);
+  --edge: inset 0 1px 0 rgba(255, 255, 255, .75);
+  --glow-1: rgba(120, 104, 80, .13); --glow-2: rgba(120, 104, 80, .07);
+  --ap-fill: linear-gradient(rgba(252, 250, 247, .86), rgba(247, 244, 239, .74));
+  --ap-rim: 0 0 0 1px rgba(62, 48, 30, .13);
+  --ap-depth: inset 0 1px 0 rgba(255, 255, 255, .85);
+}
+html:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0B0F17; --surface: #131B28; --surface-2: #1A2333; --surface-3: #243045;
+  --input-bg: rgba(255, 255, 255, .04); --input-border: rgba(148, 163, 184, .22);
+  --line: rgba(148, 163, 184, .17); --line-soft: rgba(148, 163, 184, .11);
+  --text: #F1F5F9; --text-2: #CBD5E1; --text-3: #9AA8BC;
+  --accent: #FB9A4B; --accent-fill: #F98B32; --accent-soft: rgba(251, 146, 60, .15);
+  --ok: #3FCF9A; --ok-fill: #34C28E; --ok-soft: rgba(52, 194, 142, .15);
+  --bad: #FB8493; --bad-fill: #F4697B; --bad-soft: rgba(244, 105, 123, .15);
+  --on-fill: #14100B;
+  --shade: 0 0 0; --rim: rgba(148, 163, 184, .13); --scrim: rgba(0, 0, 0, .55);
+  --m-thin: rgba(26, 32, 44, .62); --m-reg: rgba(24, 30, 42, .84); --m-thick: rgba(20, 26, 38, .88); --m-card: rgba(22, 29, 42, .82);
+  --sheen: rgba(255, 255, 255, .05);
+  --edge: inset 0 1px 0 rgba(255, 255, 255, .08);
+  --glow-1: rgba(148, 163, 184, .11); --glow-2: rgba(100, 116, 139, .07);
+  --ap-fill: linear-gradient(rgba(120, 128, 146, .20), rgba(70, 76, 92, .18));
+  --ap-rim: inset 0 0 0 1px rgba(160, 166, 180, .18);
+  --ap-depth: inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+/* مشتقات مشتركة بين الوضعين */
+html:root {
+  --bg-app: var(--bg); --text-1: var(--text);
+  --input-border-focus: var(--accent-fill);
+  --border: var(--line); --border-soft: var(--line-soft); --line-glass: var(--line); --glass-line: var(--line); --glass-border: var(--line);
+  --side-bg: var(--surface); --side-border: var(--line);
+  --surface-glass: var(--m-card); --glass-bg: var(--m-card);
+  /* «انتبه» = نفس البرتقالي؛ لا أصفر إضافي */
+  --warn: var(--accent); --warn-soft: var(--accent-soft);
+  --blur-m: blur(28px) saturate(1.4); --blur-l: blur(44px) saturate(1.5); --glass-backdrop: var(--blur-m); --ap-blur: blur(30px) saturate(1.4);
+  --sh-1: 0 1px 2px rgb(var(--shade) / .07), 0 4px 14px -6px rgb(var(--shade) / .16);
+  --sh-2: 0 1px 2px rgb(var(--shade) / .08), 0 10px 28px -10px rgb(var(--shade) / .24);
+  --sh-3: 0 2px 4px rgb(var(--shade) / .10), 0 24px 60px -18px rgb(var(--shade) / .42);
+  --shadow-1: var(--sh-1); --shadow-2: var(--sh-2); --shadow-3: var(--sh-3); --shadow-sm: var(--sh-1); --shadow-md: var(--sh-2);
+  --glass-shadow: var(--sh-1); --ap-drop-card: var(--sh-1); --ap-drop-panel: var(--sh-2);
+}

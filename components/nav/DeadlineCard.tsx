@@ -103,7 +103,7 @@ export default function DeadlineCard({ deadlines = [], item = null }: Props) {
           href="/commercial/financial-statements"
           className="flex items-center gap-2.5 rounded-2xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] p-3 border border-[var(--line-soft)] transition"
         >
-          <span className="w-8 h-8 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-400 grid place-items-center shrink-0">
+          <span className="w-8 h-8 rounded-full bg-ok/12 text-ok grid place-items-center shrink-0">
             <span className="material-symbols-outlined text-[18px]" aria-hidden>event_available</span>
           </span>
           <span className="flex flex-col min-w-0 leading-tight">
@@ -127,9 +127,9 @@ export default function DeadlineCard({ deadlines = [], item = null }: Props) {
               href={current.linkUrl}
               className={`block rounded-xl p-2 transition relative overflow-hidden group shadow-2xs ${
                 late
-                  ? 'bg-gradient-to-b from-rose-500/[0.08] to-rose-500/[0.02] border border-rose-500/30 hover:border-rose-500/50'
+                  ? 'bg-gradient-to-b from-bad/[0.08] to-bad/[0.02] border border-bad/30 hover:border-bad/50'
                   : warn
-                  ? 'bg-gradient-to-b from-amber-500/[0.08] to-amber-500/[0.02] border border-amber-500/30 hover:border-amber-500/50'
+                  ? 'bg-gradient-to-b from-accent/[0.08] to-accent/[0.02] border border-accent/30 hover:border-accent/50'
                   : 'bg-[color:color-mix(in_srgb,var(--surface-2)_90%,transparent)] border border-[var(--line)] hover:border-[color:color-mix(in_srgb,var(--accent)_50%,transparent)]'
               }`}
             >
@@ -138,9 +138,9 @@ export default function DeadlineCard({ deadlines = [], item = null }: Props) {
                 <span
                   className={`text-[10.5px] font-bold px-1.5 py-0.5 rounded-md ${
                     late
-                      ? 'bg-rose-500/15 text-rose-500 border border-rose-500/30'
+                      ? 'bg-bad/15 text-bad border border-bad/30'
                       : warn
-                      ? 'bg-amber-500/15 text-amber-500 border border-amber-500/30'
+                      ? 'bg-accent/15 text-accent border border-accent/30'
                       : 'bg-[var(--surface-3)] text-[var(--text-2)] border border-[var(--line-soft)]'
                   }`}
                 >
@@ -202,7 +202,7 @@ export default function DeadlineCard({ deadlines = [], item = null }: Props) {
                 <div className="flex items-center justify-between gap-1 pt-1.5 mt-1 border-t border-dashed border-[var(--line-soft)]">
                   <span
                     className={`text-[10px] font-bold ${
-                      late ? 'text-rose-500' : warn ? 'text-amber-500' : 'text-[var(--text-2)]'
+                      late ? 'text-bad' : warn ? 'text-accent' : 'text-[var(--text-2)]'
                     }`}
                   >
                     {late
@@ -211,7 +211,7 @@ export default function DeadlineCard({ deadlines = [], item = null }: Props) {
                   </span>
 
                   {late && current.amount && current.amount > 0 ? (
-                    <span className="text-[10px] font-mono font-extrabold text-rose-500">
+                    <span className="text-[10px] font-mono font-extrabold text-bad">
                       {formatMoney(current.amount)}
                     </span>
                   ) : null}
@@ -221,7 +221,7 @@ export default function DeadlineCard({ deadlines = [], item = null }: Props) {
                 <div className="w-full h-1 rounded-full bg-[var(--surface-3)] mt-1.5 overflow-hidden">
                   <div
                     className={`h-full transition-all duration-300 ${
-                      late ? 'bg-rose-500' : warn ? 'bg-amber-500' : 'bg-[var(--accent)]'
+                      late ? 'bg-bad-fill' : warn ? 'bg-accent-fill' : 'bg-accent-fill'
                     }`}
                     style={{ width: `${Math.round(progressRatio * 100)}%` }}
                   />

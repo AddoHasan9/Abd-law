@@ -276,8 +276,8 @@ export default function LLCTransactionDetailsModal({
                   display: 'grid',
                   gridTemplateColumns: '1fr 1fr',
                   gap: '12px',
-                  background: 'rgba(56, 189, 248, 0.08)',
-                  border: '1px solid rgba(56, 189, 248, 0.25)',
+                  background: 'color-mix(in srgb, var(--text-3) 8%, transparent)',
+                  border: '1px solid color-mix(in srgb, var(--text-3) 25%, transparent)',
                   padding: '14px',
                   borderRadius: 'var(--r-md)',
                 }}
@@ -319,8 +319,8 @@ export default function LLCTransactionDetailsModal({
                   display: 'grid',
                   gridTemplateColumns: '1fr 1fr',
                   gap: '12px',
-                  background: 'rgba(249, 115, 22, 0.08)',
-                  border: '1px solid rgba(249, 115, 22, 0.25)',
+                  background: 'color-mix(in srgb, var(--accent-fill) 8%, transparent)',
+                  border: '1px solid color-mix(in srgb, var(--accent-fill) 25%, transparent)',
                   padding: '14px',
                   borderRadius: 'var(--r-md)',
                 }}
@@ -384,7 +384,7 @@ export default function LLCTransactionDetailsModal({
             {/* Row 4: Lacks */}
             <div className="field">
               <label htmlFor="edit-lacks" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span className="material-symbols-outlined text-[16px] text-amber-500">warning</span>
+                <span className="material-symbols-outlined text-[16px] text-accent">warning</span>
                 <span>النواقص والمستندات المطلوبة</span>
               </label>
               <textarea

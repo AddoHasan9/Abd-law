@@ -511,7 +511,8 @@ export default function AddEstablishedCompanyModal({ isOpen, onClose, onSuccess 
                           key={yr}
                           type="button"
                           onClick={() => toggleFsYear(yr)}
-                          className={`btn ${selected ? 'btn-primary' : 'btn-ghost'}`}
+                          aria-pressed={selected}
+            className={`btn btn-ghost${selected ? ' is-on' : ''}`}
                           style={{ fontSize: '12px', padding: '6px 14px' }}
                         >
                           {selected ? '✓ ' : '+ '} ميزانية {yr}

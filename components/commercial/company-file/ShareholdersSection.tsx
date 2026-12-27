@@ -34,7 +34,7 @@ export default function ShareholdersSection({ company }: Props) {
             </thead>
             <tbody className="divide-y divide-[var(--border-soft)]">
               {company.shareholders.map((sh, idx) => (
-                <tr key={sh.id || idx} className="hover:bg-[color:color-mix(in_srgb,var(--accent)_4%,transparent)] dark:hover:bg-[color:color-mix(in_srgb,var(--accent)_8%,transparent)] transition-colors">
+                <tr key={sh.id || idx} className="hover:bg-[color:color-mix(in_srgb,var(--accent)_4%,transparent)] transition-colors">
                   <td className="py-3 px-4 font-bold text-[13px] text-[var(--text)]">
                     <div className="flex items-center gap-2">
                       <span>{sh.name}</span>
@@ -42,7 +42,7 @@ export default function ShareholdersSection({ company }: Props) {
                     </div>
                   </td>
                   <td className="py-3 px-3 text-center align-middle font-medium text-[var(--text-2)]">{idx === 0 ? 'مؤسس أول' : 'شريك مساهم'}</td>
-                  <td className="py-3 px-3 text-center align-middle font-bold text-emerald-700 dark:text-emerald-400 num">
+                  <td className="py-3 px-3 text-center align-middle font-bold text-ok num">
                     {sh.share_amount ? `${formatNumberWithCommas(sh.share_amount)} د.ع` : '—'}
                   </td>
                   <td className="py-3 px-3 text-center align-middle font-extrabold text-[var(--accent)] num">

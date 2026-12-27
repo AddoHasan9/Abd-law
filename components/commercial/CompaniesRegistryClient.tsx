@@ -111,7 +111,8 @@ export default function CompaniesRegistryClient({ companies = [] }: Props) {
           <button
             type="button"
             onClick={() => setFilterKind('all')}
-            className={`btn ${filterKind === 'all' ? 'btn-primary' : 'btn-ghost'}`}
+            aria-pressed={filterKind === 'all'}
+            className={`btn btn-ghost${filterKind === 'all' ? ' is-on' : ''}`}
             style={{ fontSize: '12px', padding: '6px 12px' }}
           >
             الكل ({companiesList.length})
@@ -119,7 +120,8 @@ export default function CompaniesRegistryClient({ companies = [] }: Props) {
           <button
             type="button"
             onClick={() => setFilterKind('limited')}
-            className={`btn ${filterKind === 'limited' ? 'btn-primary' : 'btn-ghost'}`}
+            aria-pressed={filterKind === 'limited'}
+            className={`btn btn-ghost${filterKind === 'limited' ? ' is-on' : ''}`}
             style={{ fontSize: '12px', padding: '6px 12px' }}
           >
             شركات محدودة
@@ -127,7 +129,8 @@ export default function CompaniesRegistryClient({ companies = [] }: Props) {
           <button
             type="button"
             onClick={() => setFilterKind('sole')}
-            className={`btn ${filterKind === 'sole' ? 'btn-primary' : 'btn-ghost'}`}
+            aria-pressed={filterKind === 'sole'}
+            className={`btn btn-ghost${filterKind === 'sole' ? ' is-on' : ''}`}
             style={{ fontSize: '12px', padding: '6px 12px' }}
           >
             مشاريع فردية
@@ -135,7 +138,8 @@ export default function CompaniesRegistryClient({ companies = [] }: Props) {
           <button
             type="button"
             onClick={() => setFilterKind('has_fs')}
-            className={`btn ${filterKind === 'has_fs' ? 'btn-primary' : 'btn-ghost'}`}
+            aria-pressed={filterKind === 'has_fs'}
+            className={`btn btn-ghost${filterKind === 'has_fs' ? ' is-on' : ''}`}
             style={{ fontSize: '12px', padding: '6px 12px' }}
           >
             لديها ميزانيات
@@ -217,13 +221,13 @@ export default function CompaniesRegistryClient({ companies = [] }: Props) {
                     <tr
                       key={co.id}
                       onClick={e => { if (!(e.target as HTMLElement).closest('a,button')) openDetails(co) }}
-                      className="id-row hover:bg-[color:color-mix(in_srgb,var(--accent)_4%,transparent)] dark:hover:bg-[color:color-mix(in_srgb,var(--accent)_8%,transparent)] transition-colors duration-150"
+                      className="id-row hover:bg-[color:color-mix(in_srgb,var(--accent)_4%,transparent)] transition-colors duration-150"
                       title="اضغط لعرض وتعديل أو حذف تفاصيل الشركة"
                     >
                       {/* Company Name */}
                       <td className="py-2.5 px-3">
                         <div className="flex items-center gap-2.5">
-                          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[var(--accent-soft)] to-[color:color-mix(in_srgb,var(--accent)_10%,transparent)] border border-[color:color-mix(in_srgb,var(--accent)_20%,transparent)] text-[var(--accent)] flex items-center justify-center shrink-0 shadow-xs">
+                          <div className="w-8 h-8 rounded-lg bg-surface-2 border border-line text-text-2 flex items-center justify-center shrink-0 shadow-xs">
                             <span className="material-symbols-outlined text-[17px]">domain</span>
                           </div>
                           <Link href={`/commercial/companies/${co.id}`} className="id-co-link font-bold text-[13.5px] text-[var(--text)] leading-snug break-words whitespace-normal" title="فتح الملف الشامل للشركة">
@@ -245,7 +249,7 @@ export default function CompaniesRegistryClient({ companies = [] }: Props) {
                       </td>
 
                       {/* Capital */}
-                      <td className="py-2.5 px-2 text-center align-middle font-black text-emerald-700 dark:text-emerald-400 num whitespace-nowrap text-xs">
+                      <td className="py-2.5 px-2 text-center align-middle font-black text-text num whitespace-nowrap text-xs">
                         {co.capital ? formatMoney(co.capital) : '—'}
                       </td>
 
@@ -279,7 +283,7 @@ export default function CompaniesRegistryClient({ companies = [] }: Props) {
                       {/* Financial Statements */}
                       <td className="py-2.5 px-2 text-center align-middle whitespace-nowrap">
                         {co.last_completed_fs_year ? (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-[color:color-mix(in_srgb,var(--accent)_10%,transparent)] text-[var(--accent)] dark:text-[var(--accent)] border border-[color:color-mix(in_srgb,var(--accent)_20%,transparent)]">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-[color:color-mix(in_srgb,var(--accent)_10%,transparent)] text-[var(--accent)] border border-[color:color-mix(in_srgb,var(--accent)_20%,transparent)]">
                             ميزانية {co.last_completed_fs_year}
                           </span>
                         ) : (

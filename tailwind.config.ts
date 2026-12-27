@@ -10,8 +10,9 @@ const config: Config = {
   content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}', './lib/**/*.{ts,tsx}'],
   darkMode: ['class', '[data-theme="dark"]'],
   theme: {
-    extend: {
-      colors: {
+    // ألوان النظام فقط: أي صنف مثل text-emerald-500 لا يعمل، حتى لا ترجع الألوان المتفرقة (التعريف في styles/tokens.css)
+    colors: {
+        transparent: 'transparent', current: 'currentColor', inherit: 'inherit', white: '#FFFFFF', black: '#000000',
         // Standard Semantic Tokens (Linear / Vercel design standards)
         background: v('--bg'),
         foreground: v('--text'),
@@ -25,7 +26,7 @@ const config: Config = {
         },
         primary: {
           DEFAULT: v('--accent'),
-          foreground: '#FFFFFF',
+          foreground: v('--on-fill'),
           soft: v('--accent-soft'),
         },
         secondary: {
@@ -39,22 +40,22 @@ const config: Config = {
         },
         accent: {
           DEFAULT: v('--accent'),
-          foreground: '#FFFFFF',
+          foreground: v('--on-fill'),
           soft: v('--accent-soft'),
         },
         destructive: {
           DEFAULT: v('--bad'),
-          foreground: '#FFFFFF',
+          foreground: v('--on-fill'),
           soft: v('--bad-soft'),
         },
         success: {
           DEFAULT: v('--ok'),
-          foreground: '#FFFFFF',
+          foreground: v('--on-fill'),
           soft: v('--ok-soft'),
         },
         warning: {
           DEFAULT: v('--warn'),
-          foreground: '#0F172A',
+          foreground: v('--on-fill'),
           soft: v('--warn-soft'),
         },
         border: v('--line'),
@@ -86,7 +87,12 @@ const config: Config = {
         warnSoft: v('--warn-soft'),
         bad: v('--bad'),
         badSoft: v('--bad-soft'),
-      },
+        'accent-fill': v('--accent-fill'),
+        'ok-fill': v('--ok-fill'),
+        'bad-fill': v('--bad-fill'),
+        'on-fill': v('--on-fill'),
+    },
+    extend: {
       fontFamily: {
         ui: ['var(--font-ui)'],
         display: ['var(--font-display)'],

@@ -73,7 +73,7 @@ export default function CompanyFinancialTab({ company, isCompanyEstablished, loa
 
         {!company.financial_statements_enabled ? (
           !isCompanyEstablished ? (
-            <div style={{ padding: '10px 20px', background: 'rgba(239, 68, 68, 0.08)', border: '1px solid rgba(239, 68, 68, 0.25)', borderRadius: 'var(--r-md)', fontSize: '12.5px', color: 'var(--bad)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <div style={{ padding: '10px 20px', background: 'color-mix(in srgb, var(--bad-fill) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--bad-fill) 25%, transparent)', borderRadius: 'var(--r-md)', fontSize: '12.5px', color: 'var(--bad)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px' }}>
               <span><Mi n="block" />الحسابات الختامية ممنوعة للشركات قيد التأسيس</span>
             </div>
           ) : (

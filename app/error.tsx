@@ -16,8 +16,8 @@ export default function GlobalError({
 
   return (
     <div className="min-h-screen flex items-center justify-center p-6 bg-[var(--bg)] text-[var(--text)] font-sans antialiased text-right" dir="rtl">
-      <div className="max-w-md w-full p-8 rounded-3xl bg-[var(--surface)] border border-red-500/30 shadow-2xl text-center flex flex-col items-center gap-5">
-        <div className="w-16 h-16 rounded-2xl bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 text-3xl shadow-inner animate-pulse">
+      <div className="max-w-md w-full p-8 rounded-3xl bg-[var(--surface)] border border-bad/30 shadow-2xl text-center flex flex-col items-center gap-5">
+        <div className="w-16 h-16 rounded-2xl bg-bad/15 border border-bad/30 flex items-center justify-center text-bad text-3xl shadow-inner animate-pulse">
           <span className="material-symbols-outlined text-[36px]">error_outline</span>
         </div>
 
@@ -31,7 +31,7 @@ export default function GlobalError({
         <div className="flex items-center gap-3 w-full pt-2">
           <button
             onClick={() => reset()}
-            className="flex-1 py-3 px-4 rounded-xl bg-[var(--accent)] text-slate-950 font-bold text-sm hover:brightness-110 active:scale-98 transition flex items-center justify-center gap-2 shadow-lg shadow-[color:color-mix(in_srgb,var(--accent)_20%,transparent)]"
+            className="flex-1 py-3 px-4 rounded-xl bg-accent-fill text-text font-bold text-sm hover:brightness-110 active:scale-98 transition flex items-center justify-center gap-2 shadow-lg shadow-[color:color-mix(in_srgb,var(--accent)_20%,transparent)]"
           >
             <span className="material-symbols-outlined text-[18px]">refresh</span>
             <span>إعادة المحاولة</span>

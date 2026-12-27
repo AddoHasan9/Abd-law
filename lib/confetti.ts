@@ -1,5 +1,8 @@
 import confetti from 'canvas-confetti'
 
+/** مكتبة القصاصات تقبل أرقام ألوان فقط، فهذه نسخة من البرتقالي والأخضر في tokens.css */
+export const BRAND_CONFETTI = ['#F98B32', '#CA490D', '#34C28E', '#0C7553']
+
 /**
  * Triggers a subtle, elegant celebratory confetti burst
  * Perfect for workflow completion, promotion to established, or tax clearance
@@ -11,7 +14,7 @@ export function triggerCelebration(options?: confetti.Options) {
     particleCount: 50,
     spread: 60,
     origin: { y: 0.75 },
-    colors: ['#38BDF8', '#10B981', '#F59E0B', '#6366F1', '#D4AF37'],
+    colors: BRAND_CONFETTI,
     disableForReducedMotion: true,
     ...options,
   })
@@ -23,7 +26,7 @@ export function triggerGrandCelebration() {
   const count = 200
   const defaults = {
     origin: { y: 0.7 },
-    colors: ['#0284C7', '#10B981', '#F59E0B', '#38BDF8', '#AA771C'],
+    colors: BRAND_CONFETTI,
     disableForReducedMotion: true,
   }
 

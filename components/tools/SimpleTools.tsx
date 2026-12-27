@@ -254,7 +254,7 @@ export function SplitPdf() {
             <label className="tool-field">
               <span>أرقام الصفحات</span>
               <input type="text" className="input" dir="ltr" inputMode="numeric" value={range} onChange={e => setRange(e.target.value)} placeholder={file ? `مثال: 1-3, 5, 8-${file.pages}` : 'مثال: 1-3, 5'} />
-              <small className={file && range && !parsed ? 'text-rose-600' : ''}>
+              <small className={file && range && !parsed ? 'text-bad' : ''}>
                 {file && range && !parsed ? `صيغة غير صحيحة أو رقم أكبر من ${file.pages}` : parsed ? `سيتم استخراج ${parsed.length} صفحة` : 'افصل بفاصلة، واستخدم - للمدى'}
               </small>
             </label>

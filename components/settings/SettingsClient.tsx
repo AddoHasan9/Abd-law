@@ -200,8 +200,8 @@ export default function SettingsClient() {
       {/* Toast Alert */}
       {toastMsg && (
         <div
-          className={`fixed bottom-6 left-6 z-50 px-5 py-3 rounded-2xl font-bold text-xs shadow-2xl flex items-center gap-2.5 animate-scale-in text-white ${
-            toastMsg.type === 'ok' ? 'bg-emerald-600 border border-emerald-400/40 shadow-emerald-600/30' : 'bg-red-600 border border-red-400/40 shadow-red-600/30'
+          className={`fixed bottom-6 left-6 z-50 px-5 py-3 rounded-2xl font-bold text-xs shadow-2xl flex items-center gap-2.5 animate-scale-in text-on-fill ${
+            toastMsg.type === 'ok' ? 'bg-ok-fill border border-ok/40 shadow-ok/30' : 'bg-bad-fill border border-bad/40 shadow-bad/30'
           }`}
         >
           <span className="material-symbols-outlined text-[18px]">
@@ -246,7 +246,7 @@ export default function SettingsClient() {
           onClick={() => setActiveTab('workflows')}
           className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-black text-xs transition cursor-pointer ${
             activeTab === 'workflows'
-              ? 'bg-[var(--accent-soft)] text-[var(--accent)] dark:text-[var(--accent)] ring-1 ring-inset ring-[color:color-mix(in_srgb,var(--accent)_22%,transparent)]'
+              ? 'bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-inset ring-[color:color-mix(in_srgb,var(--accent)_22%,transparent)]'
               : 'text-[var(--text-3)] hover:text-[var(--text)]'
           }`}
         >
@@ -259,7 +259,7 @@ export default function SettingsClient() {
           onClick={() => setActiveTab('general')}
           className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-black text-xs transition cursor-pointer ${
             activeTab === 'general'
-              ? 'bg-[var(--accent-soft)] text-[var(--accent)] dark:text-[var(--accent)] ring-1 ring-inset ring-[color:color-mix(in_srgb,var(--accent)_22%,transparent)]'
+              ? 'bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-inset ring-[color:color-mix(in_srgb,var(--accent)_22%,transparent)]'
               : 'text-[var(--text-3)] hover:text-[var(--text)]'
           }`}
         >
@@ -272,7 +272,7 @@ export default function SettingsClient() {
           onClick={() => setActiveTab('push')}
           className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-black text-xs transition cursor-pointer ${
             activeTab === 'push'
-              ? 'bg-[var(--accent-soft)] text-[var(--accent)] dark:text-[var(--accent)] ring-1 ring-inset ring-[color:color-mix(in_srgb,var(--accent)_22%,transparent)]'
+              ? 'bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-inset ring-[color:color-mix(in_srgb,var(--accent)_22%,transparent)]'
               : 'text-[var(--text-3)] hover:text-[var(--text)]'
           }`}
         >
@@ -339,7 +339,7 @@ export default function SettingsClient() {
                     onClick={() => setSelectedTxKey(key)}
                     className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-black transition flex-none cursor-pointer border ${
                       isSelected
-                        ? 'bg-[var(--accent)] border-[var(--accent)] text-white dark:text-slate-950 shadow-md shadow-[color:color-mix(in_srgb,var(--accent)_25%,transparent)]'
+                        ? 'bg-accent-fill border-[var(--accent)] text-on-fill shadow-md shadow-[color:color-mix(in_srgb,var(--accent)_25%,transparent)]'
                         : 'bg-[var(--surface-2)] border-[var(--line-soft)] text-[var(--text-2)] hover:text-[var(--text)] hover:bg-[var(--surface-3)]'
                     }`}
                   >
@@ -360,7 +360,7 @@ export default function SettingsClient() {
                     </span>
                     <span>{item.txLabel}</span>
                     <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] num ${
-                      isSelected ? 'bg-white/20 text-white' : 'bg-[var(--surface-3)] text-[var(--text-3)]'
+                      isSelected ? 'bg-black/15 text-on-fill' : 'bg-[var(--surface-3)] text-[var(--text-3)]'
                     }`}>
                       {item.steps.length}
                     </span>
@@ -399,7 +399,7 @@ export default function SettingsClient() {
                     >
                       {editingStepId === step.id ? (
                         <div className="flex-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-                          <div className="w-8 h-8 rounded-xl bg-[var(--accent)] text-white dark:text-slate-950 flex items-center justify-center font-black text-xs flex-none">
+                          <div className="w-8 h-8 rounded-xl bg-accent-fill text-on-fill flex items-center justify-center font-black text-xs flex-none">
                             <span className="num">{idx + 1}</span>
                           </div>
                           <input
@@ -430,7 +430,7 @@ export default function SettingsClient() {
                             <button
                               type="button"
                               onClick={handleCancelEditStep}
-                              className="px-3.5 py-2 rounded-xl bg-[var(--surface-3)] text-[var(--text-3)] hover:text-white font-bold text-xs flex items-center gap-1 cursor-pointer"
+                              className="px-3.5 py-2 rounded-xl bg-[var(--surface-3)] text-[var(--text-3)] hover:text-text font-bold text-xs flex items-center gap-1 cursor-pointer"
                               title="إلغاء التعديل"
                             >
                               <span className="material-symbols-outlined text-[15px]">close</span>
@@ -442,7 +442,7 @@ export default function SettingsClient() {
                         <>
                           {/* Step Number & Details */}
                           <div className="flex items-center gap-3.5">
-                            <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/25 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-black text-sm flex-none shadow-xs">
+                            <div className="w-9 h-9 rounded-xl bg-ok/15 border border-ok/25 text-ok flex items-center justify-center font-black text-sm flex-none shadow-xs">
                               <span className="num">{idx + 1}</span>
                             </div>
                             <div>
@@ -486,7 +486,7 @@ export default function SettingsClient() {
                               <button
                                 type="button"
                                 onClick={() => handleDeleteStep(step.id)}
-                                className="w-8 h-8 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-500 hover:text-white border border-rose-500/20 flex items-center justify-center transition-colors cursor-pointer mr-2"
+                                className="w-8 h-8 rounded-xl bg-bad/10 text-bad hover:bg-bad-fill hover:text-on-fill border border-bad/20 flex items-center justify-center transition-colors cursor-pointer mr-2"
                                 title="حذف هذه الخطوة"
                               >
                                 <span className="material-symbols-outlined text-[16px]">delete</span>
@@ -520,7 +520,7 @@ export default function SettingsClient() {
                   <button
                     type="button"
                     onClick={handleAddStep}
-                    className="px-5 py-2.5 rounded-xl bg-[var(--accent)] hover:brightness-110 active:bg-[var(--accent)] text-white dark:text-slate-950 font-bold text-xs transition flex items-center justify-center gap-1.5 flex-none cursor-pointer shadow-md shadow-[color:color-mix(in_srgb,var(--accent)_20%,transparent)]"
+                    className="px-5 py-2.5 rounded-xl bg-accent-fill hover:brightness-110 active:bg-accent-fill text-on-fill font-bold text-xs transition flex items-center justify-center gap-1.5 flex-none cursor-pointer shadow-md shadow-[color:color-mix(in_srgb,var(--accent)_20%,transparent)]"
                   >
                     <span className="material-symbols-outlined text-[18px]">add</span>
                     <span>إضافة محطة</span>
@@ -619,7 +619,7 @@ export default function SettingsClient() {
               <button
                 type="submit"
                 disabled={saving}
-                className="px-6 py-2.5 rounded-xl bg-[var(--accent)] hover:brightness-110 text-white dark:text-slate-950 font-black text-xs shadow-md shadow-[color:color-mix(in_srgb,var(--accent)_25%,transparent)] active:scale-95 transition flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                className="px-6 py-2.5 rounded-xl bg-accent-fill hover:brightness-110 text-on-fill font-black text-xs shadow-md shadow-[color:color-mix(in_srgb,var(--accent)_25%,transparent)] active:scale-95 transition flex items-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 <span className="material-symbols-outlined text-[18px]">save</span>
                 <span>{saving ? 'جاري الحفظ...' : 'حفظ التغييرات'}</span>

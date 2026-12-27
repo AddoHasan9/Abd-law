@@ -139,7 +139,7 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
             color: 'var(--text)',
             border: '1px solid var(--border)',
             borderRadius: 'var(--r-xl, 18px)',
-            boxShadow: '0 20px 50px rgba(0, 0, 0, 0.25), 0 2px 10px rgba(0, 0, 0, 0.1)',
+            boxShadow: '0 20px 50px rgb(var(--shade) / .25), 0 2px 10px rgb(var(--shade) / .1)',
             zIndex: 99999,
             display: 'flex',
             flexDirection: 'column',
@@ -272,7 +272,7 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
                               width: '7px',
                               height: '7px',
                               borderRadius: '50%',
-                              background: 'var(--accent)',
+                              background: 'var(--accent-fill)',
                               flex: 'none',
                             }}
                           />

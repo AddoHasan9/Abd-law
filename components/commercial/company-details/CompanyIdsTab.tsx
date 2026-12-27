@@ -66,10 +66,10 @@ export default function CompanyIdsTab({ canManageIDs, setEditingIDRecord, setIdM
       ) : (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '12px' }}>
           {[
-            { type: 'chamber_id', title: 'هوية الغرفة التجارية', icon: 'badge', color: '#F97316', desc: 'التصنيف والدرجة المعتمدة في غرفة التجارة' },
-            { type: 'tax_id', title: 'الهوية الضريبية', icon: 'doc', color: '#10B981', desc: 'الرقم الضريبي والتحاسب لدى هيئة الضرائب' },
-            { type: 'importer_id', title: 'هوية مستورد', icon: 'brief', color: '#0284C7', desc: 'إجازة الاستيراد والتخليص الجمركي' },
-            { type: 'planning_id', title: 'هوية وزارة التخطيط', icon: 'build', color: '#F59E0B', desc: 'تصنيف وتأهيل الشركات للمقاولات والمناقصات' },
+            { type: 'chamber_id', title: 'هوية الغرفة التجارية', icon: 'badge', desc: 'التصنيف والدرجة المعتمدة في غرفة التجارة' },
+            { type: 'tax_id', title: 'الهوية الضريبية', icon: 'doc', desc: 'الرقم الضريبي والتحاسب لدى هيئة الضرائب' },
+            { type: 'importer_id', title: 'هوية مستورد', icon: 'brief', desc: 'إجازة الاستيراد والتخليص الجمركي' },
+            { type: 'planning_id', title: 'هوية وزارة التخطيط', icon: 'build', desc: 'تصنيف وتأهيل الشركات للمقاولات والمناقصات' },
           ].map(cat => {
             const rec = companyIDs.find(x => x.id_type === cat.type)
             const isDone = Boolean(rec && rec.status === 'done' && (rec.id_number || rec.issue_date))
@@ -84,22 +84,22 @@ export default function CompanyIdsTab({ canManageIDs, setEditingIDRecord, setIdM
                   padding: '16px',
                   borderRadius: '18px',
                   background: isDone
-                    ? 'rgba(16, 185, 129, 0.06)'
+                    ? 'color-mix(in srgb, var(--ok-fill) 6%, transparent)'
                     : isLacks
-                    ? 'rgba(239, 68, 68, 0.06)'
+                    ? 'color-mix(in srgb, var(--bad-fill) 6%, transparent)'
                     : isPaused
-                    ? 'rgba(100, 116, 139, 0.06)'
+                    ? 'color-mix(in srgb, var(--text-3) 6%, transparent)'
                     : isInProgress
-                    ? 'rgba(245, 158, 11, 0.06)'
+                    ? 'color-mix(in srgb, var(--accent-fill) 6%, transparent)'
                     : 'var(--surface-2)',
                   border: isDone
-                    ? '1.5px solid rgba(16, 185, 129, 0.45)'
+                    ? '1.5px solid color-mix(in srgb, var(--ok-fill) 45%, transparent)'
                     : isLacks
-                    ? '1.5px solid rgba(239, 68, 68, 0.45)'
+                    ? '1.5px solid color-mix(in srgb, var(--bad-fill) 45%, transparent)'
                     : isPaused
-                    ? '1.5px solid rgba(100, 116, 139, 0.45)'
+                    ? '1.5px solid color-mix(in srgb, var(--text-3) 45%, transparent)'
                     : isInProgress
-                    ? '1.5px solid rgba(245, 158, 11, 0.55)'
+                    ? '1.5px solid color-mix(in srgb, var(--accent-fill) 55%, transparent)'
                     : '1.5px solid var(--border)',
                   boxShadow: 'var(--shadow-sm)',
                   display: 'flex',
@@ -109,8 +109,8 @@ export default function CompanyIdsTab({ canManageIDs, setEditingIDRecord, setIdM
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <div style={{ width: '28px', height: '28px', borderRadius: '8px', background: `${cat.color}18`, display: 'grid', placeItems: 'center' }}>
-                      <Icon name={cat.icon as 'badge' | 'doc' | 'brief' | 'build'} style={{ width: '16px', height: '16px', color: cat.color }} />
+                    <div style={{ width: '28px', height: '28px', borderRadius: '8px', background: 'var(--accent-soft)', display: 'grid', placeItems: 'center' }}>
+                      <Icon name={cat.icon as 'badge' | 'doc' | 'brief' | 'build'} style={{ width: '16px', height: '16px', color: 'var(--accent)' }} />
                     </div>
                     <strong style={{ fontSize: '14px', color: 'var(--text)' }}>{cat.title}</strong>
                   </div>
@@ -122,8 +122,8 @@ export default function CompanyIdsTab({ canManageIDs, setEditingIDRecord, setIdM
                   ) : isPaused ? (
                     <span className="tag tag-gray" style={{ fontSize: '11px', fontWeight: 800 }}><Mi n="pause_circle" />متوقفة مؤقتاً</span>
                   ) : isInProgress ? (
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/15 text-amber-500 border border-amber-500/30 shadow-xs">
-                      <span className="w-3.5 h-3.5 border-2 border-amber-400/40 border-t-amber-400 rounded-full animate-spin flex-none" />
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-accent/15 text-accent border border-accent/30 shadow-xs">
+                      <span className="w-3.5 h-3.5 border-2 border-accent/40 border-t-amber-400 rounded-full animate-spin flex-none" />
                       <span>قيد الإصدار</span>
                     </span>
                   ) : (

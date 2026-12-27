@@ -90,11 +90,11 @@ export function calculateExpiryDaysAndPriority(expiryDateStr: string): {
       priorityLabel: label,
       badgeClass: 'tag-bad',
       colorTheme: {
-        bg: 'rgba(239, 68, 68, 0.1)',
-        border: 'rgba(239, 68, 68, 0.4)',
-        text: 'var(--bad, #ef4444)',
-        badgeBg: '#dc2626',
-        badgeText: '#ffffff',
+        bg: 'color-mix(in srgb, var(--bad-fill) 10%, transparent)',
+        border: 'color-mix(in srgb, var(--bad-fill) 40%, transparent)',
+        text: 'var(--bad)',
+        badgeBg: 'var(--bad-fill)',
+        badgeText: 'var(--on-fill)',
       },
     }
   }
@@ -106,11 +106,11 @@ export function calculateExpiryDaysAndPriority(expiryDateStr: string): {
       priorityLabel: `تنبيه حرج — تنتهي خلال ${daysLeft === 0 ? 'اليوم' : daysLeft === 1 ? 'يوم واحد' : daysLeft + ' يوماً'}`,
       badgeClass: 'tag-bad',
       colorTheme: {
-        bg: 'rgba(239, 68, 68, 0.08)',
-        border: 'rgba(239, 68, 68, 0.35)',
-        text: 'var(--bad, #ef4444)',
-        badgeBg: '#dc2626',
-        badgeText: '#ffffff',
+        bg: 'color-mix(in srgb, var(--bad-fill) 8%, transparent)',
+        border: 'color-mix(in srgb, var(--bad-fill) 35%, transparent)',
+        text: 'var(--bad)',
+        badgeBg: 'var(--bad-fill)',
+        badgeText: 'var(--on-fill)',
       },
     }
   }
@@ -122,11 +122,11 @@ export function calculateExpiryDaysAndPriority(expiryDateStr: string): {
       priorityLabel: `أولوية مرتفعة — تنتهي خلال ${daysLeft} يوماً`,
       badgeClass: 'tag-warn',
       colorTheme: {
-        bg: 'rgba(249, 115, 22, 0.08)',
-        border: 'rgba(249, 115, 22, 0.35)',
-        text: 'var(--orange, #f97316)',
-        badgeBg: '#ea580c',
-        badgeText: '#ffffff',
+        bg: 'color-mix(in srgb, var(--accent-fill) 8%, transparent)',
+        border: 'color-mix(in srgb, var(--accent-fill) 35%, transparent)',
+        text: 'var(--orange)',
+        badgeBg: 'var(--accent-fill)',
+        badgeText: 'var(--on-fill)',
       },
     }
   }
@@ -138,11 +138,11 @@ export function calculateExpiryDaysAndPriority(expiryDateStr: string): {
       priorityLabel: `تحذير — تنتهي خلال ${daysLeft} يوماً`,
       badgeClass: 'tag-warn',
       colorTheme: {
-        bg: 'rgba(245, 158, 11, 0.08)',
-        border: 'rgba(245, 158, 11, 0.35)',
-        text: 'var(--warn, #f59e0b)',
-        badgeBg: '#d97706',
-        badgeText: '#ffffff',
+        bg: 'color-mix(in srgb, var(--accent-fill) 8%, transparent)',
+        border: 'color-mix(in srgb, var(--accent-fill) 35%, transparent)',
+        text: 'var(--warn)',
+        badgeBg: 'var(--accent-fill)',
+        badgeText: 'var(--on-fill)',
       },
     }
   }
@@ -153,11 +153,11 @@ export function calculateExpiryDaysAndPriority(expiryDateStr: string): {
     priorityLabel: `صالحة (${daysLeft} يوماً)`,
     badgeClass: 'tag-ok',
     colorTheme: {
-      bg: 'rgba(16, 185, 129, 0.05)',
-      border: 'rgba(16, 185, 129, 0.2)',
-      text: '#047857',
-      badgeBg: '#10b981',
-      badgeText: '#ffffff',
+      bg: 'color-mix(in srgb, var(--ok-fill) 5%, transparent)',
+      border: 'color-mix(in srgb, var(--ok-fill) 20%, transparent)',
+      text: 'var(--ok)',
+      badgeBg: 'var(--ok-fill)',
+      badgeText: 'var(--on-fill)',
     },
   }
 }

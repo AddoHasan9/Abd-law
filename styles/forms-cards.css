@@ -76,9 +76,9 @@
      صفحات الدخول والمصادقة الحديثة (Modern Luxury Glassmorphism)
      ============================================================ */
   .login-err {
-    background: rgba(244, 63, 94, 0.10);
+    background: color-mix(in srgb, var(--bad-fill) 10%, transparent);
     color: var(--bad);
-    border: 1px solid rgba(244, 63, 94, 0.22);
+    border: 1px solid color-mix(in srgb, var(--bad-fill) 22%, transparent);
     padding: 10px 14px;
     border-radius: var(--r-md);
     font-size: 12.5px;
@@ -95,8 +95,8 @@
 
   html[data-theme="dark"] select,
   html[data-theme="dark"] option {
-    background-color: #171A21 !important;
-    color: #F8FAFC !important;
+    background-color: var(--surface-2) !important;
+    color: var(--text) !important;
   }
 
   select.input {
@@ -141,7 +141,7 @@
     bottom: 0 !important;
     width: 100vw !important;
     height: 100dvh !important;
-    background: rgba(10, 24, 33, 0.65) !important;
+    background: var(--scrim) !important;
     -webkit-backdrop-filter: blur(8px) !important;
     backdrop-filter: blur(8px) !important;
     z-index: 1 !important;
@@ -212,7 +212,7 @@
     background: var(--surface) !important;
     color: var(--text) !important;
     scrollbar-width: thin;
-    scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
+    scrollbar-color: color-mix(in srgb, var(--text-3) 25%, transparent) transparent;
   }
 
   .modal-body::-webkit-scrollbar {
@@ -220,7 +220,7 @@
   }
 
   .modal-body::-webkit-scrollbar-thumb {
-    background: rgba(148, 163, 184, 0.3);
+    background: color-mix(in srgb, var(--text-3) 30%, transparent);
     border-radius: 999px;
   }
 
@@ -418,8 +418,8 @@
   }
 
   .tag-orange {
-    background: var(--orange-soft);
-    color: var(--orange);
+    background: var(--accent-soft);
+    color: var(--accent);
   }
 
   .tag-gray {
@@ -484,12 +484,12 @@
     padding-left: 12px;
     padding-right: 12px;
     border-radius: 10px !important;
-    background: var(--input-bg, #FFFFFF);
-    border: 1.5px solid var(--input-border, #CBD5E1);
+    background: var(--input-bg);
+    border: 1.5px solid var(--input-border);
     color: var(--text);
     font-size: 13.5px;
     font-family: inherit;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 1px 2px rgb(var(--shade) / .04);
     transition: border-color var(--t-fast), box-shadow var(--t-fast), background var(--t-fast);
     box-sizing: border-box !important;
   }
@@ -559,7 +559,7 @@
     select,
     textarea.input,
     textarea) {
-    background: rgba(26, 29, 35, 0.9);
+    background: var(--m-reg);
     border: 1.5px solid rgba(255, 255, 255, 0.16);
   }
 
@@ -694,7 +694,7 @@
     }
 
     html[data-theme="dark"] #sidebar {
-      background: rgba(15, 23, 42, 0.92);
+      background: var(--m-reg);
       -webkit-backdrop-filter: blur(40px) saturate(200%);
       backdrop-filter: blur(40px) saturate(200%);
       border-inline-end: 1px solid rgba(255, 255, 255, 0.1);
@@ -708,7 +708,7 @@
       display: block;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.40);
+      background: var(--scrim);
       -webkit-backdrop-filter: blur(5px);
       backdrop-filter: blur(5px);
       z-index: 99998;
@@ -752,7 +752,7 @@
       border-radius: 20px 20px 14px 14px !important;
       margin: 0 !important;
       border: 1px solid var(--line) !important;
-      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.25) !important;
+      box-shadow: 0 -8px 30px rgb(var(--shade) / .25) !important;
     }
 
     .modal-head {
@@ -960,7 +960,7 @@
 
   .glass-card:hover {
     transform: translateY(-2.5px);
-    box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.16), 0 4px 12px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    box-shadow: 0 16px 36px -6px rgb(var(--shade) / .16), 0 4px 12px rgb(var(--shade) / .08), inset 0 1px 0 rgba(255, 255, 255, 0.15);
     border-color: var(--line);
   }
 

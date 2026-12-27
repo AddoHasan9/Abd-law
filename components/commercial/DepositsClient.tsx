@@ -219,7 +219,7 @@ export default function DepositsClient({ deposits = [], companyId, clearances = 
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
+            boxShadow: '0 4px 12px rgb(var(--shade) / .05)',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -273,7 +273,8 @@ export default function DepositsClient({ deposits = [], companyId, clearances = 
           <button
             type="button"
             onClick={() => setFilterTab('all')}
-            className={`btn ${filterTab === 'all' ? 'btn-primary' : 'btn-ghost'}`}
+            aria-pressed={filterTab === 'all'}
+            className={`btn btn-ghost${filterTab === 'all' ? ' is-on' : ''}`}
             style={{ fontSize: '13px', padding: '7px 16px', fontWeight: 700 }}
           >
             <span>الكل</span>
@@ -283,7 +284,8 @@ export default function DepositsClient({ deposits = [], companyId, clearances = 
           <button
             type="button"
             onClick={() => setFilterTab('completed')}
-            className={`btn ${filterTab === 'completed' ? 'btn-primary' : 'btn-ghost'}`}
+            aria-pressed={filterTab === 'completed'}
+            className={`btn btn-ghost${filterTab === 'completed' ? ' is-on' : ''}`}
             style={{ fontSize: '13px', padding: '7px 16px', fontWeight: 700 }}
           >
             <span>المكتملة والمطلقة</span>

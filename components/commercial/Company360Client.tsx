@@ -471,7 +471,8 @@ export default function Company360Client({
             key={tab.id}
             type="button"
             onClick={() => setActiveTab(tab.id)}
-            className={`btn ${activeTab === tab.id ? 'btn-primary' : 'btn-ghost'}`}
+            aria-pressed={activeTab === tab.id}
+            className={`btn btn-ghost${activeTab === tab.id ? ' is-on' : ''}`}
             style={{ fontSize: '12px', whiteSpace: 'nowrap' }}
           >
             <span>{tab.label}</span>
@@ -530,7 +531,7 @@ export default function Company360Client({
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
               {[...taxAssessments].sort((a, b) => b.year - a.year).map(t => (
-                <span key={t.id} style={{ fontSize: '11.5px', color: t.status === 'tax_cleared' ? 'var(--ok)' : '#f59e0b', fontWeight: 700 }}>
+                <span key={t.id} style={{ fontSize: '11.5px', color: t.status === 'tax_cleared' ? 'var(--ok)' : 'var(--accent)', fontWeight: 700 }}>
                   {t.status === 'tax_cleared' ? '✓' : '⟳'} سنة {t.year} {t.status === 'tax_cleared' ? '(براءة ذمة)' : '(قيد الإجراء)'}
                 </span>
               ))}
@@ -790,7 +791,7 @@ export default function Company360Client({
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             {numberedTimelineEvents.map(ev => (
               <div key={ev.id} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 14px', background: 'var(--surface-2)', border: '1px solid var(--line-soft)', borderRadius: 'var(--r-md)' }}>
-                <span style={{ width: '26px', height: '26px', borderRadius: '50%', background: 'var(--accent)', color: '#fff', fontSize: '12px', fontWeight: 800, display: 'grid', placeItems: 'center' }}>
+                <span style={{ width: '26px', height: '26px', borderRadius: '50%', background: 'var(--accent-fill)', color: 'var(--on-fill)', fontSize: '12px', fontWeight: 800, display: 'grid', placeItems: 'center' }}>
                   {ev.num}
                 </span>
                 <div style={{ flex: 1, minWidth: 0 }}>

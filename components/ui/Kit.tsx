@@ -204,13 +204,13 @@ export function Button({
   ...props
 }: ButtonProps) {
   const variantStyles = {
-    primary: 'bg-primary text-white shadow-sm hover:bg-primary/90 hover:shadow active:scale-[0.98]',
+    primary: 'bg-accent-fill text-on-fill shadow-sm hover:brightness-110 hover:shadow active:scale-[0.98]',
     secondary: 'bg-surface-2 text-text border border-border hover:bg-surface-3 active:scale-[0.98]',
     outline: 'bg-transparent text-text border border-border hover:bg-surface-2 active:scale-[0.98]',
     ghost: 'bg-transparent text-text-2 hover:text-text hover:bg-surface-2 active:scale-[0.98]',
-    danger: 'bg-destructive text-white shadow-sm hover:bg-destructive/90 hover:shadow active:scale-[0.98]',
-    destructive: 'bg-destructive text-white shadow-sm hover:bg-destructive/90 hover:shadow active:scale-[0.98]',
-    success: 'bg-success text-white shadow-sm hover:bg-success/90 hover:shadow active:scale-[0.98]',
+    danger: 'bg-bad-fill text-on-fill shadow-sm hover:brightness-110 hover:shadow active:scale-[0.98]',
+    destructive: 'bg-bad-fill text-on-fill shadow-sm hover:brightness-110 hover:shadow active:scale-[0.98]',
+    success: 'bg-ok-fill text-on-fill shadow-sm hover:brightness-110 hover:shadow active:scale-[0.98]',
   }
 
   const sizeStyles = {
@@ -264,11 +264,11 @@ export function Badge({
     primary: 'bg-primary-soft text-primary border border-primary/25',
     secondary: 'bg-surface-3 text-text-2 border border-line-soft',
     outline: 'bg-transparent text-text-2 border border-border',
-    success: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25',
-    warning: 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/25',
-    danger: 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border border-rose-500/25',
-    destructive: 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border border-rose-500/25',
-    info: 'bg-[color:color-mix(in_srgb,var(--accent)_15%,transparent)] text-[var(--accent)] dark:text-[var(--accent)] border border-[color:color-mix(in_srgb,var(--accent)_25%,transparent)]',
+    success: 'bg-ok/15 text-ok border border-ok/25',
+    warning: 'bg-accent/15 text-accent border border-accent/25',
+    danger: 'bg-bad/15 text-bad border border-bad/25',
+    destructive: 'bg-bad/15 text-bad border border-bad/25',
+    info: 'bg-[color:color-mix(in_srgb,var(--accent)_15%,transparent)] text-[var(--accent)] border border-[color:color-mix(in_srgb,var(--accent)_25%,transparent)]',
     neutral: 'bg-surface-2 text-text-3 border border-border-soft',
   }
 

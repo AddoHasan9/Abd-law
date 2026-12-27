@@ -397,7 +397,7 @@ export default function AddLLCTransactionModal({
 
             {/* Specialized Section for Share Sale (بيع أسهم) */}
             {txType === 'share-sale' && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-xl bg-orange-500/10 border border-orange-500/25">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-xl bg-accent/10 border border-accent/25">
                 <div className="field" style={{ margin: 0 }}>
                   <label htmlFor="llc-seller-name" style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text)' }}>
                     <Mi n="person" />اسم البائع (المتنازل) *
@@ -458,7 +458,7 @@ export default function AddLLCTransactionModal({
             {/* 4. حقل النواقص */}
             <div className="field">
               <label htmlFor="llc-lacks" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span className="material-symbols-outlined text-[16px] text-amber-500">warning</span>
+                <span className="material-symbols-outlined text-[16px] text-accent">warning</span>
                 <span>النواقص والمستندات المطلوبة (إن وجدت)</span>
               </label>
               <textarea

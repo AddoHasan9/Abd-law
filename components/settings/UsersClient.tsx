@@ -349,8 +349,8 @@ export default function UsersClient({ initialProfiles }: Props) {
         <div
           className={`p-4 rounded-2xl text-sm font-bold flex items-center justify-between backdrop-blur-md shadow-md border ${
             message.type === 'ok'
-              ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20'
-              : 'bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20'
+              ? 'bg-ok/10 text-ok border-ok/20'
+              : 'bg-bad/10 text-bad border-bad/20'
           }`}
         >
           <span>{message.text}</span>
@@ -486,7 +486,7 @@ export default function UsersClient({ initialProfiles }: Props) {
               }}
               className="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-semibold text-[var(--text)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-right"
             >
-              <span className="material-symbols-outlined text-[16px] text-amber-400">edit</span>
+              <span className="material-symbols-outlined text-[16px] text-accent">edit</span>
               <span>تعديل البروفايل والدور</span>
             </button>
 
@@ -501,7 +501,7 @@ export default function UsersClient({ initialProfiles }: Props) {
                 handleToggleActive(cur)
               }}
               className={`flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-semibold hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-right ${
-                activeMenuUser.active ? 'text-amber-500' : 'text-emerald-500'
+                activeMenuUser.active ? 'text-accent' : 'text-ok'
               }`}
             >
               <span className="material-symbols-outlined text-[16px]">
@@ -522,7 +522,7 @@ export default function UsersClient({ initialProfiles }: Props) {
               }}
               className="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-semibold text-[var(--text-2)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-right"
             >
-              <span className="material-symbols-outlined text-[16px] text-purple-400">lock_reset</span>
+              <span className="material-symbols-outlined text-[16px] text-text3">lock_reset</span>
               <span>إعادة ضبط كلمة المرور</span>
             </button>
 
@@ -536,7 +536,7 @@ export default function UsersClient({ initialProfiles }: Props) {
                   setMenuCoords(null)
                   handleSoftDeleteUser(cur)
                 }}
-                className="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-semibold text-amber-500 hover:bg-amber-500/10 transition-colors cursor-pointer text-right"
+                className="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-semibold text-accent hover:bg-accent/10 transition-colors cursor-pointer text-right"
               >
                 <span className="material-symbols-outlined text-[16px]">archive</span>
                 <span>أرشفة وتعطيل الحساب</span>
@@ -553,7 +553,7 @@ export default function UsersClient({ initialProfiles }: Props) {
                   setMenuCoords(null)
                   handlePermanentDeleteUser(cur)
                 }}
-                className="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-semibold text-rose-500 hover:bg-rose-500/10 transition-colors cursor-pointer text-right"
+                className="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-semibold text-bad hover:bg-bad/10 transition-colors cursor-pointer text-right"
               >
                 <span className="material-symbols-outlined text-[16px]">delete_forever</span>
                 <span>حذف المستخدم نهائياً</span>

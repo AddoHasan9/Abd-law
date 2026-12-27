@@ -109,6 +109,7 @@ export const MATERIAL_ICONS = [
   'radio_button_unchecked',
   'receipt_long',
   'refresh',
+  'repeat',
   'request_quote',
   'restart_alt',
   'rotate_right',

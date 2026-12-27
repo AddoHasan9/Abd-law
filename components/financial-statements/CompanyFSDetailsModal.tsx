@@ -288,7 +288,7 @@ export default function CompanyFSDetailsModal({
                                   type="button"
                                   onClick={() => onMarkTaxSubmitted(item.statementObj!.id)}
                                   className="btn btn-ghost"
-                                  style={{ padding: '1px 6px', fontSize: '10.5px', color: '#d97706' }}
+                                  style={{ padding: '1px 6px', fontSize: '10.5px', color: 'var(--accent)' }}
                                 >
                                   تسجيل تسليم الضرائب
                                 </button>

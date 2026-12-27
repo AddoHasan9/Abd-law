@@ -1,5 +1,6 @@
 'use client'
 
+import { Mi } from '@/components/ui/Mi'
 import { useState, useEffect, useCallback } from 'react'
 import { repeatShort, baghdadNow } from '@/lib/push/time'
 import { DataPanel } from '@/components/ui/DataPanel'
@@ -214,7 +215,7 @@ export default function RemindersWidget({ companies = [], hideIfEmpty = false }:
           {overdueList.length > 0 && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--bad)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--bad)' }} />
+                <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--bad-fill)' }} />
                 <span>متأخرة عن الموعد ({overdueList.length})</span>
               </div>
               {overdueList.map(item => (
@@ -266,7 +267,7 @@ export default function RemindersWidget({ companies = [], hideIfEmpty = false }:
           {upcomingList.length > 0 && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--accent)' }} />
+                <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--accent-fill)' }} />
                 <span>قادمة قريباً ({upcomingList.length})</span>
               </div>
               {upcomingList.map(item => (
@@ -407,10 +408,10 @@ export function ReminderItemCard({
           {item.due_date && (
             <>
               <span className="rem-when num">{item.due_date}{item.due_time ? ` · ${item.due_time}` : ''}</span>
-              {repeatShort(item.repeat) && <span className="rem-repeat">🔁 {repeatShort(item.repeat)}</span>}
+              {repeatShort(item.repeat) && <span className="rem-repeat"><Mi n="repeat" />{repeatShort(item.repeat)}</span>}
             </>
           )}
-          {item.assignee_name && <span className="rem-who" title="المحامي المسؤول — يصله التنبيه">👤 {item.assignee_name}</span>}
+          {item.assignee_name && <span className="rem-who" title="المحامي المسؤول — يصله التنبيه"><Mi n="person" />{item.assignee_name}</span>}
           {item.company_id ? (
             <Link href={`/commercial/companies/${item.company_id}`} className="rem-co truncate" title={item.company_name || undefined}>
               {item.company_name || 'ملف الشركة'}

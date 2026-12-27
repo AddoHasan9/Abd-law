@@ -9,22 +9,22 @@ import type { ProfileWithStats } from '@/lib/data/profiles'
 const ROLE_BADGES: Record<UserRole, { label: string; badgeClass: string; desc: string }> = {
   super_admin: {
     label: 'مدير النظام الأعلى',
-    badgeClass: 'bg-red-500/15 text-red-500 border border-red-500/30',
+    badgeClass: 'bg-bad/15 text-bad border border-bad/30',
     desc: 'تحكم مطلق بإدارة المستخدمين ومنح الأدوار والصلاحيات واستعادة الأرشيف',
   },
   admin: {
     label: 'مدير النظام',
-    badgeClass: 'bg-[var(--accent-soft)] text-[var(--accent)] border border-[color:color-mix(in_srgb,var(--coral)_30%,transparent)]',
+    badgeClass: 'bg-[var(--accent-soft)] text-[var(--accent)] border border-[color:color-mix(in_srgb,var(--accent-fill)_30%,transparent)]',
     desc: 'إشراف شامل على كافة الأقسام والمستخدمين والعمليات',
   },
   manager: {
     label: 'مدير العمليات',
-    badgeClass: 'bg-emerald-500/15 text-emerald-500 border border-emerald-500/30',
+    badgeClass: 'bg-ok/15 text-ok border border-ok/30',
     desc: 'إدارة وتوجيه المعاملات وسير العمل وفرق المحامين والموظفين',
   },
   lawyer: {
     label: 'محامي ومستشار',
-    badgeClass: 'bg-amber-500/15 text-amber-500 border border-amber-500/30',
+    badgeClass: 'bg-accent/15 text-accent border border-accent/30',
     desc: 'تولّي وتنفيذ المعاملات والمهام الموكلة إليه حصراً',
   },
   staff: {
@@ -75,7 +75,7 @@ export default function UsersTable({ filteredProfiles, activeMenuUser, setActive
                   <div
                     className={`w-10 h-10 rounded-full flex items-center justify-center font-extrabold text-base flex-none ${
                       u.role === 'super_admin'
-                        ? 'bg-red-500/20 text-red-500 border border-red-500/30'
+                        ? 'bg-bad/20 text-bad border border-bad/30'
                         : u.active
                         ? 'bg-[var(--accent-soft)] text-[var(--accent)] border border-[color:color-mix(in_srgb,var(--accent)_30%,transparent)]'
                         : 'bg-[var(--surface-3)] text-[var(--text-3)]'
@@ -117,11 +117,11 @@ export default function UsersTable({ filteredProfiles, activeMenuUser, setActive
                 <span
                   className={`px-3 py-1 rounded-full text-xs font-bold inline-flex items-center gap-1.5 ${
                     u.active
-                      ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30'
-                      : 'bg-slate-500/15 text-slate-400 border border-slate-500/30'
+                      ? 'bg-ok/15 text-ok border border-ok/30'
+                      : 'bg-text3/15 text-text3 border border-line'
                   }`}
                 >
-                  <span className={`w-1.5 h-1.5 rounded-full ${u.active ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]' : 'bg-slate-400'}`} />
+                  <span className={`w-1.5 h-1.5 rounded-full ${u.active ? 'bg-ok-fill shadow-[0_0_8px_color-mix(in_srgb,_var(--ok-fill)_80%,_transparent)]' : 'bg-surface-2'}`} />
                   <span>{u.active ? 'نشط' : 'معطّل'}</span>
                 </span>
               </td>

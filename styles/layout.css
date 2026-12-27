@@ -50,7 +50,7 @@
     overflow: hidden;
     position: sticky;
     top: 0;
-    box-shadow: -4px 0 28px -4px rgba(15, 23, 42, 0.05);
+    box-shadow: -4px 0 28px -4px rgb(var(--shade) / .05);
     overscroll-behavior: none;
     box-sizing: border-box;
   }
@@ -95,7 +95,7 @@
     min-height: 0;
     padding: 6px 8px 60px 8px; /* مسافة أمان سفلية لضمان ظهور كامل عناصر القائمة الأخيرة دائماً */
     scrollbar-width: thin;
-    scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+    scrollbar-color: color-mix(in srgb, var(--text-3) 35%, transparent) transparent;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -108,7 +108,7 @@
   }
 
   .side-nav::-webkit-scrollbar-thumb {
-    background: rgba(148, 163, 184, 0.3);
+    background: color-mix(in srgb, var(--text-3) 30%, transparent);
     border-radius: 999px;
   }
 
@@ -286,7 +286,7 @@
   }
 
   .nav-item:hover {
-    background: rgba(15, 23, 42, 0.04);
+    background: color-mix(in srgb, var(--text) 4%, transparent);
     color: var(--text-1);
     transform: translateX(-1px);
   }
@@ -327,7 +327,7 @@
     padding: 0 5px;
     border-radius: var(--r-full);
     background: var(--bad);
-    color: #fff;
+    color: var(--on-fill);
     font-size: 10px;
     font-weight: 700;
     display: grid;
@@ -379,7 +379,7 @@
     backdrop-filter: blur(32px) saturate(190%);
     border-bottom: 1px solid var(--border-soft, var(--border));
     z-index: 40;
-    box-shadow: 0 1px 12px rgba(15, 23, 42, 0.03);
+    box-shadow: 0 1px 12px rgb(var(--shade) / .03);
     position: sticky;
     top: 0;
     box-sizing: border-box;
@@ -563,14 +563,14 @@
     body.side-open #sidebar {
       transform: translateX(0) !important;
       visibility: visible !important;
-      box-shadow: -10px 0 45px rgba(0, 0, 0, 0.4) !important;
+      box-shadow: -10px 0 45px rgb(var(--shade) / .4) !important;
     }
 
     #side-veil {
       display: block !important;
       position: fixed !important;
       inset: 0 !important;
-      background: rgba(15, 23, 42, 0.6) !important;
+      background: var(--scrim) !important;
       -webkit-backdrop-filter: blur(4px) !important;
       backdrop-filter: blur(4px) !important;
       z-index: 999 !important;

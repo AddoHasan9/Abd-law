@@ -54,8 +54,8 @@ export default function CompanyInfoTab({ company, certNo, certDate, depositRelea
       {company.deposit_released && (
         <div
           style={{
-            background: 'rgba(16, 185, 129, 0.08)',
-            border: '1px solid rgba(16, 185, 129, 0.25)',
+            background: 'color-mix(in srgb, var(--ok-fill) 8%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--ok-fill) 25%, transparent)',
             padding: '14px 16px',
             borderRadius: 'var(--r-md)',
             display: 'flex',
@@ -71,8 +71,8 @@ export default function CompanyInfoTab({ company, certNo, certDate, depositRelea
                 width: '36px',
                 height: '36px',
                 borderRadius: '10px',
-                background: 'var(--ok)',
-                color: '#fff',
+                background: 'var(--ok-fill)',
+                color: 'var(--on-fill)',
                 display: 'grid',
                 placeItems: 'center',
               }}
@@ -95,7 +95,7 @@ export default function CompanyInfoTab({ company, certNo, certDate, depositRelea
                   </span>
                 )}
                 <span>
-                  تاريخ إطلاق الوديعة: <strong className="num text-emerald-700 dark:text-emerald-400">{depositReleasedAt ? depositReleasedAt.slice(0, 10) : (company.deposit_released_at ? company.deposit_released_at.slice(0, 10) : 'أُطلقت')}</strong>
+                  تاريخ إطلاق الوديعة: <strong className="num text-ok">{depositReleasedAt ? depositReleasedAt.slice(0, 10) : (company.deposit_released_at ? company.deposit_released_at.slice(0, 10) : 'أُطلقت')}</strong>
                 </span>
               </div>
             </div>
@@ -114,7 +114,7 @@ export default function CompanyInfoTab({ company, certNo, certDate, depositRelea
                 title="اضغط للمعاينة والتكبير"
               >
                 {isBarcodePdf ? (
-                  <div style={{ width: '34px', height: '34px', borderRadius: '6px', background: 'rgba(239, 68, 68, 0.12)', color: '#ef4444', display: 'grid', placeItems: 'center' }}>
+                  <div style={{ width: '34px', height: '34px', borderRadius: '6px', background: 'color-mix(in srgb, var(--bad-fill) 12%, transparent)', color: 'var(--bad)', display: 'grid', placeItems: 'center' }}>
                     <span className="material-symbols-outlined text-[20px]">picture_as_pdf</span>
                   </div>
                 ) : (

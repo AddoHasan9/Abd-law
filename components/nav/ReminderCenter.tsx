@@ -122,7 +122,7 @@ export default function ReminderCenter() {
             color: 'var(--text)',
             border: '1px solid var(--border)',
             borderRadius: 'var(--r-lg)',
-            boxShadow: '0 20px 50px rgba(0, 0, 0, 0.25), 0 2px 10px rgba(0, 0, 0, 0.1)',
+            boxShadow: '0 20px 50px rgb(var(--shade) / .25), 0 2px 10px rgb(var(--shade) / .1)',
             zIndex: 99999,
             display: 'flex',
             flexDirection: 'column',
@@ -153,8 +153,8 @@ export default function ReminderCenter() {
               }}
               style={{
                 border: 'none',
-                background: 'var(--accent)',
-                color: '#fff',
+                background: 'var(--accent-fill)',
+                color: 'var(--on-fill)',
                 padding: '4px 10px',
                 borderRadius: 'var(--r-sm)',
                 fontSize: '11.5px',

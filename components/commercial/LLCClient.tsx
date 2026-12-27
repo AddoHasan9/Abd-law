@@ -33,14 +33,14 @@ const LLC_TYPE_KEYS = new Set([
   'final-acc',
 ])
 
-const LLC_TYPE_BADGES: Record<string, { label: string; bg: string; color: string; border: string }> = {
-  'capital-up': { label: 'زيادة رأس المال', bg: 'rgba(99, 102, 241, 0.08)', color: '#4f46e5', border: '1px solid rgba(99, 102, 241, 0.25)' },
-  'share-sale': { label: 'بيع أسهم', bg: 'rgba(249, 115, 22, 0.08)', color: '#ea580c', border: '1px solid rgba(249, 115, 22, 0.25)' },
-  'certify': { label: 'تصديق الأوراق', bg: 'rgba(16, 185, 129, 0.08)', color: '#059669', border: '1px solid rgba(16, 185, 129, 0.25)' },
-  'mgr-renew': { label: 'استمرار تعيين', bg: 'rgba(168, 85, 247, 0.08)', color: '#9333ea', border: '1px solid rgba(168, 85, 247, 0.25)' },
-  'activity': { label: 'إضافة وحذف نشاط', bg: 'rgba(6, 182, 212, 0.08)', color: '#0891b2', border: '1px solid rgba(6, 182, 212, 0.25)' },
-  'relocation': { label: 'نقل مقر', bg: 'rgba(245, 158, 11, 0.08)', color: '#d97706', border: '1px solid rgba(245, 158, 11, 0.25)' },
-  'final-acc': { label: 'حسابات ختامية', bg: 'rgba(20, 184, 166, 0.08)', color: '#0d9488', border: '1px solid rgba(20, 184, 166, 0.25)' },
+const LLC_TYPE_BADGES: Record<string, { label: string }> = {
+  'capital-up': { label: 'زيادة رأس المال' },
+  'share-sale': { label: 'بيع أسهم' },
+  'certify': { label: 'تصديق الأوراق' },
+  'mgr-renew': { label: 'استمرار تعيين' },
+  'activity': { label: 'إضافة وحذف نشاط' },
+  'relocation': { label: 'نقل مقر' },
+  'final-acc': { label: 'حسابات ختامية' },
 }
 
 export default function LLCClient({ transactions = [], companies = [], lawyers = [] }: Props) {
@@ -157,7 +157,7 @@ export default function LLCClient({ transactions = [], companies = [], lawyers =
               </thead>
               <tbody className="divide-y divide-[var(--border-soft)]">
                 {filteredTransactions.map(tx => {
-                  const typeMeta = LLC_TYPE_BADGES[tx.type] || { label: tx.type, tagClass: 'tag-gray' }
+                  const typeMeta = LLC_TYPE_BADGES[tx.type] || { label: tx.type }
 
                   // Custom detail subtitle for capital-up or share-sale
                   let customDetail = ''
@@ -173,14 +173,14 @@ export default function LLCClient({ transactions = [], companies = [], lawyers =
                   return (
                     <tr
                       key={tx.id}
-                      className="id-row hover:bg-[color:color-mix(in_srgb,var(--accent)_4%,transparent)] dark:hover:bg-[color:color-mix(in_srgb,var(--accent)_8%,transparent)] transition-colors duration-200"
+                      className="id-row hover:bg-[color:color-mix(in_srgb,var(--accent)_4%,transparent)] transition-colors duration-200"
                       onClick={e => { if (!(e.target as HTMLElement).closest('a,button,[role="menu"],[role="listbox"]')) openEditModal(tx) }}
                       title="فتح المعاملة"
                     >
                       {/* Company Name (Clickable to open Details Modal) */}
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[var(--accent-soft)] to-[color:color-mix(in_srgb,var(--accent)_10%,transparent)] border border-[color:color-mix(in_srgb,var(--accent)_20%,transparent)] text-[var(--accent)] flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform">
+                          <div className="w-9 h-9 rounded-xl bg-surface-2 border border-line text-text-2 flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform">
                             <span className="material-symbols-outlined text-[19px]">domain</span>
                           </div>
                           {tx.company_id ? (
@@ -195,16 +195,7 @@ export default function LLCClient({ transactions = [], companies = [], lawyers =
 
                       {/* Tx Type */}
                       <td className="py-3.5 px-3 text-center align-middle">
-                        <span
-                          style={{
-                            background: typeMeta.bg || 'var(--surface-2)',
-                            border: typeMeta.border || '1px solid var(--border)',
-                            color: typeMeta.color || 'var(--text)',
-                          }}
-                          className="inline-flex items-center justify-center px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap shadow-xs"
-                        >
-                          {typeMeta.label}
-                        </span>
+                        <span className="svc-pill">{typeMeta.label}</span>
                       </td>
 
                       {/* Manager Name */}
@@ -226,7 +217,7 @@ export default function LLCClient({ transactions = [], companies = [], lawyers =
                             </span>
                           )}
                           {tx.lacks ? (
-                            <div className="flex items-center gap-1.5 text-rose-600 dark:text-rose-400 text-xs font-bold">
+                            <div className="flex items-center gap-1.5 text-bad text-xs font-bold">
                               <span className="material-symbols-outlined text-[15px] shrink-0">warning</span>
                               <span className="line-clamp-1" title={tx.lacks}>{tx.lacks}</span>
                             </div>

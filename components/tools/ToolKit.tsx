@@ -165,7 +165,7 @@ export function ResultPanel({
             {formatBytes(total)}
             {originalSize && saved !== null && (
               saved > 0
-                ? <> — أصغر بـ <b className="text-emerald-700 dark:text-emerald-400">{saved}%</b> من {formatBytes(originalSize)}</>
+                ? <> — أصغر بـ <b className="text-ok">{saved}%</b> من {formatBytes(originalSize)}</>
                 : <> — لم يصغر الحجم (الأصل {formatBytes(originalSize)})</>
             )}
           </p>

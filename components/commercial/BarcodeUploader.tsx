@@ -178,7 +178,7 @@ export default function BarcodeUploader({
             position: 'relative',
             padding: '14px 12px',
             background: 'var(--accent-soft)',
-            border: '1.5px dashed rgba(56, 189, 248, 0.5)',
+            border: '1.5px dashed color-mix(in srgb, var(--text-3) 50%, transparent)',
             borderRadius: '12px',
             display: 'flex',
             alignItems: 'center',
@@ -194,8 +194,8 @@ export default function BarcodeUploader({
               left: 0,
               right: 0,
               height: '2px',
-              background: 'linear-gradient(90deg, transparent, var(--accent), var(--gold), transparent)',
-              boxShadow: '0 0 8px #38BDF8',
+              background: 'linear-gradient(90deg, transparent, var(--accent), var(--accent-fill), transparent)',
+              boxShadow: '0 0 8px var(--text-2)',
               animation: 'laserScanCompact 1.2s ease-in-out infinite alternate',
             }}
           />
@@ -239,7 +239,7 @@ export default function BarcodeUploader({
                 style={{
                   width: `${uploadProgress}%`,
                   height: '100%',
-                  background: 'linear-gradient(90deg, var(--accent), var(--brand))',
+                  background: 'linear-gradient(90deg, var(--accent), var(--accent-fill))',
                   transition: 'width 0.25s ease',
                   borderRadius: '999px',
                 }}
@@ -267,8 +267,8 @@ export default function BarcodeUploader({
         /* STATE 2: Completed / Uploaded Preview */
         <div
           style={{
-            background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, var(--surface) 100%)',
-            border: '1px solid rgba(16, 185, 129, 0.3)',
+            background: 'linear-gradient(135deg, color-mix(in srgb, var(--ok-fill) 8%, transparent) 0%, var(--surface) 100%)',
+            border: '1px solid color-mix(in srgb, var(--ok-fill) 30%, transparent)',
             borderRadius: '10px',
             padding: '8px 12px',
             display: 'flex',
@@ -288,9 +288,9 @@ export default function BarcodeUploader({
                   width: '36px',
                   height: '36px',
                   borderRadius: '8px',
-                  background: 'rgba(239, 68, 68, 0.12)',
-                  border: '1px solid rgba(239, 68, 68, 0.3)',
-                  color: '#ef4444',
+                  background: 'color-mix(in srgb, var(--bad-fill) 12%, transparent)',
+                  border: '1px solid color-mix(in srgb, var(--bad-fill) 30%, transparent)',
+                  color: 'var(--bad)',
                   display: 'grid',
                   placeItems: 'center',
                   cursor: 'pointer',
@@ -309,8 +309,8 @@ export default function BarcodeUploader({
                   cursor: 'pointer',
                   borderRadius: '8px',
                   overflow: 'hidden',
-                  border: '1px solid rgba(16, 185, 129, 0.4)',
-                  background: '#fff',
+                  border: '1px solid color-mix(in srgb, var(--ok-fill) 40%, transparent)',
+                  background: 'var(--surface)',
                   padding: '2px',
                   display: 'flex',
                   alignItems: 'center',
@@ -338,7 +338,7 @@ export default function BarcodeUploader({
 
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                <span className="material-symbols-outlined text-emerald-500 text-[16px]">verified</span>
+                <span className="material-symbols-outlined text-ok text-[16px]">verified</span>
                 <span style={{ fontSize: '12px', fontWeight: 800, color: 'var(--ok)' }}>
                   {isPdf ? 'مستند PDF الوديعة معتمد ✓' : 'باركود / QR الشركة معتمد ✓'}
                 </span>
@@ -405,7 +405,7 @@ export default function BarcodeUploader({
             padding: '10px 14px',
             borderRadius: '10px',
             background: isDragging
-              ? 'rgba(56, 189, 248, 0.12)'
+              ? 'color-mix(in srgb, var(--text-3) 12%, transparent)'
               : 'var(--surface)',
             border: isDragging
               ? '1.5px dashed var(--accent)'
@@ -425,7 +425,7 @@ export default function BarcodeUploader({
                 height: '32px',
                 borderRadius: '8px',
                 background: isDragging ? 'var(--accent)' : 'var(--accent-soft)',
-                color: isDragging ? '#fff' : 'var(--accent)',
+                color: isDragging ? 'var(--on-fill)' : 'var(--accent)',
                 display: 'grid',
                 placeItems: 'center',
                 flexShrink: 0,
@@ -488,13 +488,13 @@ export default function BarcodeUploader({
               display: 'flex',
               flexDirection: 'column',
               gap: '14px',
-              boxShadow: '0 25px 60px rgba(0,0,0,0.4)',
+              boxShadow: '0 25px 60px rgb(var(--shade) / .4)',
               border: '1px solid var(--line)',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '12px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span className="material-symbols-outlined text-emerald-500 text-[22px]">
+                <span className="material-symbols-outlined text-ok text-[22px]">
                   {isPdf ? 'picture_as_pdf' : 'qr_code_2'}
                 </span>
                 <div>
@@ -518,7 +518,7 @@ export default function BarcodeUploader({
 
             <div
               style={{
-                background: isPdf ? 'var(--surface-2)' : '#ffffff',
+                background: isPdf ? 'var(--surface-2)' : 'var(--surface)',
                 padding: isPdf ? 0 : '16px',
                 borderRadius: '12px',
                 display: 'grid',

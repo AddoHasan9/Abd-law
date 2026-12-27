@@ -73,7 +73,7 @@ export const STATUSES = WORKFLOW_STATUS_LIST.map(s => ({
 
 export const PRIORITIES: (Labeled<TxPriority> & { rank: number })[] = [
   { id: 'low',    label: 'منخفضة', rank: 1, tag: 'tag-mute' },
-  { id: 'medium', label: 'متوسطة', rank: 2, tag: 'tag-work' },
+  { id: 'medium', label: 'متوسطة', rank: 2, tag: 'tag-mute' },
   { id: 'high',   label: 'عالية',  rank: 3, tag: 'tag-warn' },
   { id: 'urgent', label: 'عاجلة',  rank: 4, tag: 'tag-bad'  },
 ]

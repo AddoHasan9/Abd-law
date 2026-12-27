@@ -146,7 +146,8 @@ export default function PermissionsClient() {
             key={role}
             type="button"
             onClick={() => setSelectedRole(role)}
-            className={`btn ${selectedRole === role ? 'btn-primary' : 'btn-quiet'}`}
+            aria-pressed={selectedRole === role}
+            className={`btn btn-ghost${selectedRole === role ? ' is-on' : ''}`}
             style={{ fontSize: '13px', padding: '8px 16px', fontWeight: 700 }}
           >
             {ROLE_NAMES[role]}

@@ -357,7 +357,8 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
         <button
           type="button"
           onClick={() => setActiveTab('grouped')}
-          className={`btn ${activeTab === 'grouped' ? 'btn-primary' : 'btn-ghost'}`}
+          aria-pressed={activeTab === 'grouped'}
+            className={`btn btn-ghost${activeTab === 'grouped' ? ' is-on' : ''}`}
           style={{ fontSize: '13px' }}
         >
           سجل الشركات الرئيسي ({groupedCompanies.length})
@@ -365,7 +366,8 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
         <button
           type="button"
           onClick={() => setActiveTab('required')}
-          className={`btn ${activeTab === 'required' ? 'btn-primary' : 'btn-ghost'}`}
+          aria-pressed={activeTab === 'required'}
+            className={`btn btn-ghost${activeTab === 'required' ? ' is-on' : ''}`}
           style={{ fontSize: '13px' }}
         >
           الميزانيات المستحقة تلقائياً ({requiredItems.length})
@@ -373,7 +375,8 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
         <button
           type="button"
           onClick={() => setActiveTab('contact')}
-          className={`btn ${activeTab === 'contact' ? 'btn-primary' : 'btn-ghost'}`}
+          aria-pressed={activeTab === 'contact'}
+            className={`btn btn-ghost${activeTab === 'contact' ? ' is-on' : ''}`}
           style={{ fontSize: '13px' }}
         >
           متابعة التواصل والاتصال
@@ -571,7 +574,8 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
               <button
                 type="button"
                 onClick={() => setContactFilter('all')}
-                className={`btn ${contactFilter === 'all' ? 'btn-primary' : 'btn-ghost'}`}
+                aria-pressed={contactFilter === 'all'}
+            className={`btn btn-ghost${contactFilter === 'all' ? ' is-on' : ''}`}
                 style={{ padding: '4px 10px', fontSize: '12px' }}
               >
                 الكل
@@ -581,7 +585,8 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
                   key={k}
                   type="button"
                   onClick={() => setContactFilter(k)}
-                  className={`btn ${contactFilter === k ? 'btn-primary' : 'btn-ghost'}`}
+                  aria-pressed={contactFilter === k}
+            className={`btn btn-ghost${contactFilter === k ? ' is-on' : ''}`}
                   style={{ padding: '4px 10px', fontSize: '12px' }}
                 >
                   {v.label}
@@ -689,13 +694,13 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
             bottom: '24px',
             left: '24px',
             zIndex: 99999,
-            backgroundColor: '#10b981',
-            color: '#ffffff',
+            backgroundColor: 'var(--ok-fill)',
+            color: 'var(--on-fill)',
             padding: '10px 18px',
             borderRadius: '10px',
             fontWeight: 600,
             fontSize: '13px',
-            boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.15)',
+            boxShadow: '0 10px 15px -3px rgb(var(--shade) / .15)',
           }}
         >
           {toastMsg}

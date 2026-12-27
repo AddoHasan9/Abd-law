@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { toast } from 'sonner'
 import { Icon } from '@/components/ui/Icon'
+import { Mi } from '@/components/ui/Mi'
 import { baghdadNow } from '@/lib/push/time'
 import { COMMON_AGENCIES, REMIND_OPTIONS, hhmm, type ChecklistItem, type Task, type TaskPriority } from '@/lib/tasks/model'
 import { saveTaskAction, taskFormOptionsAction } from '@/app/(app)/tasks/actions'
@@ -103,7 +104,7 @@ export default function TaskModal({ open, task, onClose, onSaved }: Props) {
 
   if (!mounted || !open) return null
   const remindHint = date && remind != null
-    ? `🔔 يصل تنبيه بصوت ${REMIND_OPTIONS.find(o => o.value === remind)?.label === 'عند الموعد' ? 'عند موعد المهمة' : (REMIND_OPTIONS.find(o => o.value === remind)?.label || '')} ${time ? `(${time})` : '(الموعد الافتراضي 9:00)'} بتوقيت بغداد.`
+    ? `يصل تنبيه بصوت ${REMIND_OPTIONS.find(o => o.value === remind)?.label === 'عند الموعد' ? 'عند موعد المهمة' : (REMIND_OPTIONS.find(o => o.value === remind)?.label || '')} ${time ? `(${time})` : '(الموعد الافتراضي 9:00)'} بتوقيت بغداد.`
     : date ? 'بلا تنبيه — ستظهر المهمة في القائمة فقط.' : 'حدّد تاريخاً لتفعيل التنبيه.'
 
   return createPortal(
@@ -199,7 +200,7 @@ export default function TaskModal({ open, task, onClose, onSaved }: Props) {
                 <ul className="tk-docs">
                   {checklist.map((c, i) => (
                     <li key={c.text + i}>
-                      <span>📄 {c.text}</span>
+                      <span><Mi n="description" />{c.text}</span>
                       <button type="button" className="icon-btn" aria-label={`حذف ${c.text}`} onClick={() => setChecklist(l => l.filter((_, j) => j !== i))}><Icon name="x" /></button>
                     </li>
                   ))}

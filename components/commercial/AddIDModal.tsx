@@ -455,11 +455,11 @@ export default function AddIDModal({
                   className={cn(
                     'flex items-center justify-center gap-1.5 h-9 px-3 rounded-xl border text-xs font-bold transition cursor-pointer',
                     status === 'in_progress'
-                      ? 'border-amber-500/50 bg-amber-500/15 text-amber-600 dark:text-amber-400'
+                      ? 'border-accent/50 bg-accent/15 text-accent'
                       : 'border-border bg-surface-2 text-text-3 hover:text-text'
                   )}
                 >
-                  <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-accent-fill animate-pulse" />
                   <span>قيد الإصدار</span>
                 </button>
 
@@ -469,7 +469,7 @@ export default function AddIDModal({
                   className={cn(
                     'flex items-center justify-center gap-1.5 h-9 px-3 rounded-xl border text-xs font-bold transition cursor-pointer',
                     status === 'done'
-                      ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
+                      ? 'border-ok/50 bg-ok/15 text-ok'
                       : 'border-border bg-surface-2 text-text-3 hover:text-text'
                   )}
                 >
@@ -483,7 +483,7 @@ export default function AddIDModal({
                   className={cn(
                     'flex items-center justify-center gap-1.5 h-9 px-3 rounded-xl border text-xs font-bold transition cursor-pointer',
                     status === 'lacks'
-                      ? 'border-rose-500/50 bg-rose-500/15 text-rose-600 dark:text-rose-400'
+                      ? 'border-bad/50 bg-bad/15 text-bad'
                       : 'border-border bg-surface-2 text-text-3 hover:text-text'
                   )}
                 >

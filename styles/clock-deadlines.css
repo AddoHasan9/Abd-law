@@ -79,36 +79,34 @@ html[data-theme="dark"] .cr-mesh i { opacity: .16; }
    الحاسبة: صف واحد «التاريخ · يوم العمل · الوقت» — الهاتف: الوقت ثم التاريخ ثم الشريط
    ============================================================ */
 .cr-card {
-  --c1: var(--gold, #B08D57); --c2: var(--gold, #B08D57); --c3: var(--gold, #B08D57);
+  --c1: var(--accent-fill); --c2: var(--accent-fill); --c3: var(--accent-fill);
   display: grid !important; grid-template-columns: minmax(0, auto) minmax(220px, 1fr) auto;
   grid-template-areas: "date work time"; align-items: center; gap: 36px !important;
   padding: 24px 30px !important;
   background:
-    radial-gradient(440px 230px at 6% 50%, color-mix(in srgb, var(--gold, #B08D57) 13%, transparent), transparent 70%),
+    radial-gradient(440px 230px at 6% 50%, color-mix(in srgb, var(--accent-fill) 13%, transparent), transparent 70%),
     var(--surface) !important;
 }
 .cr-mesh { display: none !important; }
 .cr-top { display: contents; }
 .cr-work { grid-area: work; min-width: 0; }
-.cr-digits { color: var(--brand); font-size: clamp(60px, 6vw, 88px); }
-html[data-theme="dark"] .cr-digits { color: #EEF2FA; }
-.cr-colon i { background: var(--gold, #B08D57); }
-.cr-period { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--gold, #B08D57); }
+.cr-digits { color: var(--text); font-size: clamp(60px, 6vw, 88px); }
+.cr-colon i { background: var(--accent-fill); }
+.cr-period { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--accent); }
 .cr-day { font-size: 26px; }
 .cr-greg { font-size: 15px; }
 .cr-tz { color: var(--accent); background: var(--accent-soft); }
-html[data-theme="dark"] .cr-tz { color: var(--accent); }
 .cr-track { height: 10px; background: var(--surface-2); }
-.cr-fill { animation: none; background: linear-gradient(90deg, color-mix(in srgb, var(--gold, #B08D57) 70%, #fff), var(--gold, #B08D57)); }
-[dir="rtl"] .cr-fill { background: linear-gradient(270deg, color-mix(in srgb, var(--gold, #B08D57) 70%, #fff), var(--gold, #B08D57)); }
+.cr-fill { animation: none; background: linear-gradient(90deg, color-mix(in srgb, var(--accent-fill) 70%, var(--surface)), var(--accent-fill)); }
+[dir="rtl"] .cr-fill { background: linear-gradient(270deg, color-mix(in srgb, var(--accent-fill) 70%, var(--surface)), var(--accent-fill)); }
 .cr-fill::after { background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .45) 50%, transparent 70%); }
-.cr-orb { width: 16px; height: 16px; background: var(--brand); box-shadow: 0 2px 6px rgba(15, 23, 42, .3); border: 3px solid var(--surface); }
-html[data-theme="dark"] .cr-orb { background: #EEF2FA; }
-.cr-orb::before, .cr-orb::after { border-color: color-mix(in srgb, var(--brand) 45%, transparent); inset: -3px; }
+.cr-orb { width: 16px; height: 16px; background: var(--accent-fill); box-shadow: 0 2px 6px rgb(var(--shade) / .3); border: 3px solid var(--surface); }
+html[data-theme="dark"] .cr-orb { background: var(--surface-2); }
+.cr-orb::before, .cr-orb::after { border-color: color-mix(in srgb, var(--accent-fill) 45%, transparent); inset: -3px; }
 .cr-work-head small { display: none; }
 @media (max-width: 760px) {
   .cr-card { grid-template-columns: 1fr; grid-template-areas: "time" "date" "work"; gap: 14px !important; padding: 18px !important;
-    background: radial-gradient(260px 160px at 8% 18%, color-mix(in srgb, var(--gold, #B08D57) 14%, transparent), transparent 70%), var(--surface) !important; }
+    background: radial-gradient(260px 160px at 8% 18%, color-mix(in srgb, var(--accent-fill) 14%, transparent), transparent 70%), var(--surface) !important; }
   .cr-digits { font-size: clamp(54px, 16vw, 72px); }
   .cr-day { font-size: 20px; }
 }
@@ -122,8 +120,8 @@ html[data-theme="dark"] body { background: var(--bg) !important; color: var(--te
 /* التوهج الذهبي/الكحلي أعلى الصفحة أخف ليلاً */
 html[data-theme="dark"] #view-root {
   background-image:
-    radial-gradient(900px 340px at 78% -140px, rgba(108, 160, 240, .09), transparent 70%),
-    radial-gradient(620px 280px at 12% -120px, rgba(201, 166, 110, .07), transparent 70%) !important;
+    radial-gradient(900px 340px at 78% -140px, color-mix(in srgb, var(--text-3) 9%, transparent), transparent 70%),
+    radial-gradient(620px 280px at 12% -120px, color-mix(in srgb, var(--accent-fill) 7%, transparent), transparent 70%) !important;
 }
 
 /* ============================================================
@@ -136,12 +134,12 @@ html:root .bx-day.wk { flex: 1; min-width: 0; display: flex; flex-direction: col
 .wk-fill { width: 100%; border-radius: 12px; background: color-mix(in srgb, var(--accent) 38%, var(--surface)); transform-origin: bottom; animation: wk-grow .7s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes wk-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 .wk-label { font-size: 12px; font-weight: 600; color: var(--text-3); white-space: nowrap; }
-.bx-day.wk.is-today .wk-fill { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 75%, #fff), var(--accent)); box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--accent) 70%, transparent); }
+.bx-day.wk.is-today .wk-fill { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 75%, var(--surface)), var(--accent)); box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--accent) 70%, transparent); }
 .bx-day.wk.is-today .wk-col { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 35%, transparent); }
 .bx-day.wk.is-today .wk-val, .bx-day.wk.is-today .wk-label { color: var(--accent); font-weight: 800; }
 .bx-day.wk.is-future .wk-col { background: transparent; box-shadow: inset 0 0 0 1.5px var(--line-soft); background-image: repeating-linear-gradient(-45deg, transparent 0 6px, color-mix(in srgb, var(--line) 60%, transparent) 6px 7px); }
 .bx-day.wk.is-future .wk-label { opacity: .7; }
-html[data-theme="dark"] .bx-day.wk.is-today .wk-fill { background: linear-gradient(180deg, #9DBFF5, #6CA0F0); }
+html[data-theme="dark"] .bx-day.wk.is-today .wk-fill { background: linear-gradient(180deg, var(--text-2), var(--text-2)); }
 @media (max-width: 640px) { html:root .bx-week { height: 170px !important; gap: 6px !important; } .wk-label { font-size: 10.5px; } .wk-val { font-size: 12px; } }
 @media (prefers-reduced-motion: reduce) { .wk-fill { animation: none; } }
 
@@ -152,15 +150,14 @@ html[data-theme="dark"] .bx-day.wk.is-today .wk-fill { background: linear-gradie
 .dl-row { display: flex; align-items: center; gap: 10px; padding: 11px 8px; border-radius: 12px; text-decoration: none; color: inherit; transition: background-color .15s ease; position: relative; }
 .dl-row + .dl-row::before { content: ''; position: absolute; top: 0; inset-inline: 8px; height: 1px; background: var(--line-soft); }
 @media (hover: hover) { .dl-row:hover { background: var(--surface-2); } .dl-row:hover::before, .dl-row:hover + .dl-row::before { opacity: 0; } }
-.dl-dot { flex: none; width: 8px; height: 8px; border-radius: 999px; background: #E0A100; }
-.dl-row.is-late .dl-dot { background: #D64550; box-shadow: 0 0 0 3px rgba(214, 69, 80, .14); }
+.dl-dot { flex: none; width: 8px; height: 8px; border-radius: 999px; background: var(--accent-fill); }
+.dl-row.is-late .dl-dot { background: var(--bad-fill); box-shadow: 0 0 0 3px color-mix(in srgb, var(--bad-fill) 14%, transparent); }
 .dl-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .dl-main b { font-size: 13.5px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dl-main span { font-size: 12px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.dl-chip { flex: none; font-style: normal; font-size: 11.5px; font-weight: 800; border-radius: 999px; padding: 2px 9px; color: #8A6400; background: rgba(224, 161, 0, .12); white-space: nowrap; }
-.dl-row.is-late .dl-chip { color: #B3303B; background: rgba(214, 69, 80, .1); }
-html[data-theme="dark"] .dl-chip { color: #E8C766; background: rgba(232, 199, 102, .12); }
-html[data-theme="dark"] .dl-row.is-late .dl-chip { color: #F4A3A9; background: rgba(244, 163, 169, .12); }
+.dl-chip { flex: none; font-style: normal; font-size: 11.5px; font-weight: 800; border-radius: 999px; padding: 2px 9px; color: var(--accent); background: color-mix(in srgb, var(--accent-fill) 12%, transparent); white-space: nowrap; }
+.dl-row.is-late .dl-chip { color: var(--bad); background: color-mix(in srgb, var(--bad-fill) 10%, transparent); }
+html[data-theme="dark"] .dl-row.is-late .dl-chip { color: var(--bad); background: color-mix(in srgb, var(--bad-fill) 12%, transparent); }
 
 /* ============================================================
    الوضع الليلي بلمسة كحلية خفيفة (ليس أسود ولا رمادياً بارداً)

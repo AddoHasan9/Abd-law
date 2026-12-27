@@ -31,29 +31,29 @@ interface Props {
   companies?: Company[]
 }
 
-const SERVICE_TYPE_STYLES: Record<string, { label: string; bg: string; color: string; border: string }> = {
-  'formation': { label: 'تأسيس شركة', bg: 'rgba(2, 132, 199, 0.08)', color: '#0284c7', border: '1px solid rgba(2, 132, 199, 0.25)' },
-  'tasis': { label: 'تأسيس شركة', bg: 'rgba(2, 132, 199, 0.08)', color: '#0284c7', border: '1px solid rgba(2, 132, 199, 0.25)' },
-  'share-sale': { label: 'بيع أسهم', bg: 'rgba(249, 115, 22, 0.08)', color: '#ea580c', border: '1px solid rgba(249, 115, 22, 0.25)' },
-  'capital-up': { label: 'زيادة رأس المال', bg: 'rgba(99, 102, 241, 0.08)', color: '#4f46e5', border: '1px solid rgba(99, 102, 241, 0.25)' },
-  'certify': { label: 'تصديق أوراق', bg: 'rgba(16, 185, 129, 0.08)', color: '#059669', border: '1px solid rgba(16, 185, 129, 0.25)' },
-  'mgr-renew': { label: 'استمرار تعيين', bg: 'rgba(168, 85, 247, 0.08)', color: '#9333ea', border: '1px solid rgba(168, 85, 247, 0.25)' },
-  'activity': { label: 'إضافة/حذف نشاط', bg: 'rgba(6, 182, 212, 0.08)', color: '#0891b2', border: '1px solid rgba(6, 182, 212, 0.25)' },
-  'relocation': { label: 'نقل مقر', bg: 'rgba(245, 158, 11, 0.08)', color: '#d97706', border: '1px solid rgba(245, 158, 11, 0.25)' },
-  'final-acc': { label: 'حسابات ختامية', bg: 'rgba(20, 184, 166, 0.08)', color: '#0d9488', border: '1px solid rgba(20, 184, 166, 0.25)' },
-  'tax-assess': { label: 'تحاسب ضريبي', bg: 'rgba(16, 185, 129, 0.08)', color: '#059669', border: '1px solid rgba(16, 185, 129, 0.25)' },
-  'tax-clear': { label: 'براءة ذمة ضريبية', bg: 'rgba(16, 185, 129, 0.08)', color: '#059669', border: '1px solid rgba(16, 185, 129, 0.25)' },
-  'tax-id-new': { label: 'إصدار هوية ضريبية', bg: 'rgba(16, 185, 129, 0.08)', color: '#059669', border: '1px solid rgba(16, 185, 129, 0.25)' },
-  'tax-id-renew': { label: 'تجديد هوية ضريبية', bg: 'rgba(16, 185, 129, 0.08)', color: '#059669', border: '1px solid rgba(16, 185, 129, 0.25)' },
-  'chamber-new': { label: 'إصدار هوية غرفة', bg: 'rgba(249, 115, 22, 0.08)', color: '#ea580c', border: '1px solid rgba(249, 115, 22, 0.25)' },
-  'plan-id': { label: 'إصدار هوية تخطيط', bg: 'rgba(245, 158, 11, 0.08)', color: '#d97706', border: '1px solid rgba(245, 158, 11, 0.25)' },
-  'plan-id-renew': { label: 'تجديد هوية تخطيط', bg: 'rgba(245, 158, 11, 0.08)', color: '#d97706', border: '1px solid rgba(245, 158, 11, 0.25)' },
-  'importer-id-new': { label: 'إصدار هوية مستورد', bg: 'rgba(6, 182, 212, 0.08)', color: '#0891b2', border: '1px solid rgba(6, 182, 212, 0.25)' },
-  'importer-id-renew': { label: 'تجديد هوية مستورد', bg: 'rgba(6, 182, 212, 0.08)', color: '#0891b2', border: '1px solid rgba(6, 182, 212, 0.25)' },
-  'importer_id': { label: 'هوية مستورد', bg: 'rgba(6, 182, 212, 0.08)', color: '#0891b2', border: '1px solid rgba(6, 182, 212, 0.25)' },
-  'tax_id': { label: 'هوية ضريبية', bg: 'rgba(16, 185, 129, 0.08)', color: '#059669', border: '1px solid rgba(16, 185, 129, 0.25)' },
-  'chamber_id': { label: 'هوية الغرفة التجارية', bg: 'rgba(249, 115, 22, 0.08)', color: '#ea580c', border: '1px solid rgba(249, 115, 22, 0.25)' },
-  'planning_id': { label: 'هوية التخطيط', bg: 'rgba(245, 158, 11, 0.08)', color: '#d97706', border: '1px solid rgba(245, 158, 11, 0.25)' },
+const SERVICE_TYPE_LABELS: Record<string, { label: string }> = {
+  'formation': { label: 'تأسيس شركة' },
+  'tasis': { label: 'تأسيس شركة' },
+  'share-sale': { label: 'بيع أسهم' },
+  'capital-up': { label: 'زيادة رأس المال' },
+  'certify': { label: 'تصديق أوراق' },
+  'mgr-renew': { label: 'استمرار تعيين' },
+  'activity': { label: 'إضافة/حذف نشاط' },
+  'relocation': { label: 'نقل مقر' },
+  'final-acc': { label: 'حسابات ختامية' },
+  'tax-assess': { label: 'تحاسب ضريبي' },
+  'tax-clear': { label: 'براءة ذمة ضريبية' },
+  'tax-id-new': { label: 'إصدار هوية ضريبية' },
+  'tax-id-renew': { label: 'تجديد هوية ضريبية' },
+  'chamber-new': { label: 'إصدار هوية غرفة' },
+  'plan-id': { label: 'إصدار هوية تخطيط' },
+  'plan-id-renew': { label: 'تجديد هوية تخطيط' },
+  'importer-id-new': { label: 'إصدار هوية مستورد' },
+  'importer-id-renew': { label: 'تجديد هوية مستورد' },
+  'importer_id': { label: 'هوية مستورد' },
+  'tax_id': { label: 'هوية ضريبية' },
+  'chamber_id': { label: 'هوية الغرفة التجارية' },
+  'planning_id': { label: 'هوية التخطيط' },
 }
 
 function getPersonInCharge(co?: CompanyWithWorkflow | Company | null): { name: string; roleLabel: string } {
@@ -199,16 +199,16 @@ export default function CommercialClient({ heading = 'المعاملات الت�
   const renderService = (t: TransactionFull, companyObj?: CompanyWithWorkflow | Company | null) => {
     const serviceLabel = t.type ? txType(t.type).label : null
     const isServiceValid = serviceLabel && serviceLabel !== '—'
-    const stStyle = SERVICE_TYPE_STYLES[t.type]
+    const stStyle = SERVICE_TYPE_LABELS[t.type]
     const isFormation = t.type === 'formation' || t.type === 'tasis'
     const isDepositReleased = companyObj?.deposit_released || Boolean(companyObj?.deposit_released_at)
     const isInDepositPhase = isFormation && !isDepositReleased && Boolean(companyObj?.cert_date || companyObj?.status === 'established')
 
     if (isFormation && (isDepositReleased || isInDepositPhase)) {
-      const base = stStyle ?? { label: 'تأسيس شركة', bg: 'var(--surface-2)', color: 'var(--text)', border: '1px solid var(--line)' }
+      const base = stStyle ?? { label: 'تأسيس شركة' }
       return (
         <span className="svc-stack">
-          <span className="svc-pill" style={{ background: base.bg, border: base.border, color: base.color }}>{base.label}</span>
+          <span className="svc-pill">{base.label}</span>
           {isDepositReleased ? (
             <span className="svc-phase is-done"><span className="material-symbols-outlined" aria-hidden>check_circle</span>أُطلقت الوديعة</span>
           ) : (
@@ -220,9 +220,9 @@ export default function CommercialClient({ heading = 'المعاملات الت�
       )
     }
     if (stStyle) {
-      return <span className="svc-pill" style={{ background: stStyle.bg, border: stStyle.border, color: stStyle.color }}>{stStyle.label}</span>
+      return <span className="svc-pill">{stStyle.label}</span>
     }
-    if (isServiceValid) return <span className="svc-pill svc-pill--accent">{serviceLabel}</span>
+    if (isServiceValid) return <span className="svc-pill">{serviceLabel}</span>
     return <span className="svc-pill svc-pill--bad">سجل غير مكتمل</span>
   }
 
@@ -344,13 +344,13 @@ export default function CommercialClient({ heading = 'المعاملات الت�
             bottom: '24px',
             left: '24px',
             zIndex: 99999,
-            backgroundColor: '#10b981',
-            color: '#ffffff',
+            backgroundColor: 'var(--ok-fill)',
+            color: 'var(--on-fill)',
             padding: '10px 18px',
             borderRadius: '10px',
             fontWeight: 600,
             fontSize: '13px',
-            boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.15)',
+            boxShadow: '0 10px 15px -3px rgb(var(--shade) / .15)',
           }}
         >
           {toastMsg}
@@ -360,11 +360,11 @@ export default function CommercialClient({ heading = 'المعاملات الت�
 
       {/* Incomplete Records Warning Banner */}
       {incompleteCount > 0 && (
-        <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-300 flex items-center justify-between flex-wrap gap-3 font-semibold text-xs shadow-xs">
+        <div className="p-4 rounded-2xl bg-accent/10 border border-accent/30 text-accent flex items-center justify-between flex-wrap gap-3 font-semibold text-xs shadow-xs">
           <div className="flex items-center gap-2.5">
-            <span className="material-symbols-outlined text-[20px] text-amber-400">warning</span>
+            <span className="material-symbols-outlined text-[20px] text-accent">warning</span>
             <span>
-              تنبيه سلامة البيانات: يرجى الملاحظة أنه يوجد <strong className="text-amber-200 num">{incompleteCount}</strong> سجل غير مكتمل (ينقصه اسم الشركة أو نوع الخدمة).
+              تنبيه سلامة البيانات: يرجى الملاحظة أنه يوجد <strong className="text-accent num">{incompleteCount}</strong> سجل غير مكتمل (ينقصه اسم الشركة أو نوع الخدمة).
             </span>
           </div>
           <button
@@ -372,8 +372,8 @@ export default function CommercialClient({ heading = 'المعاملات الت�
             onClick={() => setOnlyIncompleteFilter(!onlyIncompleteFilter)}
             className={`px-3.5 py-1.5 rounded-xl border text-xs font-bold transition ${
               onlyIncompleteFilter
-                ? 'bg-amber-500 text-slate-950 border-amber-400 shadow-xs'
-                : 'bg-transparent text-amber-400 border-amber-500/40 hover:bg-amber-500/15'
+                ? 'bg-accent-fill text-on-fill border-accent shadow-xs'
+                : 'bg-transparent text-accent border-accent/40 hover:bg-accent/15'
             }`}
           >
             {onlyIncompleteFilter ? 'عرض جميع السجلات' : 'تصفية السجلات غير المكتملة فقط'}
@@ -423,7 +423,7 @@ export default function CommercialClient({ heading = 'المعاملات الت�
             <button
               type="button"
               onClick={clearFilters}
-              className="h-10 px-3 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-[var(--text-3)] hover:text-rose-500 font-bold text-xs flex items-center justify-center gap-1.5 transition border border-[var(--line-soft)] shrink-0 cursor-pointer"
+              className="h-10 px-3 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-[var(--text-3)] hover:text-bad font-bold text-xs flex items-center justify-center gap-1.5 transition border border-[var(--line-soft)] shrink-0 cursor-pointer"
               title="إعادة تعيين جميع الفلاتر"
             >
               <span className="material-symbols-outlined text-[16px]">filter_alt_off</span>
@@ -597,7 +597,7 @@ export default function CommercialClient({ heading = 'المعاملات الت�
               role="menuitem"
               className="menu-item flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-semibold hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-right"
             >
-              <span className="material-symbols-outlined text-[16px] text-amber-500">edit_note</span>
+              <span className="material-symbols-outlined text-[16px] text-accent">edit_note</span>
               <span>{(!activeMenuTx.company_id || !activeMenuTx.type) ? 'تصحيح وإكمال السجل' : 'تعديل المعاملة'}</span>
             </button>
 
@@ -629,7 +629,7 @@ export default function CommercialClient({ heading = 'المعاملات الت�
               role="menuitem"
               className="menu-item flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-semibold text-[var(--text-2)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-right"
             >
-              <span className="material-symbols-outlined text-[16px] text-slate-400">archive</span>
+              <span className="material-symbols-outlined text-[16px] text-text3">archive</span>
               <span>أرشفة المعاملة</span>
             </button>
 
@@ -645,9 +645,9 @@ export default function CommercialClient({ heading = 'المعاملات الت�
                 handleDelete(id)
               }}
               role="menuitem"
-              className="menu-item flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-semibold text-rose-500 hover:bg-rose-500/10 transition-colors cursor-pointer text-right"
+              className="menu-item flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-semibold text-bad hover:bg-bad/10 transition-colors cursor-pointer text-right"
             >
-              <span className="material-symbols-outlined text-[16px] text-rose-500">delete</span>
+              <span className="material-symbols-outlined text-[16px] text-bad">delete</span>
               <span>حذف المعاملة</span>
             </button>
           </div>

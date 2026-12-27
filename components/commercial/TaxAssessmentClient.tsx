@@ -157,8 +157,8 @@ export default function TaxAssessmentClient({ assessments = [], companies = [], 
       {/* Toast Alert */}
       {toastMsg && (
         <div
-          className={`fixed bottom-6 left-6 z-50 px-5 py-3 rounded-2xl font-bold text-xs shadow-2xl flex items-center gap-2.5 animate-scale-in text-white ${
-            toastMsg.type === 'ok' ? 'bg-emerald-600 border border-emerald-400/40 shadow-emerald-600/30' : 'bg-red-600 border border-red-400/40 shadow-red-600/30'
+          className={`fixed bottom-6 left-6 z-50 px-5 py-3 rounded-2xl font-bold text-xs shadow-2xl flex items-center gap-2.5 animate-scale-in text-on-fill ${
+            toastMsg.type === 'ok' ? 'bg-ok-fill border border-ok/40 shadow-ok/30' : 'bg-bad-fill border border-bad/40 shadow-bad/30'
           }`}
         >
           <span className="material-symbols-outlined text-[18px]">
@@ -283,7 +283,7 @@ export default function TaxAssessmentClient({ assessments = [], companies = [], 
                       {/* Company Name (Opens Tax Assessment Details directly) */}
                       <td className="p-3.5 font-bold">
                         <div className="flex items-center gap-2.5">
-                          <div className="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-600 flex items-center justify-center flex-none">
+                          <div className="w-8 h-8 rounded-lg bg-surface-2 border border-line text-text-2 flex items-center justify-center flex-none">
                             <span className="material-symbols-outlined text-[18px]">receipt_long</span>
                           </div>
                           {item.company_id ? (
@@ -296,7 +296,7 @@ export default function TaxAssessmentClient({ assessments = [], companies = [], 
 
                       {/* Assessment Year */}
                       <td className="p-3.5 text-center font-black num">
-                        <span className="px-3 py-1 rounded-xl bg-[color:color-mix(in_srgb,var(--accent)_10%,transparent)] text-[var(--accent)] dark:text-[var(--accent)] border border-[color:color-mix(in_srgb,var(--accent)_20%,transparent)]">
+                        <span className="px-3 py-1 rounded-xl bg-[color:color-mix(in_srgb,var(--accent)_10%,transparent)] text-[var(--accent)] border border-[color:color-mix(in_srgb,var(--accent)_20%,transparent)]">
                           {item.year}
                         </span>
                       </td>
@@ -305,12 +305,12 @@ export default function TaxAssessmentClient({ assessments = [], companies = [], 
                       <td className="p-3.5 text-center">
                         <div className="flex flex-col gap-1 items-center">
                           {item.contracts_info && (
-                            <span className="text-[11px] text-amber-700 dark:text-amber-300" title={item.contracts_info}>
+                            <span className="text-[11px] text-accent" title={item.contracts_info}>
                               عقود: {item.contracts_amount ? `${formatMoney(item.contracts_amount)}` : 'مثبتة'}
                             </span>
                           )}
                           {item.imports_info && (
-                            <span className="text-[11px] text-cyan-700 dark:text-cyan-300" title={item.imports_info}>
+                            <span className="text-[11px] text-text" title={item.imports_info}>
                               استيرادات: {item.imports_amount ? `${formatMoney(item.imports_amount)}` : 'مثبتة'}
                             </span>
                           )}
@@ -347,8 +347,8 @@ export default function TaxAssessmentClient({ assessments = [], companies = [], 
                             ✓ براءة ذمة
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/15 text-amber-700 dark:text-amber-300 whitespace-nowrap border border-amber-500/30 shadow-[0_0_12px_rgba(245,158,11,0.15)]">
-                            <span className="w-3.5 h-3.5 border-2 border-amber-400/30 border-t-amber-400 rounded-full animate-spin flex-none" />
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-accent/15 text-accent whitespace-nowrap border border-accent/30 shadow-[0_0_12px_color-mix(in_srgb,_var(--accent-fill)_15%,_transparent)]">
+                            <span className="w-3.5 h-3.5 border-2 border-accent/30 border-t-amber-400 rounded-full animate-spin flex-none" />
                             <span>
                               {item.status === 'auditing' ? 'قيد التدقيق' : item.status === 'assessed' ? 'تم التخمين' : 'قيد المراجعة'}
                             </span>
@@ -361,11 +361,11 @@ export default function TaxAssessmentClient({ assessments = [], companies = [], 
                         {attachments.has(item.id) && <AttachmentChip entity="tax_assessment" entityId={item.id} name={attachments.get(item.id)} />}
                         {isCleared ? (
                           <div className="flex flex-col gap-0.5 items-center text-[11px]">
-                            {item.clearance_letter_no && <span>كتاب: <strong className="num text-emerald-700 dark:text-emerald-300">{item.clearance_letter_no}</strong></span>}
+                            {item.clearance_letter_no && <span>كتاب: <strong className="num text-ok">{item.clearance_letter_no}</strong></span>}
                             {item.clearance_date && <span className="text-[var(--text-3)] num">{formatDate(item.clearance_date)}</span>}
                           </div>
                         ) : item.tax_amount_assessed ? (
-                          <span className="text-amber-700 dark:text-amber-300 font-bold num">{formatMoney(item.tax_amount_assessed)}</span>
+                          <span className="text-accent font-bold num">{formatMoney(item.tax_amount_assessed)}</span>
                         ) : (
                           <span className="text-[var(--text-3)]">—</span>
                         )}

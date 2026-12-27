@@ -32,15 +32,15 @@ export default function LoginPage() {
               المنصة المتكاملة لإدارة معاملات التأسيس والشركات المحدودة، والتحاسب الضريبي، وإطلاق الودائع، وإصدار الهويات الرسمية.
             </p>
             <div className="hz-login-feats">
-              <div className="hz-login-feat" style={{ ['--t' as string]: 'var(--coral)' }}>
+              <div className="hz-login-feat" style={{ ['--t' as string]: 'var(--accent-fill)' }}>
                 <span className="hz-login-feat-ic"><Building2 className="h-[18px] w-[18px]" aria-hidden /></span>
                 <span><b>تأسيس وإدارة الشركات المحدودة</b><small>متابعة خط السير والقرارات التأسيسية</small></span>
               </div>
-              <div className="hz-login-feat" style={{ ['--t' as string]: 'var(--sky)' }}>
+              <div className="hz-login-feat" style={{ ['--t' as string]: 'var(--accent-fill)' }}>
                 <span className="hz-login-feat-ic"><Receipt className="h-[18px] w-[18px]" aria-hidden /></span>
                 <span><b>التحاسب الضريبي وبراءة الذمة</b><small>الحسابات الختامية ومهل مسجل الشركات</small></span>
               </div>
-              <div className="hz-login-feat" style={{ ['--t' as string]: 'var(--lav)' }}>
+              <div className="hz-login-feat" style={{ ['--t' as string]: 'var(--accent-fill)' }}>
                 <span className="hz-login-feat-ic"><BadgeCheck className="h-[18px] w-[18px]" aria-hidden /></span>
                 <span><b>إصدار وتجديد الهويات والرخص</b><small>هوية مستورد، غرفة التجارة، والشهادات</small></span>
               </div>

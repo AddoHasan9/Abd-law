@@ -51,8 +51,8 @@ export default function CompanyTaxTab({ taxAssessments }: Props) {
               width: '48px',
               height: '48px',
               borderRadius: '14px',
-              background: 'rgba(245, 158, 11, 0.1)',
-              color: '#f59e0b',
+              background: 'color-mix(in srgb, var(--accent-fill) 10%, transparent)',
+              color: 'var(--accent)',
               display: 'grid',
               placeItems: 'center',
             }}
@@ -86,8 +86,8 @@ export default function CompanyTaxTab({ taxAssessments }: Props) {
                 style={{
                   padding: '14px',
                   borderRadius: 'var(--r-md)',
-                  background: isCleared ? 'rgba(16, 185, 129, 0.05)' : 'var(--surface-2)',
-                  border: isCleared ? '1.5px solid rgba(16, 185, 129, 0.35)' : '1px solid var(--line-soft)',
+                  background: isCleared ? 'color-mix(in srgb, var(--ok-fill) 5%, transparent)' : 'var(--surface-2)',
+                  border: isCleared ? '1.5px solid color-mix(in srgb, var(--ok-fill) 35%, transparent)' : '1px solid var(--line-soft)',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '8px',
@@ -100,8 +100,8 @@ export default function CompanyTaxTab({ taxAssessments }: Props) {
                   {isCleared ? (
                     <span className="tag tag-ok" style={{ fontSize: '11px', fontWeight: 800 }}>✓ براءة ذمة صادرة</span>
                   ) : (
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/15 text-amber-400 border border-amber-500/30 shadow-[0_0_12px_rgba(245,158,11,0.15)]">
-                      <span className="w-3 h-3 border-2 border-amber-400/30 border-t-amber-400 rounded-full animate-spin flex-none" />
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-accent/15 text-accent border border-accent/30 shadow-[0_0_12px_color-mix(in_srgb,_var(--accent-fill)_15%,_transparent)]">
+                      <span className="w-3 h-3 border-2 border-accent/30 border-t-amber-400 rounded-full animate-spin flex-none" />
                       <span>قيد الإجراء والمراجعة</span>
                     </span>
                   )}
@@ -111,10 +111,10 @@ export default function CompanyTaxTab({ taxAssessments }: Props) {
                   <div>الفرع الضريبي: <strong>{t.tax_branch || 'الفرع المختص'}</strong></div>
                   {t.tax_file_number && <div>رقم الإضبارة: <strong className="num text-[var(--accent)]">{t.tax_file_number}</strong></div>}
                   {t.assigned_lawyer_name && <div>المحامي المكلف: <span>{t.assigned_lawyer_name}</span></div>}
-                  {t.contracts_info && <div>عقود: <span className="text-amber-400">{t.contracts_info}</span></div>}
-                  {t.imports_info && <div>استيرادات: <span className="text-cyan-400">{t.imports_info}</span></div>}
+                  {t.contracts_info && <div>عقود: <span className="text-accent">{t.contracts_info}</span></div>}
+                  {t.imports_info && <div>استيرادات: <span className="text-text3">{t.imports_info}</span></div>}
                   {t.clearance_letter_no && (
-                    <div style={{ marginTop: '4px', padding: '6px 8px', borderRadius: '6px', background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.2)', fontSize: '11px', color: 'var(--ok)' }}>
+                    <div style={{ marginTop: '4px', padding: '6px 8px', borderRadius: '6px', background: 'color-mix(in srgb, var(--ok-fill) 10%, transparent)', border: '1px solid color-mix(in srgb, var(--ok-fill) 20%, transparent)', fontSize: '11px', color: 'var(--ok)' }}>
                       كتاب براءة الذمة: <strong className="num">{t.clearance_letter_no}</strong>
                     </div>
                   )}

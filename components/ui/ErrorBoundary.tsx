@@ -39,8 +39,8 @@ export class ErrorBoundary extends Component<Props, State> {
       }
 
       return (
-        <div className="p-8 rounded-[24px] bg-[var(--surface-2)] border border-red-500/30 text-center flex flex-col items-center justify-center gap-4 my-6">
-          <div className="w-12 h-12 rounded-full bg-red-500/20 text-red-500 flex items-center justify-center font-bold text-xl">
+        <div className="p-8 rounded-[24px] bg-[var(--surface-2)] border border-bad/30 text-center flex flex-col items-center justify-center gap-4 my-6">
+          <div className="w-12 h-12 rounded-full bg-bad/20 text-bad flex items-center justify-center font-bold text-xl">
             <Mi n="warning" />
           </div>
           <h3 className="text-lg font-bold text-[var(--text)]">حدث خطأ غير متوقع في هذا الجزء</h3>
@@ -50,7 +50,7 @@ export class ErrorBoundary extends Component<Props, State> {
           <button
             type="button"
             onClick={() => this.setState({ hasError: false, error: null })}
-            className="px-6 py-2.5 rounded-full bg-[var(--accent)] text-white dark:text-slate-950 text-xs font-bold shadow-md hover:opacity-90 transition cursor-pointer"
+            className="px-6 py-2.5 rounded-full bg-accent-fill text-on-fill text-xs font-bold shadow-md hover:opacity-90 transition cursor-pointer"
           >
             إعادة المحاولة
           </button>
