@@ -1,6 +1,6 @@
 'use client'
 
-import React, { Component, ErrorInfo, ReactNode } from 'react'
+import { Component, ErrorInfo, ReactNode } from 'react'
 import { Mi } from '@/components/ui/Mi'
 import { logger } from '@/lib/logger'
 
@@ -50,7 +50,7 @@ export class ErrorBoundary extends Component<Props, State> {
           <button
             type="button"
             onClick={() => this.setState({ hasError: false, error: null })}
-            className="px-6 py-2.5 rounded-full bg-[var(--accent)] text-white text-xs font-bold shadow-md hover:opacity-90 transition cursor-pointer"
+            className="px-6 py-2.5 rounded-full bg-[var(--accent)] text-white dark:text-slate-950 text-xs font-bold shadow-md hover:opacity-90 transition cursor-pointer"
           >
             إعادة المحاولة
           </button>

@@ -3,7 +3,6 @@
 import Link from 'next/link'
 import { showError } from '@/components/ui/ConfirmDialog'
 import { createContext, useContext, useRef, useState } from 'react'
-import { toast } from 'sonner'
 import type { ToolDef } from '@/lib/tools/registry'
 import { canShareFiles, downloadBlob, formatBytes, shareFiles } from '@/lib/tools/files'
 
@@ -166,7 +165,7 @@ export function ResultPanel({
             {formatBytes(total)}
             {originalSize && saved !== null && (
               saved > 0
-                ? <> — أصغر بـ <b className="text-emerald-600 dark:text-emerald-400">{saved}%</b> من {formatBytes(originalSize)}</>
+                ? <> — أصغر بـ <b className="text-emerald-700 dark:text-emerald-400">{saved}%</b> من {formatBytes(originalSize)}</>
                 : <> — لم يصغر الحجم (الأصل {formatBytes(originalSize)})</>
             )}
           </p>

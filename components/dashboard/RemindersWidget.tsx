@@ -5,13 +5,12 @@ import { repeatShort, baghdadNow } from '@/lib/push/time'
 import { DataPanel } from '@/components/ui/DataPanel'
 import { confirmAction, runAction } from '@/components/ui/ConfirmDialog'
 import Link from 'next/link'
-import { Icon } from '@/components/ui/Icon'
 import {
-  getRemindersAction,
-  toggleReminderCompleteAction,
-  toggleReminderArchiveAction,
-  deleteReminderAction,
-  stopReminderAction,
+getRemindersAction,
+toggleReminderCompleteAction,
+toggleReminderArchiveAction,
+deleteReminderAction,
+stopReminderAction,
 } from '@/app/(app)/reminders/actions'
 import { createClient } from '@/lib/supabase/client'
 import type { Company, ReminderItem } from '@/types/database'
@@ -154,6 +153,7 @@ export default function RemindersWidget({ companies = [], hideIfEmpty = false }:
           style={{
             flex: 1,
             padding: '4px 6px',
+            minHeight: '34px',
             border: 'none',
             borderRadius: 'var(--r-sm)',
             background: activeTab === 'pending' ? 'var(--surface)' : 'transparent',
@@ -171,6 +171,7 @@ export default function RemindersWidget({ companies = [], hideIfEmpty = false }:
           style={{
             flex: 1,
             padding: '4px 6px',
+            minHeight: '34px',
             border: 'none',
             borderRadius: 'var(--r-sm)',
             background: activeTab === 'completed' ? 'var(--surface)' : 'transparent',
@@ -188,6 +189,7 @@ export default function RemindersWidget({ companies = [], hideIfEmpty = false }:
           style={{
             flex: 1,
             padding: '4px 6px',
+            minHeight: '34px',
             border: 'none',
             borderRadius: 'var(--r-sm)',
             background: activeTab === 'archived' ? 'var(--surface)' : 'transparent',

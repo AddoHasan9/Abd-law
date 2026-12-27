@@ -14,9 +14,9 @@ import { DataPanel } from '@/components/ui/DataPanel'
 import { Icon } from '@/components/ui/Icon'
 import { Empty } from '@/components/ui/Empty'
 import {
-  getCompanyIDsAction,
-  deleteCompanyIDAction,
-  CompanyIDRecord,
+getCompanyIDsAction,
+deleteCompanyIDAction,
+CompanyIDRecord,
 } from '@/app/(app)/commercial/ids/actions'
 import { usePermissions } from '@/lib/context/UserRoleContext'
 import type { Company } from '@/types/database'

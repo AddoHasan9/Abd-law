@@ -1,5 +1,6 @@
 'use server'
 
+import { applyReminderAct, CLEARANCE_LOCKED, isClearanceReminder } from '@/lib/reminders/act'
 import { revalidatePath } from 'next/cache'
 import { rethrowDbError } from '@/lib/data/db-guard'
 import { createAdminClient } from '@/lib/supabase/server'
@@ -170,6 +171,8 @@ export async function updateReminderAction(
     return { success: false, error: 'يجب تسجيل الدخول لتعديل التذكير' }
   }
 
+  if (await isClearanceReminder(id)) return { success: false, error: CLEARANCE_LOCKED }
+
   try {
     const supabase = createAdminClient()
     const updateData: Record<string, unknown> = {}
@@ -211,6 +214,8 @@ export async function toggleReminderCompleteAction(id: string, is_completed: boo
     return { success: false, error: 'يجب تسجيل الدخول لتحديث حالة التذكير' }
   }
 
+  if (await isClearanceReminder(id)) return { success: false, error: CLEARANCE_LOCKED }
+
   try {
     const supabase = createAdminClient()
     const { error } = await supabase
@@ -234,6 +239,8 @@ export async function toggleReminderArchiveAction(id: string, is_archived: boole
   if (!profile) {
     return { success: false, error: 'يجب تسجيل الدخول لأرشفة التذكير' }
   }
+
+  if (await isClearanceReminder(id)) return { success: false, error: CLEARANCE_LOCKED }
 
   try {
     const supabase = createAdminClient()
@@ -259,6 +266,8 @@ export async function deleteReminderAction(id: string) {
     return { success: false, error: 'يجب تسجيل الدخول لحذف التذكير' }
   }
 
+  if (await isClearanceReminder(id)) return { success: false, error: CLEARANCE_LOCKED }
+
   try {
     const supabase = createAdminClient()
     const { error } = await supabase
@@ -274,7 +283,6 @@ export async function deleteReminderAction(id: string) {
   } catch (dbErr) {
     rethrowDbError(dbErr)
     return { success: false, error: 'تعذّر الحذف من قاعدة البيانات. حاول مجدداً' }
-    return { success: true }
   }
 }
 
@@ -283,7 +291,6 @@ export async function deleteReminderAction(id: string) {
 export async function stopReminderAction(id: string) {
   const profile = await getCurrentUserProfile()
   if (!profile) return { success: false, error: 'يجب تسجيل الدخول' }
-  const { applyReminderAct } = await import('@/lib/reminders/act')
   const res = await applyReminderAct(profile, id, 'stop')
   if (res.success) revalidatePath('/reminders')
   return res

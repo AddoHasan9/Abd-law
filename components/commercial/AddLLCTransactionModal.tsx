@@ -6,6 +6,7 @@ import { Mi } from '@/components/ui/Mi'
 import { createPortal } from 'react-dom'
 import { Icon } from '@/components/ui/Icon'
 import { formatNumberWithCommas } from '@/lib/constants'
+import { checkClearance } from '@/components/clearance/ClearanceAlert'
 import { useModalBodyLock } from '@/lib/hooks/useModalBodyLock'
 import { createLLCTransactionAction } from '@/app/(app)/commercial/llc/actions'
 import { getActiveLawyersAction } from '@/app/(app)/settings/users/actions'
@@ -137,6 +138,9 @@ export default function AddLLCTransactionModal({
       setError('المحامي المكلّف / المسؤول مطلوب (إلزامي)')
       return
     }
+
+    // تصديق الأوراق لا يمشي بدون موافقة الداخلية / الأمن الوطني
+    if (txType === 'certify' && selectedCompany && !(await checkClearance(selectedCompany.id, 'كمّل الإضافة'))) return
 
     setLoading(true)
     setError(null)

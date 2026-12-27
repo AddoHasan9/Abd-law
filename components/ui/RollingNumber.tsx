@@ -1,6 +1,5 @@
 'use client'
 
-import React from 'react'
 import NumberFlow, { type Format } from '@number-flow/react'
 
 interface Props {

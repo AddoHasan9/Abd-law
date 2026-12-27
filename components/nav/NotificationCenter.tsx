@@ -3,14 +3,13 @@
 import { useVisiblePoll } from '@/lib/hooks/useVisiblePoll'
 import { useState, useEffect, useRef } from 'react'
 import { runAction } from '@/components/ui/ConfirmDialog'
-import { Mi } from '@/components/ui/Mi'
 import { Icon } from '@/components/ui/Icon'
 import { Portal } from '@/components/ui/Portal'
 import { formatDate, formatTime } from '@/lib/constants'
 import {
-  getNotificationsAction,
-  markNotificationReadAction,
-  markAllNotificationsReadAction
+getNotificationsAction,
+markNotificationReadAction,
+markAllNotificationsReadAction
 } from '@/app/(app)/notifications/actions'
 import type { NotificationItem } from '@/types/database'
 

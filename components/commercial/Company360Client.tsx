@@ -14,24 +14,31 @@ import { formatMoney, formatDate, formatNumberWithCommas } from '@/lib/constants
 import { Icon } from '@/components/ui/Icon'
 import { WorkflowStatus } from '@/components/ui/WorkflowStatus'
 import { calculateCompanyStatus } from '@/lib/status-engine'
+import CompanyClearance from '@/components/clearance/CompanyClearance'
+import { checkClearance } from '@/components/clearance/ClearanceAlert'
 import { useModalBodyLock } from '@/lib/hooks/useModalBodyLock'
 import type { CompanyWithWorkflow, FinancialStatement, DepositStage, CompanyIDRecord, ReminderItem, UserRole, AccountingBreakdown, Trademark, ViewCompanyTimeline, TaxAssessment } from '@/types/database'
 import {
-  updateCompanyDetailsAction,
-  launchDepositWorkflowAction,
-  addCompanyDocumentAction,
-  addCompanyAuditLogAction,
-  advanceCompanyStepAction,
+updateCompanyDetailsAction,
+launchDepositWorkflowAction,
+addCompanyDocumentAction,
+addCompanyAuditLogAction,
+advanceCompanyStepAction,
 } from '@/app/(app)/commercial/companies/actions'
 import { updateDepositStageStateAction, uploadCompanyBarcodeAction } from '@/app/(app)/commercial/deposits/actions'
 import { updateCompanyFSSettingsAction, createFinancialStatementAction } from '@/app/(app)/commercial/financial-statements/actions'
 import { updateTransactionStatusAction } from '@/app/(app)/commercial/actions'
 import { createTrademarkAction } from '@/app/(app)/commercial/trademarks/actions'
 import ReminderModal from '@/components/reminders/ReminderModal'
-import BarcodeUploader from '@/components/commercial/BarcodeUploader'
 import WorkflowTimelineMotion from '@/components/commercial/WorkflowTimelineMotion'
 import { usePermissions } from '@/lib/context/UserRoleContext'
 import { useDragScroll } from '@/lib/hooks/useDragScroll'
+import FinancialsSection from './company-file/FinancialsSection'
+import TaxSection from './company-file/TaxSection'
+import IdsSection, { ALL_ID_TYPES } from './company-file/IdsSection'
+import DepositSection from './company-file/DepositSection'
+import ShareholdersSection from './company-file/ShareholdersSection'
+import BasicInfoForm from './company-file/BasicInfoForm'
 // نافذة كبيرة: تُحمَّل عند الحاجة فقط (لا تثقل تحميل الصفحة)
 const AddIDModal = dynamic(() => import('@/components/commercial/AddIDModal'), { ssr: false })
 // نافذة كبيرة: تُحمَّل عند الحاجة فقط (لا تثقل تحميل الصفحة)
@@ -56,13 +63,6 @@ const TIMELINE_EVENT_LABELS: Record<string, string> = {
   deposit_started: 'وديعة',
   note: 'نشاط',
 }
-
-export const ALL_ID_TYPES: Array<{ type: 'importer_id' | 'tax_id' | 'planning_id' | 'chamber_id'; label: string; tagClass: string }> = [
-  { type: 'tax_id', label: 'هوية ضريبية', tagClass: 'tag-cat-green' },
-  { type: 'chamber_id', label: 'هوية الغرفة التجارية', tagClass: 'tag-cat-orange' },
-  { type: 'importer_id', label: 'هوية مستورد', tagClass: 'tag-cat-blue' },
-  { type: 'planning_id', label: 'هوية التخطيط', tagClass: 'tag-cat-amber' },
-]
 
 type TabType = 'all' | 'workflow' | 'basic' | 'shareholders' | 'manager' | 'deposit' | 'ids' | 'tax' | 'fs' | 'trademarks' | 'docs' | 'notes' | 'timeline'
 
@@ -182,6 +182,7 @@ export default function Company360Client({
     await runAction(updateTransactionStatusAction(`tx_${company.id}`, companyStatusVal, company.id), 'الملف الشامل للشركة · الحفظ')
 
     setLoading(false)
+    if (res.success && certDate && certDate !== company.cert_date) void checkClearance(company.id)
     if (res.success) {
       setMsg({ type: 'ok', text: 'تم حفظ وتحديث بيانات الشركة والتكاليف المالية بنجاح' })
       await runAction(addCompanyAuditLogAction(company.id, `تحديث البيانات الأساسية والمالية للشركة: ${name}`), 'الملف الشامل للشركة · الإضافة')
@@ -231,8 +232,8 @@ export default function Company360Client({
       } else {
         setMsg({ type: 'err', text: res.error || 'تعذر تحديث حالة الخطوة' })
       }
-    } catch (err: any) {
-      setMsg({ type: 'err', text: err.message || 'تعذر تحديث حالة الخطوة' })
+    } catch (err: unknown) {
+      setMsg({ type: 'err', text: (err instanceof Error && err.message) || 'تعذر تحديث حالة الخطوة' })
     } finally {
       setLoading(false)
     }
@@ -249,8 +250,8 @@ export default function Company360Client({
       } else {
         setMsg({ type: 'err', text: res.error || 'تعذر إعادة فتح الخطوة' })
       }
-    } catch (err: any) {
-      setMsg({ type: 'err', text: err.message || 'تعذر إعادة فتح الخطوة' })
+    } catch (err: unknown) {
+      setMsg({ type: 'err', text: (err instanceof Error && err.message) || 'تعذر إعادة فتح الخطوة' })
     } finally {
       setLoading(false)
     }
@@ -266,6 +267,7 @@ export default function Company360Client({
       setMsg({ type: 'ok', text: '✓ تم إطلاق مسار الوديعة بنجاح! جاري الانتقال لقسم إطلاق الوديعة...' })
       setTimeout(() => {
         router.push(`/commercial/deposits?company=${company.id}`)
+        void checkClearance(company.id)
       }, 500)
     } else {
       setMsg({ type: 'err', text: res.error || 'فشل إطلاق الوديعة' })
@@ -486,7 +488,7 @@ export default function Company360Client({
       {/* Interactive Workflow Stepper & Execution Engine */}
       {(activeTab === 'all' || activeTab === 'workflow') && (
         <WorkflowTimelineMotion
-          steps={(company.workflow_steps || []) as any}
+          steps={company.workflow_steps || []}
           onCompleteStep={handleStepComplete}
           onRevertStep={handleStepRevert}
           isEstablished={company.status === 'established' || Boolean(company.deposit_released) || Boolean(company.cert_date)}
@@ -576,142 +578,40 @@ export default function Company360Client({
 
       {/* SECTION 1: Basic Information & Accounting Breakdown */}
       {(activeTab === 'all' || activeTab === 'basic') && (
-        <form onSubmit={handleSaveBasicInfo} className="card card-pad" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '8px' }}>
-            <h3 style={{ margin: 0, fontSize: '15px', color: 'var(--accent)', fontWeight: 800 }}>1. البيانات الأساسية والمالية التفصيلية</h3>
-            <span style={{ fontSize: '11.5px', color: 'var(--text-3)' }}>رأس المال والأتعاب والرسوم الرسمية</span>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
-            <div className="field">
-              <label htmlFor="co360-name">اسم الشركة الرسمية *</label>
-              <input id="co360-name" type="text" className="input" value={name} disabled={!canEdit} onChange={e => setName(e.target.value)} required />
-            </div>
-
-            <div className="field">
-              <label htmlFor="co360-kind">نوع الشركة</label>
-              <select id="co360-kind" className="input" value={kind} disabled={!canEdit} onChange={e => setKind(e.target.value)}>
-                <option value="محدودة">محدودة (م.م)</option>
-                <option value="فردية">فردية (شخص واحد)</option>
-                <option value="تضامنية">تضامنية</option>
-                <option value="مساهِمة">مساهِمة</option>
-              </select>
-            </div>
-
-            <div className="field">
-              <label htmlFor="co360-capital">رأس المال الإجمالي (د.ع)</label>
-              <input id="co360-capital" type="text" className="input num" value={capital} disabled={!canEdit} onChange={e => setCapital(formatNumberWithCommas(e.target.value))} placeholder="50,000,000" />
-            </div>
-
-            <div className="field">
-              <label htmlFor="co360-activity">النشاط التجاري والصناعي</label>
-              <input id="co360-activity" type="text" className="input" value={activity} disabled={!canEdit} onChange={e => setActivity(e.target.value)} />
-            </div>
-
-            <div className="field">
-              <label htmlFor="co360-phone">رقم الهاتف للاتصال</label>
-              <input id="co360-phone" type="text" className="input num" value={phone} disabled={!canEdit} onChange={e => setPhone(e.target.value)} />
-            </div>
-
-            <div className="field">
-              <label htmlFor="co360-certno">رقم شهادة التأسيس</label>
-              <input id="co360-certno" type="text" className="input num" value={certNo} disabled={!canEdit} onChange={e => setCertNo(e.target.value)} />
-            </div>
-
-            <div className="field">
-              <label htmlFor="co360-certdate">تاريخ شهادة التأسيس</label>
-              <input id="co360-certdate" type="date" className="input" value={certDate} disabled={!canEdit} onChange={e => setCertDate(e.target.value)} />
-            </div>
-          </div>
-
-          {/* Accounting Expenses & Breakdown Sub-section */}
-          <div style={{ background: 'var(--surface-2)', padding: '16px', borderRadius: 'var(--r-md)', border: '1px solid var(--line-soft)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            <div style={{ fontSize: '13px', fontWeight: 800, color: 'var(--accent)' }}>
-              تفاصيل التكاليف والأتعاب المحاسبية والرسوم الحكومية
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px' }}>
-              <div className="field">
-                <label style={{ fontSize: '11.5px' }}>أتعاب المحاسب (د.ع)</label>
-                <input type="text" className="input num" value={accountantFee} disabled={!canEdit} onChange={e => setAccountantFee(formatNumberWithCommas(e.target.value))} placeholder="0" />
-              </div>
-              <div className="field">
-                <label style={{ fontSize: '11.5px' }}>رسوم التسجيل (د.ع)</label>
-                <input type="text" className="input num" value={registrationFee} disabled={!canEdit} onChange={e => setRegistrationFee(formatNumberWithCommas(e.target.value))} placeholder="0" />
-              </div>
-              <div className="field">
-                <label style={{ fontSize: '11.5px' }}>الرسوم الحكومية (د.ع)</label>
-                <input type="text" className="input num" value={govFee} disabled={!canEdit} onChange={e => setGovFee(formatNumberWithCommas(e.target.value))} placeholder="0" />
-              </div>
-              <div className="field">
-                <label style={{ fontSize: '11.5px' }}>مصاريف أخرى (د.ع)</label>
-                <input type="text" className="input num" value={otherExpenses} disabled={!canEdit} onChange={e => setOtherExpenses(formatNumberWithCommas(e.target.value))} placeholder="0" />
-              </div>
-            </div>
-          </div>
-
-          <div className="field">
-            <label htmlFor="co360-address">العنوان والموقع الجغرافي</label>
-            <input id="co360-address" type="text" className="input" value={address} disabled={!canEdit} onChange={e => setAddress(e.target.value)} />
-          </div>
-
-          {canEdit && (
-            <div style={{ display: 'flex', justifyContent: 'flex-end', paddingTop: '6px' }}>
-              <button type="submit" className="btn btn-primary" disabled={loading}>
-                {loading ? 'جاري الحفظ...' : 'حفظ التغييرات الأساسية والمالية'}
-              </button>
-            </div>
-          )}
-        </form>
+        <BasicInfoForm
+          handleSaveBasicInfo={handleSaveBasicInfo}
+          name={name}
+          canEdit={canEdit}
+          setName={setName}
+          kind={kind}
+          setKind={setKind}
+          capital={capital}
+          setCapital={setCapital}
+          activity={activity}
+          setActivity={setActivity}
+          phone={phone}
+          setPhone={setPhone}
+          certNo={certNo}
+          setCertNo={setCertNo}
+          certDate={certDate}
+          setCertDate={setCertDate}
+          accountantFee={accountantFee}
+          setAccountantFee={setAccountantFee}
+          registrationFee={registrationFee}
+          setRegistrationFee={setRegistrationFee}
+          govFee={govFee}
+          setGovFee={setGovFee}
+          otherExpenses={otherExpenses}
+          setOtherExpenses={setOtherExpenses}
+          address={address}
+          setAddress={setAddress}
+          loading={loading}
+        />
       )}
 
       {/* SECTION 2: Shareholders */}
       {(activeTab === 'all' || activeTab === 'shareholders') && (
-        <div className="card card-pad" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '8px' }}>
-            <h3 style={{ margin: 0, fontSize: '15px', color: 'var(--accent)', fontWeight: 800 }}>2. المساهمون والشركاء المؤسسون ({company.shareholders?.length || 0})</h3>
-            <span style={{ fontSize: '11.5px', color: 'var(--text-3)' }}>قيد التأسيس: يُعرض المساهم الرئيسي</span>
-          </div>
-
-          {!company.shareholders?.length ? (
-            <div style={{ padding: '16px', textAlign: 'center', color: 'var(--text-3)', fontSize: '13px' }}>
-              لا يوجد مساهمون مسجلون تفصيلياً بعد لهذه الشركة.
-            </div>
-          ) : (
-            <div className="overflow-x-auto w-full">
-              <table className="stackable w-full border-collapse text-right text-xs">
-                <thead>
-                  <tr className="border-b border-[var(--border)] bg-[color:color-mix(in_srgb,var(--surface-2)_80%,transparent)] text-xs text-[var(--text-2)] font-bold">
-                    <th className="py-3 px-4 text-right">اسم المساهم</th>
-                    <th className="py-3 px-3 text-center">صفة الشراكة</th>
-                    <th className="py-3 px-3 text-center">عدد الأسهم (د.ع)</th>
-                    <th className="py-3 px-3 text-center">النسبة المئوية (%)</th>
-                    <th className="py-3 px-4 text-center">الجنسية / الهاتف / الملاحظات</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[var(--border-soft)]">
-                  {company.shareholders.map((sh, idx) => (
-                    <tr key={sh.id || idx} className="hover:bg-[color:color-mix(in_srgb,var(--accent)_4%,transparent)] dark:hover:bg-[color:color-mix(in_srgb,var(--accent)_8%,transparent)] transition-colors">
-                      <td className="py-3 px-4 font-bold text-[13px] text-[var(--text)]">
-                        <div className="flex items-center gap-2">
-                          <span>{sh.name}</span>
-                          {idx === 0 && <span className="tag tag-ok !text-[10px] !py-0.5 !px-2">المساهم الرئيسي ★</span>}
-                        </div>
-                      </td>
-                      <td className="py-3 px-3 text-center align-middle font-medium text-[var(--text-2)]">{idx === 0 ? 'مؤسس أول' : 'شريك مساهم'}</td>
-                      <td className="py-3 px-3 text-center align-middle font-bold text-emerald-600 dark:text-emerald-400 num">
-                        {sh.share_amount ? `${formatNumberWithCommas(sh.share_amount)} د.ع` : '—'}
-                      </td>
-                      <td className="py-3 px-3 text-center align-middle font-extrabold text-[var(--accent)] num">
-                        {sh.share_percentage !== undefined && sh.share_percentage !== null ? `${sh.share_percentage}%` : '—'}
-                      </td>
-                      <td className="py-3 px-4 text-center align-middle text-[var(--text-3)]">{sh.nationality || sh.notes || '—'}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </div>
+        <ShareholdersSection company={company} />
       )}
 
       {/* SECTION 3: Authorized Manager */}
@@ -746,341 +646,49 @@ export default function Company360Client({
       )}
 
       {/* SECTION 4: Deposit Release */}
+      {(activeTab === 'all' || activeTab === 'deposit') && !company.external && <CompanyClearance companyId={company.id} />}
+
       {(activeTab === 'all' || activeTab === 'deposit') && (
-        <div className="card card-pad" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '8px' }}>
-            <h3 style={{ margin: 0, fontSize: '15px', color: 'var(--accent)', fontWeight: 800 }}>4. مسار إطلاق الوديعة والمحطات الأربع الإلزامية</h3>
-            {!deposit && canCreateDeposit && (
-              <button type="button" onClick={handleReleaseDeposit} className="btn btn-go" style={{ padding: '4px 12px', fontSize: '12px' }}>
-                <Icon name="vault" />
-                <span>إطلاق مسار الوديعة الآن</span>
-              </button>
-            )}
-          </div>
-
-          {deposit ? (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              {isDepositReleased && (
-                <div style={{ padding: '12px 16px', background: 'var(--ok-soft)', border: '1px solid var(--ok)', borderRadius: 'var(--r-md)', color: 'var(--ok)', fontWeight: 800, fontSize: '14px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <Icon name="check" />
-                    <span>تم إطلاق الوديعة بنجاح واستكمال رفع الباركود والمحطات الأربع</span>
-                  </div>
-                  {company.deposit_released_at && (
-                    <span className="tag tag-ok" style={{ fontSize: '11px', fontWeight: 700 }}>
-                      تاريخ إطلاق الوديعة: {company.deposit_released_at.slice(0, 10)}
-                    </span>
-                  )}
-                </div>
-              )}
-
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px' }}>
-                {(deposit.deposit_stages || []).map(st => {
-                  const isDone = st.state === 'done'
-                  const isBarcode = st.stage_key === 'barcode'
-                  return (
-                    <div key={st.id} style={{ padding: '12px', background: isDone ? 'var(--ok-soft)' : 'var(--surface-2)', border: '1px solid var(--line-soft)', borderRadius: 'var(--r-md)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                        <span style={{ fontWeight: 700, fontSize: '13px' }}>{st.label}</span>
-                        <span className={`tag ${isDone ? 'tag-ok' : 'tag-warn'}`}>{isDone ? 'مكتملة ✓' : 'انتظار'}</span>
-                      </div>
-
-                      {isBarcode && (
-                        <div style={{ marginTop: '4px' }}>
-                          <BarcodeUploader
-                            stageId={st.id}
-                            companyId={company.id}
-                            initialBarcodeUrl={st.notes || company.barcode_url || null}
-                            disabled={!canReleaseDeposit || loading}
-                            onUpload={async (stageId, companyId, file) => {
-                              await handleBarcodeUpload(stageId, file)
-                            }}
-                          />
-                        </div>
-                      )}
-
-                      {!isBarcode && canReleaseDeposit && (
-                        <button type="button" onClick={() => handleToggleDepositStage(st.id, isDone ? 'idle' : 'done')} className="btn btn-ghost" style={{ fontSize: '11px', padding: '2px 6px', alignSelf: 'flex-start' }}>
-                          {isDone ? 'تراجع' : 'تأكيد الإكتمال'}
-                        </button>
-                      )}
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
-          ) : (
-            <div style={{ padding: '16px', color: 'var(--text-3)', textAlign: 'center', fontSize: '13px' }}>
-              لم يتم بدء مسار إطلاق الوديعة لهذه الشركة بعد.
-            </div>
-          )}
-        </div>
+        <DepositSection
+          deposit={deposit}
+          canCreateDeposit={canCreateDeposit}
+          handleReleaseDeposit={handleReleaseDeposit}
+          isDepositReleased={isDepositReleased}
+          company={company}
+          canReleaseDeposit={canReleaseDeposit}
+          loading={loading}
+          handleBarcodeUpload={handleBarcodeUpload}
+          handleToggleDepositStage={handleToggleDepositStage}
+        />
       )}
 
       {/* SECTION 5: Data-Driven Government IDs Section */}
       {(activeTab === 'all' || activeTab === 'ids') && (
-        <div className="card card-pad" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '8px' }}>
-            <h3 style={{ margin: 0, fontSize: '15px', color: 'var(--accent)', fontWeight: 800 }}>5. هويات ورخص الشركة</h3>
-            {canManageIDs && (
-              <div style={{ display: 'flex', gap: '6px' }}>
-                <button type="button" onClick={() => openIDModal('importer_id')} className="btn btn-primary" style={{ fontSize: '11px', padding: '3px 8px' }}>هوية مستورد</button>
-                <button type="button" onClick={() => openIDModal('tax_id')} className="btn btn-primary" style={{ fontSize: '11px', padding: '3px 8px' }}>هوية ضريبية</button>
-                <button type="button" onClick={() => openIDModal('chamber_id')} className="btn btn-go" style={{ fontSize: '11px', padding: '3px 8px' }}>غرفة تجارة</button>
-              </div>
-            )}
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '12px' }}>
-            {ALL_ID_TYPES.map(cat => {
-              const idRec = ids.find(x => x.id_type === cat.type)
-
-              if (!idRec) {
-                return (
-                  <div key={cat.type} style={{ padding: '14px', background: 'var(--surface-2)', border: '1px dashed var(--line-soft)', borderRadius: 'var(--r-md)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <span className={`tag ${cat.tagClass}`} style={{ fontWeight: 700 }}>{cat.label}</span>
-                      <span className="tag tag-gray" style={{ fontSize: '10px' }}>غير صادرة بعد</span>
-                    </div>
-                    <div style={{ fontSize: '12px', color: 'var(--text-3)', marginTop: '4px' }}>
-                      لم يتم إصدار {cat.label} لهذه الشركة حتى الآن.
-                    </div>
-                    {canManageIDs && (
-                      <button
-                        type="button"
-                        onClick={() => openIDModal(cat.type)}
-                        className="btn btn-ghost"
-                        style={{ fontSize: '11px', padding: '4px 8px', alignSelf: 'flex-start', marginTop: '4px', color: 'var(--accent)' }}
-                      >
-                        + بدء إصدار {cat.label}
-                      </button>
-                    )}
-                  </div>
-                )
-              }
-
-              const isExpired = idRec.expiry_date && new Date(idRec.expiry_date) < new Date()
-
-              return (
-                <div key={cat.type} style={{ padding: '14px', background: 'var(--surface-2)', border: '1px solid var(--line-soft)', borderRadius: 'var(--r-md)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <span className={`tag ${cat.tagClass}`} style={{ fontWeight: 700 }}>{cat.label}</span>
-                    <span className={`tag ${isExpired ? 'tag-bad' : 'tag-ok'}`} style={{ fontSize: '10px' }}>
-                      {isExpired ? 'منتهية' : 'نشطة ✓'}
-                    </span>
-                  </div>
-
-                  <div style={{ fontSize: '12.5px', fontWeight: 700, color: 'var(--text)', marginTop: '4px' }}>
-                    رقم الهوية: {idRec.id_number || '—'}
-                  </div>
-
-                  <div style={{ fontSize: '12.5px', fontWeight: 700, color: 'var(--text)' }}>
-                    المدير المفوض: {idRec.manager_name || activeManagerName}
-                  </div>
-
-                  {idRec.grade && (
-                    <div style={{ fontSize: '11.5px', color: 'var(--accent)', fontWeight: 700 }}>
-                      الدرجة: درجة {idRec.grade}
-                    </div>
-                  )}
-
-                  <div style={{ fontSize: '11px', color: 'var(--text-3)' }}>
-                    الإصدار: {formatDate(idRec.issue_date)} | الانتهاء: {formatDate(idRec.expiry_date)}
-                  </div>
-
-                  {canRenewIDs && (
-                    <button
-                      type="button"
-                      onClick={() => openIDModal(cat.type, idRec)}
-                      style={{ marginTop: '4px', border: 'none', background: 'none', color: 'var(--accent)', cursor: 'pointer', fontSize: '11.5px', fontWeight: 700, textAlign: 'right', padding: 0 }}
-                    >
-                      تعديل بيانات الهوية ←
-                    </button>
-                  )}
-                </div>
-              )
-            })}
-          </div>
-        </div>
+        <IdsSection
+          canManageIDs={canManageIDs}
+          openIDModal={openIDModal}
+          ids={ids}
+          activeManagerName={activeManagerName}
+          canRenewIDs={canRenewIDs}
+        />
       )}
 
       {/* SECTION 6: Tax Assessment - التحاسب الضريبي */}
       {(activeTab === 'all' || activeTab === 'tax') && (
-        <div className="card card-pad" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '8px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span className="material-symbols-outlined text-[20px] text-amber-500">receipt_long</span>
-              <h3 style={{ margin: 0, fontSize: '15px', color: 'var(--accent)', fontWeight: 800 }}>6. التحاسب الضريبي وبراءة الذمة ({taxAssessments.length})</h3>
-            </div>
-            <Link
-              href="/commercial/tax-assessment"
-              className="btn btn-primary"
-              style={{ fontSize: '11.5px', padding: '4px 12px', fontWeight: 700 }}
-            >
-              <span>فتح قسم التحاسب الضريبي ←</span>
-            </Link>
-          </div>
-
-          {taxAssessments.length === 0 ? (
-            <div style={{ padding: '20px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', background: 'var(--surface-2)', borderRadius: 'var(--r-sm)' }}>
-              <div style={{ color: 'var(--text-3)', fontSize: '13px' }}>
-                لم يتم تسجيل أي معاملة تحاسب ضريبي لهذه الشركة بعد في الهيئة العامة للضرائب.
-              </div>
-              <Link
-                href="/commercial/tax-assessment"
-                className="btn btn-go"
-                style={{ padding: '6px 16px', fontSize: '12px', fontWeight: 700 }}
-              >
-                <Icon name="plus" />
-                <span>إضافة تحاسب ضريبي للشركة</span>
-              </Link>
-            </div>
-          ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '12px' }}>
-              {taxAssessments.map(t => {
-                const isCleared = t.status === 'tax_cleared'
-                return (
-                  <div
-                    key={t.id}
-                    style={{
-                      background: 'var(--surface-2)',
-                      border: '1px solid var(--line-soft)',
-                      borderRadius: 'var(--r-md)',
-                      padding: '14px',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: '8px',
-                    }}
-                  >
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <span className="num" style={{ fontSize: '15px', fontWeight: 900, color: 'var(--text)' }}>
-                        تحاسب سنة {t.year}
-                      </span>
-                      {isCleared ? (
-                        <span className="badge-completed">✓ براءة ذمة</span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">
-                          <span className="w-2.5 h-2.5 border-1.5 border-amber-400/40 border-t-amber-400 rounded-full animate-spin" />
-                          <span>قيد الإجراء</span>
-                        </span>
-                      )}
-                    </div>
-
-                    <div style={{ fontSize: '12px', color: 'var(--text-2)', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                      <div>الفرع الضريبي: <strong style={{ color: 'var(--text)' }}>{t.tax_branch || 'الفرع المختص'}</strong></div>
-                      {t.tax_file_number && <div>رقم الإضبارة: <strong className="num text-[var(--accent)]">{t.tax_file_number}</strong></div>}
-                      {t.assigned_lawyer_name && <div>المحامي المكلف: <span>{t.assigned_lawyer_name}</span></div>}
-                      {t.tx_start_date && <div style={{ fontSize: '11px', color: 'var(--text-3)' }}>بدء المهمة: <span className="num">{formatDate(t.tx_start_date)}</span></div>}
-                      {t.contracts_info && <div>عقود خاضعة: <span className="text-amber-400">{t.contracts_info}</span></div>}
-                      {t.imports_info && <div>استيرادات: <span className="text-cyan-400">{t.imports_info}</span></div>}
-                      {t.clearance_letter_no && (
-                        <div style={{ marginTop: '4px', padding: '6px 8px', borderRadius: '6px', background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.2)', fontSize: '11px', color: 'var(--ok)' }}>
-                          كتاب براءة الذمة: <strong className="num">{t.clearance_letter_no}</strong> ({formatDate(t.clearance_date)})
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-          )}
-        </div>
+        <TaxSection taxAssessments={taxAssessments} />
       )}
 
       {/* SECTION 7: Financial Statements Section */}
       {(activeTab === 'all' || activeTab === 'fs') && (
-        <div className="card card-pad" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '8px' }}>
-            <h3 style={{ margin: 0, fontSize: '15px', color: 'var(--accent)', fontWeight: 800 }}>7. الحسابات الختامية والميزانيات السنوية</h3>
-            <span className={`tag ${isFsEnabled ? 'tag-ok' : 'tag-gray'}`} style={{ fontWeight: 700 }}>
-              {isFsEnabled ? 'الحالة: مكلّف بالميزانيات ✓' : 'الحالة: غير مكلّف'}
-            </span>
-          </div>
-
-          {!isFsEnabled ? (
-            <div style={{ padding: '20px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px' }}>
-              {!isDepositReleased && company.status !== 'established' && !company.cert_date ? (
-                <div style={{ padding: '12px 24px', background: 'rgba(239, 68, 68, 0.08)', border: '1px solid rgba(239, 68, 68, 0.25)', borderRadius: 'var(--r-md)', color: 'var(--bad)', fontSize: '13px', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span><Mi n="block" />الحسابات الختامية ممنوعة ومغلقة للشركات قيد التأسيس (متاحة حصرياً بعد اكتمال التأسيس بالكامل وصدور الشهادة الرسمية)</span>
-                </div>
-              ) : (
-                <>
-                  <div style={{ color: 'var(--text-3)', fontSize: '13.5px' }}>
-                    لم يتم تكليف المكتب بمتابعة الحسابات الختامية والميزانيات لهذه الشركة بعد.
-                  </div>
-                  {canEdit && (
-                    <button
-                      type="button"
-                      disabled={loading}
-                      className="btn btn-go"
-                      style={{ padding: '8px 20px', fontSize: '13px', fontWeight: 700 }}
-                      onClick={handleAssignOfficeFS}
-                    >
-                      <Icon name="doc" />
-                      <span>تكليف المكتب بالحسابات الختامية</span>
-                    </button>
-                  )}
-                </>
-              )}
-            </div>
-          ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
-                <span style={{ fontSize: '12.5px', color: 'var(--text-2)', fontWeight: 700 }}>
-                  الميزانيات المسجلة للشركة ({financialStatements.length} سنوات):
-                </span>
-                <a
-                  href={`/commercial/financial-statements?companyId=${company.id}`}
-                  className="btn btn-primary"
-                  style={{ fontSize: '11.5px', padding: '4px 12px', fontWeight: 700 }}
-                >
-                  <span>فتح في الحسابات الختامية ←</span>
-                </a>
-              </div>
-
-              {financialStatements.length === 0 ? (
-                <div style={{ fontSize: '13px', color: 'var(--text-3)', padding: '10px', background: 'var(--surface-2)', borderRadius: 'var(--r-sm)' }}>
-                  <Mi n="hourglass_top" />السنة المالية المستحقة ({new Date().getFullYear() - 1}): قيد المتابعة والتثبيت
-                </div>
-              ) : (
-                financialStatements.map(fs => {
-                  const hasTax = Boolean(fs.date_submitted_tax || fs.tax_submitted)
-                  const hasReg = Boolean(fs.date_submitted_registrar || fs.registrar_submitted || fs.date_submitted)
-                  const isFull = hasTax && hasReg
-
-                  return (
-                    <div key={fs.id} style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '13px', padding: '12px 14px', background: 'var(--surface-2)', borderRadius: 'var(--r-md)', border: '1px solid var(--line-soft)' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <Mi n={isFull ? 'check_circle' : hasTax || hasReg ? 'warning' : 'hourglass_top'} />
-                          <strong style={{ fontSize: '13.5px' }}>السنة المالية {fs.year}</strong>
-                        </div>
-                        <span className={`tag ${isFull ? 'tag-ok' : hasTax || hasReg ? 'tag-warn' : 'tag-gray'}`} style={{ fontSize: '11px' }}>
-                          {isFull ? 'مكتملة ومسلّمة للدائرتين ✓' : hasTax ? 'مسلّمة للضرائب فقط' : hasReg ? 'مسلّمة للمسجل فقط' : 'قيد الانتظار'}
-                        </span>
-                      </div>
-
-                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '8px', fontSize: '11.5px', color: 'var(--text-2)', background: 'var(--surface)', padding: '8px 10px', borderRadius: 'var(--r-sm)' }}>
-                        <div>
-                          <span style={{ color: 'var(--text-3)' }}><Mi n="account_balance" />الهيئة العامة للضرائب: </span>
-                          <strong style={{ color: hasTax ? 'var(--ok)' : 'var(--warn)' }}>
-                            {hasTax ? `✓ تم التسليم (${formatDate(fs.date_submitted_tax || fs.date_submitted || '')})` : 'لم تُسلّم بعد (مهلة 31/7)'}
-                          </strong>
-                        </div>
-                        <div>
-                          <span style={{ color: 'var(--text-3)' }}><Mi n="domain" />دائرة تسجيل الشركات: </span>
-                          <strong style={{ color: hasReg ? 'var(--ok)' : 'var(--warn)' }}>
-                            {hasReg ? `✓ تم التسليم (${formatDate(fs.date_submitted_registrar || fs.date_submitted || '')})` : 'لم تُسلّم بعد (مهلة 7/10)'}
-                          </strong>
-                        </div>
-                      </div>
-                    </div>
-                  )
-                })
-              )}
-            </div>
-          )}
-        </div>
+        <FinancialsSection
+          isFsEnabled={isFsEnabled}
+          isDepositReleased={isDepositReleased}
+          company={company}
+          canEdit={canEdit}
+          loading={loading}
+          handleAssignOfficeFS={handleAssignOfficeFS}
+          financialStatements={financialStatements}
+        />
       )}
 
       {/* SECTION 7: Trademarks */}

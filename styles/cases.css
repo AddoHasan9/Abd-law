@@ -43,7 +43,7 @@
 .cs-log b { font-size: 13.5px; color: var(--accent); }
 .cs-log .is-done b { color: var(--text); }
 .cs-log p { margin: 2px 0 0; font-size: 14px; line-height: 1.65; color: var(--text); white-space: pre-wrap; }
-.cs-foot { flex-wrap: wrap; }
+.cs-foot { width: 100%; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 .cs-del { color: var(--bad); }
 
 @media (max-width: 640px) {
@@ -52,6 +52,32 @@
   .cs-grid { grid-template-columns: 1fr; }
   .cs-next .btn { width: 100%; justify-content: center; }
   .cs-facts { grid-template-columns: 1fr 1fr; }
-  .modal .cs-foot { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-  .modal .cs-foot .btn { width: 100%; min-width: 0; padding-inline: 4px; font-size: 13px; justify-content: center; white-space: nowrap; }
+  .cs-foot { display: grid; grid-template-columns: 1fr 1fr; }
+}
+
+/* ملفات الدعوى */
+.cs-files { margin: 0; padding: 0; list-style: none; }
+.cs-files li { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--line-soft); }
+.cs-file { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 6px 0; border: 0; background: none; font: inherit; text-align: start; color: var(--text); cursor: pointer; }
+.cs-file > .material-symbols-outlined { color: var(--accent); }
+.cs-file span { min-width: 0; display: flex; flex-direction: column; }
+.cs-file b { font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cs-file small { font-size: 12px; color: var(--text-2); }
+
+/* ورقة الطباعة: لا يُطبع غيرها عندما تكون موجودة */
+.print-sheet { display: none; }
+@media print {
+  body:has(> .print-sheet) { display: block; height: auto; overflow: visible; background: #fff; }
+  html:root body:has(> .print-sheet)::before, html:root body:has(> .print-sheet) > :not(.print-sheet):not(#_) { display: none !important; }
+  .print-sheet { display: block; color: #000; font-size: 12pt; line-height: 1.7; }
+  .print-sheet header { display: flex; justify-content: space-between; padding-bottom: 8pt; border-bottom: 1.5pt solid #000; }
+  .print-sheet h1 { margin: 16pt 0 10pt; font-size: 18pt; }
+  .print-sheet h2 { margin: 16pt 0 6pt; font-size: 13.5pt; break-after: avoid; }
+  .print-sheet table { width: 100%; border-collapse: collapse; }
+  .print-sheet th, .print-sheet td { padding: 5pt 8pt; border: .5pt solid #999; text-align: start; vertical-align: top; }
+  .print-sheet tr { break-inside: avoid; }
+  .print-sheet tbody th { width: 28%; }
+  .print-sheet p { margin: 0; white-space: pre-wrap; }
+  .print-sheet footer { margin-top: 18pt; font-size: 10pt; color: #444; }
+  @page { size: A4; margin: 16mm; }
 }

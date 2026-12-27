@@ -7,9 +7,9 @@ import { useState, useEffect } from 'react'
 import { Icon } from '@/components/ui/Icon'
 import type { UserRole } from '@/types/database'
 import {
-  getRolePermissionsAction,
-  saveRolePermissionsAction,
-  type RolePermissions
+getRolePermissionsAction,
+saveRolePermissionsAction,
+type RolePermissions
 } from '@/app/(app)/settings/users/actions'
 
 const ROLE_NAMES: Record<UserRole, string> = {

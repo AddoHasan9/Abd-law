@@ -12,7 +12,9 @@ import { WORKFLOW, sanitizeFormationWorkflowSteps } from '@/lib/constants'
 import type { WfState, CompanyWithWorkflow, CompanyManager, CompanyShareholder, CompanyIDRecord, FinancialStatement, DepositStage, Trademark, TaxAssessment } from '@/types/database'
 import { createNotificationAction } from '@/app/(app)/notifications/actions'
 import { logTimelineEvent, getCompanyTimeline, type TimelineEvent } from '@/lib/data/timeline'
-import { requirePermission } from '@/lib/auth/require-permission'
+import { getCurrentUserProfile, requirePermission } from '@/lib/auth/require-permission'
+import { syncClearanceReminder } from '@/lib/clearance/store'
+import { AUTHORITIES, type Authority } from '@/lib/clearance/model'
 
 function generateUUID() {
   if (typeof crypto !== 'undefined' && crypto.randomUUID) {
@@ -44,7 +46,9 @@ export async function createCompanyFormationAction(payload: {
   tx_date?: string
   due_date?: string
   notes?: string
-  shareholders?: Array<{ name: string; phone: string }>
+  shareholders?: Array<{ name: string; phone: string; share_amount?: number; share_percentage?: number }>
+  /** موافقة الداخلية / الأمن الوطني — إلزامي حتى لا تُنسى */
+  clearance: { required: boolean; authority: Authority | null }
   accounting_notes?: {
     accountant_fee?: number | null
     registration_fee?: number | null
@@ -59,6 +63,7 @@ export async function createCompanyFormationAction(payload: {
   try {
     const supabase = createAdminClient()
 
+    if (typeof payload.clearance?.required !== 'boolean') return { success: false, error: 'حدد: هل الشركة بيها داخلية أو أمن وطني؟' }
     const name = payload.name.trim()
 
     // منع تكرار الشركات بالاسم نفسه — من قاعدة البيانات (الملفات المؤقتة معطّلة في الإنتاج فكان الفحص لا يعمل)
@@ -108,6 +113,13 @@ export async function createCompanyFormationAction(payload: {
       console.error('createCompanyFormationAction DB error:', coError?.message)
       return { success: false, error: 'تعذّر الحفظ في قاعدة البيانات. تحقق من الاتصال وحاول مجدداً' }
     }
+    const { required, authority } = payload.clearance
+    const { error: clearanceErr } = await supabase.from('company_clearances').insert({
+      company_id: coData.id, required, created_by: (await getCurrentUserProfile())?.id ?? null,
+      authority: required && authority && Object.hasOwn(AUTHORITIES, authority) ? authority : null,
+    })
+    if (clearanceErr) console.error('company_clearances insert error:', clearanceErr.message)
+
     // 2. توليد خطوات سير العمل للشركة الجديدة في قاعدة البيانات
     const stepsPayload = WORKFLOW.map((wf, idx) => ({
       company_id: coData.id,
@@ -155,6 +167,8 @@ export async function createCompanyFormationAction(payload: {
         id: generateUUID(),
         company_id: company!.id,
         name: sh.name,
+        share_amount: sh.share_amount || null,
+        share_percentage: sh.share_percentage || null,
         notes: sh.phone ? `هاتف: ${sh.phone}` : null,
         created_at: new Date().toISOString(),
       }))
@@ -406,6 +420,8 @@ export async function updateCompanyDetailsAction(
       }
     }
 
+    if (payload.cert_date !== undefined || payload.name !== undefined) await syncClearanceReminder(supabase, companyId)
+
     if (payload.cert_date) {
       await logTimelineEvent({
         company_id: companyId,
@@ -570,6 +586,7 @@ export async function launchDepositWorkflowAction(companyId: string) {
         title: 'بدء مسار إطلاق الوديعة والمحطات الإلزامية',
         related_link: '/commercial/deposits',
       })
+      await syncClearanceReminder(supabase, companyId)
     } catch (dbErr) {
       rethrowDbError(dbErr)
       // Ignored

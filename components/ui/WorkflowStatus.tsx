@@ -2,14 +2,13 @@
 
 import React, { useState, useRef, useEffect } from 'react'
 import { showError } from '@/components/ui/ConfirmDialog'
-import { toast } from 'sonner'
 import { createPortal } from 'react-dom'
 import { useRouter } from 'next/navigation'
 import {
-  WORKFLOW_STATUS_LIST,
-  getWorkflowStatusConfig,
-  type WorkflowStatusKey,
-  type WorkflowStatusConfig,
+WORKFLOW_STATUS_LIST,
+getWorkflowStatusConfig,
+type WorkflowStatusKey,
+type WorkflowStatusConfig,
 } from '@/lib/workflow-status'
 import { updateWorkflowStatusAction } from '@/app/(app)/commercial/workflow-actions'
 import { cn } from '@/lib/utils'

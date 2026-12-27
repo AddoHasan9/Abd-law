@@ -4,12 +4,12 @@ import { useState, useEffect } from 'react'
 import { PageHeader } from '@/components/ui/PageHeader'
 import Link from 'next/link'
 import {
-  getGeneralSettingsAction,
-  updateGeneralSettingsAction,
-  getWorkflowTemplatesAction,
-  saveWorkflowTemplatesAction,
-  type WorkflowTemplate,
-  type WorkflowTemplateStep,
+getGeneralSettingsAction,
+updateGeneralSettingsAction,
+getWorkflowTemplatesAction,
+saveWorkflowTemplatesAction,
+type WorkflowTemplate,
+type WorkflowTemplateStep,
 } from '@/app/(app)/settings/actions'
 import type { Settings } from '@/types/database'
 import { formatNumberWithCommas, parseNumberFromCommas } from '@/lib/constants'
@@ -339,7 +339,7 @@ export default function SettingsClient() {
                     onClick={() => setSelectedTxKey(key)}
                     className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-black transition flex-none cursor-pointer border ${
                       isSelected
-                        ? 'bg-[var(--accent)] border-[var(--accent)] text-white shadow-md shadow-[color:color-mix(in_srgb,var(--accent)_25%,transparent)]'
+                        ? 'bg-[var(--accent)] border-[var(--accent)] text-white dark:text-slate-950 shadow-md shadow-[color:color-mix(in_srgb,var(--accent)_25%,transparent)]'
                         : 'bg-[var(--surface-2)] border-[var(--line-soft)] text-[var(--text-2)] hover:text-[var(--text)] hover:bg-[var(--surface-3)]'
                     }`}
                   >
@@ -399,7 +399,7 @@ export default function SettingsClient() {
                     >
                       {editingStepId === step.id ? (
                         <div className="flex-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-                          <div className="w-8 h-8 rounded-xl bg-[var(--accent)] text-white flex items-center justify-center font-black text-xs flex-none">
+                          <div className="w-8 h-8 rounded-xl bg-[var(--accent)] text-white dark:text-slate-950 flex items-center justify-center font-black text-xs flex-none">
                             <span className="num">{idx + 1}</span>
                           </div>
                           <input
@@ -442,7 +442,7 @@ export default function SettingsClient() {
                         <>
                           {/* Step Number & Details */}
                           <div className="flex items-center gap-3.5">
-                            <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-black text-sm flex-none shadow-xs">
+                            <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/25 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-black text-sm flex-none shadow-xs">
                               <span className="num">{idx + 1}</span>
                             </div>
                             <div>
@@ -520,7 +520,7 @@ export default function SettingsClient() {
                   <button
                     type="button"
                     onClick={handleAddStep}
-                    className="px-5 py-2.5 rounded-xl bg-[var(--accent)] hover:brightness-110 active:bg-[var(--accent)] text-white font-bold text-xs transition flex items-center justify-center gap-1.5 flex-none cursor-pointer shadow-md shadow-[color:color-mix(in_srgb,var(--accent)_20%,transparent)]"
+                    className="px-5 py-2.5 rounded-xl bg-[var(--accent)] hover:brightness-110 active:bg-[var(--accent)] text-white dark:text-slate-950 font-bold text-xs transition flex items-center justify-center gap-1.5 flex-none cursor-pointer shadow-md shadow-[color:color-mix(in_srgb,var(--accent)_20%,transparent)]"
                   >
                     <span className="material-symbols-outlined text-[18px]">add</span>
                     <span>إضافة محطة</span>
@@ -619,7 +619,7 @@ export default function SettingsClient() {
               <button
                 type="submit"
                 disabled={saving}
-                className="px-6 py-2.5 rounded-xl bg-[var(--accent)] hover:brightness-110 text-white font-black text-xs shadow-md shadow-[color:color-mix(in_srgb,var(--accent)_25%,transparent)] active:scale-95 transition flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                className="px-6 py-2.5 rounded-xl bg-[var(--accent)] hover:brightness-110 text-white dark:text-slate-950 font-black text-xs shadow-md shadow-[color:color-mix(in_srgb,var(--accent)_25%,transparent)] active:scale-95 transition flex items-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 <span className="material-symbols-outlined text-[18px]">save</span>
                 <span>{saving ? 'جاري الحفظ...' : 'حفظ التغييرات'}</span>

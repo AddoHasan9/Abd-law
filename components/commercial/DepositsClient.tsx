@@ -12,6 +12,10 @@ import { Empty } from '@/components/ui/Empty'
 import { penaltyState } from '@/lib/constants'
 import { updateDepositStageStateAction, uploadCompanyBarcodeAction } from '@/app/(app)/commercial/deposits/actions'
 import DepositCard from './DepositCard'
+import type { ClearanceRow } from '@/lib/clearance/store'
+import { stageOf } from '@/lib/clearance/model'
+import { baghdadNow } from '@/lib/push/time'
+import { showClearance } from '@/components/clearance/ClearanceAlert'
 import { usePermissions } from '@/lib/context/UserRoleContext'
 import type { Deposit, DepositStage, Company } from '@/types/database'
 
@@ -23,9 +27,10 @@ type DepositFull = Deposit & {
 interface Props {
   deposits: DepositFull[]
   companyId?: string
+  clearances?: ClearanceRow[]
 }
 
-export default function DepositsClient({ deposits = [], companyId }: Props) {
+export default function DepositsClient({ deposits = [], companyId, clearances = [] }: Props) {
   const router = useRouter()
   const { can } = usePermissions()
   const canRelease = can('deposits', 'release')
@@ -48,11 +53,19 @@ export default function DepositsClient({ deposits = [], companyId }: Props) {
     return () => clearTimeout(t)
   }, [celebrateId])
 
+  const [clearanceRows, setClearanceRows] = useState(clearances)
+  useEffect(() => setClearanceRows(clearances), [clearances])
+  const clearanceOf = (id: string) => clearanceRows.find(r => r.company_id === id)
+
   useEffect(() => {
     setDepositsList(deposits)
   }, [deposits])
 
   const handleToggleStage = async (stage: DepositStage, newState: 'done' | 'idle', atDate?: string) => {
+    // الموظف يحتاج الوصل حتى يعمل كتاب الداخلية: ننبّه قبل تسجيل أي محطة بدونه
+    const row = newState === 'done' && stage.state !== 'done' ? clearanceOf(depositsList.find(d => d.deposit_stages.some(s => s.id === stage.id))?.company_id || '') : undefined
+    if (row && ['receipt', 'unknown'].includes(stageOf(row.clearance, row.cert_date, baghdadNow().date)) && !(await showClearance(row, 'كمّل المحطة'))) return
+
     const targetDate = newState === 'done' ? (atDate || new Date().toISOString().slice(0, 10)) : null
 
     // 1. Optimistic Local State Update
@@ -297,6 +310,8 @@ export default function DepositsClient({ deposits = [], companyId }: Props) {
               <DepositCard
                 key={dep.id}
                 dep={dep}
+                clearance={clearanceOf(dep.company_id)}
+                onClearance={next => setClearanceRows(list => list.map(r => (r.company_id === next.company_id ? next : r)))}
                 stages={stages}
                 pen={company ? penaltyState(company, isSubmitted) : null}
                 isFocused={selectedCompanyFocus === dep.company_id}

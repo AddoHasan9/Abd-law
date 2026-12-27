@@ -183,6 +183,9 @@ export default function AddTransactionModal({ isOpen, onClose, companies, lawyer
 
               {isDropdownOpen && (
                 <div
+                  tabIndex={0}
+                  role="group"
+                  aria-label="الشركات المطابقة"
                   style={{
                     position: 'absolute',
                     top: 'calc(100% + 4px)',

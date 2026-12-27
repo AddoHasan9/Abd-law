@@ -1,15 +1,15 @@
 'use client'
 
-import { useEffect, useState, useCallback } from 'react'
+import { useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import {
-  CommandDialog,
-  CommandInput,
-  CommandList,
-  CommandEmpty,
-  CommandGroup,
-  CommandItem,
-  CommandSeparator,
+CommandDialog,
+CommandInput,
+CommandList,
+CommandEmpty,
+CommandGroup,
+CommandItem,
+CommandSeparator,
 } from '@/components/ui/command'
 import { Sun, Moon, User } from 'lucide-react'
 import { NAV } from '@/lib/nav'

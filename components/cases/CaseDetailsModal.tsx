@@ -11,10 +11,12 @@ import { useModalBodyLock } from '@/lib/hooks/useModalBodyLock'
 import { usePermissions } from '@/lib/context/UserRoleContext'
 import { fmtCurrency } from './format'
 import {
-  APPEAL_TERMS, CASE_STAGES, CASE_STATUS, CASE_TYPES, CLIENT_ROLES, daysBetween, deadlineFrom, isOpenCase, openSession, sortedSessions,
-  type CaseStatus, type DecisionInput, type LegalCase, type SessionInput,
+APPEAL_TERMS, CASE_STAGES, CASE_STATUS, CASE_TYPES, CLIENT_ROLES, daysBetween, deadlineFrom, isOpenCase, openSession, sortedSessions,
+type CaseStatus, type DecisionInput, type LegalCase, type SessionInput,
 } from '@/lib/cases/model'
 import { addSessionAction, deleteCaseAction, deleteSessionAction, recordResultAction, setDecisionAction } from '@/app/(app)/cases/actions'
+import CaseFiles from './CaseFiles'
+import CasePrint from './CasePrint'
 import SessionFields, { emptySession } from './SessionFields'
 import { fullDate, leftLabel, time12 } from './format'
 
@@ -174,19 +176,25 @@ export default function CaseDetailsModal({ item: c, today, onClose, onChange, on
               </ol>
             )}
           </section>
+
+          <CaseFiles caseId={c.id} canEdit={canEdit} />
         </div>
 
-        {canEdit && !panel && (
-          <div className="modal-foot cs-foot">
+        {!panel && (
+          <div className="modal-foot"><div className="cs-foot">
+            {canEdit && <>
             <button type="button" className="btn btn-ghost" onClick={() => show('decision')}>{c.status === 'decided' ? 'تعديل الحكم' : 'تسجيل الحكم'}</button>
             <button type="button" className="btn btn-ghost" onClick={onEdit}>تعديل البيانات</button>
             {c.status === 'active' && <button type="button" className="btn btn-ghost" disabled={busy} onClick={() => setStatus('suspended', 'صارت الدعوى مستأخرة')}>مستأخرة</button>}
             {c.status !== 'active' && <button type="button" className="btn btn-ghost" disabled={busy} onClick={() => setStatus('active', 'أُعيدت الدعوى إلى الجارية')}>إعادة إلى الجارية</button>}
             {c.status !== 'closed' && can('transactions', 'close') && <button type="button" className="btn btn-ghost" disabled={busy} onClick={() => setStatus('closed', 'أُغلقت الدعوى')}>إغلاق</button>}
             {can('transactions', 'delete') && <button type="button" className="btn btn-ghost cs-del" onClick={remove}>حذف</button>}
-          </div>
+            </>}
+            <button type="button" className="btn btn-ghost" onClick={() => window.print()}>طباعة</button>
+          </div></div>
         )}
       </div>
+      <CasePrint c={c} />
     </div>,
     document.body,
   )

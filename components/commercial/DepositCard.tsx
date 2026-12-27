@@ -9,6 +9,8 @@ import { useEffect, useRef, useState } from 'react'
 import { Icon } from '@/components/ui/Icon'
 import { Mi } from '@/components/ui/Mi'
 import { formatDate, formatMoney } from '@/lib/constants'
+import ClearanceTrack from '@/components/clearance/ClearanceTrack'
+import type { ClearanceRow } from '@/lib/clearance/store'
 import BarcodeUploader from './BarcodeUploader'
 import type { DepositStage, Company, Deposit, PenaltyState } from '@/types/database'
 
@@ -19,6 +21,8 @@ const SHORT: Record<string, string> = {
 }
 
 interface Props {
+  clearance?: ClearanceRow
+  onClearance: (next: ClearanceRow) => void
   dep: DepositFull
   stages: DepositStage[]
   pen: PenaltyState | null
@@ -159,6 +163,8 @@ export default function DepositCard(p: Props) {
         </div>
       </div>
 
+      {p.clearance && <ClearanceTrack row={p.clearance} onChange={p.onClearance} />}
+
       {/* خط الدوائر الحيّ */}
       <div className="dpc-prog">
         <div className="dpc-ph">
@@ -181,7 +187,7 @@ export default function DepositCard(p: Props) {
               return (
                 <div key={s.id} className={`dl-s is-${st}${p.justDoneId === s.id ? ' is-just' : ''}`} style={{ ['--k' as string]: i }}>
                   <span className="dl-tip">{tip}</span>
-                  <div className="dl-o" tabIndex={0} aria-label={tip}>
+                  <div className="dl-o" role="img" tabIndex={0} aria-label={tip}>
                     {st === 'done' ? <Mi n="check" /> : i + 1}
                   </div>
                   <span className="dl-l">{SHORT[s.stage_key] ?? s.label}</span>

@@ -192,7 +192,7 @@ export async function uploadCompanyBarcodeAction(stageId: string, companyId: str
           .update({
             state: 'done',
             at_date: today,
-            notes: barcodeDataUrl,
+            notes: null, // الملف محفوظ مرة واحدة في companies.barcode_url
           })
           .eq('id', stageId), 'deposit_stages')
       }

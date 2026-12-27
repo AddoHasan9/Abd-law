@@ -9,15 +9,14 @@ import { toast } from 'sonner'
 import { KpiCard } from '@/components/ui/KpiCard'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { wfProgress, formatMoney, formatDate, penaltyState, WORKFLOW } from '@/lib/constants'
-import { calculateFSState } from '@/lib/financial-statements/calc'
-import { calculateCompanyStatus } from '@/lib/status-engine'
-import { WorkflowStatus } from '@/components/ui/WorkflowStatus'
 import { Icon } from '@/components/ui/Icon'
 import { Empty } from '@/components/ui/Empty'
 import { usePermissions } from '@/lib/context/UserRoleContext'
+import { baghdadNow } from '@/lib/push/time'
+import { needsAction, stageOf } from '@/lib/clearance/model'
+import type { ClearanceRow } from '@/lib/clearance/store'
 import type { CompanyWithWorkflow } from '@/types/database'
 import { updateCompanyFSSettingsAction, createFinancialStatementAction } from '@/app/(app)/commercial/financial-statements/actions'
-import { useDragScroll } from '@/lib/hooks/useDragScroll'
 import { AnimatedTabs } from '@/components/ui/AnimatedTabs'
 // نافذة كبيرة: تُحمَّل عند الحاجة فقط (لا تثقل تحميل الصفحة)
 const NewCompanyModal = dynamic(() => import('./NewCompanyModal'), { ssr: false })
@@ -26,6 +25,17 @@ const CompanyDetailsModal = dynamic(() => import('./CompanyDetailsModal'), { ssr
 
 interface Props {
   initialCompanies: CompanyWithWorkflow[]
+  clearances?: ClearanceRow[]
+}
+
+/** شارة «بيها داخلية» على بطاقة الشركة — تختفي إذا ما تحتاج */
+function ClearancePill({ row }: { row?: ClearanceRow }) {
+  if (!row) return null
+  const stage = stageOf(row.clearance, row.cert_date, baghdadNow().date)
+  if (stage === 'none') return null
+  const tone = needsAction(stage) ? 'is-bad' : stage === 'approved' ? 'is-ok' : stage === 'unknown' ? 'is-warn' : 'is-info'
+  const label = { unknown: 'داخلية؟ حدد', cert: 'بيها داخلية', receipt: 'داخلية: اعمل الوصل', letter: 'داخلية: اطلب الكتاب', waiting: 'داخلية: بالانتظار', check: 'داخلية: راجع المسجل', late: 'داخلية: متأخرة', approved: 'وصلت الموافقة' }[stage]
+  return <span className={`co-pill ${tone}`}><span className="material-symbols-outlined" aria-hidden>shield</span>{label}</span>
 }
 
 /** رأس المال بصيغة مختصرة تتسع في البطاقة: 1 مليار د.ع / 250 مليون د.ع */
@@ -36,7 +46,7 @@ function compactIQD(n: number) {
   return `${n.toLocaleString('en-US')} د.ع`
 }
 
-export default function CompaniesClient({ initialCompanies }: Props) {
+export default function CompaniesClient({ initialCompanies, clearances = [] }: Props) {
   const router = useRouter()
   const searchParams = useSearchParams()
   const targetId = searchParams.get('id') || searchParams.get('companyId')
@@ -50,7 +60,6 @@ export default function CompaniesClient({ initialCompanies }: Props) {
   useOpenOnNewParam(() => setIsNewCompanyOpen(true))
   const [notification, setNotification] = useState<string | null>(null)
   const [assigningId, setAssigningId] = useState<string | null>(null)
-  const tabsScrollRef = useDragScroll<HTMLDivElement>({ speed: 1.4 })
 
   useEffect(() => {
     setCompaniesList(initialCompanies)
@@ -235,16 +244,14 @@ export default function CompaniesClient({ initialCompanies }: Props) {
           footer={
             <span className="kpi-chips">
               {([['week', 'الأسبوع', thisWeekEstablished], ['month', 'الشهر', thisMonthEstablished], ['year', 'السنة', thisYearEstablished]] as const).map(([id, label, n]) => (
-                <span
+                <button
                   key={id}
-                  role="button"
-                  tabIndex={0}
+                  type="button"
                   className={activeTab === 'established' && timeFilter === id ? 'is-on' : ''}
-                  onClick={e => { e.stopPropagation(); setActiveTab('established'); setTimeFilter(id) }}
-                  onKeyDown={e => { if (e.key === 'Enter') { e.stopPropagation(); setActiveTab('established'); setTimeFilter(id) } }}
+                  onClick={() => { setActiveTab('established'); setTimeFilter(id) }}
                 >
                   {label} <b className="num">{n}</b>
-                </span>
+                </button>
               ))}
             </span>
           }
@@ -389,6 +396,7 @@ export default function CompaniesClient({ initialCompanies }: Props) {
                       {assigningId === co.id ? 'جارٍ التكليف…' : 'تكليف بالحسابات الختامية'}
                     </button>
                   )}
+                  <ClearancePill row={clearances.find(r => r.company_id === co.id)} />
                   {co.lacks && <span className="co-pill is-bad" title={co.lacks}><span className="material-symbols-outlined" aria-hidden>warning</span>نواقص</span>}
                   <span className="co-more" aria-hidden>
                     عرض التفاصيل

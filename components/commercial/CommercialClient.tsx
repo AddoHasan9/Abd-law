@@ -2,29 +2,28 @@
 
 import { useState, useMemo, useEffect, useRef } from 'react'
 import { PageHeader } from '@/components/ui/PageHeader'
-import { toast } from 'sonner'
-import { confirmAction, showError } from '@/components/ui/ConfirmDialog'
+import { confirmAction } from '@/components/ui/ConfirmDialog'
 import { DataPanel } from '@/components/ui/DataPanel'
 import { createPortal } from 'react-dom'
 import { useRouter } from 'next/navigation'
-import { TX_TYPES, PRIORITIES, txType, priorityOf, formatDate, formatNumberWithCommas } from '@/lib/constants'
-import { WorkflowStatus } from '@/components/ui/WorkflowStatus'
+import { TX_TYPES, PRIORITIES, txType, priorityOf, formatDate } from '@/lib/constants'
 import { WORKFLOW_STATUS_LIST } from '@/lib/workflow-status'
-import { Icon } from '@/components/ui/Icon'
 import { Empty } from '@/components/ui/Empty'
 import { Portal } from '@/components/ui/Portal'
 import { useModalBodyLock } from '@/lib/hooks/useModalBodyLock'
 import dynamic from 'next/dynamic'
 import TxBoard from './TxBoard'
 import type { TransactionFull, Company, CompanyWithWorkflow } from '@/types/database'
+import {
+assignLawyerToTransactionAction, deleteTransactionAction,
+archiveTransactionAction
+} from '@/app/(app)/commercial/actions'
+import TransactionEditModal from './transactions/TransactionEditModal'
+import AssignLawyerModal from './transactions/AssignLawyerModal'
+import TransactionsTable from './transactions/TransactionsTable'
+import TransactionCards from './transactions/TransactionCards'
 
 const AddTransactionModal = dynamic(() => import('./AddTransactionModal'), { ssr: false })
-import {
-  assignLawyerToTransactionAction,
-  updateTransactionDetailsAction,
-  deleteTransactionAction,
-  archiveTransactionAction,
-} from '@/app/(app)/commercial/actions'
 
 interface Props {
   heading?: string
@@ -513,188 +512,24 @@ export default function CommercialClient({ heading = 'المعاملات الت�
         ) : (
           <>
           {/* الموبايل: بطاقات مصمّمة بدل الجدول المكدّس */}
-          <div className="txm-list">
-            {filteredRows.map(t => {
-              const pr = priorityOf(t.priority)
-              const companyObj = t.company_id ? companyMap.get(t.company_id) || t.companies : t.companies
-              const companyName = companyObj?.name || (t.companies as { name?: string })?.name || null
-              const pic = getPersonInCharge(companyObj)
-              const lawyerName = t.profiles?.name || (t as unknown as { assigned_lawyer_name?: string }).assigned_lawyer_name || null
-              const isMenuOpen = activeMenuTx?.id === t.id
-              return (
-                <article key={t.id} className={`txm-card${isMenuOpen ? ' is-open' : ''}${!companyName ? ' is-incomplete' : ''}`}>
-                  <header className="txm-head">
-                    <span className="txm-ico material-symbols-outlined" aria-hidden>domain</span>
-                    <div className="txm-title">
-                      <b>{companyName || 'سجل غير مكتمل'}</b>
-                      {t.description && <small>{t.description}</small>}
-                    </div>
-                    <button type="button" className={`txm-more${isMenuOpen ? ' is-on' : ''}`} aria-label="خيارات المعاملة"
-                      onClick={e => { e.stopPropagation(); openTxMenu(e.currentTarget, t) }}>
-                      <span className="material-symbols-outlined" aria-hidden>more_vert</span>
-                    </button>
-                  </header>
-                  <div className="txm-tags">
-                    {renderService(t, companyObj)}
-                    <span className={`txm-prio is-${t.priority || 'low'}`}><i aria-hidden />{pr.label}</span>
-                  </div>
-                  <dl className="txm-grid">
-                    <div>
-                      <dt>المسؤول</dt>
-                      <dd>{pic.name === 'سجل غير مكتمل' ? <span className="txm-muted">—</span> : pic.name}{pic.roleLabel && <em>{pic.roleLabel}</em>}</dd>
-                    </div>
-                    <div>
-                      <dt>المحامي المكلف</dt>
-                      <dd>{lawyerName ?? (
-                        <button type="button" className="txm-assign" onClick={() => setAssignLawyerTx(t)}>
-                          <span className="material-symbols-outlined" aria-hidden>person_add</span>تعيين
-                        </button>
-                      )}</dd>
-                    </div>
-                    <div>
-                      <dt>الحالة</dt>
-                      <dd><WorkflowStatus status={t.status} entityId={t.id} entityType="transaction" companyId={t.company_id} size="sm" /></dd>
-                    </div>
-                    <div>
-                      <dt>التاريخ</dt>
-                      <dd className="num">{formatDate(t.tx_date)}</dd>
-                    </div>
-                  </dl>
-                </article>
-              )
-            })}
-          </div>
+          <TransactionCards
+            filteredRows={filteredRows}
+            companyMap={companyMap}
+            getPersonInCharge={getPersonInCharge}
+            activeMenuTx={activeMenuTx}
+            openTxMenu={openTxMenu}
+            renderService={renderService}
+            setAssignLawyerTx={setAssignLawyerTx}
+          />
           <div className="overflow-x-auto w-full txm-table">
-            <table className="stackable w-full border-collapse text-right text-xs table-auto">
-              <thead>
-                <tr className="border-b border-[var(--border-soft)] bg-[color:color-mix(in_srgb,var(--surface-2)_80%,transparent)] text-xs text-[var(--text-2)] font-bold">
-                  <th className="py-3 px-3 text-right">اسم الشركة</th>
-                  <th className="py-3 px-2 text-center">نوع الخدمة</th>
-                  <th className="py-3 px-2 text-center">المحامي المكلف</th>
-                  <th className="py-3 px-2 text-center">المسؤول</th>
-                  <th className="py-3 px-2 text-center">الأولوية</th>
-                  <th className="py-3 px-2 text-center">حالة سير العمل</th>
-                  <th className="py-3 px-2 text-center">تاريخ المعاملة</th>
-                  <th className="py-3 px-2 text-center w-[50px]">الإجراءات</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[var(--border-soft)]">
-                {filteredRows.map(t => {
-                  const pr = priorityOf(t.priority)
-                  const companyObj = t.company_id ? companyMap.get(t.company_id) || t.companies : t.companies
-                  const companyName = companyObj?.name || (t.companies as { name?: string })?.name || null
-                  const pic = getPersonInCharge(companyObj)
-                  const serviceLabel = t.type ? txType(t.type).label : null
-                  const isServiceValid = serviceLabel && serviceLabel !== '—'
-                  const lawyerName = t.profiles?.name || (t as unknown as { assigned_lawyer_name?: string }).assigned_lawyer_name || null
-                  const isIncompleteRecord = !companyName || !isServiceValid
-                  return (
-                    <tr
-                      key={t.id}
-                      className={`hover:bg-[color:color-mix(in_srgb,var(--accent)_4%,transparent)] dark:hover:bg-[color:color-mix(in_srgb,var(--accent)_8%,transparent)] transition-colors duration-200 ${
-                        isIncompleteRecord ? 'bg-amber-500/[0.04]' : ''
-                      }`}
-                    >
-                      {/* 1. Company Name */}
-                      <td className="py-3.5 px-4">
-                        <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[var(--accent-soft)] to-[color:color-mix(in_srgb,var(--accent)_10%,transparent)] border border-[color:color-mix(in_srgb,var(--accent)_20%,transparent)] text-[var(--accent)] flex items-center justify-center shrink-0 shadow-xs">
-                            <span className="material-symbols-outlined text-[19px]">domain</span>
-                          </div>
-                          <div className="flex flex-col min-w-0">
-                            <span className="font-bold text-[13.5px] text-[var(--text)] leading-snug">
-                              {companyName || 'سجل غير مكتمل'}
-                            </span>
-                            {t.description && (
-                              <span className="text-[11.5px] text-[var(--text-3)] font-medium mt-0.5 truncate max-w-[320px]">
-                                {t.description}
-                              </span>
-                            )}
-                          </div>
-                        </div>
-                      </td>
-
-                      {/* 2. Service Type */}
-                      <td className="py-3.5 px-3 text-center align-middle">
-                        {renderService(t, companyObj)}
-                      </td>
-
-                      {/* 3. Assigned Lawyer */}
-                      <td className="py-3.5 px-3 text-center align-middle text-xs font-bold text-[var(--text)]">
-                        {lawyerName ? (
-                          <span className="text-[var(--text)]">{lawyerName}</span>
-                        ) : (
-                          <span className="text-[11px] font-semibold text-[var(--text-3)] bg-[var(--surface-3)] px-2.5 py-0.5 rounded-full">
-                            غير معيّن
-                          </span>
-                        )}
-                      </td>
-
-                      {/* 4. Person In Charge */}
-                      <td className="py-3.5 px-3 text-center align-middle">
-                        <div className="flex flex-col items-center gap-1">
-                          <span className="font-bold text-xs text-[var(--text)]">
-                            {pic.name === 'سجل غير مكتمل' ? <span className="text-[var(--text-3)] italic">سجل غير مكتمل</span> : pic.name}
-                          </span>
-                          {pic.roleLabel && (
-                            <span className="text-[10px] font-bold text-[var(--accent)] dark:text-cyan-400 bg-[color:color-mix(in_srgb,var(--accent)_10%,transparent)] border border-[color:color-mix(in_srgb,var(--accent)_15%,transparent)] px-2 py-0.5 rounded-full">
-                              {pic.roleLabel}
-                            </span>
-                          )}
-                        </div>
-                      </td>
-
-                      {/* 5. Priority */}
-                      <td className="py-3.5 px-3 text-center align-middle">
-                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold ${
-                          t.priority === 'high'
-                            ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/20'
-                            : t.priority === 'medium'
-                            ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/20'
-                            : 'bg-[color:color-mix(in_srgb,var(--accent)_10%,transparent)] text-[var(--accent)] dark:text-[var(--accent)] border border-[color:color-mix(in_srgb,var(--accent)_20%,transparent)]'
-                        }`}>
-                          {pr.label}
-                        </span>
-                      </td>
-
-                      {/* 6. Reusable Workflow Status Badge Component */}
-                      <td className="py-3.5 px-3 text-center align-middle">
-                        <div className="flex justify-center">
-                          <WorkflowStatus
-                            status={t.status}
-                            entityId={t.id}
-                            entityType="transaction"
-                            companyId={t.company_id}
-                            size="sm"
-                          />
-                        </div>
-                      </td>
-
-                      {/* 7. Transaction Date */}
-                      <td className="py-3.5 px-3 text-center align-middle text-xs font-bold text-[var(--text-2)] num">
-                        {formatDate(t.tx_date)}
-                      </td>
-
-                      {/* 8. Actions Menu (⋮) on Every Row */}
-                      <td className="py-3.5 px-4 text-center align-middle">
-                        <button
-                          type="button"
-                          onClick={e => { e.stopPropagation(); openTxMenu(e.currentTarget, t) }}
-                          className={`w-8 h-8 rounded-full border transition inline-flex items-center justify-center text-sm font-bold shadow-xs cursor-pointer ${
-                            activeMenuTx?.id === t.id
-                              ? 'bg-[var(--accent-soft)] text-[var(--accent)] dark:text-[var(--accent)] ring-1 ring-inset ring-[color:color-mix(in_srgb,var(--accent)_22%,transparent)]'
-                              : 'bg-[var(--surface-2)] border-[var(--border)] text-[var(--text-2)] hover:bg-[var(--accent)] hover:text-white hover:border-[var(--accent)]'
-                          }`}
-                          aria-label="خيارات المعاملة"
-                        >
-                          ⋮
-                        </button>
-                      </td>
-                    </tr>
-                  )
-                })}
-              </tbody>
-            </table>
+            <TransactionsTable
+              filteredRows={filteredRows}
+              companyMap={companyMap}
+              getPersonInCharge={getPersonInCharge}
+              renderService={renderService}
+              openTxMenu={openTxMenu}
+              activeMenuTx={activeMenuTx}
+            />
           </div>
           </>
         )}
@@ -830,388 +665,28 @@ export default function CommercialClient({ heading = 'المعاملات الت�
 
       {/* Assign Lawyer Modal */}
       {assignLawyerTx && (
-        <Portal>
-        <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 99999,
-            backgroundColor: 'rgba(15, 23, 42, 0.55)',
-            backdropFilter: 'blur(3px)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '16px',
-          }}
-        >
-          <div
-            style={{
-              background: 'var(--surface)',
-              border: '1px solid var(--line)',
-              color: 'var(--text)',
-              borderRadius: '16px',
-              width: '100%',
-              maxWidth: '420px',
-              padding: '24px',
-              boxShadow: 'var(--shadow-3)',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
-              <h3 style={{ fontSize: '16px', fontWeight: 700, margin: 0, color: 'var(--text)' }}>
-                تعيين المحامي المكلف
-              </h3>
-              <button
-                type="button"
-                onClick={() => setAssignLawyerTx(null)}
-                style={{ border: 'none', background: 'none', fontSize: '18px', color: 'var(--text-3)', cursor: 'pointer' }}
-              >
-                ✕
-              </button>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              <label style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-2)' }}>
-                اختر المحامي المكلف بهذه المعاملة:
-              </label>
-              <select
-                id="assign-lawyer-select"
-                className="input"
-                defaultValue={assignLawyerTx.lawyer_id || ''}
-                style={{ width: '100%', padding: '10px', borderRadius: '8px' }}
-              >
-                <option value="">غير معيّن (إلغاء التكليف)</option>
-                {lawyerList.map(l => (
-                  <option key={l.id} value={l.id}>
-                    {l.name}
-                  </option>
-                ))}
-              </select>
-
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '16px' }}>
-                <button
-                  type="button"
-                  onClick={() => setAssignLawyerTx(null)}
-                  className="btn btn-quiet"
-                  style={{ padding: '8px 16px', borderRadius: '8px' }}
-                >
-                  إلغاء
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const sel = document.getElementById('assign-lawyer-select') as HTMLSelectElement
-                    const selectedId = sel?.value || null
-                    const selectedOpt = sel?.options[sel.selectedIndex]
-                    const selectedName = selectedId ? selectedOpt?.text || null : null
-                    handleAssignLawyer(assignLawyerTx.id, selectedId, selectedName, assignLawyerTx.company_id)
-                    setAssignLawyerTx(null)
-                  }}
-                  className="btn btn-primary"
-                  style={{ padding: '8px 18px', borderRadius: '8px', fontWeight: 600 }}
-                >
-                  حفظ التعيين
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-        </Portal>
+        <AssignLawyerModal
+          setAssignLawyerTx={setAssignLawyerTx}
+          assignLawyerTx={assignLawyerTx}
+          lawyerList={lawyerList}
+          handleAssignLawyer={handleAssignLawyer}
+        />
       )}
 
       {/* نافذة تعديل وتصحيح المعاملة — التصميم الموحّد الحديث */}
       {editTx && (
-        <Portal>
-        <div id="modal-root" className="on">
-          <div className="modal-veil" onClick={() => setEditTx(null)} role="presentation" aria-hidden="true" />
-          <div className="modal" style={{ '--modal-max-w': 'var(--modal-md, 640px)' } as React.CSSProperties}>
-            
-            {/* Modal Header */}
-            <div className="modal-head">
-              <div className="co-ico" style={{ width: '40px', height: '40px', borderRadius: '12px', background: 'var(--accent-soft)', color: 'var(--accent)', display: 'grid', placeItems: 'center' }}>
-                <Icon name="doc" />
-              </div>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <h3 style={{ margin: 0, fontSize: '16px' }}>تعديل وتصحيح بيانات المعاملة</h3>
-                <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>
-                  تحديث حالة سير العمل، الشركة المرتبطة، الأتعاب، والمحامي المكلف
-                </span>
-              </div>
-              <button type="button" onClick={() => setEditTx(null)} className="icon-btn" aria-label="إغلاق">
-                ✕
-              </button>
-            </div>
-
-            {/* Form */}
-            <form
-              onSubmit={async e => {
-                e.preventDefault()
-                const formData = new FormData(e.currentTarget)
-                const company_id = formData.get('company_id')?.toString().trim() || null
-                const company_name = formData.get('company_name')?.toString().trim() || null
-                const type = formData.get('type')?.toString().trim() || null
-                const status = formData.get('status')?.toString().trim() || null
-                const priority = formData.get('priority')?.toString().trim() || null
-                const tx_date = formData.get('tx_date')?.toString().trim() || null
-                const lawyer_id = formData.get('lawyer_id')?.toString().trim() || null
-                const lawyerSel = document.getElementById('edit-lawyer-select') as HTMLSelectElement
-                const lawyer_name = lawyer_id && lawyerSel ? lawyerSel.options[lawyerSel.selectedIndex]?.text : null
-                const manager_name = formData.get('manager_name')?.toString().trim() || null
-                const feeRaw = formData.get('fee')?.toString() || '0'
-                const fee = parseFloat(feeRaw.replace(/[^0-9.]/g, '')) || null
-                const description = formData.get('description')?.toString().trim() || null
-
-                const res = await updateTransactionDetailsAction(editTx.id, {
-                  company_id,
-                  company_name,
-                  type,
-                  status,
-                  priority,
-                  tx_date,
-                  fee,
-                  description,
-                  lawyer_id,
-                  lawyer_name,
-                  manager_name,
-                })
-
-                if (res.success) {
-                  toast.success('تم حفظ تعديلات المعاملة')
-                  // تحديث حالة العميل التفاعلية مباشرة حتى يظهر السجل المكتمل بالبيانات الحقيقية
-                  setLocalRows(prev =>
-                    prev.map(t => {
-                      if (t.id !== editTx.id && t.company_id !== company_id) return t
-                      const currentCo = (t.company_id ? companyMap.get(t.company_id) || t.companies : t.companies) as CompanyWithWorkflow | undefined
-                      const updatedCo = currentCo
-                        ? {
-                            ...currentCo,
-                            name: company_name || currentCo.name,
-                            manager: manager_name || currentCo.manager,
-                          }
-                        : company_id && company_name
-                        ? ({ id: company_id, name: company_name, manager: manager_name } as CompanyWithWorkflow)
-                        : null
-
-                      return {
-                        ...t,
-                        company_id: company_id || t.company_id,
-                        type: type || t.type,
-                        priority: (priority as unknown as TransactionFull['priority']) || t.priority,
-                        status: (status as unknown as TransactionFull['status']) || t.status,
-                        tx_date: tx_date || t.tx_date,
-                        fee: fee !== null ? fee : t.fee,
-                        description: description !== null ? description : t.description,
-                        lawyer_id: lawyer_id || null,
-                        profiles: lawyer_name ? ({ id: lawyer_id || '1', name: lawyer_name } as unknown as TransactionFull['profiles']) : null,
-                        companies: updatedCo as unknown as Company,
-                      } as TransactionFull
-                    })
-                  )
-                  triggerToast('تم تحديث وتصحيح بيانات المعاملة بنجاح')
-                  setEditTx(null)
-                  router.refresh()
-                } else {
-                  void showError(res.error || 'فشل التحديث', 'المعاملات التجارية')
-                }
-              }}
-              style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden' }}
-            >
-              <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                {/* 1. الشركة والمرتبط بها + تعديل اسم الشركة */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-                  <div className="field">
-                    <label>
-                      تحديد الشركة <span style={{ color: 'var(--bad)' }}>*</span>
-                    </label>
-                    <select
-                      name="company_id"
-                      className="input"
-                      defaultValue={editTx.company_id || ''}
-                      required
-                    >
-                      <option value="" disabled>اختر الشركة المرتبطة...</option>
-                      {companies.map(c => (
-                        <option key={c.id} value={c.id}>
-                          {c.name}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div className="field">
-                    <label>
-                      اسم الشركة (التصحيح) <span style={{ color: 'var(--bad)' }}>*</span>
-                    </label>
-                    <input
-                      name="company_name"
-                      type="text"
-                      className="input"
-                      defaultValue={(editTx.company_id ? companyMap.get(editTx.company_id)?.name : editTx.companies?.name) || ''}
-                      placeholder="اسم الشركة الكلي..."
-                      required
-                    />
-                  </div>
-                </div>
-
-                {/* 2. نوع الخدمة والمدير المسؤول */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-                  <div className="field">
-                    <label>
-                      نوع الخدمة / المعاملة <span style={{ color: 'var(--bad)' }}>*</span>
-                    </label>
-                    <select
-                      name="type"
-                      className="input"
-                      defaultValue={editTx.type || 'formation'}
-                      required
-                    >
-                      {TX_TYPES.map(t => (
-                        <option key={t.id} value={t.id}>
-                          {t.label}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div className="field">
-                    <label>
-                      الشخص المسؤول / المدير المفوض
-                    </label>
-                    <input
-                      name="manager_name"
-                      type="text"
-                      className="input"
-                      defaultValue={getPersonInCharge(editTx.company_id ? companyMap.get(editTx.company_id) || editTx.companies : editTx.companies).name.replace('سجل غير مكتمل', '')}
-                      placeholder="اسم المدير المفوض..."
-                    />
-                  </div>
-                </div>
-
-                {/* 3. حالة المعاملة + تاريخ المعاملة */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-                  <div className="field">
-                    <label>حالة سير العمل</label>
-                    <select
-                      name="status"
-                      className="input"
-                      defaultValue={editTx.status || 'new'}
-                    >
-                      {WORKFLOW_STATUS_LIST.map(s => (
-                        <option key={s.key} value={s.key}>
-                          {s.label}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div className="field">
-                    <label>تاريخ المعاملة</label>
-                    <input
-                      name="tx_date"
-                      type="date"
-                      className="input num"
-                      defaultValue={editTx.tx_date || new Date().toISOString().slice(0, 10)}
-                    />
-                  </div>
-                </div>
-
-                {/* 4. الأولوية والمحامي المكلف */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-                  <div className="field">
-                    <label>الأولوية</label>
-                    <select
-                      name="priority"
-                      className="input"
-                      defaultValue={editTx.priority || 'medium'}
-                    >
-                      <option value="high">عالية</option>
-                      <option value="medium">متوسطة</option>
-                      <option value="low">منخفضة</option>
-                      <option value="urgent">عاجلة</option>
-                    </select>
-                  </div>
-
-                  <div className="field">
-                    <label>المحامي المكلف</label>
-                    <select
-                      id="edit-lawyer-select"
-                      name="lawyer_id"
-                      className="input"
-                      defaultValue={editTx.lawyer_id || ''}
-                    >
-                      <option value="">غير معيّن</option>
-                      {lawyerList.map(l => (
-                        <option key={l.id} value={l.id}>
-                          {l.name}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                {/* 5. المبلغ والتعليقات */}
-                <div className="field">
-                  <label>المبلغ / الأتعاب (د.ع)</label>
-                  <input
-                    name="fee"
-                    type="text"
-                    className="input num"
-                    defaultValue={editTx.fee ? formatNumberWithCommas(editTx.fee) : ''}
-                    onInput={e => {
-                      const t = e.currentTarget
-                      t.value = formatNumberWithCommas(t.value)
-                    }}
-                    placeholder="250,000"
-                  />
-                </div>
-
-                <div className="field">
-                  <label>الوصف والتعليقات</label>
-                  <textarea
-                    name="description"
-                    rows={2}
-                    className="input"
-                    defaultValue={editTx.description || ''}
-                    placeholder="تفاصيل عن حالة السجل والتصحيح..."
-                  />
-                </div>
-              </div>
-
-              {/* Modal Footer */}
-              <div className="modal-foot" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div style={{ display: 'flex', gap: '8px' }}>
-                  <button
-                    type="submit"
-                    className="btn btn-primary"
-                  >
-                    حفظ وتصحيح المعاملة
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setEditTx(null)}
-                    className="btn btn-ghost"
-                  >
-                    إلغاء
-                  </button>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    const txIdToDelete = editTx.id
-                    setEditTx(null)
-                    handleDelete(txIdToDelete)
-                  }}
-                  className="btn btn-danger"
-                  style={{ fontSize: '12.5px', padding: '8px 14px' }}
-                >
-                  <span className="material-symbols-outlined text-[16px]">delete</span>
-                  <span>حذف المعاملة</span>
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-        </Portal>
+        <TransactionEditModal
+          setEditTx={setEditTx}
+          editTx={editTx}
+          setLocalRows={setLocalRows}
+          companyMap={companyMap}
+          triggerToast={triggerToast}
+          router={router}
+          companies={companies}
+          getPersonInCharge={getPersonInCharge}
+          lawyerList={lawyerList}
+          handleDelete={handleDelete}
+        />
       )}
     </div>
   )

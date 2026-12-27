@@ -4,7 +4,6 @@ import { useState } from 'react'
 import { PageHeader } from '@/components/ui/PageHeader'
 import type { UserAuditLogEntry } from '@/lib/data/audit'
 import { Badge, Input, Select, GlassCard } from '@/components/ui/Kit'
-import { cn } from '@/lib/utils'
 
 interface Props {
   initialLogs: UserAuditLogEntry[]
@@ -148,7 +147,7 @@ export default function AuditLogsClient({ initialLogs }: Props) {
                     <tr key={log.id} className="hover:bg-surface-2/40 transition-colors">
                       <td className="px-4 py-3 whitespace-nowrap text-text-3 font-mono text-[11px]">
                         <div>{formattedDate}</div>
-                        <div className="text-[10px] text-text-3/70">{formattedTime}</div>
+                        <div className="text-[10px] text-text-3">{formattedTime}</div>
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap">
                         <Badge variant={actionMeta.variant}>

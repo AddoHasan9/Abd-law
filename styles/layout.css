@@ -1,0 +1,622 @@
+  /* ============================================================
+     الهيكل والشبكة العامة — Apple HIG Translucent Architecture
+     ============================================================ */
+  html, body {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    position: fixed !important;
+    inset: 0 !important;
+    overscroll-behavior: none;
+    box-sizing: border-box;
+  }
+
+  body {
+    background: var(--canvas-mesh, var(--bg));
+    color: var(--text);
+  }
+
+  #app {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    max-width: 100vw;
+    overflow: hidden;
+    z-index: 1;
+    background: transparent;
+    box-sizing: border-box;
+  }
+
+  /* ---- الشريط الجانبي الفاخر بنمط الزجاج المصنفر (Apple macOS Sidebar Material) ---- */
+  #sidebar {
+    width: var(--sidebar-w);
+    min-width: var(--sidebar-w);
+    max-width: var(--sidebar-w);
+    flex: 0 0 var(--sidebar-w);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    background: var(--side-bg);
+    -webkit-backdrop-filter: blur(36px) saturate(200%);
+    backdrop-filter: blur(36px) saturate(200%);
+    border-inline-end: 1px solid var(--side-border, var(--border));
+    z-index: 30;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+    position: sticky;
+    top: 0;
+    box-shadow: -4px 0 28px -4px rgba(15, 23, 42, 0.05);
+    overscroll-behavior: none;
+    box-sizing: border-box;
+  }
+
+  #sidebar > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .side-head {
+    height: var(--topbar-h);
+    min-height: var(--topbar-h);
+    max-height: var(--topbar-h);
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: none;
+    border-bottom: 1px solid var(--line-soft);
+    box-sizing: border-box;
+  }
+
+  .side-name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 13.5px;
+    line-height: 1.3;
+    color: var(--text);
+  }
+
+  .side-role {
+    font-size: 10px;
+    color: var(--text-3);
+    font-weight: 600;
+    margin-top: 1px;
+  }
+
+  .side-nav {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    min-height: 0;
+    padding: 6px 8px 60px 8px; /* مسافة أمان سفلية لضمان ظهور كامل عناصر القائمة الأخيرة دائماً */
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 2px;
+    overscroll-behavior: contain;
+  }
+
+  .side-nav::-webkit-scrollbar {
+    width: 3px;
+  }
+
+  .side-nav::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.3);
+    border-radius: 999px;
+  }
+
+  .nav-group {
+    margin-top: 5px;
+  }
+
+  .nav-group:first-child {
+    margin-top: 0;
+  }
+
+  .chev {
+    width: 12px;
+    height: 12px;
+    flex: none;
+    transition: transform var(--t-fast);
+  }
+
+  [aria-expanded="false"] .chev {
+    transform: rotate(90deg);
+  }
+
+  .nav-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--t-base);
+  }
+
+  .nav-body.open {
+    grid-template-rows: 1fr;
+  }
+
+  .nav-body>div {
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .nav-head-row {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .nav-head-row .nav-item-head {
+    flex: 1;
+  }
+
+  .nav-toggle {
+    width: 22px;
+    height: 24px;
+    border-radius: 6px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    color: var(--text-3);
+    transition: background var(--t-fast), color var(--t-fast);
+  }
+
+  .nav-toggle:hover {
+    background: var(--surface-3);
+    color: var(--text);
+  }
+
+  /* Tree Navigation Submenu (Reference Architecture) */
+  .nav-sub {
+    position: relative;
+    margin-inline-start: 12px;
+    margin-top: 2px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5px;
+  }
+
+  /* The continuous vertical tree trunk line */
+  .nav-sub::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 8px;
+    top: 4px;
+    bottom: 6px;
+    width: 1.5px;
+    background: var(--line);
+    opacity: 0.45;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .nav-item.sub {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5.5px 10px;
+    padding-inline-start: 22px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-2);
+    border-radius: 8px;
+    transition: color var(--t-fast), background var(--t-fast);
+  }
+
+  .nav-item.sub:hover {
+    color: var(--text-1);
+    background: var(--surface-2);
+  }
+
+  .nav-item.sub[aria-current="page"] {
+    color: var(--accent);
+    font-weight: 700;
+    background: var(--accent-soft);
+  }
+
+  /* The tree node dot sitting directly on the ::before line */
+  .nav-tree-node {
+    position: absolute;
+    inset-inline-start: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 6px;
+    display: grid;
+    place-items: center;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .nav-tree-dot {
+    width: 4.5px;
+    height: 4.5px;
+    border-radius: 9999px;
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    transform-origin: center center;
+    transition: all var(--t-fast);
+  }
+
+  .nav-item.sub:hover .nav-tree-dot {
+    border-color: var(--text-3);
+    background: var(--text-3);
+    transform: scale(1.2);
+  }
+
+  .nav-item.sub[aria-current="page"] .nav-tree-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 6px var(--accent), 0 0 2px var(--accent);
+    transform: scale(1.3);
+  }
+
+  .nav-num {
+    margin-inline-start: auto;
+    font-family: var(--font-display);
+    font-size: 10.5px;
+    color: var(--text-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .nav-item[aria-current="page"] .nav-num {
+    color: var(--accent);
+  }
+
+  .nav-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 11px;
+    border-radius: 11px;
+    color: var(--text-2);
+    font-size: 13px;
+    font-weight: 600;
+    position: relative;
+    border: 1px solid transparent;
+    transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .nav-item:hover {
+    background: rgba(15, 23, 42, 0.04);
+    color: var(--text-1);
+    transform: translateX(-1px);
+  }
+
+  html[data-theme="dark"] .nav-item:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-1);
+  }
+
+  .nav-item .icon {
+    width: 18px;
+    height: 18px;
+    color: var(--text-3);
+    transition: color 0.15s ease, transform 0.15s ease;
+  }
+
+  .nav-item:hover .icon {
+    color: var(--accent);
+    transform: scale(1.05);
+  }
+
+  .nav-item[aria-current="page"] {
+    background: var(--accent-soft) !important;
+    color: var(--accent) !important;
+    font-weight: 700;
+    border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent) !important;
+    box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.4), 0 2px 8px color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+
+  .nav-item[aria-current="page"] .icon {
+    color: inherit !important;
+  }
+
+  .nav-badge {
+    margin-inline-start: auto;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: var(--r-full);
+    background: var(--bad);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+
+  .avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--r-full);
+    flex: none;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 13px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--font-display);
+  }
+
+  /* ---- المنطقة الرئيسية ---- */
+  #main {
+    flex: 1 1 0%;
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    min-width: 0;
+    max-width: calc(100% - var(--sidebar-w));
+    width: calc(100% - var(--sidebar-w));
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  #topbar {
+    height: var(--topbar-h);
+    min-height: var(--topbar-h);
+    max-height: var(--topbar-h);
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex: none;
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 12px;
+    padding: 0 18px;
+    background: var(--side-bg);
+    -webkit-backdrop-filter: blur(32px) saturate(190%);
+    backdrop-filter: blur(32px) saturate(190%);
+    border-bottom: 1px solid var(--border-soft, var(--border));
+    z-index: 40;
+    box-shadow: 0 1px 12px rgba(15, 23, 42, 0.03);
+    position: sticky;
+    top: 0;
+    box-sizing: border-box;
+    overflow: visible;
+  }
+
+  #page-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    white-space: nowrap;
+    font-family: var(--font-display);
+    color: var(--text);
+    line-height: 1.2;
+    display: flex;
+    align-items: center;
+  }
+
+  #page-sub {
+    font-size: 10.5px;
+    color: var(--text-3);
+    margin-top: 1px;
+    font-weight: 500;
+  }
+
+  .top-spacer {
+    flex: 1;
+  }
+
+  .search-trigger {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 200px;
+    height: 34px;
+    padding: 0 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text-3);
+    font-size: 12.5px;
+    transition: border-color var(--t-fast), background var(--t-fast);
+  }
+
+  .search-trigger:hover {
+    border-color: var(--accent);
+    background: var(--surface);
+  }
+
+  .search-trigger .icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .kbd {
+    margin-inline-start: auto;
+    font-size: 10px;
+    padding: 1.5px 5px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--surface);
+    color: var(--text-3);
+    font-family: var(--font-display);
+  }
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    color: var(--text-2);
+    position: relative;
+    border: 1px solid var(--line-soft);
+    background: var(--surface-2);
+    transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+  }
+
+  .icon-btn:hover {
+    background: var(--surface-3);
+    color: var(--text);
+    border-color: var(--accent);
+  }
+
+  #view-root {
+    flex: 1 1 0%;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 0; /* يترك الـ flex يحسب الارتفاع الفعلي تحت الشريط العلوي مهما كان طوله */
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 14px 18px calc(96px + env(safe-area-inset-bottom)); /* مسافة تكفي زر المساعدة العائم */
+    background: transparent;
+    color: var(--text);
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    box-sizing: border-box;
+  }
+
+  .view {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    background: transparent;
+    color: var(--text);
+    box-sizing: border-box;
+  }
+
+  .card, .glass-card {
+    min-width: 0;
+    max-width: 100%;
+    background: var(--surface-glass);
+    -webkit-backdrop-filter: blur(36px) saturate(180%);
+    backdrop-filter: blur(36px) saturate(180%);
+    border: 1px solid var(--border);
+    border-radius: var(--r-xl);
+    color: var(--text);
+    box-shadow: var(--glass-shadow);
+    transition: background var(--t-fast), border-color var(--t-fast), box-shadow var(--t-fast), transform var(--t-fast);
+    box-sizing: border-box;
+  }
+
+  .grid, [class*="grid-cols-"] {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .grid > *, [class*="grid-cols-"] > * {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  [class*="overflow-x-auto"] {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    box-sizing: border-box;
+  }
+
+  /* ---- زر القائمة للشاشات الصغيرة والغلاف الجانبي ---- */
+
+  /* ============================================================
+     التكيف المتكامل مع الجوال والتابلت (Mobile & Tablet Responsive System)
+     ============================================================ */
+  @media (max-width: 1024px) {
+    #menu-btn {
+      display: grid !important;
+    }
+
+    #app {
+      width: 100vw !important;
+      max-width: 100vw;
+      overflow-x: hidden;
+      position: relative !important;
+    }
+
+    #sidebar {
+      position: fixed !important;
+      top: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      width: 280px !important;
+      max-width: 85vw;
+      height: 100dvh !important;
+      max-height: 100dvh;
+      z-index: 1000 !important;
+      transform: translateX(115%) !important;
+      transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1), visibility 0.28s, box-shadow 0.28s !important;
+      visibility: hidden;
+      box-shadow: none !important;
+      border-inline-end: none;
+      border-inline-start: 1px solid var(--side-border, var(--border));
+    }
+
+    body.side-open #sidebar {
+      transform: translateX(0) !important;
+      visibility: visible !important;
+      box-shadow: -10px 0 45px rgba(0, 0, 0, 0.4) !important;
+    }
+
+    #side-veil {
+      display: block !important;
+      position: fixed !important;
+      inset: 0 !important;
+      background: rgba(15, 23, 42, 0.6) !important;
+      -webkit-backdrop-filter: blur(4px) !important;
+      backdrop-filter: blur(4px) !important;
+      z-index: 999 !important;
+      opacity: 0 !important;
+      visibility: hidden;
+      pointer-events: none !important;
+      transition: opacity 0.25s ease, visibility 0.25s ease !important;
+    }
+
+    body.side-open #side-veil {
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+    }
+
+    #main {
+      width: 100% !important;
+      max-width: 100%;
+      min-width: 0 !important;
+      flex: 1 1 100% !important;
+    }
+
+    #topbar {
+      padding: 0 12px !important;
+      gap: 8px !important;
+    }
+
+    .search-trigger {
+      display: none !important;
+    }
+
+    #view-root {
+      padding: 12px 12px calc(96px + env(safe-area-inset-bottom)) 12px !important;
+      width: 100% !important;
+      max-width: 100%;
+    }
+  }
+
+  @keyframes viewIn {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }

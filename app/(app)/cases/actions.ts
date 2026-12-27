@@ -8,8 +8,8 @@ import { createAdminClient } from '@/lib/supabase/server'
 import { getCurrentUserProfile, requirePermission } from '@/lib/auth/require-permission'
 import { hhmm, reminderDueFor } from '@/lib/tasks/model'
 import {
-  CASE_STAGES, CASE_STATUS, CASE_TYPES, CLIENT_ROLES, isOpenCase, openSession,
-  type CaseInput, type DecisionInput, type LegalCase, type SessionInput,
+CASE_STAGES, CASE_STATUS, CASE_TYPES, CLIENT_ROLES, isOpenCase, openSession,
+type CaseInput, type DecisionInput, type LegalCase, type SessionInput,
 } from '@/lib/cases/model'
 
 type Result<T = undefined> = { success: true; data?: T } | { success: false; error: string }

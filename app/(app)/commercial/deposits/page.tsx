@@ -5,6 +5,7 @@
  * تدعم الإكتمال، التراجع، وتعديل التواريخ مع احترام قواعد الشركاء الجدد.
  */
 import { listDeposits } from '@/lib/data/deposits'
+import { listClearanceRows } from '@/lib/clearance/store'
 import DepositsClient from '@/components/commercial/DepositsClient'
 import type { Deposit, DepositStage, Company } from '@/types/database'
 
@@ -24,6 +25,7 @@ export default async function DepositsPage(
   const { company: companyId } = await searchParams
 
   let deposits: DepositFull[] = []
+  const clearances = listClearanceRows().catch(() => [])
   try {
     deposits = (await listDeposits()) as unknown as DepositFull[]
   } catch (err) {
@@ -31,5 +33,5 @@ export default async function DepositsPage(
     deposits = []
   }
 
-  return <DepositsClient deposits={deposits} companyId={companyId} />
+  return <DepositsClient deposits={deposits} clearances={await clearances} companyId={companyId} />
 }

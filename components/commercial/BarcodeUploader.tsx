@@ -1,9 +1,8 @@
 'use client'
 
 import { getCompanyBarcodeAction } from '@/app/(app)/commercial/deposits/actions'
-import React, { useState, useRef, useEffect, DragEvent, ChangeEvent } from 'react'
+import { useState, useRef, useEffect, DragEvent, ChangeEvent } from 'react'
 import { showError } from '@/components/ui/ConfirmDialog'
-import { toast } from 'sonner'
 import { createPortal } from 'react-dom'
 import { useModalBodyLock } from '@/lib/hooks/useModalBodyLock'
 

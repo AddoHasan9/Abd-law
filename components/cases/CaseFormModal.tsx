@@ -8,8 +8,8 @@ import { runAction } from '@/components/ui/ConfirmDialog'
 import { useModalBodyLock } from '@/lib/hooks/useModalBodyLock'
 import { formatNumberWithCommas } from '@/lib/constants'
 import {
-  CASE_STAGES, CASE_TYPES, CLIENT_ROLES, COURTS,
-  type CaseInput, type CaseStage, type CaseType, type ClientRole, type LegalCase, type SessionInput,
+CASE_STAGES, CASE_TYPES, CLIENT_ROLES, COURTS,
+type CaseInput, type CaseStage, type CaseType, type ClientRole, type LegalCase, type SessionInput,
 } from '@/lib/cases/model'
 import { caseFormOptionsAction, saveCaseAction } from '@/app/(app)/cases/actions'
 import SessionFields, { emptySession } from './SessionFields'

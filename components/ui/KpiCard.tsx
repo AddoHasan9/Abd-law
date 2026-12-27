@@ -63,6 +63,8 @@ export function KpiCard({
   )
   if (href) return <Link href={href} className={cls}>{body}</Link>
   if (!onClick) return <div className={`${cls} is-static`}>{body}</div>
+  // بطاقة فيها أزرار داخلية: الضغط على البطاقة بزر شفاف تحتها (لا زر داخل زر)
+  if (footer) return <div className={cls}><button type="button" className="kpi-hit" onClick={onClick} aria-pressed={active} aria-label={label} />{body}</div>
   return (
     <button type="button" className={cls} onClick={onClick} aria-pressed={active}>
       {body}

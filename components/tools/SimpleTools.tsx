@@ -5,8 +5,8 @@ import { showError } from '@/components/ui/ConfirmDialog'
 import { toast } from 'sonner'
 import { toolBySlug } from '@/lib/tools/registry'
 import {
-  assemblePdf, canvasToBlob, compressImage, compressPdf, extractPages, imagesToPdf,
-  openPdfjs, parseRanges, pdfPageCount, renderPage, stampPdf, type Corner,
+assemblePdf, canvasToBlob, compressImage, compressPdf, extractPages, imagesToPdf,
+openPdfjs, parseRanges, pdfPageCount, renderPage, stampPdf, type Corner,
 } from '@/lib/tools/pdf'
 import { baseName, formatBytes, toBlob } from '@/lib/tools/files'
 import { Choice, FileChip, FileDrop, Progress, ResultPanel, ToolShell, errMsg, type Output } from './ToolKit'

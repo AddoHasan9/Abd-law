@@ -7,6 +7,9 @@ import { getDashboardStats } from '@/lib/data/dashboard'
 import { listProfiles } from '@/lib/data/profiles'
 import { listCompanies } from '@/lib/data/companies'
 import { checkAndTriggerCompanyDeadlineNotificationsAction } from '@/lib/data/deadline-notifications'
+import { listClearanceRows } from '@/lib/clearance/store'
+import { baghdadNow } from '@/lib/push/time'
+import ClearanceBanner from '@/components/clearance/ClearanceBanner'
 import DashboardClient from '@/components/dashboard/DashboardClient'
 
 export const dynamic = 'force-dynamic'
@@ -15,14 +18,20 @@ export const revalidate = 0
 export const metadata = { title: 'لوحة التحكم — مكتب المحامي عبد الحسن الخزرجي' }
 
 export default async function DashboardPage() {
-  const [stats, profiles, companies] = await Promise.all([
+  const [stats, profiles, companies, clearances] = await Promise.all([
     getDashboardStats(),
     listProfiles(),
     listCompanies().catch(() => []),
+    listClearanceRows().catch(() => []),
   ])
 
   // تنفيذ فحص إشعارات المواعيد في الخلفية دون تعطيل أو تأخير استجابة لوحة التحكم
   checkAndTriggerCompanyDeadlineNotificationsAction().catch(() => {})
 
-  return <DashboardClient stats={stats} profiles={profiles} companies={companies} />
+  return (
+    <>
+      <ClearanceBanner rows={clearances} today={baghdadNow().date} />
+      <DashboardClient stats={stats} profiles={profiles} companies={companies} />
+    </>
+  )
 }

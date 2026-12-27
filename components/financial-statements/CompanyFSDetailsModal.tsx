@@ -115,7 +115,6 @@ export default function CompanyFSDetailsModal({
     if (!allYearsMap.has(r.requiredYear)) {
       const year = r.requiredYear
       const submissionYear = year + 1
-      const taxDeadline = `${submissionYear}-07-31`
       const isPastTax = new Date() > new Date(submissionYear, 6, 31)
 
       allYearsMap.set(r.requiredYear, {
