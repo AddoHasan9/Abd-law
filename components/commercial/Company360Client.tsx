@@ -393,7 +393,7 @@ export default function Company360Client({
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '22px', padding: '24px' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
       
       {/* Top Navigation & RBAC Notice */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
@@ -420,7 +420,7 @@ export default function Company360Client({
       <div className="card card-pad" style={{ background: 'var(--surface-2)', display: 'flex', flexDirection: 'column', gap: '16px' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '14px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-            <div style={{ width: '56px', height: '56px', borderRadius: '16px', background: 'var(--accent-soft)', color: 'var(--accent)', display: 'grid', placeItems: 'center' }}>
+            <div style={{ flex: 'none', width: '56px', height: '56px', borderRadius: '16px', background: 'var(--accent-soft)', color: 'var(--accent)', display: 'grid', placeItems: 'center' }}>
               <Icon name="build" style={{ width: '30px', height: '30px' }} />
             </div>
             <div>

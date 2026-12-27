@@ -329,7 +329,7 @@ export default function Topbar({ profile, title, subtitle, notifCount = 0, onMen
                   <span>مركز الإشعارات والتذكيرات</span>
                 </div>
                 {liveNotifCount > 0 && (
-                  <span className="text-[10px] font-bold text-white bg-rose-500 px-1.5 py-0.5 rounded-full num">
+                  <span className="tb-badge num">
                     {liveNotifCount > 99 ? '99+' : liveNotifCount}
                   </span>
                 )}

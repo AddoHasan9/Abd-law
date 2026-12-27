@@ -93,24 +93,7 @@ export default function ReminderCenter() {
       >
         <Icon name="clock" />
         {activeReminders.length > 0 && (
-          <span
-            style={{
-              position: 'absolute',
-              top: '2px',
-              right: '2px',
-              minWidth: '18px',
-              height: '18px',
-              padding: '0 4px',
-              borderRadius: '999px',
-              background: 'var(--accent)',
-              color: '#ffffff',
-              fontSize: '10.5px',
-              fontWeight: 700,
-              display: 'grid',
-              placeItems: 'center',
-              boxShadow: '0 0 0 2px var(--surface)',
-            }}
-          >
+          <span className="tb-badge num">
             {activeReminders.length > 99 ? '99+' : activeReminders.length}
           </span>
         )}

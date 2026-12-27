@@ -319,7 +319,7 @@ export default function SettingsClient() {
                   type="button"
                   onClick={handleSaveWorkflows}
                   disabled={saving}
-                  className="px-6 py-2.5 rounded-xl bg-[#10B981] hover:bg-emerald-600 active:scale-95 text-white font-black text-xs shadow-md shadow-emerald-500/20 transition flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="btn btn-primary"
                 >
                   <span className="material-symbols-outlined text-[18px]">save</span>
                   <span>{saving ? 'جاري الحفظ...' : 'حفظ كافة المسارات'}</span>
@@ -421,7 +421,7 @@ export default function SettingsClient() {
                             <button
                               type="button"
                               onClick={handleSaveEditStep}
-                              className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-1 cursor-pointer shadow-sm"
+                              className="btn btn-primary btn-sm"
                               title="حفظ التعديل"
                             >
                               <span className="material-symbols-outlined text-[15px]">check</span>

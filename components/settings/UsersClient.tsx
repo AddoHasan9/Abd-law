@@ -322,7 +322,7 @@ export default function UsersClient({ initialProfiles }: Props) {
           {canManagePermissions && (
             <Link
               href="/settings/permissions"
-              className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold border border-[var(--glass-border)] bg-[var(--surface-2)] text-[var(--text)] hover:bg-[var(--surface-3)] transition shadow-sm"
+              className="btn btn-ghost"
             >
               <span className="material-symbols-outlined text-[18px]">key</span>
               <span>مصفوفة الصلاحيات</span>
@@ -333,7 +333,7 @@ export default function UsersClient({ initialProfiles }: Props) {
             <button
               type="button"
               onClick={openAddModal}
-              className="flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold bg-[var(--accent)] text-white dark:text-slate-950 shadow-lg hover:opacity-95 transition cursor-pointer"
+              className="btn btn-primary"
             >
               <span className="material-symbols-outlined text-[18px]">person_add</span>
               <span>إضافة مستخدم جديد</span>
@@ -381,7 +381,7 @@ export default function UsersClient({ initialProfiles }: Props) {
         <div className="flex items-center gap-2.5 flex-wrap [&>select]:w-auto [&>select]:flex-1 [&>select]:min-w-[130px]">
           {/* Role Filter */}
           <select
-            className="px-4 py-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--glass-border)] text-[var(--text)] text-xs font-semibold focus:outline-none transition cursor-pointer"
+            className="input"
             aria-label="تصفية حسب الدور"
             value={roleFilter}
             onChange={e => setRoleFilter(e.target.value)}
@@ -396,7 +396,7 @@ export default function UsersClient({ initialProfiles }: Props) {
 
           {/* Department Filter */}
           <select
-            className="px-4 py-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--glass-border)] text-[var(--text)] text-xs font-semibold focus:outline-none transition cursor-pointer"
+            className="input"
             aria-label="تصفية حسب القسم"
             value={deptFilter}
             onChange={e => setDeptFilter(e.target.value)}
@@ -411,7 +411,7 @@ export default function UsersClient({ initialProfiles }: Props) {
 
           {/* Status Filter */}
           <select
-            className="px-4 py-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--glass-border)] text-[var(--text)] text-xs font-semibold focus:outline-none transition cursor-pointer"
+            className="input"
             aria-label="تصفية حسب الحالة"
             value={statusFilter}
             onChange={e => setStatusFilter(e.target.value)}

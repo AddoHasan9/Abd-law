@@ -151,7 +151,6 @@ html:root #topbar {
 }
 html:root #topbar .icon-btn { background: color-mix(in srgb, var(--surface) 62%, transparent) !important; border: 1px solid var(--glass-line) !important; color: var(--text-2) !important; }
 @media (hover: hover) { html:root #topbar .icon-btn:hover { background: var(--surface) !important; color: var(--text) !important; border-color: var(--glass-line) !important; } }
-html:root #topbar .tb-badge { background: var(--coral) !important; color: #fff !important; box-shadow: 0 0 0 2.5px var(--bg) !important; }
 html:root #topbar .search-trigger { border-radius: 999px !important; background: color-mix(in srgb, var(--surface) 62%, transparent) !important; border: 1px solid var(--glass-line) !important; min-height: 44px; }
 html:root #topbar .tb-user { border-radius: 999px !important; background: color-mix(in srgb, var(--surface) 62%, transparent) !important; border: 1px solid var(--glass-line) !important; }
 html:root #topbar .tb-user .bg-\[var\(--brand\)\] { background: linear-gradient(135deg, var(--coral-2), var(--lav)) !important; }
@@ -307,7 +306,13 @@ html:root .kpi-chips > button { background: color-mix(in srgb, var(--surface) 70
 html:root .kpi-card.is-active { background: var(--surface-glass) !important; }
 html:root .kpi-card.is-alert .kpi-value { color: #B5484A !important; }
 html[data-theme="dark"] .kpi-card.is-alert .kpi-value { color: #F2A3A3 !important; }
-html:root .tb-badge { border-radius: 999px !important; display: inline-grid !important; place-items: center; padding: 0 5px; font-weight: 800; line-height: 1; }
+/* النافذة تأخذ التركيز على اللمس حتى لا يفتح الكيبورد: بلا إطار برتقالي حولها */
+.modal:focus, .modal:focus-visible { outline: none !important; }
+/* عدّاد داخل زر التبويب */
+.btn > .nav-num { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: color-mix(in srgb, currentColor 16%, transparent) !important; color: inherit !important; font-size: 11.5px; font-weight: 800; }
+/* شارة العدد: شكل ولون واحد للإشعارات والتذكيرات أينما ظهرت */
+.tb-badge { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--coral); color: #fff; font-size: 10.5px; font-weight: 800; line-height: 1; }
+.icon-btn > .tb-badge { position: absolute; top: -3px; right: -3px; box-shadow: 0 0 0 2.5px var(--bg); }
 
 /* ---------- 20) صفحات الدخول واسترجاع كلمة المرور ---------- */
 .hz-login { position: relative; min-height: 100dvh; width: 100%; display: grid; place-items: center; padding: calc(env(safe-area-inset-top, 0px) + 64px) 16px calc(env(safe-area-inset-bottom, 0px) + 32px); background: var(--bg); color: var(--text); overflow: hidden; }
@@ -378,13 +383,15 @@ html[data-theme="dark"] .hz-lf-btn:hover:not(:disabled) { background: #FFFFFF; }
   .hz-login-shell { background: color-mix(in srgb, var(--surface) 88%, transparent); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
+/* بطاقة التحية: زوايا ومسافة داخلية على كل الشاشات (كانت للحاسبة فقط، فطلعت مربعة على الهاتف) */
+.hz-top .hz-hero { padding: 20px 16px; border-radius: 26px; }
+
 /* ---------- 21) الحاسبة: رأس لوحة التحكم بصف واحد (تحية + إضافة | الساعة) ---------- */
 @media (min-width: 1100px) {
   .hz-top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: stretch; margin: 6px 0 18px; }
   .hz-top .hz-hero {
     margin: 0; max-width: none; text-align: start; display: flex; flex-direction: column; justify-content: center;
-    padding: 24px 26px; border-radius: 26px; background: var(--surface-glass); border: 1px solid var(--glass-line); box-shadow: var(--glass-shadow);
-    -webkit-backdrop-filter: blur(22px) saturate(1.2); backdrop-filter: blur(22px) saturate(1.2);
+    padding: 24px 26px;
   }
   .hz-top .hz-pill { align-self: flex-start; }
   .hz-top .hz-greet { font-size: clamp(30px, 2.5vw, 42px); margin-top: 12px; }
@@ -700,21 +707,8 @@ html[data-theme="dark"] body :is(.modal, .flyout-panel):not(#_) { background-ima
 
 
 /* =====================================================================
-   27) بطاقتا الترحيب والساعة: نفس مادة الكروت بالضبط (مثل النموذج)
+   27) تفاصيل بطاقتي الترحيب والساعة
    ===================================================================== */
-@media (min-width: 1100px) {
-  html:root body .hz-top .hz-hero:not(#_) {
-    background-color: var(--m-card) !important;
-    background-image: linear-gradient(180deg, rgba(255, 255, 255, .42), rgba(255, 255, 255, 0) 42%) !important;
-    border: 1px solid var(--rim) !important;
-    -webkit-backdrop-filter: var(--blur-m) !important; backdrop-filter: var(--blur-m) !important;
-    box-shadow: var(--edge), 0 1px 2px rgba(15, 23, 42, .05), 0 8px 22px -10px rgba(15, 23, 42, .16) !important;
-  }
-  html[data-theme="dark"] body .hz-top .hz-hero:not(#_) {
-    background-image: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, 0) 42%) !important;
-    box-shadow: var(--edge), 0 1px 2px rgba(0, 0, 0, .35), 0 12px 28px -12px rgba(0, 0, 0, .6) !important;
-  }
-}
 /* صندوق الإضافة: محفور داخل البطاقة (ظل داخلي) بدل حد بارز، مثل النموذج */
 html:root body .hz-box:not(#_) {
   background: color-mix(in srgb, var(--surface) 55%, transparent) !important;

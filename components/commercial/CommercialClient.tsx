@@ -411,7 +411,7 @@ export default function CommercialClient({ heading = 'المعاملات الت�
 
           <button
             type="button"
-            className="h-10 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-bold text-xs flex items-center justify-center gap-2 transition shadow-xs shrink-0 cursor-pointer"
+            className="btn btn-excel"
             onClick={handleExportExcel}
             title="تصدير جدول المعاملات إلى ملف بيانات إكسل"
           >
@@ -435,7 +435,7 @@ export default function CommercialClient({ heading = 'المعاملات الت�
         {/* Row 2: Four Filter Select Dropdowns in Responsive Grid */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
           <select
-            className="h-9 px-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line-soft)] text-xs font-semibold text-[var(--text-2)] hover:text-[var(--text)] focus:border-[var(--accent)] transition outline-none cursor-pointer"
+            className="input"
             aria-label="تصفية حسب نوع الخدمة"
             value={typeFilter}
             onChange={e => setTypeFilter(e.target.value)}
@@ -447,7 +447,7 @@ export default function CommercialClient({ heading = 'المعاملات الت�
           </select>
 
           <select
-            className="h-9 px-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line-soft)] text-xs font-semibold text-[var(--text-2)] hover:text-[var(--text)] focus:border-[var(--accent)] transition outline-none cursor-pointer"
+            className="input"
             aria-label="تصفية حسب الحالة"
             value={statusFilter}
             onChange={e => setStatusFilter(e.target.value)}
@@ -459,7 +459,7 @@ export default function CommercialClient({ heading = 'المعاملات الت�
           </select>
 
           <select
-            className="h-9 px-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line-soft)] text-xs font-semibold text-[var(--text-2)] hover:text-[var(--text)] focus:border-[var(--accent)] transition outline-none cursor-pointer"
+            className="input"
             aria-label="تصفية حسب الأولوية"
             value={priorityFilter}
             onChange={e => setPriorityFilter(e.target.value)}
@@ -471,7 +471,7 @@ export default function CommercialClient({ heading = 'المعاملات الت�
           </select>
 
           <select
-            className="h-9 px-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line-soft)] text-xs font-semibold text-[var(--text-2)] hover:text-[var(--text)] focus:border-[var(--accent)] transition outline-none cursor-pointer"
+            className="input"
             aria-label="تصفية حسب المحامي"
             value={lawyerFilter}
             onChange={e => setLawyerFilter(e.target.value)}

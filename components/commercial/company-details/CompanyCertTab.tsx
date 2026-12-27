@@ -27,7 +27,7 @@ export default function CompanyCertTab({ certNo, setCertNo, certDate, setCertDat
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
       <div style={{ background: 'var(--surface-2)', padding: '16px', borderRadius: 'var(--r-md)', border: '1px solid var(--line-soft)', display: 'flex', flexDirection: 'column', gap: '14px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <div style={{ width: '34px', height: '34px', borderRadius: '10px', background: 'var(--accent-soft)', color: 'var(--accent)', display: 'grid', placeItems: 'center' }}>
+          <div style={{ flex: 'none', width: '34px', height: '34px', borderRadius: '10px', background: 'var(--accent-soft)', color: 'var(--accent)', display: 'grid', placeItems: 'center' }}>
             <Icon name="doc" />
           </div>
           <div>
@@ -80,10 +80,10 @@ export default function CompanyCertTab({ certNo, setCertNo, certDate, setCertDat
               type="button"
               onClick={handleReleaseDeposit}
               disabled={loading}
-              className="w-full py-3.5 px-6 rounded-2xl font-black text-sm bg-[var(--accent)] hover:bg-[color:color-mix(in_srgb,var(--accent)_86%,#000)] active:scale-98 text-white dark:text-slate-950 flex items-center justify-center gap-2 transition cursor-pointer"
+              className="btn btn-primary w-full"
             >
               <span className="material-symbols-outlined text-[20px]">send</span>
-              <span>{loading ? 'جاري الحفظ والتحويل...' : 'حفظ بيانات الشهادة والتحويل لإطلاق الوديعة الآن ←'}</span>
+              <span>{loading ? 'جاري الحفظ والتحويل...' : 'حفظ الشهادة وبدء إطلاق الوديعة'}</span>
             </button>
           </div>
         )}

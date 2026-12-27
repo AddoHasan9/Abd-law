@@ -1,9 +1,6 @@
 /* ============================================================
    طبقة الهوية الموحّدة — لون الشعار لكل الصفحات (آخر الملف حتى تكون الكلمة الأخيرة)
    ============================================================ */
-@media (prefers-color-scheme: dark) {
-  html:root:not([data-theme="light"]) { --accent: #5576C0 !important; --accent-soft: rgba(85, 118, 192, .18) !important; }
-}
 
 /* البطاقات والجداول: رأس هادئ (بدل الصبغة الزرقاء) وأيقونة بلون خفيف — مثل لوحة التحكم */
 html:root .data-panel { box-shadow: none; }
@@ -118,7 +115,7 @@ html:root .btn-go:active:not(:disabled) { background: color-mix(in srgb, var(--a
 .id-add-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .id-add {
   font: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-  min-height: 40px; padding: 0 14px; border-radius: 12px;
+  min-height: 40px; padding: 0 14px; border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line-soft));
   background: var(--surface); color: var(--accent); font-size: 12.5px; font-weight: 800;
   transition: background-color .18s ease, border-color .18s ease, transform .12s ease;
@@ -151,7 +148,6 @@ html:root #topbar .icon-btn {
 html:root #topbar .icon-btn:active { transform: scale(.94); }
 
 /* عدّاد الإشعارات: أصغر ومحاط بحلقة بلون الشريط حتى ينفصل عن الزر */
-html:root #topbar .tb-badge { top: -3px !important; right: -3px !important; min-width: 18px !important; height: 18px !important; font-size: 10px !important; }
 
 /* البحث: حبة دائرية */
 

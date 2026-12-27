@@ -214,7 +214,7 @@ html[data-theme="dark"] .page-head.tone-violet { --tone: #a78bfa; } html[data-th
   .page-head h1 { font-size: 17px; }
   .page-head p { font-size: 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .page-head-actions { width: 100%; }
-  .page-head-actions > * { flex: 1 1 auto; justify-content: center; }
+  .page-head-actions > *, .page-head-actions .btn { flex: 1 1 auto; justify-content: center; }
 }
 
 /* ============================================================
@@ -428,7 +428,6 @@ html[data-theme="dark"] .page-head.tone-violet { --tone: #a78bfa; } html[data-th
    ============================================================ */
 :root { --brand: #1E2B4A; --brand-soft: rgba(30, 43, 74, .08); --brand-mid: rgba(30, 43, 74, .45); --gold: #B08D57; --gold-ink: #1B2333; }
 :root[data-theme="dark"] { --brand: #3A5287; --brand-soft: rgba(120, 146, 205, .14); --brand-mid: rgba(120, 146, 205, .5); --gold: #C9A66E; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --brand: #3A5287; --brand-soft: rgba(120, 146, 205, .14); --brand-mid: rgba(120, 146, 205, .5); --gold: #C9A66E; } }
 
 .bx { display: flex; flex-direction: column; gap: 18px; width: 100%; }
 .bx-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
@@ -471,7 +470,7 @@ html[data-theme="dark"] .page-head.tone-violet { --tone: #a78bfa; } html[data-th
 .bx-ring-center { position: absolute; display: flex; flex-direction: column; align-items: center; }
 .bx-ring-center b { font-size: 28px; font-weight: 800; color: var(--text); line-height: 1.1; }
 .bx-ring-center span { font-size: 12px; color: var(--text-3); }
-.bx-prog { display: flex; flex-direction: column; gap: 5px; text-decoration: none; color: var(--text); }
+.bx-prog { display: flex; flex-direction: column; gap: 5px; padding: 10px 12px; border-radius: 16px; text-decoration: none; color: var(--text); }
 .bx-prog-top { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
 .bx-prog-top b { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bx-prog-top span { color: var(--text-3); font-size: 12px; white-space: nowrap; }

@@ -509,7 +509,7 @@
 
   .btn-go,
   .btn-excel {
-    background: var(--ok) !important;
+    background: #047857 !important;
     color: #ffffff !important;
     font-weight: 700;
     border-radius: 14px;
@@ -519,7 +519,7 @@
 
   .btn-go:hover,
   .btn-excel:hover {
-    background: #059669 !important;
+    background: #065F46 !important;
     box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.35), 0 6px 20px rgba(16, 185, 129, 0.38);
     transform: translateY(-1px);
   }
