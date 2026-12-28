@@ -1,5 +1,6 @@
 'use client'
 
+import { activeManagerName } from '@/lib/company-manager'
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
@@ -41,7 +42,7 @@ export default function CompaniesRegistryClient({ companies = [] }: Props) {
   }
 
   const filteredCompanies = companiesList.filter(c => {
-    const activeMgr = c.managers?.find(m => m.active)?.name || c.managers?.[0]?.name || c.manager || ''
+    const activeMgr = activeManagerName(c)
     const matchSearch =
       c.name.toLowerCase().includes(searchTerm.trim().toLowerCase()) ||
       activeMgr.toLowerCase().includes(searchTerm.trim().toLowerCase()) ||
@@ -96,7 +97,7 @@ export default function CompaniesRegistryClient({ companies = [] }: Props) {
           <span style={{ position: 'absolute', right: '14px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-3)', pointerEvents: 'none', display: 'flex', alignItems: 'center' }}>
             <Icon name="search" />
           </span>
-          <input
+          <input aria-label="ابحث بالاسم، المدير المفوض، رقم الشهادة، مسجل الشركات، أو الضريبة"
             type="text"
             className="input search-input"
             value={searchTerm}
@@ -234,7 +235,7 @@ export default function CompaniesRegistryClient({ companies = [] }: Props) {
 
                       {/* Kind */}
                       <td className="py-2.5 px-2 text-center align-middle whitespace-nowrap">
-                        <span className="text-[10px] font-bold text-[var(--text-2)] bg-[var(--surface-2)] px-2 py-0.5 rounded-full border border-[var(--border-soft)]">
+                        <span className="text-[12px] font-bold text-[var(--text-2)] bg-[var(--surface-2)] px-2 py-0.5 rounded-full border border-[var(--border-soft)]">
                           {co.kind ?? 'محدودة'}
                         </span>
                       </td>
@@ -245,14 +246,14 @@ export default function CompaniesRegistryClient({ companies = [] }: Props) {
                       </td>
 
                       {/* Capital */}
-                      <td className="py-2.5 px-2 text-center align-middle font-black text-emerald-700 dark:text-emerald-400 num whitespace-nowrap text-xs">
+                      <td className="py-2.5 px-2 text-center align-middle font-black text-[var(--ok)] num whitespace-nowrap text-xs">
                         {co.capital ? formatMoney(co.capital) : '—'}
                       </td>
 
                       {/* Registrar No */}
                       <td className="py-2.5 px-2 text-center align-middle font-bold num whitespace-nowrap text-xs">
                         {co.registrar_no ? (
-                          <span className="bg-[var(--surface-2)] text-[var(--text-2)] px-1.5 py-0.5 rounded border border-[var(--border-soft)] text-[11px]">
+                          <span className="bg-[var(--surface-2)] text-[var(--text-2)] px-1.5 py-0.5 rounded border border-[var(--border-soft)] text-[12px]">
                             {co.registrar_no}
                           </span>
                         ) : '—'}
@@ -261,7 +262,7 @@ export default function CompaniesRegistryClient({ companies = [] }: Props) {
                       {/* Tax No */}
                       <td className="py-2.5 px-2 text-center align-middle font-bold num whitespace-nowrap text-xs">
                         {co.tax_no ? (
-                          <span className="bg-[var(--surface-2)] text-[var(--text-2)] px-1.5 py-0.5 rounded border border-[var(--border-soft)] text-[11px]">
+                          <span className="bg-[var(--surface-2)] text-[var(--text-2)] px-1.5 py-0.5 rounded border border-[var(--border-soft)] text-[12px]">
                             {co.tax_no}
                           </span>
                         ) : '—'}
@@ -271,7 +272,7 @@ export default function CompaniesRegistryClient({ companies = [] }: Props) {
                       <td className="py-2.5 px-2 text-center align-middle text-xs font-semibold num whitespace-nowrap">
                         {co.cert_no ? (
                           <span>
-                            {co.cert_no} <span className="text-[var(--text-3)] text-[10px]">({co.cert_date ? formatDate(co.cert_date) : ''})</span>
+                            {co.cert_no} <span className="text-[var(--text-3)] text-[12px]">({co.cert_date ? formatDate(co.cert_date) : ''})</span>
                           </span>
                         ) : '—'}
                       </td>
@@ -279,11 +280,11 @@ export default function CompaniesRegistryClient({ companies = [] }: Props) {
                       {/* Financial Statements */}
                       <td className="py-2.5 px-2 text-center align-middle whitespace-nowrap">
                         {co.last_completed_fs_year ? (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-[color:color-mix(in_srgb,var(--accent)_10%,transparent)] text-[var(--accent)] dark:text-[var(--accent)] border border-[color:color-mix(in_srgb,var(--accent)_20%,transparent)]">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[12px] font-bold bg-[color:color-mix(in_srgb,var(--accent)_10%,transparent)] text-[var(--accent)] dark:text-[var(--accent)] border border-[color:color-mix(in_srgb,var(--accent)_20%,transparent)]">
                             ميزانية {co.last_completed_fs_year}
                           </span>
                         ) : (
-                          <span className="text-[var(--text-3)] text-[11px]">غير مدرجة</span>
+                          <span className="text-[var(--text-3)] text-[12px]">غير مدرجة</span>
                         )}
                       </td>
 

@@ -112,7 +112,6 @@ export function getWorkflowStatusConfig(statusKey?: string | null): WorkflowStat
 export interface StatusUpdatePayload {
   entityId: string
   entityType?: 'company' | 'transaction'
-  companyId?: string | null
   fromStatus: string
   toStatus: WorkflowStatusKey
   actorName?: string

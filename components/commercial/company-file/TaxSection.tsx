@@ -15,13 +15,13 @@ export default function TaxSection({ taxAssessments }: Props) {
     <div className="card card-pad" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '8px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <span className="material-symbols-outlined text-[20px] text-amber-500">receipt_long</span>
-          <h3 style={{ margin: 0, fontSize: '15px', color: 'var(--accent)', fontWeight: 800 }}>6. التحاسب الضريبي وبراءة الذمة ({taxAssessments.length})</h3>
+          <span className="material-symbols-outlined text-[20px] text-[var(--warn)]">receipt_long</span>
+          <h3 style={{ margin: 0, fontSize: '15px', color: 'var(--accent)', fontWeight: 800 }}>التحاسب الضريبي وبراءة الذمة ({taxAssessments.length})</h3>
         </div>
         <Link
           href="/commercial/tax-assessment"
           className="btn btn-primary"
-          style={{ fontSize: '11.5px', padding: '4px 12px', fontWeight: 700 }}
+          style={{ fontSize: '12px', padding: '4px 12px', fontWeight: 700 }}
         >
           <span>فتح قسم التحاسب الضريبي ←</span>
         </Link>
@@ -65,7 +65,7 @@ export default function TaxSection({ taxAssessments }: Props) {
                   {isCleared ? (
                     <span className="badge-completed">✓ براءة ذمة</span>
                   ) : (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[12px] font-bold bg-amber-500/15 text-[var(--warn)] border border-amber-500/30">
                       <span className="w-2.5 h-2.5 border-1.5 border-amber-400/40 border-t-amber-400 rounded-full animate-spin" />
                       <span>قيد الإجراء</span>
                     </span>
@@ -76,11 +76,11 @@ export default function TaxSection({ taxAssessments }: Props) {
                   <div>الفرع الضريبي: <strong style={{ color: 'var(--text)' }}>{t.tax_branch || 'الفرع المختص'}</strong></div>
                   {t.tax_file_number && <div>رقم الإضبارة: <strong className="num text-[var(--accent)]">{t.tax_file_number}</strong></div>}
                   {t.assigned_lawyer_name && <div>المحامي المكلف: <span>{t.assigned_lawyer_name}</span></div>}
-                  {t.tx_start_date && <div style={{ fontSize: '11px', color: 'var(--text-3)' }}>بدء المهمة: <span className="num">{formatDate(t.tx_start_date)}</span></div>}
-                  {t.contracts_info && <div>عقود خاضعة: <span className="text-amber-400">{t.contracts_info}</span></div>}
+                  {t.tx_start_date && <div style={{ fontSize: '12px', color: 'var(--text-3)' }}>بدء المهمة: <span className="num">{formatDate(t.tx_start_date)}</span></div>}
+                  {t.contracts_info && <div>عقود خاضعة: <span className="text-[var(--warn)]">{t.contracts_info}</span></div>}
                   {t.imports_info && <div>استيرادات: <span className="text-cyan-400">{t.imports_info}</span></div>}
                   {t.clearance_letter_no && (
-                    <div style={{ marginTop: '4px', padding: '6px 8px', borderRadius: '6px', background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.2)', fontSize: '11px', color: 'var(--ok)' }}>
+                    <div style={{ marginTop: '4px', padding: '6px 8px', borderRadius: '6px', background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.2)', fontSize: '12px', color: 'var(--ok)' }}>
                       كتاب براءة الذمة: <strong className="num">{t.clearance_letter_no}</strong> ({formatDate(t.clearance_date)})
                     </div>
                   )}

@@ -9,6 +9,7 @@ const { fakeDb } = require('./fake-db.cjs')
 const CO = '10000000-0000-4000-8000-000000000001'
 const TX = '20000000-0000-4000-8000-000000000001'
 const guard = load('lib/data/db-guard.ts')
+const date = load('lib/date.ts')
 const timeline = { logTimelineEvent: async () => {} }
 const managers = load('lib/data/company-managers.ts', { '@/lib/data/db-guard': guard, '@/lib/data/timeline': timeline })
 const shareholders = load('lib/data/company-shareholders.ts', { '@/lib/data/db-guard': guard })
@@ -24,7 +25,7 @@ function actions(file, db, granted) {
     '@/lib/auth/require-permission': { requirePermission },
   })
   return load(file, {
-    '@/lib/auth/record-access': access,
+    '@/lib/auth/record-access': access, '@/lib/date': date,
     '@/lib/auth/require-permission': { requirePermission, getCurrentUserProfile: async () => ({ id: 'me', name: 'Me' }) },
     '@/lib/supabase/server': { createAdminClient: () => db, createClient: async () => db },
     '@/lib/data/db-guard': guard, '@/lib/data/timeline': timeline, '@/lib/data/company-managers': managers,
@@ -141,4 +142,24 @@ test('mark-all writes only the caller\'s own read rows', async () => {
   assert.deepEqual(upserts, [{ notification_id: 'n1', user_id: 'me' }])
   assert.equal(q.filter, 'user_id.is.null,user_id.eq.me')
   assert.equal((await api.getNotificationsAction()).unreadCount, 1)
+})
+
+test('changing a transaction status is limited to rows the user can see', async () => {
+  const db = seed()
+  const audit = []
+  const run = async (db, row) => {
+    const requirePermission = async () => null
+    const mod = load('app/(app)/commercial/workflow-actions.ts', {
+      '@/lib/date': date, 'next/cache': { revalidatePath: () => {} }, '@/lib/data/timeline': { logTimelineEvent: async e => { audit.push(e.company_id) } },
+      '@/lib/supabase/server': { createAdminClient: () => db }, '@/lib/workflow-status': { getWorkflowStatusConfig: s => ({ label: s }) },
+      '@/lib/auth/require-permission': { requirePermission, getCurrentUserProfile: async () => ({ id: 'me', name: 'Me' }) },
+      '@/lib/data/audit': { logUserAuditAction: async () => {} }, '@/lib/auth/record-access': { requireRecordAccess: async () => row },
+    })
+    return mod.updateWorkflowStatusAction({ entityId: TX, entityType: 'transaction', fromStatus: 'new', toStatus: 'progress' })
+  }
+  assert.equal((await run(db, { success: false, error: 'x' })).success, false)
+  assert.equal(db.tables.transactions[0].status, undefined)
+  assert.equal((await run(db, null)).success, true)
+  assert.equal(db.tables.transactions[0].status, 'progress')
+  assert.deepEqual(audit, [CO], 'timeline uses the company stored on the transaction')
 })

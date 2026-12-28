@@ -5,7 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { Icon } from '@/components/ui/Icon'
-import { NAV, txTypeLeaves, type NavGroup, type NavLeaf } from '@/lib/nav'
+import { NAV, type NavGroup, type NavLeaf } from '@/lib/nav'
 import { can } from '@/lib/constants'
 import type { Profile } from '@/types/database'
 import DeadlineCard, { type DeadlineItem } from './DeadlineCard'
@@ -14,9 +14,6 @@ const STORE_KEY = 'nav-closed'
 
 interface Props {
   profile: Profile | null
-  officeName: string
-  txCounts: Record<string, number>
-  badges: Record<string, number>
   deadline?: DeadlineItem | null
   deadlines?: DeadlineItem[]
   onNavigate?: () => void
@@ -26,7 +23,7 @@ interface Props {
 }
 
 export default function Sidebar({
-  profile, officeName, txCounts, badges, deadline, deadlines = [], onNavigate, collapsed = false, onToggleCollapse,
+  profile, deadline, deadlines = [], onNavigate, collapsed = false, onToggleCollapse,
 }: Props) {
   const pathname = usePathname()
   const params = useSearchParams()
@@ -126,23 +123,12 @@ export default function Sidebar({
         )}
         {!sub && leaf.icon && <Icon name={leaf.icon} className="icon shrink-0" />}
         <span className="truncate flex-1 text-right">{leaf.label}</span>
-        {leaf.count !== undefined && (
-          <span className={`nav-num transition-colors ${active ? 'font-bold text-[var(--accent)]' : ''}`}>
-            {leaf.count}
-          </span>
-        )}
-        {badges[leaf.key] ? (
-          <span className="nav-badge animate-pulse">
-            {badges[leaf.key]}
-          </span>
-        ) : null}
       </Link>
     )
   }
 
   const renderGroup = (g: NavGroup) => {
-    const extra = g.withTxTypes ? txTypeLeaves(txCounts) : []
-    const items = [...g.items, ...extra].filter(visible)
+    const items = g.items.filter(visible)
     if (!items.length) return null
 
     const shut = ready && !!g.label && closed.has(g.key)
@@ -220,7 +206,7 @@ export default function Sidebar({
           <div className="side-name tracking-tight font-black text-[13px] text-[var(--text)] leading-snug">
             مكتب المحامي عبدالحسن الخزرجي
           </div>
-          <div className="side-role text-[10px] text-[var(--text-3)] font-bold mt-0.5 tracking-wide">
+          <div className="side-role text-[12px] text-[var(--text-3)] font-bold mt-0.5 tracking-wide">
             للمحاماة والاستشارات القانونية
           </div>
         </div>

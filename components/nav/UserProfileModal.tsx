@@ -157,7 +157,7 @@ export default function UserProfileModal({ isOpen, onClose, profile }: Props) {
             </div>
             <div>
               <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800 }}>الملف الشخصي</h3>
-              <span style={{ fontSize: '11.5px', color: 'var(--text-3)' }}>
+              <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>
                 معلومات الحساب والبيانات الشخصية الخاصة بك
               </span>
             </div>
@@ -238,7 +238,7 @@ export default function UserProfileModal({ isOpen, onClose, profile }: Props) {
                   display: 'grid',
                   placeItems: 'center',
                   cursor: 'pointer',
-                  fontSize: '11px',
+                  fontSize: '12px',
                 }}
                 title="تغيير الصورة الشخصية"
                 aria-label="تغيير الصورة الشخصية"
@@ -262,7 +262,7 @@ export default function UserProfileModal({ isOpen, onClose, profile }: Props) {
                 {profile?.email || 'muntadhar@khazraji-law.com'}
               </div>
               <div style={{ marginTop: '2px' }}>
-                <span className="tag tag-blue" style={{ fontSize: '10.5px', fontWeight: 700 }}>
+                <span className="tag tag-blue" style={{ fontSize: '12px', fontWeight: 700 }}>
                   {roleLabel}
                 </span>
               </div>

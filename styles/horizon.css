@@ -92,13 +92,13 @@ html:root :is(.btn, .icon-btn):focus-visible { outline: 2px solid var(--coral) !
 
 /* ---------- 6) الحقول ---------- */
 html:root :is(.input, select.input, textarea.input) {
-  background: var(--input-bg) !important; border: 1px solid var(--input-border) !important; border-radius: 14px !important;
+  background-color: var(--input-bg) !important; border: 1px solid var(--input-border) !important; border-radius: 14px !important;
   color: var(--text) !important; min-height: 42px; font-size: 14px;
 }
 html:root textarea.input { border-radius: 16px !important; }
 html:root .input:focus, html:root .input:focus-visible {
   border-color: color-mix(in srgb, var(--coral) 70%, var(--input-border)) !important;
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--coral) 18%, transparent) !important; background: var(--surface) !important; outline: none !important;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--coral) 18%, transparent) !important; background-color: var(--surface) !important; outline: none !important;
 }
 html:root input[type="checkbox"], html:root input[type="radio"] { accent-color: var(--coral); }
 
@@ -188,7 +188,7 @@ html:root #sidebar .nav-item[aria-current="page"], html[data-theme="dark"] #side
   border: 1px solid var(--line-soft) !important; box-shadow: 0 2px 12px rgba(0, 0, 0, .06) !important;
 }
 html:root #sidebar .nav-item[aria-current="page"] .icon { color: var(--coral) !important; }
-html:root #sidebar .nav-item-head { color: var(--text-3) !important; font-size: 11.5px !important; letter-spacing: .04em; }
+html:root #sidebar .nav-item-head { color: var(--text-3) !important; font-size: 12px !important; letter-spacing: .04em; }
 html:root #sidebar .nav-item-head[aria-current="page"] { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
 html:root #sidebar :is(.nav-num, .nav-badge) { background: color-mix(in srgb, var(--surface) 70%, transparent) !important; color: var(--text-3) !important; border-radius: 999px !important; font-weight: 800; }
 html:root #sidebar .nav-item[aria-current="page"] :is(.nav-num, .nav-badge) { background: var(--accent-soft) !important; color: var(--accent) !important; }
@@ -228,7 +228,7 @@ html[data-theme="dark"] .bx-action .material-symbols-outlined { color: var(--acc
 /* ---------- 17) لوحة التحكم: التحية والإضافة السريعة ---------- */
 .hz-hero { text-align: center; max-width: 860px; margin: 18px auto 30px; position: relative; z-index: 1; }
 .hz-pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px 5px 5px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--text-2); background: var(--surface-glass); border: 1px solid var(--glass-line); box-shadow: var(--glass-shadow); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
-.hz-pill b { font-size: 11px; font-weight: 800; color: #fff; background: var(--coral); border-radius: 999px; padding: 3px 10px; }
+.hz-pill b { font-size: 12px; font-weight: 800; color: var(--on-fill); background: var(--accent); border-radius: 999px; padding: 3px 10px; }
 .hz-greet { margin: 18px 0 0; font-size: clamp(34px, 5.4vw, 64px); font-weight: 800; line-height: 1.12; letter-spacing: -.035em; color: var(--text); text-wrap: balance; }
 .hz-greet span { background: linear-gradient(90deg, var(--coral), #D9A26A 60%, var(--lav)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hz-sub { margin: 12px auto 26px; max-width: 54ch; font-size: 16.5px; color: var(--text-2); }
@@ -238,7 +238,7 @@ html[data-theme="dark"] .bx-action .material-symbols-outlined { color: var(--acc
 .hz-row { display: flex; align-items: center; gap: 8px; }
 html:root .hz-box input.hz-input { flex: 1; min-width: 0; height: 44px; border: 0 !important; outline: 0 !important; box-shadow: none !important; background: transparent !important; color: var(--text); font: inherit; font-size: 16px; padding: 0 12px; border-radius: 14px; }
 .hz-input::placeholder { color: var(--text-3); }
-.hz-send { flex: none; width: 40px; height: 40px; border-radius: 999px; border: 0; background: var(--coral); color: #fff; display: grid; place-items: center; cursor: pointer; box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--coral) 75%, transparent); transition: transform .2s ease, opacity .2s ease, background-color .2s ease; }
+.hz-send { flex: none; width: 40px; height: 40px; border-radius: 999px; border: 0; background: var(--coral); color: var(--on-fill); display: grid; place-items: center; cursor: pointer; box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--coral) 75%, transparent); transition: transform .2s ease, opacity .2s ease, background-color .2s ease; }
 .hz-send:hover:not(:disabled) { transform: translateY(-1px); }
 .hz-send:disabled { opacity: .5; box-shadow: none; cursor: default; }
 html[data-theme="dark"] .hz-send:disabled { opacity: .62; }
@@ -309,9 +309,9 @@ html[data-theme="dark"] .kpi-card.is-alert .kpi-value { color: #F2A3A3 !importan
 /* النافذة تأخذ التركيز على اللمس حتى لا يفتح الكيبورد: بلا إطار برتقالي حولها */
 .modal:focus, .modal:focus-visible { outline: none !important; }
 /* عدّاد داخل زر التبويب */
-.btn > .nav-num { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: color-mix(in srgb, currentColor 16%, transparent) !important; color: inherit !important; font-size: 11.5px; font-weight: 800; }
+.btn > .nav-num { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: color-mix(in srgb, currentColor 16%, transparent) !important; color: inherit !important; font-size: 12px; font-weight: 800; }
 /* شارة العدد: شكل ولون واحد للإشعارات والتذكيرات أينما ظهرت */
-.tb-badge { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--coral); color: #fff; font-size: 10.5px; font-weight: 800; line-height: 1; }
+.tb-badge { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--accent); color: var(--on-fill); font-size: 12px; font-weight: 800; line-height: 1; }
 .icon-btn > .tb-badge { position: absolute; top: -3px; right: -3px; box-shadow: 0 0 0 2.5px var(--bg); }
 
 /* ---------- 20) صفحات الدخول واسترجاع كلمة المرور ---------- */
@@ -470,8 +470,10 @@ html:root, html:root[data-theme="light"] {
   --accent: #B53A09; --accent-soft: rgba(249, 115, 22, .11);
   --brand: #0F172A; --brand-soft: rgba(15, 23, 42, .05); --brand-mid: rgba(15, 23, 42, .4) !important;
   --sky: #0EA5E9; --lav: #8B5CF6; --lime: #10B981; --peach: #F97316; --rose: #F43F5E; --blue: #3B82F6;
-  --ok: #059669; --warn: #D97706; --bad: #E11D48;
+  --ok: #047857; --warn: #B45309; --bad: #BE123C;
   --ink: #0F172A; --on-ink: #FFFFFF;
+  /* النص فوق أي تعبئة ملوّنة (accent/ok/bad): أبيض بالفاتح، داكن بالليلي */
+  --on-fill: #FFFFFF;
   --glass-bg: rgba(255, 255, 255, .86); --glass-border: rgba(226, 232, 240, .9);
   --glass-line: rgba(226, 232, 240, .95);
   --glass-shadow: 0 4px 20px -2px rgba(15, 23, 42, .05);
@@ -491,7 +493,7 @@ html:root[data-theme="dark"] {
   --brand: #F1F5F9; --brand-soft: rgba(255, 255, 255, .05);
   --sky: #38BDF8; --lav: #A78BFA; --lime: #34D399; --peach: #FB923C; --rose: #FB7185; --blue: #60A5FA;
   --ok: #34D399; --warn: #FBBF24; --bad: #FB7185;
-  --ink: #F1F5F9; --on-ink: #0B0F17;
+  --ink: #F1F5F9; --on-ink: #0B0F17; --on-fill: #0B0F17;
   --glass-bg: rgba(19, 27, 40, .82); --glass-border: rgba(148, 163, 184, .13);
   --glass-line: rgba(148, 163, 184, .13);
   --glass-shadow: 0 10px 30px -12px rgba(0, 0, 0, .55);
@@ -501,7 +503,7 @@ html:root[data-theme="dark"] {
 
 /* البطاقات: بيضاء صافية بحدود رمادية رفيعة وزوايا 28px */
 html:root :is(.card, .glass-card, .bx-card, .data-panel, .tk-card, .tool-panel) { border-radius: 26px !important; }
-html:root .hz-greet span { background: none !important; color: var(--coral) !important; -webkit-text-fill-color: currentColor; }
+html:root .hz-greet span { background: none !important; color: var(--accent) !important; -webkit-text-fill-color: currentColor; }
 html:root #topbar .tb-user .bg-\[var\(--brand\)\], html:root .bx-avatar { background: linear-gradient(135deg, #FB923C, #F97316) !important; }
 
 /* المؤشرات: بطاقة بيضاء، وأيقونة بلون القسم (أخضر، برتقالي، أزرق بحري، بنفسجي، أزرق، وردي) */
@@ -541,7 +543,7 @@ html:root .dl-row.is-late .dl-dot { background: var(--rose) !important; box-shad
 html:root .dl-dot { background: var(--warn) !important; box-shadow: 0 0 0 4px color-mix(in srgb, var(--warn) 15%, transparent) !important; }
 html:root .dl-row.is-late .dl-chip { color: var(--bad) !important; background: color-mix(in srgb, var(--rose) 10%, transparent) !important; border: 1px solid color-mix(in srgb, var(--rose) 25%, transparent); }
 html:root .dl-row.is-soon .dl-chip { color: var(--warn) !important; background: color-mix(in srgb, var(--warn) 10%, transparent) !important; border: 1px solid color-mix(in srgb, var(--warn) 25%, transparent); }
-.dl-urgent { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 99px; font-size: 11.5px; font-weight: 800; color: var(--bad); background: color-mix(in srgb, var(--rose) 10%, transparent); border: 1px solid color-mix(in srgb, var(--rose) 22%, transparent); }
+.dl-urgent { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 99px; font-size: 12px; font-weight: 800; color: var(--bad); background: color-mix(in srgb, var(--rose) 10%, transparent); border: 1px solid color-mix(in srgb, var(--rose) 22%, transparent); }
 
 /* ترتيب الصف السفلي مثل التصميم: مسار التأسيس (يمين) · المهل (وسط) · المعاملات (يسار) */
 @media (min-width: 1181px) {
@@ -632,7 +634,7 @@ html:root body .modal:not(#_) {
   animation: hzMaterialize .42s cubic-bezier(.2, .9, .25, 1.06) backwards !important;
 }
 html:root body .modal .modal-foot:not(#_) { background: transparent !important; }
-html:root body .modal :is(.input, input, select, textarea):not(#_) { background: color-mix(in srgb, var(--surface) 64%, transparent) !important; }
+html:root body .modal :is(.input, input, select, textarea):not(#_) { background-color: color-mix(in srgb, var(--surface) 64%, transparent) !important; }
 @keyframes hzMaterialize { from { opacity: 0; transform: translateY(10px) scale(.95); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
 
 /* القوائم المنبثقة (الإشعارات والتذكيرات): متوسطة، بدون تعتيم، تطلع من مكان الزر */
@@ -724,7 +726,7 @@ html:root body :is(.hz-chips button, .hz-chips a, .hz-chip, .hz-pill):not(#_) {
   background: color-mix(in srgb, var(--surface) 38%, transparent) !important; border: 1px solid var(--rim) !important; box-shadow: var(--edge) !important;
 }
 /* زر الإرسال وزر الإضافة: برتقالي بعمق ولمعة مثل النموذج */
-html:root body .hz-send:not(#_):not(:disabled) { background: linear-gradient(180deg, #FB923C, #F97316) !important; box-shadow: 0 6px 14px -6px rgba(249, 115, 22, .7), inset 0 1px 0 rgba(255, 255, 255, .45) !important; }
+html:root body .hz-send:not(#_):not(:disabled) { background: var(--accent) !important; color: var(--on-fill) !important; box-shadow: 0 6px 14px -6px rgba(249, 115, 22, .7), inset 0 1px 0 rgba(255, 255, 255, .45) !important; }
 /* الساعة: بدون توهّج الذهبي القديم داخل البطاقة */
 html:root body .cr-card:not(#_) { background-image: linear-gradient(180deg, rgba(255, 255, 255, .42), rgba(255, 255, 255, 0) 42%) !important; }
 html[data-theme="dark"] body .cr-card:not(#_) { background-image: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, 0) 42%) !important; }
@@ -848,9 +850,9 @@ html:root body :is(.flyout-panel, [role="menu"]) :is([role="menuitem"], .menu-it
 }
 @media (hover: hover) {
   html:root body :is(.flyout-panel, [role="menu"]) :is([role="menuitem"], .menu-item):not(#_):hover {
-    background: var(--coral) !important; color: #fff !important;
+    background: var(--accent) !important; color: var(--on-fill) !important;
   }
-  html:root body :is(.flyout-panel, [role="menu"]) :is([role="menuitem"], .menu-item):not(#_):hover :is(span, b, small, svg, .material-symbols-outlined) { color: #fff !important; }
+  html:root body :is(.flyout-panel, [role="menu"]) :is([role="menuitem"], .menu-item):not(#_):hover :is(span, b, small, svg, .material-symbols-outlined) { color: var(--on-fill) !important; }
 }
 /* عنصر الحذف يبقى أحمر */
 @media (hover: hover) {

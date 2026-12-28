@@ -3,6 +3,7 @@
  */
 'use server'
 
+import { baghdadDay } from '@/lib/date'
 import { requireCompanyEdit, requireRecordAccess } from '@/lib/auth/record-access'
 import { getCurrentUserProfile } from '@/lib/auth/require-permission'
 import { findCompanyByName } from '@/lib/data/company-name'
@@ -92,7 +93,7 @@ export async function createTransactionAction(formData: FormData) {
       phone,
       lawyer_id,
       assigned_lawyer_name: lawyer_name || null,
-      tx_date: new Date().toISOString().slice(0, 10),
+      tx_date: baghdadDay(),
       created_at: new Date().toISOString(),
     }
 
@@ -285,7 +286,7 @@ export async function updateTransactionDetailsAction(
         fee: payload.fee || null,
         phone: payload.phone || null,
         lawyer_id: payload.lawyer_id || null,
-        tx_date: payload.tx_date || new Date().toISOString().slice(0, 10),
+        tx_date: payload.tx_date || baghdadDay(),
         created_at: new Date().toISOString(),
       }
       await dbWrite(supabase.from('transactions').insert(insertObj), 'transactions')

@@ -1,6 +1,8 @@
 'use client'
 
 /** تعديل المعاملة */
+import { activeManagerName } from '@/lib/company-manager'
+import { baghdadDay } from '@/lib/date'
 import type { useRouter } from 'next/navigation'
 import { useState, type Dispatch, type SetStateAction } from 'react'
 import { toast } from 'sonner'
@@ -89,16 +91,15 @@ export default function TransactionEditModal({ setEditTx, editTx, setLocalRows, 
               setLocalRows(prev =>
                 prev.map(t => {
                   if (t.id !== editTx.id && t.company_id !== company_id) return t
-                  const currentCo = (t.company_id ? companyMap.get(t.company_id) || t.companies : t.companies) as CompanyWithWorkflow | undefined
-                  const updatedCo = currentCo
-                    ? {
-                        ...currentCo,
-                        name: company_name || currentCo.name,
-                        manager: manager_name || currentCo.manager,
-                      }
-                    : company_id && company_name
-                    ? ({ id: company_id, name: company_name, manager: manager_name } as CompanyWithWorkflow)
-                    : null
+                  const currentCo = (companyMap.get(company_id || '') || t.companies) as CompanyWithWorkflow | undefined
+                  const updatedCo = {
+                    ...currentCo,
+                    id: company_id || currentCo?.id,
+                    name: company_name || currentCo?.name,
+                    managers: manager_name ? [{ name: manager_name, active: true }] : currentCo?.managers,
+                  } as CompanyWithWorkflow
+                  // باقي معاملات الشركة: تتغير بيانات الشركة فقط
+                  if (t.id !== editTx.id) return { ...t, companies: updatedCo as unknown as Company } as TransactionFull
 
                   return {
                     ...t,
@@ -192,7 +193,7 @@ export default function TransactionEditModal({ setEditTx, editTx, setLocalRows, 
                   name="manager_name"
                   type="text"
                   className="input"
-                  defaultValue={company?.managers?.find(m => m.active)?.name || ''}
+                  defaultValue={activeManagerName(company)}
                   placeholder="اسم المدير المفوض..."
                 />
               </div>
@@ -221,7 +222,7 @@ export default function TransactionEditModal({ setEditTx, editTx, setLocalRows, 
                   name="tx_date"
                   type="date"
                   className="input num"
-                  defaultValue={editTx.tx_date || new Date().toISOString().slice(0, 10)}
+                  defaultValue={editTx.tx_date || baghdadDay()}
                 />
               </div>
             </div>

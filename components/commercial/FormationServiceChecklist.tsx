@@ -20,7 +20,7 @@ export default function FormationServiceChecklist({ selected, onToggle }: Props)
           <span className="material-symbols-outlined text-[16px] text-[var(--accent)]">checklist</span>
           <span>الخدمات والوثائق المشمولة بالمعاملة</span>
         </label>
-        <span className="text-[11px] text-[var(--text-3)] font-semibold">
+        <span className="text-[12px] text-[var(--text-3)] font-semibold">
           ({selected.length} محددة)
         </span>
       </div>

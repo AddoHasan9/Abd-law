@@ -23,12 +23,12 @@ export default function IdsSection({ canManageIDs, openIDModal, ids, activeManag
   return (
     <div className="card card-pad" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '8px' }}>
-        <h3 style={{ margin: 0, fontSize: '15px', color: 'var(--accent)', fontWeight: 800 }}>5. هويات ورخص الشركة</h3>
+        <h3 style={{ margin: 0, fontSize: '15px', color: 'var(--accent)', fontWeight: 800 }}>هويات ورخص الشركة</h3>
         {canManageIDs && (
           <div style={{ display: 'flex', gap: '6px' }}>
-            <button type="button" onClick={() => openIDModal('importer_id')} className="btn btn-primary" style={{ fontSize: '11px', padding: '3px 8px' }}>هوية مستورد</button>
-            <button type="button" onClick={() => openIDModal('tax_id')} className="btn btn-primary" style={{ fontSize: '11px', padding: '3px 8px' }}>هوية ضريبية</button>
-            <button type="button" onClick={() => openIDModal('chamber_id')} className="btn btn-go" style={{ fontSize: '11px', padding: '3px 8px' }}>غرفة تجارة</button>
+            <button type="button" onClick={() => openIDModal('importer_id')} className="btn btn-primary" style={{ fontSize: '12px', padding: '3px 8px' }}>هوية مستورد</button>
+            <button type="button" onClick={() => openIDModal('tax_id')} className="btn btn-primary" style={{ fontSize: '12px', padding: '3px 8px' }}>هوية ضريبية</button>
+            <button type="button" onClick={() => openIDModal('chamber_id')} className="btn btn-go" style={{ fontSize: '12px', padding: '3px 8px' }}>غرفة تجارة</button>
           </div>
         )}
       </div>
@@ -42,7 +42,7 @@ export default function IdsSection({ canManageIDs, openIDModal, ids, activeManag
               <div key={cat.type} style={{ padding: '14px', background: 'var(--surface-2)', border: '1px dashed var(--line-soft)', borderRadius: 'var(--r-md)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <span className={`tag ${cat.tagClass}`} style={{ fontWeight: 700 }}>{cat.label}</span>
-                  <span className="tag tag-gray" style={{ fontSize: '10px' }}>غير صادرة بعد</span>
+                  <span className="tag tag-gray" style={{ fontSize: '12px' }}>غير صادرة بعد</span>
                 </div>
                 <div style={{ fontSize: '12px', color: 'var(--text-3)', marginTop: '4px' }}>
                   لم يتم إصدار {cat.label} لهذه الشركة حتى الآن.
@@ -52,7 +52,7 @@ export default function IdsSection({ canManageIDs, openIDModal, ids, activeManag
                     type="button"
                     onClick={() => openIDModal(cat.type)}
                     className="btn btn-ghost"
-                    style={{ fontSize: '11px', padding: '4px 8px', alignSelf: 'flex-start', marginTop: '4px', color: 'var(--accent)' }}
+                    style={{ fontSize: '12px', padding: '4px 8px', alignSelf: 'flex-start', marginTop: '4px', color: 'var(--accent)' }}
                   >
                     + بدء إصدار {cat.label}
                   </button>
@@ -67,7 +67,7 @@ export default function IdsSection({ canManageIDs, openIDModal, ids, activeManag
             <div key={cat.type} style={{ padding: '14px', background: 'var(--surface-2)', border: '1px solid var(--line-soft)', borderRadius: 'var(--r-md)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <span className={`tag ${cat.tagClass}`} style={{ fontWeight: 700 }}>{cat.label}</span>
-                <span className={`tag ${isExpired ? 'tag-bad' : 'tag-ok'}`} style={{ fontSize: '10px' }}>
+                <span className={`tag ${isExpired ? 'tag-bad' : 'tag-ok'}`} style={{ fontSize: '12px' }}>
                   {isExpired ? 'منتهية' : 'نشطة ✓'}
                 </span>
               </div>
@@ -81,12 +81,12 @@ export default function IdsSection({ canManageIDs, openIDModal, ids, activeManag
               </div>
 
               {idRec.grade && (
-                <div style={{ fontSize: '11.5px', color: 'var(--accent)', fontWeight: 700 }}>
+                <div style={{ fontSize: '12px', color: 'var(--accent)', fontWeight: 700 }}>
                   الدرجة: درجة {idRec.grade}
                 </div>
               )}
 
-              <div style={{ fontSize: '11px', color: 'var(--text-3)' }}>
+              <div style={{ fontSize: '12px', color: 'var(--text-3)' }}>
                 الإصدار: {formatDate(idRec.issue_date)} | الانتهاء: {formatDate(idRec.expiry_date)}
               </div>
 
@@ -94,7 +94,7 @@ export default function IdsSection({ canManageIDs, openIDModal, ids, activeManag
                 <button
                   type="button"
                   onClick={() => openIDModal(cat.type, idRec)}
-                  style={{ marginTop: '4px', border: 'none', background: 'none', color: 'var(--accent)', cursor: 'pointer', fontSize: '11.5px', fontWeight: 700, textAlign: 'right', padding: 0 }}
+                  style={{ marginTop: '4px', border: 'none', background: 'none', color: 'var(--accent)', cursor: 'pointer', fontSize: '12px', fontWeight: 700, textAlign: 'right', padding: 0 }}
                 >
                   تعديل بيانات الهوية ←
                 </button>

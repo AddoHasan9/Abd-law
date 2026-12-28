@@ -17,7 +17,6 @@ export interface WorkflowStatusProps {
   status: string | null | undefined
   entityId?: string
   entityType?: 'company' | 'transaction'
-  companyId?: string | null
   readOnly?: boolean
   actorName?: string
   size?: 'sm' | 'md' | 'lg'
@@ -47,7 +46,6 @@ export function WorkflowStatus({
   status,
   entityId,
   entityType = 'transaction',
-  companyId,
   readOnly = false,
   actorName,
   size = 'md',
@@ -190,7 +188,6 @@ export function WorkflowStatus({
       const result = await updateWorkflowStatusAction({
         entityId,
         entityType,
-        companyId,
         fromStatus: oldKey,
         toStatus: targetKey,
         actorName,
@@ -290,7 +287,7 @@ export function WorkflowStatus({
   const displayConfig = getWorkflowStatusConfig(currentStatusKey)
 
   const sizeClasses = {
-    sm: 'h-6 px-2.5 text-[11.5px]',
+    sm: 'h-6 px-2.5 text-[12px]',
     md: 'h-8 px-3.5 text-xs',
     lg: 'h-9 px-4 text-[13.5px]',
   }
@@ -333,7 +330,7 @@ export function WorkflowStatus({
           onClick={e => e.stopPropagation()}
           dir="rtl"
         >
-          <div className="px-2.5 py-1 text-[11px] font-bold text-text-3 select-none">
+          <div className="px-2.5 py-1 text-[12px] font-bold text-text-3 select-none">
             حالة سير العمل
           </div>
           <div className="pt-1 flex flex-col gap-0.5">
@@ -362,7 +359,7 @@ export function WorkflowStatus({
                 >
                   <span>{cfg.label}</span>
                   {isSelected && (
-                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-surface/80 text-text font-bold">
+                    <span className="text-[12px] px-1.5 py-0.5 rounded bg-surface/80 text-text font-bold">
                       محددة
                     </span>
                   )}
@@ -376,7 +373,7 @@ export function WorkflowStatus({
 
       {/* Success Toast */}
       {toastMessage && (
-        <div className="fixed bottom-6 left-6 z-[99999] bg-success text-white px-4 py-2.5 rounded-xl font-bold text-xs shadow-lg animate-fade-in flex items-center gap-2">
+        <div className="fixed bottom-6 left-6 z-[99999] bg-success text-[var(--on-fill)] px-4 py-2.5 rounded-xl font-bold text-xs shadow-lg animate-fade-in flex items-center gap-2">
           <span className="material-symbols-outlined text-[18px]">check_circle</span>
           <span>{toastMessage}</span>
         </div>
@@ -458,7 +455,7 @@ export function WorkflowStatus({
                         className={cn(
                           'flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium cursor-pointer border transition-colors',
                           isChecked
-                            ? 'bg-amber-500/10 border-amber-500/30 text-amber-700 dark:text-amber-300 font-bold'
+                            ? 'bg-amber-500/10 border-amber-500/30 text-[var(--warn)] font-bold'
                             : 'bg-surface-2 border-border-soft text-text-2 hover:bg-surface-3'
                         )}
                       >
@@ -579,7 +576,7 @@ export function WorkflowStatus({
               <button
                 type="button"
                 onClick={handleModalSubmit}
-                className="h-9 px-5 rounded-xl bg-primary text-white text-xs font-bold shadow-sm hover:bg-primary/90 transition cursor-pointer"
+                className="h-9 px-5 rounded-xl bg-primary text-[var(--on-fill)] text-xs font-bold shadow-sm hover:bg-primary/90 transition cursor-pointer"
               >
                 تأكيد التحديث
               </button>

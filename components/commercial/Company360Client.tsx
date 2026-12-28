@@ -1,5 +1,6 @@
 'use client'
 
+import { activeManagerName } from '@/lib/company-manager'
 import { dataUrlToBlob } from '@/components/ui/AttachmentField'
 import { Portal } from '@/components/ui/Portal'
 
@@ -9,7 +10,7 @@ import { toast } from 'sonner'
 import { Mi } from '@/components/ui/Mi'
 import { confirmAction, runAction } from '@/components/ui/ConfirmDialog'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { formatMoney, formatDate, formatNumberWithCommas } from '@/lib/constants'
 import { Icon } from '@/components/ui/Icon'
 import { WorkflowStatus } from '@/components/ui/WorkflowStatus'
@@ -31,7 +32,7 @@ import { createTrademarkAction } from '@/app/(app)/commercial/trademarks/actions
 import ReminderModal from '@/components/reminders/ReminderModal'
 import WorkflowTimelineMotion from '@/components/commercial/WorkflowTimelineMotion'
 import { usePermissions } from '@/lib/context/UserRoleContext'
-import { useDragScroll } from '@/lib/hooks/useDragScroll'
+import { AnimatedTabs } from '@/components/ui/AnimatedTabs'
 import FinancialsSection from './company-file/FinancialsSection'
 import TaxSection from './company-file/TaxSection'
 import IdsSection, { ALL_ID_TYPES } from './company-file/IdsSection'
@@ -63,7 +64,18 @@ const TIMELINE_EVENT_LABELS: Record<string, string> = {
   note: 'نشاط',
 }
 
-type TabType = 'all' | 'workflow' | 'basic' | 'shareholders' | 'manager' | 'deposit' | 'ids' | 'tax' | 'fs' | 'trademarks' | 'docs' | 'notes' | 'timeline'
+const TABS = [
+  { id: 'all', label: 'الكل' },
+  { id: 'workflow', label: 'سير العمل' },
+  { id: 'info', label: 'البيانات والمساهمون' },
+  { id: 'deposit', label: 'الوديعة' },
+  { id: 'ids', label: 'الهويات' },
+  { id: 'finance', label: 'الضرائب والختامية' },
+  { id: 'trademarks', label: 'العلامات التجارية' },
+  { id: 'docs', label: 'المستندات والملاحظات' },
+  { id: 'timeline', label: 'السجل' },
+] as const
+type TabType = (typeof TABS)[number]['id']
 
 export default function Company360Client({
   company,
@@ -83,8 +95,9 @@ export default function Company360Client({
   const canManageIDs = can('government_ids', 'create')
   const canRenewIDs = can('government_ids', 'renew')
 
-  const [activeTab, setActiveTab] = useState<TabType>('all')
-  const navTabsScrollRef = useDragScroll<HTMLDivElement>({ speed: 1.4 })
+  // التنبيهات تفتح الملف على قسم محدد: ‎?tab=ids
+  const tabParam = useSearchParams().get('tab')
+  const [activeTab, setActiveTab] = useState<TabType>(TABS.find(t => t.id === tabParam)?.id ?? 'all')
 
   const [loading, setLoading] = useState(false)
   const [msg, setMsg] = useState<{ type: 'ok' | 'err'; text: string } | null>(null)
@@ -136,11 +149,11 @@ export default function Company360Client({
   const [tmName, setTmName] = useState('')
   const [tmRegNo, setTmRegNo] = useState('')
 
-  const activeManagerObj = company.managers?.find(m => m.active) || company.managers?.[0]
-  const activeManagerName = activeManagerObj?.name || company.manager || '—'
+  const activeManagerObj = company.managers?.find(m => m.active)
+  const managerLabel = activeManagerName(company) || '—'
   const primaryShareholderName = company.shareholders?.[0]?.name || '—'
   const isDepositReleased = deposit?.deposit_stages?.every(s => s.state === 'done')
-  const personInCharge = (company.status === 'established' || isDepositReleased) ? activeManagerName : primaryShareholderName
+  const personInCharge = (company.status === 'established' || isDepositReleased) ? managerLabel : primaryShareholderName
 
   // Centralized Calculated Status
   const calculatedStatus = calculateCompanyStatus({
@@ -399,7 +412,7 @@ export default function Company360Client({
         </Link>
         <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
           {!canEdit && (
-            <span className="tag tag-warn" style={{ fontSize: '11px' }}>
+            <span className="tag tag-warn" style={{ fontSize: '12px' }}>
               <Mi n="lock" />وضع العرض فقط (لست أدمن)
             </span>
           )}
@@ -447,34 +460,7 @@ export default function Company360Client({
         </div>
       </div>
 
-      {/* Quick Action Navigation Bar (Drag Scrollable) */}
-      <div ref={navTabsScrollRef} style={{ display: 'flex', gap: '6px', borderBottom: '1px solid var(--line-soft)', paddingBottom: '8px', overflowX: 'auto', userSelect: 'none' }} className="scrollbar-none">
-        {([
-          { id: 'all', label: 'عرض الكل (360°)' },
-          { id: 'workflow', label: 'مخطط سير العمل' },
-          { id: 'basic', label: '1. البيانات الأساسية والمالية' },
-          { id: 'shareholders', label: '2. المساهمون' },
-          { id: 'manager', label: '3. المدير المفوض' },
-          { id: 'deposit', label: '4. إطلاق الوديعة' },
-          { id: 'ids', label: '5. الهويات والرخص' },
-          { id: 'tax', label: '6. التحاسب الضريبي' },
-          { id: 'fs', label: '7. القوائم المالية' },
-          { id: 'trademarks', label: '8. العلامات التجارية' },
-          { id: 'docs', label: '9. المستندات' },
-          { id: 'notes', label: '10. الملاحظات' },
-          { id: 'timeline', label: '11. السجل والتايم لاين' },
-        ] as const).map(tab => (
-          <button
-            key={tab.id}
-            type="button"
-            onClick={() => setActiveTab(tab.id)}
-            className={`btn ${activeTab === tab.id ? 'btn-primary' : 'btn-ghost'}`}
-            style={{ fontSize: '12px', whiteSpace: 'nowrap' }}
-          >
-            <span>{tab.label}</span>
-          </button>
-        ))}
-      </div>
+      <AnimatedTabs<TabType> layoutId="company-360-tabs" size="sm" activeTab={activeTab} onChange={setActiveTab} tabs={[...TABS]} />
 
       {msg && (
         <div style={{ padding: '10px 14px', borderRadius: 'var(--r-md)', background: msg.type === 'ok' ? 'var(--ok-soft)' : 'var(--bad-soft)', color: msg.type === 'ok' ? 'var(--ok)' : 'var(--bad)', fontSize: '13px', fontWeight: 600 }}>
@@ -502,12 +488,12 @@ export default function Company360Client({
       {/* Smart Company Summary — نظرة سريعة شاملة خلال ثوانٍ */}
       <div className="card card-pad" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '16px', background: 'var(--surface-2)' }}>
         <div>
-          <div style={{ fontSize: '11px', color: 'var(--text-3)', fontWeight: 700, marginBottom: '6px' }}>حالة الشركة</div>
+          <div style={{ fontSize: '12px', color: 'var(--text-3)', fontWeight: 700, marginBottom: '6px' }}>حالة الشركة</div>
           <span className={`tag ${calculatedStatus.tagClass}`} style={{ fontSize: '12.5px' }}>{calculatedStatus.label}</span>
         </div>
 
         <div>
-          <div style={{ fontSize: '11px', color: 'var(--text-3)', fontWeight: 700, marginBottom: '6px' }}>الهويات والرخص</div>
+          <div style={{ fontSize: '12px', color: 'var(--text-3)', fontWeight: 700, marginBottom: '6px' }}>الهويات والرخص</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
             {ALL_ID_TYPES.map(cat => {
               const has = ids.some(x => x.id_type === cat.type)
@@ -521,13 +507,13 @@ export default function Company360Client({
         </div>
 
         <div>
-          <div style={{ fontSize: '11px', color: 'var(--text-3)', fontWeight: 700, marginBottom: '6px' }}>التحاسب الضريبي</div>
+          <div style={{ fontSize: '12px', color: 'var(--text-3)', fontWeight: 700, marginBottom: '6px' }}>التحاسب الضريبي</div>
           {taxAssessments.length === 0 ? (
             <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>غير متحاسبة بعد</span>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
               {[...taxAssessments].sort((a, b) => b.year - a.year).map(t => (
-                <span key={t.id} style={{ fontSize: '11.5px', color: t.status === 'tax_cleared' ? 'var(--ok)' : '#f59e0b', fontWeight: 700 }}>
+                <span key={t.id} style={{ fontSize: '12px', color: t.status === 'tax_cleared' ? 'var(--ok)' : '#f59e0b', fontWeight: 700 }}>
                   {t.status === 'tax_cleared' ? '✓' : '⟳'} سنة {t.year} {t.status === 'tax_cleared' ? '(براءة ذمة)' : '(قيد الإجراء)'}
                 </span>
               ))}
@@ -536,9 +522,9 @@ export default function Company360Client({
         </div>
 
         <div>
-          <div style={{ fontSize: '11px', color: 'var(--text-3)', fontWeight: 700, marginBottom: '6px' }}>الحسابات الختامية</div>
+          <div style={{ fontSize: '12px', color: 'var(--text-3)', fontWeight: 700, marginBottom: '6px' }}>الحسابات الختامية</div>
           {!isDepositReleased && company.status !== 'established' && !company.cert_date ? (
-            <span style={{ fontSize: '11.5px', color: 'var(--text-3)' }}>غير متاح (قيد التأسيس)</span>
+            <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>غير متاح (قيد التأسيس)</span>
           ) : financialStatements.length === 0 ? (
             <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>لا توجد سنوات مسجلة بعد</span>
           ) : (
@@ -558,13 +544,13 @@ export default function Company360Client({
         </div>
 
         <div>
-          <div style={{ fontSize: '11px', color: 'var(--text-3)', fontWeight: 700, marginBottom: '6px' }}>آخر الأحداث</div>
+          <div style={{ fontSize: '12px', color: 'var(--text-3)', fontWeight: 700, marginBottom: '6px' }}>آخر الأحداث</div>
           {numberedTimelineEvents.length === 0 ? (
             <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>لا يوجد نشاط مسجل بعد</span>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
               {[...numberedTimelineEvents].reverse().slice(0, 3).map(ev => (
-                <span key={ev.id} style={{ fontSize: '11.5px', color: 'var(--text-2)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                <span key={ev.id} style={{ fontSize: '12px', color: 'var(--text-2)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {ev.title}
                 </span>
               ))}
@@ -574,7 +560,7 @@ export default function Company360Client({
       </div>
 
       {/* SECTION 1: Basic Information & Accounting Breakdown */}
-      {(activeTab === 'all' || activeTab === 'basic') && (
+      {(activeTab === 'all' || activeTab === 'info') && (
         <BasicInfoForm
           handleSaveBasicInfo={handleSaveBasicInfo}
           name={name}
@@ -607,33 +593,33 @@ export default function Company360Client({
       )}
 
       {/* SECTION 2: Shareholders */}
-      {(activeTab === 'all' || activeTab === 'shareholders') && (
+      {(activeTab === 'all' || activeTab === 'info') && (
         <ShareholdersSection company={company} />
       )}
 
       {/* SECTION 3: Authorized Manager */}
-      {(activeTab === 'all' || activeTab === 'manager') && (
+      {(activeTab === 'all' || activeTab === 'info') && (
         <div className="card card-pad" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '8px' }}>
-            <h3 style={{ margin: 0, fontSize: '15px', color: 'var(--accent)', fontWeight: 800 }}>3. المدير المفوض (سجل company_managers المستقل)</h3>
-            <span style={{ fontSize: '11.5px', color: 'var(--text-3)' }}>بعد التأسيس وإطلاق الوديعة: يُعرض المدير المفوض</span>
+            <h3 style={{ margin: 0, fontSize: '15px', color: 'var(--accent)', fontWeight: 800 }}>المدير المفوض</h3>
+            <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>بعد التأسيس وإطلاق الوديعة: يُعرض المدير المفوض</span>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px' }}>
             <div style={{ padding: '14px', background: 'var(--surface-2)', border: '1px solid var(--line-soft)', borderRadius: 'var(--r-md)' }}>
-              <div style={{ fontSize: '11.5px', color: 'var(--text-3)' }}>المدير المفوض الحالي (النشط)</div>
-              <div style={{ fontSize: '16px', fontWeight: 800, color: 'var(--text)', marginTop: '4px' }}>{activeManagerName}</div>
-              <div style={{ fontSize: '11px', color: 'var(--ok)', marginTop: '4px' }}>✓ مسجل ومصادق عليه في جدول company_managers</div>
+              <div style={{ fontSize: '12px', color: 'var(--text-3)' }}>المدير المفوض الحالي (النشط)</div>
+              <div style={{ fontSize: '16px', fontWeight: 800, color: 'var(--text)', marginTop: '4px' }}>{managerLabel}</div>
+              <div style={{ fontSize: '12px', color: 'var(--ok)', marginTop: '4px' }}>✓ مسجّل</div>
             </div>
 
             {activeManagerObj && (
               <>
                 <div style={{ padding: '14px', background: 'var(--surface-2)', border: '1px solid var(--line-soft)', borderRadius: 'var(--r-md)' }}>
-                  <div style={{ fontSize: '11.5px', color: 'var(--text-3)' }}>رقم الهوية / المستمسك</div>
+                  <div style={{ fontSize: '12px', color: 'var(--text-3)' }}>رقم الهوية / المستمسك</div>
                   <div style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginTop: '4px' }}>{activeManagerObj.id_number || '—'}</div>
                 </div>
                 <div style={{ padding: '14px', background: 'var(--surface-2)', border: '1px solid var(--line-soft)', borderRadius: 'var(--r-md)' }}>
-                  <div style={{ fontSize: '11.5px', color: 'var(--text-3)' }}>رقم هاتف المدير</div>
+                  <div style={{ fontSize: '12px', color: 'var(--text-3)' }}>رقم هاتف المدير</div>
                   <div style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginTop: '4px' }}>{activeManagerObj.phone || '—'}</div>
                 </div>
               </>
@@ -665,18 +651,18 @@ export default function Company360Client({
           canManageIDs={canManageIDs}
           openIDModal={openIDModal}
           ids={ids}
-          activeManagerName={activeManagerName}
+          activeManagerName={managerLabel}
           canRenewIDs={canRenewIDs}
         />
       )}
 
       {/* SECTION 6: Tax Assessment - التحاسب الضريبي */}
-      {(activeTab === 'all' || activeTab === 'tax') && (
+      {(activeTab === 'all' || activeTab === 'finance') && (
         <TaxSection taxAssessments={taxAssessments} />
       )}
 
       {/* SECTION 7: Financial Statements Section */}
-      {(activeTab === 'all' || activeTab === 'fs') && (
+      {(activeTab === 'all' || activeTab === 'finance') && (
         <FinancialsSection
           isFsEnabled={isFsEnabled}
           isDepositReleased={isDepositReleased}
@@ -692,7 +678,7 @@ export default function Company360Client({
       {(activeTab === 'all' || activeTab === 'trademarks') && (
         <div className="card card-pad" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '8px' }}>
-            <h3 style={{ margin: 0, fontSize: '15px', color: 'var(--accent)', fontWeight: 800 }}>7. العلامات التجارية المسجلة ({trademarks.length})</h3>
+            <h3 style={{ margin: 0, fontSize: '15px', color: 'var(--accent)', fontWeight: 800 }}>العلامات التجارية المسجلة ({trademarks.length})</h3>
             {canEdit && (
               <button type="button" onClick={() => setIsTrademarkFormOpen(v => !v)} className="btn btn-primary" style={{ padding: '4px 12px', fontSize: '12px' }}>
                 تسجيل علامة تجارية
@@ -703,11 +689,11 @@ export default function Company360Client({
           {isTrademarkFormOpen && (
             <form onSubmit={handleAddTrademark} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '10px', alignItems: 'end', background: 'var(--surface-2)', padding: '12px', borderRadius: 'var(--r-md)', border: '1px solid var(--line-soft)' }}>
               <div className="field" style={{ marginBottom: 0 }}>
-                <label style={{ fontSize: '11.5px' }}>اسم العلامة التجارية *</label>
+                <label style={{ fontSize: '12px' }}>اسم العلامة التجارية *</label>
                 <input type="text" className="input" value={tmName} onChange={e => setTmName(e.target.value)} required />
               </div>
               <div className="field" style={{ marginBottom: 0 }}>
-                <label style={{ fontSize: '11.5px' }}>رقم التسجيل</label>
+                <label style={{ fontSize: '12px' }}>رقم التسجيل</label>
                 <input type="text" className="input num" value={tmRegNo} onChange={e => setTmRegNo(e.target.value)} />
               </div>
               <button type="submit" className="btn btn-go" disabled={loading}>{loading ? 'جاري الحفظ...' : 'حفظ'}</button>
@@ -723,8 +709,8 @@ export default function Company360Client({
               {trademarks.map(tm => (
                 <div key={tm.id} style={{ padding: '12px', background: 'var(--surface-2)', border: '1px solid var(--line-soft)', borderRadius: 'var(--r-md)', display: 'flex', flexDirection: 'column', gap: '4px' }}>
                   <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text)' }}>{tm.name}</div>
-                  <div style={{ fontSize: '11px', color: 'var(--text-3)' }}>رقم التسجيل: {tm.registration_no || '—'}</div>
-                  <span className={`tag ${tm.status === 'registered' ? 'tag-ok' : tm.status === 'rejected' ? 'tag-bad' : tm.status === 'expired' ? 'tag-gray' : 'tag-warn'}`} style={{ fontSize: '10px', alignSelf: 'flex-start' }}>
+                  <div style={{ fontSize: '12px', color: 'var(--text-3)' }}>رقم التسجيل: {tm.registration_no || '—'}</div>
+                  <span className={`tag ${tm.status === 'registered' ? 'tag-ok' : tm.status === 'rejected' ? 'tag-bad' : tm.status === 'expired' ? 'tag-gray' : 'tag-warn'}`} style={{ fontSize: '12px', alignSelf: 'flex-start' }}>
                     {tm.status === 'registered' ? 'مسجّلة' : tm.status === 'rejected' ? 'مرفوضة' : tm.status === 'expired' ? 'منتهية' : 'قيد التسجيل'}
                   </span>
                 </div>
@@ -738,7 +724,7 @@ export default function Company360Client({
       {(activeTab === 'all' || activeTab === 'docs') && (
         <div className="card card-pad" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '8px' }}>
-            <h3 style={{ margin: 0, fontSize: '15px', color: 'var(--accent)', fontWeight: 800 }}>8. المستندات والوثائق والأرشيف ({documents.length})</h3>
+            <h3 style={{ margin: 0, fontSize: '15px', color: 'var(--accent)', fontWeight: 800 }}>المستندات والوثائق والأرشيف ({documents.length})</h3>
             {canEdit && (
               <button type="button" onClick={() => setIsUploadModalOpen(true)} className="btn btn-primary" style={{ padding: '4px 12px', fontSize: '12px' }}>
                 رفع مستند جديد
@@ -750,8 +736,8 @@ export default function Company360Client({
             {documents.map(doc => (
               <div key={doc.id} style={{ padding: '10px 12px', background: 'var(--surface-2)', border: '1px solid var(--line-soft)', borderRadius: 'var(--r-md)', display: 'flex', flexDirection: 'column', gap: '4px' }}>
                 <div style={{ fontSize: '12.5px', fontWeight: 700, color: 'var(--text)' }}><Mi n="description" />{doc.name}</div>
-                <div style={{ fontSize: '11px', color: 'var(--accent)' }}>الفئة: {doc.category}</div>
-                <div style={{ fontSize: '10.5px', color: 'var(--text-3)' }}>تاريخ الرفع: {formatDate(doc.created_at)}</div>
+                <div style={{ fontSize: '12px', color: 'var(--accent)' }}>الفئة: {doc.category}</div>
+                <div style={{ fontSize: '12px', color: 'var(--text-3)' }}>تاريخ الرفع: {formatDate(doc.created_at)}</div>
               </div>
             ))}
           </div>
@@ -759,10 +745,10 @@ export default function Company360Client({
       )}
 
       {/* SECTION 9: Notes */}
-      {(activeTab === 'all' || activeTab === 'notes') && (
+      {(activeTab === 'all' || activeTab === 'docs') && (
         <div className="card card-pad" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '8px' }}>
-            <h3 style={{ margin: 0, fontSize: '15px', color: 'var(--accent)', fontWeight: 800 }}>9. الملاحظات ونواقص المستندات</h3>
+            <h3 style={{ margin: 0, fontSize: '15px', color: 'var(--accent)', fontWeight: 800 }}>الملاحظات ونواقص المستندات</h3>
           </div>
           {company.lacks ? (
             <div style={{ padding: '12px 14px', background: 'var(--warn-soft)', border: '1px solid var(--warn)', borderRadius: 'var(--r-md)', color: 'var(--warn)', fontSize: '13px', fontWeight: 600 }}>
@@ -780,8 +766,8 @@ export default function Company360Client({
       {(activeTab === 'all' || activeTab === 'timeline') && (
         <div className="card card-pad" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '8px' }}>
-            <h3 style={{ margin: 0, fontSize: '15px', color: 'var(--accent)', fontWeight: 800 }}>10. السجل الزمني والفعاليات المرقمة ({numberedTimelineEvents.length})</h3>
-            <span style={{ fontSize: '11.5px', color: 'var(--text-3)' }}>أحداث ومحطات الشركة المتعاقبة</span>
+            <h3 style={{ margin: 0, fontSize: '15px', color: 'var(--accent)', fontWeight: 800 }}>السجل الزمني ({numberedTimelineEvents.length})</h3>
+            <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>أحداث ومحطات الشركة المتعاقبة</span>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -792,9 +778,9 @@ export default function Company360Client({
                 </span>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text)' }}>{ev.title}</div>
-                  <div style={{ fontSize: '11px', color: 'var(--text-3)', marginTop: '2px' }}>تاريخ الحدث: {ev.date}</div>
+                  <div style={{ fontSize: '12px', color: 'var(--text-3)', marginTop: '2px' }}>تاريخ الحدث: {ev.date}</div>
                 </div>
-                <span className="tag tag-gray" style={{ fontSize: '10.5px' }}>{ev.tag}</span>
+                <span className="tag tag-gray" style={{ fontSize: '12px' }}>{ev.tag}</span>
               </div>
             ))}
           </div>

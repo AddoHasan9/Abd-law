@@ -1,5 +1,6 @@
 'use server'
 
+import { baghdadDay } from '@/lib/date'
 import { requireCompanyEdit, requireRecordAccess } from '@/lib/auth/record-access'
 import { dbWrite, rethrowDbError } from '@/lib/data/db-guard'
 import { revalidatePath } from 'next/cache'
@@ -127,7 +128,7 @@ export async function createLLCTransactionAction(payload: CreateLLCTransactionPa
 
     // Prepare Transaction Object
     const txId = generateUUID()
-    const txDate = payload.tx_date || new Date().toISOString().slice(0, 10)
+    const txDate = payload.tx_date || baghdadDay()
     const priority = (payload.priority || 'medium') as 'low' | 'medium' | 'high' | 'urgent'
     const fee = payload.fee ? Number(payload.fee) : null
     const lacks = payload.lacks?.trim() || null

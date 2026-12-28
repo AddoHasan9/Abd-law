@@ -3,6 +3,7 @@
  */
 'use server'
 
+import { baghdadDay } from '@/lib/date'
 import { requireRecordAccess } from '@/lib/auth/record-access'
 import { dbWrite, rethrowDbError } from '@/lib/data/db-guard'
 import { revalidatePath } from 'next/cache'
@@ -21,7 +22,7 @@ export async function confirmDepositSubmissionAction(depositId: string) {
 
   try {
     const supabase = createAdminClient()
-    const today = new Date().toISOString().slice(0, 10)
+    const today = baghdadDay()
 
     try {
       await dbWrite(supabase
@@ -74,7 +75,7 @@ export async function updateDepositStageStateAction(
 
   try {
     const supabase = createAdminClient()
-    const targetAtDate = newState === 'done' ? (atDate || new Date().toISOString().slice(0, 10)) : null
+    const targetAtDate = newState === 'done' ? (atDate || baghdadDay()) : null
 
     // 1. Update in Supabase
     try {
@@ -108,7 +109,7 @@ export async function updateDepositStageStateAction(
       const allStagesDone = stages.length >= 4 && stages.every(s => s.state === 'done')
 
       if (dep && finalCompanyId && dep.status !== 'released' && allStagesDone) {
-        const releasedAt = targetAtDate || new Date().toISOString().slice(0, 10)
+        const releasedAt = targetAtDate || baghdadDay()
         try {
           await dbWrite(supabase
             .from('companies')
@@ -182,7 +183,7 @@ export async function uploadCompanyBarcodeAction(stageId: string, companyId: str
 
   try {
     const supabase = createAdminClient()
-    const today = new Date().toISOString().slice(0, 10)
+    const today = baghdadDay()
 
     // تحديث قاعدة البيانات
     try {

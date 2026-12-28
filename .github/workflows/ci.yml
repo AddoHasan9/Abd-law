@@ -1,0 +1,31 @@
+# فحص تلقائي قبل الدمج: الأنواع، القواعد، اختبارات الصلاحيات، والبناء
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # قيم وهمية: البناء لا يتصل بالقاعدة
+      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: x
+      SUPABASE_SERVICE_ROLE_KEY: y
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm run lint
+      - run: npm run test:permissions
+      - run: npm run build

@@ -3,6 +3,8 @@
  * ------------------------------------------------------------
  * تجميع المؤشرات، المهل الحاضرة، الغرامات المتراكمة، وتوزيع المعاملات.
  */
+import { isEstablishedCompany } from '@/lib/company-status'
+import { baghdadDay } from '@/lib/date'
 import { createAdminClient } from '@/lib/supabase/server'
 import { createClient } from '@/lib/supabase/server'
 import { penaltyState, DEFAULT_PENALTY, txType } from '@/lib/constants'
@@ -72,7 +74,6 @@ export interface DashboardStats {
   formingList: Array<{ id: string; name: string; done: number; total: number; current: string | null }>
 }
 
-const BAGHDAD_DAY = (d: Date) => d.toLocaleDateString('en-CA', { timeZone: 'Asia/Baghdad' })
 const WEEK_LABELS = ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة']
 
 import { listCompanies } from '@/lib/data/companies'
@@ -107,13 +108,9 @@ export async function getDashboardStats(): Promise<DashboardStats> {
   const { count: idsCount } = await createAdminClient().from('company_ids').select('id', { count: 'exact', head: true })
   const totalIDsCount = idsCount ?? 0
 
-  const establishedCompaniesCount = companies.filter(
-    c => c.status === 'established' || c.status === 'done' || c.deposit_released || c.external
-  ).length
+  const establishedCompaniesCount = companies.filter(isEstablishedCompany).length
 
-  const formingCompaniesCount = companies.filter(
-    c => c.status !== 'established' && c.status !== 'done' && !c.deposit_released && !c.external
-  ).length
+  const formingCompaniesCount = companies.length - establishedCompaniesCount
 
   const activeDepositsCount = deposits.filter(
     d => (d as unknown as { status?: string }).status !== 'released'
@@ -126,8 +123,7 @@ export async function getDashboardStats(): Promise<DashboardStats> {
 
   const activeTxCount = txList.filter(t => t.status === 'progress' || t.status === 'new' || t.status === 'doing' || t.status === 'wait').length
 
-  const now = new Date()
-  const firstDayOfMonth = new Date(now.getFullYear(), now.getMonth(), 1).toISOString().slice(0, 10)
+  const firstDayOfMonth = `${baghdadDay().slice(0, 7)}-01`
   const doneThisMonthCount = txList.filter(t => t.status === 'done' && (t.tx_date || '').slice(0, 10) >= firstDayOfMonth).length
 
   const submittedSet = new Set<string>()
@@ -339,7 +335,7 @@ export async function getDashboardStats(): Promise<DashboardStats> {
     }
 
     // نشاط الأسبوع: عدد المعاملات المسجّلة يومياً (السبت أول الأسبوع)
-    const todayStr = BAGHDAD_DAY(new Date())
+    const todayStr = baghdadDay()
     const today = new Date(todayStr + 'T12:00:00Z')
     const sinceSaturday = (today.getUTCDay() + 1) % 7 // السبت=0 … الجمعة=6
     const weekStart = new Date(today.getTime() - sinceSaturday * 86400000)
@@ -355,7 +351,7 @@ export async function getDashboardStats(): Promise<DashboardStats> {
 
     // الشركات قيد التأسيس وتقدّمها
     const formingList = companies
-      .filter(c => c.status !== 'established' && c.status !== 'done' && !c.deposit_released && !c.external)
+      .filter(c => !isEstablishedCompany(c))
       .map(c => {
         const steps = [...(c.workflow_steps || [])].sort((a, b) => (a.step_order || 0) - (b.step_order || 0))
         const current = steps.find(s => s.state === 'doing') || steps.find(s => s.state !== 'done')
