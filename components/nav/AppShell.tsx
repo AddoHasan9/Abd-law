@@ -26,9 +26,6 @@ import type { Profile } from '@/types/database'
 interface Props {
   permissions: PermissionsMatrix
   profile: Profile | null
-  officeName: string
-  txCounts: Record<string, number>
-  badges: Record<string, number>
   deadline?: DeadlineItem | null
   deadlines?: DeadlineItem[]
   notifCount: number
@@ -38,7 +35,7 @@ interface Props {
 }
 
 export default function AppShell({
-  profile, permissions, officeName, txCounts, badges, deadline, deadlines = [],
+  profile, permissions, deadline, deadlines = [],
   notifCount, title, subtitle, children,
 }: Props) {
   const [open, setOpen] = useState(false)
@@ -105,9 +102,6 @@ export default function AppShell({
         <Suspense fallback={<aside id="sidebar" />}>
           <Sidebar
             profile={clientProfile}
-            officeName={officeName}
-            txCounts={txCounts}
-            badges={badges}
             deadline={deadline}
             deadlines={deadlines}
             onNavigate={() => setOpen(false)}

@@ -20,7 +20,7 @@ export default function FinancialsSection({ isFsEnabled, isDepositReleased, comp
   return (
     <div className="card card-pad" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '8px' }}>
-        <h3 style={{ margin: 0, fontSize: '15px', color: 'var(--accent)', fontWeight: 800 }}>7. الحسابات الختامية والميزانيات السنوية</h3>
+        <h3 style={{ margin: 0, fontSize: '15px', color: 'var(--accent)', fontWeight: 800 }}>الحسابات الختامية والميزانيات السنوية</h3>
         <span className={`tag ${isFsEnabled ? 'tag-ok' : 'tag-gray'}`} style={{ fontWeight: 700 }}>
           {isFsEnabled ? 'الحالة: مكلّف بالميزانيات ✓' : 'الحالة: غير مكلّف'}
         </span>
@@ -61,7 +61,7 @@ export default function FinancialsSection({ isFsEnabled, isDepositReleased, comp
             <a
               href={`/commercial/financial-statements?companyId=${company.id}`}
               className="btn btn-primary"
-              style={{ fontSize: '11.5px', padding: '4px 12px', fontWeight: 700 }}
+              style={{ fontSize: '12px', padding: '4px 12px', fontWeight: 700 }}
             >
               <span>فتح في الحسابات الختامية ←</span>
             </a>
@@ -84,12 +84,12 @@ export default function FinancialsSection({ isFsEnabled, isDepositReleased, comp
                       <Mi n={isFull ? 'check_circle' : hasTax || hasReg ? 'warning' : 'hourglass_top'} />
                       <strong style={{ fontSize: '13.5px' }}>السنة المالية {fs.year}</strong>
                     </div>
-                    <span className={`tag ${isFull ? 'tag-ok' : hasTax || hasReg ? 'tag-warn' : 'tag-gray'}`} style={{ fontSize: '11px' }}>
+                    <span className={`tag ${isFull ? 'tag-ok' : hasTax || hasReg ? 'tag-warn' : 'tag-gray'}`} style={{ fontSize: '12px' }}>
                       {isFull ? 'مكتملة ومسلّمة للدائرتين ✓' : hasTax ? 'مسلّمة للضرائب فقط' : hasReg ? 'مسلّمة للمسجل فقط' : 'قيد الانتظار'}
                     </span>
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '8px', fontSize: '11.5px', color: 'var(--text-2)', background: 'var(--surface)', padding: '8px 10px', borderRadius: 'var(--r-sm)' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '8px', fontSize: '12px', color: 'var(--text-2)', background: 'var(--surface)', padding: '8px 10px', borderRadius: 'var(--r-sm)' }}>
                     <div>
                       <span style={{ color: 'var(--text-3)' }}><Mi n="account_balance" />الهيئة العامة للضرائب: </span>
                       <strong style={{ color: hasTax ? 'var(--ok)' : 'var(--warn)' }}>

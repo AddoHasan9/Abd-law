@@ -1,4 +1,5 @@
-import { formatMoney } from '@/lib/constants'
+import { baghdadDay } from '@/lib/date'
+import { daysBetween, formatMoney } from '@/lib/constants'
 import type { FinancialStatement, FinancialStatementState, FSStatus } from '@/types/database'
 
 export const FS_DAILY_PENALTY = 50_000
@@ -9,7 +10,7 @@ export const FS_MAX_PENALTY = 5_154_000
  * مثال: في عام 2026 تكون آخر سنة متاحة هي 2025؛ وفي عام 2027 تصبح 2026 تلقائياً
  */
 export function getFSYearOptions(): number[] {
-  const currentYear = new Date().getFullYear()
+  const currentYear = Number(baghdadDay().slice(0, 4))
   const maxFilingYear = currentYear - 1
   const years: number[] = []
   for (let y = maxFilingYear; y >= 2000; y--) {
@@ -24,7 +25,7 @@ export function getFSYearOptions(): number[] {
  */
 export function calculateFSState(
   fs: Partial<FinancialStatement> & { year: number },
-  today = new Date()
+  today = baghdadDay()
 ): FinancialStatementState {
   const year = fs.year
   const submissionYear = year + 1
@@ -36,11 +37,8 @@ export function calculateFSState(
   const dateReceived = fs.date_received || null
 
   // 1. تسليم دائرة تسجيل الشركات (Registrar of Companies - 7/10)
-  const registrarDateSubmitted = fs.date_submitted_registrar || fs.date_submitted || (fs.registrar_submitted ? (fs.date_submitted || new Date().toISOString().slice(0, 10)) : null)
+  const registrarDateSubmitted = fs.date_submitted_registrar || fs.date_submitted || (fs.registrar_submitted ? (fs.date_submitted || baghdadDay()) : null)
   const isRegistrarSubmitted = Boolean(registrarDateSubmitted)
-
-  const deadlineObj = new Date(submissionYear, 9, 7) // 7 October
-  const penaltyStartObj = new Date(submissionYear, 9, 8) // 8 October
 
   let daysLeft = 0
   let daysLate = 0
@@ -51,8 +49,8 @@ export function calculateFSState(
   let registrarTagClass = 'tag-gray'
 
   if (isRegistrarSubmitted && registrarDateSubmitted) {
-    const subDateObj = new Date(registrarDateSubmitted.slice(0, 10))
-    if (subDateObj <= deadlineObj) {
+    const late = daysBetween(registrarDateSubmitted, deadlineDate)
+    if (late <= 0) {
       registrarStatus = 'submitted'
       registrarStatusLabel = 'تم التسليم لمسجل الشركات في الموعد ✓'
       registrarTagClass = 'tag-ok'
@@ -61,19 +59,17 @@ export function calculateFSState(
       daysLate = 0
     } else {
       registrarStatus = 'submitted_late'
-      daysLate = Math.max(1, Math.floor((subDateObj.getTime() - penaltyStartObj.getTime()) / 86_400_000) + 1)
+      daysLate = late
       penaltyAmount = Math.min(daysLate * FS_DAILY_PENALTY, FS_MAX_PENALTY)
       isCapped = penaltyAmount >= FS_MAX_PENALTY
       registrarStatusLabel = `تم التسليم لمسجل الشركات متأخراً (${formatMoney(penaltyAmount)})`
       registrarTagClass = 'tag-warn'
     }
   } else {
-    today.setHours(0, 0, 0, 0)
-    deadlineObj.setHours(0, 0, 0, 0)
-    penaltyStartObj.setHours(0, 0, 0, 0)
+    const remaining = daysBetween(deadlineDate, today)
 
-    if (today <= deadlineObj) {
-      daysLeft = Math.max(0, Math.ceil((deadlineObj.getTime() - today.getTime()) / 86_400_000))
+    if (remaining >= 0) {
+      daysLeft = remaining
       daysLate = 0
       penaltyAmount = 0
 
@@ -88,7 +84,7 @@ export function calculateFSState(
       }
     } else {
       daysLeft = 0
-      daysLate = Math.max(1, Math.floor((today.getTime() - penaltyStartObj.getTime()) / 86_400_000) + 1)
+      daysLate = -remaining
       penaltyAmount = Math.min(daysLate * FS_DAILY_PENALTY, FS_MAX_PENALTY)
       isCapped = penaltyAmount >= FS_MAX_PENALTY
 
@@ -107,11 +103,8 @@ export function calculateFSState(
   // 2. تسليم الهيئة العامة للضرائب (General Commission of Taxes - 31/7)
   // سجل قديم بتاريخ تسليم عام فقط (قبل فصل الدائرتين) = مسلّم للدائرتين — نفس قاعدة isFSComplete
   const legacyGeneral = Boolean(fs.date_submitted) && !fs.date_submitted_tax && !fs.date_submitted_registrar && !fs.registrar_submitted
-  const taxDateSubmitted = fs.date_submitted_tax || (legacyGeneral ? fs.date_submitted : null) || (fs.tax_submitted ? (fs.date_submitted || new Date().toISOString().slice(0, 10)) : null)
+  const taxDateSubmitted = fs.date_submitted_tax || (legacyGeneral ? fs.date_submitted : null) || (fs.tax_submitted ? (fs.date_submitted || baghdadDay()) : null)
   const isTaxSubmitted = Boolean(taxDateSubmitted)
-
-  const taxDeadlineObj = new Date(submissionYear, 6, 31) // 31 July
-  taxDeadlineObj.setHours(0, 0, 0, 0)
 
   let taxDaysLeft = 0
   let taxDaysLate = 0
@@ -120,8 +113,8 @@ export function calculateFSState(
   let taxTagClass = 'tag-gray'
 
   if (isTaxSubmitted && taxDateSubmitted) {
-    const taxSubDateObj = new Date(taxDateSubmitted.slice(0, 10))
-    if (taxSubDateObj <= taxDeadlineObj) {
+    const taxLate = daysBetween(taxDateSubmitted, taxDeadlineDate)
+    if (taxLate <= 0) {
       taxStatus = 'submitted'
       taxDaysLeft = 0
       taxDaysLate = 0
@@ -129,13 +122,14 @@ export function calculateFSState(
       taxTagClass = 'tag-ok'
     } else {
       taxStatus = 'submitted_late'
-      taxDaysLate = Math.max(1, Math.floor((taxSubDateObj.getTime() - taxDeadlineObj.getTime()) / 86_400_000))
+      taxDaysLate = taxLate
       taxStatusLabel = `تم التسليم للضرائب متأخراً بعد 31/7 (${taxDaysLate} يوم تأخير)`
       taxTagClass = 'tag-warn'
     }
   } else {
-    if (today <= taxDeadlineObj) {
-      taxDaysLeft = Math.max(0, Math.ceil((taxDeadlineObj.getTime() - today.getTime()) / 86_400_000))
+    const taxRemaining = daysBetween(taxDeadlineDate, today)
+    if (taxRemaining >= 0) {
+      taxDaysLeft = taxRemaining
       taxDaysLate = 0
       if (taxDaysLeft <= 30) {
         taxStatus = 'due_soon'
@@ -148,7 +142,7 @@ export function calculateFSState(
       }
     } else {
       taxDaysLeft = 0
-      taxDaysLate = Math.max(1, Math.floor((today.getTime() - taxDeadlineObj.getTime()) / 86_400_000))
+      taxDaysLate = -taxRemaining
       taxStatus = 'overdue'
       taxStatusLabel = `متأخرة عن مهلة تسليم الضرائب 31/7 (${taxDaysLate} يوم تأخير)`
       taxTagClass = 'tag-bad'

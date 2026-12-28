@@ -74,7 +74,8 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
 
 
   const handleMarkAllRead = async () => {
-    await runAction(markAllNotificationsReadAction(), 'الإشعارات · تسجيل التسليم')
+    const res = await runAction(markAllNotificationsReadAction(), 'الإشعارات · تعليم الكل كمقروء')
+    if (!res?.success) return
     setNotifications(prev => prev.map(n => ({ ...n, is_read: true })))
     setUnreadCount(0)
   }
@@ -169,7 +170,7 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
                   border: 'none',
                   background: 'none',
                   color: 'var(--accent)',
-                  fontSize: '11.5px',
+                  fontSize: '12px',
                   fontWeight: 600,
                   cursor: 'pointer',
                 }}
@@ -199,7 +200,7 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
                 borderRadius: '8px',
                 background: filter === 'all' ? 'var(--surface)' : 'transparent',
                 color: filter === 'all' ? 'var(--accent)' : 'var(--text-3)',
-                fontSize: '11.5px',
+                fontSize: '12px',
                 fontWeight: filter === 'all' ? 700 : 500,
                 cursor: 'pointer',
               }}
@@ -216,7 +217,7 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
                 borderRadius: '8px',
                 background: filter === 'unread' ? 'var(--surface)' : 'transparent',
                 color: filter === 'unread' ? 'var(--accent)' : 'var(--text-3)',
-                fontSize: '11.5px',
+                fontSize: '12px',
                 fontWeight: filter === 'unread' ? 700 : 500,
                 cursor: 'pointer',
               }}
@@ -249,7 +250,8 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
                     key={item.id}
                     onClick={async () => {
                       if (!item.is_read) {
-                        await runAction(markNotificationReadAction(item.id), 'الإشعارات · تسجيل التسليم')
+                        const res = await runAction(markNotificationReadAction(item.id), 'الإشعارات · تعليم كمقروء')
+                        if (!res?.success) return
                         setNotifications(prev =>
                           prev.map(n => (n.id === item.id ? { ...n, is_read: true } : n))
                         )
@@ -279,11 +281,11 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
                         )}
                       </div>
                       {item.description && (
-                        <div style={{ fontSize: '11.5px', color: 'var(--text-2)', lineHeight: 1.4, marginBottom: '4px' }}>
+                        <div style={{ fontSize: '12px', color: 'var(--text-2)', lineHeight: 1.4, marginBottom: '4px' }}>
                           {item.description}
                         </div>
                       )}
-                      <div style={{ fontSize: '10.5px', color: 'var(--text-3)', display: 'flex', gap: '8px' }}>
+                      <div style={{ fontSize: '12px', color: 'var(--text-3)', display: 'flex', gap: '8px' }}>
                         <span>{formatDate(item.created_at)}</span>
                         <span>•</span>
                         <span>{formatTime(item.created_at)}</span>

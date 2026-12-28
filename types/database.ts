@@ -76,7 +76,6 @@ export interface Company {
   name_en: string | null
   kind: string | null
   capital: number
-  manager?: string | null
   cert_no: string | null
   cert_date: string | null
   registrar_no?: string | null
@@ -143,8 +142,6 @@ export interface CompanyIDRecord {
   notes?: string | null
   created_at: string
 }
-
-export interface GovernmentID extends CompanyIDRecord {}
 
 export interface DepartmentTask {
   id: string
@@ -406,7 +403,7 @@ export interface CompanyWithWorkflow extends Company {
   workflow_steps: WorkflowStep[]
   managers?: CompanyManager[]
   shareholders?: CompanyShareholder[]
-  government_ids?: GovernmentID[]
+  government_ids?: CompanyIDRecord[]
   timeline?: ViewCompanyTimeline[]
 }
 

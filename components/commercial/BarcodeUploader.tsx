@@ -220,7 +220,7 @@ export default function BarcodeUploader({
               <span style={{ fontSize: '12px', fontWeight: 800, color: 'var(--text)' }}>
                 جاري معالجة وثيقة / باركود الوديعة...
               </span>
-              <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--accent)' }} className="num">
+              <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--accent)' }} className="num">
                 {uploadProgress}%
               </span>
             </div>
@@ -338,12 +338,12 @@ export default function BarcodeUploader({
 
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                <span className="material-symbols-outlined text-emerald-500 text-[16px]">verified</span>
+                <span className="material-symbols-outlined text-[var(--ok)] text-[16px]">verified</span>
                 <span style={{ fontSize: '12px', fontWeight: 800, color: 'var(--ok)' }}>
                   {isPdf ? 'مستند PDF الوديعة معتمد ✓' : 'باركود / QR الشركة معتمد ✓'}
                 </span>
               </div>
-              <span style={{ fontSize: '10.5px', color: 'var(--text-3)' }}>
+              <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>
                 {isPdf ? 'ملف PDF إلكتروني رسمي' : 'أُغلقت المحطة الرابعة'}
               </span>
             </div>
@@ -355,7 +355,7 @@ export default function BarcodeUploader({
               type="button"
               onClick={() => setLightboxOpen(true)}
               className="btn btn-ghost"
-              style={{ fontSize: '11px', padding: '3px 8px', display: 'flex', alignItems: 'center', gap: '3px', color: 'var(--text)' }}
+              style={{ fontSize: '12px', padding: '3px 8px', display: 'flex', alignItems: 'center', gap: '3px', color: 'var(--text)' }}
               title="معاينة وتكبير المستند"
             >
               <span className="material-symbols-outlined text-[14px]">
@@ -368,7 +368,7 @@ export default function BarcodeUploader({
               type="button"
               onClick={handleDownloadFile}
               className="btn btn-ghost"
-              style={{ fontSize: '11px', padding: '3px 8px', display: 'flex', alignItems: 'center', gap: '3px', color: 'var(--ok)' }}
+              style={{ fontSize: '12px', padding: '3px 8px', display: 'flex', alignItems: 'center', gap: '3px', color: 'var(--ok)' }}
               title="تحميل الملف إلى جهازك"
             >
               <span className="material-symbols-outlined text-[14px]">download</span>
@@ -380,7 +380,7 @@ export default function BarcodeUploader({
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 className="btn btn-ghost"
-                style={{ fontSize: '11px', padding: '3px 8px', color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: '3px' }}
+                style={{ fontSize: '12px', padding: '3px 8px', color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: '3px' }}
                 title="تحديث أو استبدال الملف"
               >
                 <span className="material-symbols-outlined text-[14px]">sync</span>
@@ -438,7 +438,7 @@ export default function BarcodeUploader({
               <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text)' }}>
                 {isDragging ? 'أفلت الملف هنا' : 'رفع الباركود أو مستند الوديعة (صورة أو PDF)'}
               </div>
-              <div style={{ fontSize: '10.5px', color: 'var(--text-3)' }}>
+              <div style={{ fontSize: '12px', color: 'var(--text-3)' }}>
                 المحطة 4 · يدعم PDF, PNG, JPG
               </div>
             </div>
@@ -446,7 +446,7 @@ export default function BarcodeUploader({
 
           <span
             style={{
-              fontSize: '11px',
+              fontSize: '12px',
               fontWeight: 700,
               color: 'var(--accent)',
               background: 'var(--surface-2)',
@@ -494,14 +494,14 @@ export default function BarcodeUploader({
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '12px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span className="material-symbols-outlined text-emerald-500 text-[22px]">
+                <span className="material-symbols-outlined text-[var(--ok)] text-[22px]">
                   {isPdf ? 'picture_as_pdf' : 'qr_code_2'}
                 </span>
                 <div>
                   <h3 style={{ margin: 0, fontSize: '15px', fontWeight: 800, color: 'var(--text)' }}>
                     {isPdf ? 'معاينة مستند PDF الوديعة' : 'معاينة باركود / QR الشركة الرسمي'}
                   </h3>
-                  <span style={{ fontSize: '11px', color: 'var(--text-3)' }}>
+                  <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>
                     المحطة الرابعة لإطلاق الوديعة المصرفية
                   </span>
                 </div>

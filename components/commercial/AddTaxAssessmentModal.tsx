@@ -1,5 +1,6 @@
 'use client'
 
+import { baghdadDay } from '@/lib/date'
 import { useState, useEffect } from 'react'
 import { AttachmentField } from '@/components/ui/AttachmentField'
 import { toast } from 'sonner'
@@ -66,7 +67,7 @@ export default function AddTaxAssessmentModal({
   const [importsInfo, setImportsInfo] = useState('')
   const [importsAmount, setImportsAmount] = useState('')
   const [lawyerId, setLawyerId] = useState('')
-  const [txStartDate, setTxStartDate] = useState(new Date().toISOString().slice(0, 10))
+  const [txStartDate, setTxStartDate] = useState(baghdadDay())
   const [status, setStatus] = useState<'in_progress' | 'auditing' | 'assessed' | 'tax_cleared'>('in_progress')
   const [taxAmountAssessed, setTaxAmountAssessed] = useState('')
   const [receiptNumber, setReceiptNumber] = useState('')
@@ -89,7 +90,7 @@ export default function AddTaxAssessmentModal({
       setImportsInfo(editingAssessment.imports_info || '')
       setImportsAmount(editingAssessment.imports_amount ? formatNumberWithCommas(editingAssessment.imports_amount) : '')
       setLawyerId(editingAssessment.lawyer_id || '')
-      setTxStartDate(editingAssessment.tx_start_date || new Date().toISOString().slice(0, 10))
+      setTxStartDate(editingAssessment.tx_start_date || baghdadDay())
       setStatus(editingAssessment.status || 'in_progress')
       setTaxAmountAssessed(editingAssessment.tax_amount_assessed ? formatNumberWithCommas(editingAssessment.tax_amount_assessed) : '')
       setReceiptNumber(editingAssessment.receipt_number || '')
@@ -106,7 +107,7 @@ export default function AddTaxAssessmentModal({
       setImportsInfo('')
       setImportsAmount('')
       setLawyerId(lawyers[0]?.id || '')
-      setTxStartDate(new Date().toISOString().slice(0, 10))
+      setTxStartDate(baghdadDay())
       setStatus('in_progress')
       setTaxAmountAssessed('')
       setReceiptNumber('')
@@ -351,7 +352,7 @@ export default function AddTaxAssessmentModal({
                 </div>
                 <div>
                   <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text)' }}>العقود والتعهدات الخاضعة للتحاسب</span>
-                  <p style={{ fontSize: '11px', color: 'var(--text-3)', margin: 0 }}>تثبيت تفاصيل العقود المبرمة وجهات التعاقد ومبالغها</p>
+                  <p style={{ fontSize: '12px', color: 'var(--text-3)', margin: 0 }}>تثبيت تفاصيل العقود المبرمة وجهات التعاقد ومبالغها</p>
                 </div>
               </div>
 
@@ -389,7 +390,7 @@ export default function AddTaxAssessmentModal({
                 </div>
                 <div>
                   <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text)' }}>الاستيرادات والمنافيست الجمركي</span>
-                  <p style={{ fontSize: '11px', color: 'var(--text-3)', margin: 0 }}>تثبيت الإجازات الاستيرادية والمنافذ الحدودية والقيم الإجمالية</p>
+                  <p style={{ fontSize: '12px', color: 'var(--text-3)', margin: 0 }}>تثبيت الإجازات الاستيرادية والمنافذ الحدودية والقيم الإجمالية</p>
                 </div>
               </div>
 

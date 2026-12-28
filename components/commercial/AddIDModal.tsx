@@ -1,5 +1,7 @@
 'use client'
 
+import { activeManagerName } from '@/lib/company-manager'
+import { baghdadDay } from '@/lib/date'
 import { useState, useEffect, useRef } from 'react'
 import { AttachmentField } from '@/components/ui/AttachmentField'
 import { toast } from 'sonner'
@@ -74,7 +76,7 @@ export default function AddIDModal({
   const [managerName, setManagerName] = useState('')
   const [issueDate, setIssueDate] = useState('')
   const [expiryDate, setExpiryDate] = useState('')
-  const [txStartDate, setTxStartDate] = useState(new Date().toISOString().slice(0, 10))
+  const [txStartDate, setTxStartDate] = useState(baghdadDay())
   const [grade, setGrade] = useState('الأولى')
   const [status, setStatus] = useState<CompanyIDStatus>('in_progress')
   const [lawyerId, setLawyerId] = useState('db13125d-3aa1-46ab-9159-8fad18746623')
@@ -107,10 +109,10 @@ export default function AddIDModal({
       setSelectedCompany(foundCo)
       setCompanySearch(record.company_name || foundCo?.name || '')
       setIdNumber(record.id_number || '')
-      setManagerName(record.manager_name || foundCo?.managers?.find(m => m.active)?.name || foundCo?.manager || '')
+      setManagerName(record.manager_name || activeManagerName(foundCo))
       setIssueDate(record.issue_date || '')
       setExpiryDate(record.expiry_date || '')
-      setTxStartDate(record.tx_start_date || new Date().toISOString().slice(0, 10))
+      setTxStartDate(record.tx_start_date || baghdadDay())
       setGrade(record.grade || 'الأولى')
       setStatus(record.status || (record.id_number || record.issue_date ? 'done' : 'in_progress'))
       setNotes(record.notes || '')
@@ -120,8 +122,7 @@ export default function AddIDModal({
       if (initialCompany) {
         setSelectedCompany(initialCompany)
         setCompanySearch(initialCompany.name)
-        const activeMgr = initialCompany.managers?.find((m: CompanyManager) => m.active)?.name || initialCompany.managers?.[0]?.name || initialCompany.manager || ''
-        setManagerName(activeMgr)
+        setManagerName(activeManagerName(initialCompany))
       } else {
         setSelectedCompany(null)
         setCompanySearch('')
@@ -130,7 +131,7 @@ export default function AddIDModal({
       setIdNumber('')
       setIssueDate('')
       setExpiryDate('')
-      setTxStartDate(new Date().toISOString().slice(0, 10))
+      setTxStartDate(baghdadDay())
       setGrade('الأولى')
       setStatus('in_progress')
       setNotes('')
@@ -329,7 +330,7 @@ export default function AddIDModal({
             <div className="relative flex flex-col gap-1.5" ref={autocompleteRef}>
               <label className="text-xs font-semibold text-text-2">الشركة المعنية *</label>
               <div className="relative">
-                <input
+                <input aria-label="ابحث عن الشركة أو اكتب اسم الشركة"
                   type="text"
                   value={companySearch}
                   onChange={e => {
@@ -357,8 +358,7 @@ export default function AddIDModal({
                         e.preventDefault()
                         setSelectedCompany(c)
                         setCompanySearch(c.name)
-                        const activeMgr = c.managers?.find((m: CompanyManager) => m.active)?.name || c.managers?.[0]?.name || c.manager || ''
-                        if (activeMgr) setManagerName(activeMgr)
+                        setManagerName(activeManagerName(c))
                         setIsDropdownOpen(false)
                       }}
                       className={cn(
@@ -367,7 +367,7 @@ export default function AddIDModal({
                       )}
                     >
                       <span className="font-bold text-text truncate">{c.name}</span>
-                      <span className="text-[11px] text-text-3 flex-none mr-2">({c.kind || 'شركة'})</span>
+                      <span className="text-[12px] text-text-3 flex-none mr-2">({c.kind || 'شركة'})</span>
                     </button>
                   ))}
                 </div>
@@ -455,7 +455,7 @@ export default function AddIDModal({
                   className={cn(
                     'flex items-center justify-center gap-1.5 h-9 px-3 rounded-xl border text-xs font-bold transition cursor-pointer',
                     status === 'in_progress'
-                      ? 'border-amber-500/50 bg-amber-500/15 text-amber-600 dark:text-amber-400'
+                      ? 'border-amber-500/50 bg-amber-500/15 text-[var(--warn)]'
                       : 'border-border bg-surface-2 text-text-3 hover:text-text'
                   )}
                 >
@@ -469,7 +469,7 @@ export default function AddIDModal({
                   className={cn(
                     'flex items-center justify-center gap-1.5 h-9 px-3 rounded-xl border text-xs font-bold transition cursor-pointer',
                     status === 'done'
-                      ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
+                      ? 'border-emerald-500/50 bg-emerald-500/15 text-[var(--ok)]'
                       : 'border-border bg-surface-2 text-text-3 hover:text-text'
                   )}
                 >
@@ -483,7 +483,7 @@ export default function AddIDModal({
                   className={cn(
                     'flex items-center justify-center gap-1.5 h-9 px-3 rounded-xl border text-xs font-bold transition cursor-pointer',
                     status === 'lacks'
-                      ? 'border-rose-500/50 bg-rose-500/15 text-rose-600 dark:text-rose-400'
+                      ? 'border-rose-500/50 bg-rose-500/15 text-[var(--bad)]'
                       : 'border-border bg-surface-2 text-text-3 hover:text-text'
                   )}
                 >

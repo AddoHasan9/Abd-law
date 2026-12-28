@@ -39,6 +39,27 @@ function getInitials(name?: string | null): string {
   return (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase()
 }
 
+/** صورة المستخدم فوق أحرف اسمه: إن لم تكن له صورة تبقى الأحرف */
+function Avatar({ src, name, className = '' }: { src: string | null; name: string; className?: string }) {
+  const [failed, setFailed] = useState(false)
+  return (
+    <div className={`relative w-full h-full bg-[var(--surface-2)] rounded-full overflow-hidden flex items-center justify-center text-[var(--accent)] font-extrabold ${className}`}>
+      {getInitials(name)}
+      {src && !failed && (
+        // eslint-disable-next-line @next/next/no-img-element -- صورة خاصة بالجلسة، لا يمر عليها مُحسّن الصور
+        <img
+          src={src}
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover"
+          // قد يفشل التحميل قبل أن يبدأ React، فلا يصل onError
+          ref={el => { if (el?.complete && !el.naturalWidth) setFailed(true) }}
+          onError={() => setFailed(true)}
+        />
+      )}
+    </div>
+  )
+}
+
 function PageTitle() {
   const pathname = usePathname()
   const params = useSearchParams()
@@ -58,7 +79,6 @@ export default function Topbar({ profile, title, subtitle, notifCount = 0, onMen
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false)
   const [isCommandOpen, setIsCommandOpen] = useState(false)
   const [userProfile, setUserProfile] = useState<Profile | null>(profile ?? null)
-  const [imgError, setImgError] = useState(false)
   const [loggingOut, setLoggingOut] = useState(false)
 
   const menuRef = useRef<HTMLDivElement>(null)
@@ -126,7 +146,6 @@ export default function Topbar({ profile, title, subtitle, notifCount = 0, onMen
   // التجهيز الديناميكي للبيانات
   const displayName = userProfile?.name?.trim() || userProfile?.email?.split('@')[0] || 'مستخدم'
   const roleLabel = userProfile?.role ? (ROLE_LABELS[userProfile.role] || userProfile.role) : 'مستخدم'
-  const initials = getInitials(displayName)
   const avatarUrl = userProfile?.avatar_url || null
 
   return (
@@ -154,7 +173,7 @@ export default function Topbar({ profile, title, subtitle, notifCount = 0, onMen
       >
         <span className="material-symbols-outlined text-[18px] text-[var(--text-3)] group-hover:text-[var(--accent)] transition-colors">search</span>
         <span className="group-hover:text-[var(--text)] transition-colors">البحث في النظام…</span>
-        <span className="kbd border border-[var(--glass-border)] bg-[color:color-mix(in_srgb,var(--surface-3)_80%,transparent)] text-[10.5px]">Ctrl K</span>
+        <span className="kbd border border-[var(--glass-border)] bg-[color:color-mix(in_srgb,var(--surface-3)_80%,transparent)] text-[12px]">Ctrl K</span>
       </button>
 
       <ReminderCenter />
@@ -182,24 +201,13 @@ export default function Topbar({ profile, title, subtitle, notifCount = 0, onMen
             <span className="text-xs font-bold text-[var(--text)] max-w-[130px] truncate" title={displayName}>
               {displayName}
             </span>
-            <span className="text-[10px] text-[var(--text-3)] font-medium mt-0.5" title={roleLabel}>
+            <span className="text-[12px] text-[var(--text-3)] font-medium mt-0.5" title={roleLabel}>
               {roleLabel}
             </span>
           </div>
 
           <div className="w-8 h-8 rounded-full bg-[var(--brand)] flex items-center justify-center p-0.5 shadow-xs flex-shrink-0 relative hover:scale-105 transition-transform duration-200">
-            {avatarUrl && !imgError ? (
-              <img
-                src={avatarUrl}
-                alt={displayName}
-                className="w-full h-full rounded-full object-cover"
-                onError={() => setImgError(true)}
-              />
-            ) : (
-              <div className="w-full h-full bg-[var(--surface-2)] rounded-full flex items-center justify-center text-[var(--accent)] font-extrabold text-xs">
-                {initials}
-              </div>
-            )}
+            <Avatar src={avatarUrl} name={displayName} className="text-xs" />
           </div>
 
           <Icon
@@ -221,17 +229,7 @@ export default function Topbar({ profile, title, subtitle, notifCount = 0, onMen
                 {/* Avatar with Green Online Status Dot */}
                 <div className="relative shrink-0">
                   <div className="w-11 h-11 rounded-full bg-[var(--brand)] flex items-center justify-center p-0.5 shadow-sm">
-                    {avatarUrl && !imgError ? (
-                      <img
-                        src={avatarUrl}
-                        alt={displayName}
-                        className="w-full h-full rounded-full object-cover"
-                      />
-                    ) : (
-                      <div className="w-full h-full bg-[var(--surface-2)] rounded-full flex items-center justify-center text-[var(--accent)] font-extrabold text-sm">
-                        {initials}
-                      </div>
-                    )}
+                    <Avatar src={avatarUrl} name={displayName} className="text-sm" />
                   </div>
                   {/* Online Green Badge */}
                   <span className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 rounded-full border-2 border-[var(--surface)] shadow-xs" title="متصل الآن" />
@@ -247,7 +245,7 @@ export default function Topbar({ profile, title, subtitle, notifCount = 0, onMen
                       {userProfile.email}
                     </div>
                   )}
-                  <span className="inline-flex items-center mt-1 px-2 py-0.5 text-[10.5px] font-bold rounded-full bg-[var(--accent-soft)] text-[var(--accent)] dark:bg-[color:color-mix(in_srgb,var(--accent)_60%,transparent)] dark:text-[var(--accent)] border border-[color:color-mix(in_srgb,var(--accent)_60%,transparent)] dark:border-[color:color-mix(in_srgb,var(--accent)_50%,transparent)]">
+                  <span className="inline-flex items-center mt-1 px-2 py-0.5 text-[12px] font-bold rounded-full bg-[var(--accent-soft)] text-[var(--accent)] dark:bg-[color:color-mix(in_srgb,var(--accent)_60%,transparent)] dark:text-[var(--accent)] border border-[color:color-mix(in_srgb,var(--accent)_60%,transparent)] dark:border-[color:color-mix(in_srgb,var(--accent)_50%,transparent)]">
                     {roleLabel}
                   </span>
                 </div>
@@ -269,7 +267,7 @@ export default function Topbar({ profile, title, subtitle, notifCount = 0, onMen
                   <span className="material-symbols-outlined text-[18px] text-slate-500 group-hover:text-[var(--accent)] transition-colors">account_circle</span>
                   <span>الملف الشخصي</span>
                 </div>
-                <span className="kbd text-[10.5px] font-mono text-[var(--text-3)] px-1.5 py-0.5 rounded border border-[var(--line-soft)] bg-[var(--surface-2)]">
+                <span className="kbd text-[12px] font-mono text-[var(--text-3)] px-1.5 py-0.5 rounded border border-[var(--line-soft)] bg-[var(--surface-2)]">
                   ⌘ P
                 </span>
               </button>
@@ -282,10 +280,10 @@ export default function Topbar({ profile, title, subtitle, notifCount = 0, onMen
                   className="flex items-center justify-between px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/80 rounded-xl transition-colors group text-right"
                 >
                   <div className="flex items-center gap-2.5">
-                    <span className="material-symbols-outlined text-[18px] text-emerald-500 group-hover:scale-105 transition-transform">verified_user</span>
+                    <span className="material-symbols-outlined text-[18px] text-[var(--ok)] group-hover:scale-105 transition-transform">verified_user</span>
                     <span>إدارة المستخدمين</span>
                   </div>
-                  <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/60 dark:border-emerald-800/50 px-1.5 py-0.5 rounded-full">
+                  <span className="text-[12px] font-bold text-[var(--ok)] bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/60 dark:border-emerald-800/50 px-1.5 py-0.5 rounded-full">
                     مسؤول
                   </span>
                 </Link>
@@ -301,7 +299,7 @@ export default function Topbar({ profile, title, subtitle, notifCount = 0, onMen
                   <span className="material-symbols-outlined text-[18px] text-slate-500 group-hover:text-[var(--accent)] transition-colors">settings</span>
                   <span>إعدادات الحساب</span>
                 </div>
-                <span className="kbd text-[10.5px] font-mono text-[var(--text-3)] px-1.5 py-0.5 rounded border border-[var(--line-soft)] bg-[var(--surface-2)]">
+                <span className="kbd text-[12px] font-mono text-[var(--text-3)] px-1.5 py-0.5 rounded border border-[var(--line-soft)] bg-[var(--surface-2)]">
                   ⌘ ,
                 </span>
               </Link>
@@ -366,9 +364,9 @@ export default function Topbar({ profile, title, subtitle, notifCount = 0, onMen
                 type="button"
                 disabled={loggingOut}
                 onClick={handleSignout}
-                className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-xl transition-colors disabled:opacity-50 text-right cursor-pointer group"
+                className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold text-[var(--bad)] hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-xl transition-colors disabled:opacity-50 text-right cursor-pointer group"
               >
-                <span className="material-symbols-outlined text-[18px] text-rose-500 group-hover:-translate-x-0.5 transition-transform">logout</span>
+                <span className="material-symbols-outlined text-[18px] text-[var(--bad)] group-hover:-translate-x-0.5 transition-transform">logout</span>
                 <span>{loggingOut ? 'جارٍ تسجيل الخروج…' : 'تسجيل الخروج'}</span>
               </button>
             </div>

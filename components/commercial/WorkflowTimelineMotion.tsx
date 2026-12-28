@@ -133,7 +133,6 @@ export default function WorkflowTimelineMotion({
         {steps.map((step, idx) => {
           const isDone = step.state === 'done'
           const isDoing = step.state === 'doing'
-          const isWait = step.state === 'wait'
 
           return (
             <motion.div
@@ -187,7 +186,7 @@ export default function WorkflowTimelineMotion({
                       </span>
                     </>
                   ) : isDone ? (
-                    <div className="w-10 h-10 rounded-full bg-[var(--brand)] text-white flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-full bg-[var(--brand)] text-[var(--on-ink)] flex items-center justify-center">
                       <Check className="w-5 h-5 stroke-[3]" />
                     </div>
                   ) : (
@@ -222,7 +221,7 @@ export default function WorkflowTimelineMotion({
                     )}
 
                     {isDone && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-black bg-[var(--accent-soft)] text-[var(--accent)] dark:text-[var(--accent)]">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[12px] font-black bg-[var(--accent-soft)] text-[var(--accent)] dark:text-[var(--accent)]">
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         <span>مكتملة</span>
                       </span>
@@ -231,12 +230,12 @@ export default function WorkflowTimelineMotion({
 
                   {/* Subtitle / Owner & Timestamp */}
                   <div className="flex items-center gap-2 text-xs text-[var(--text-3)] font-medium">
-                    <span className="flex items-center gap-1 text-[11.5px]">
+                    <span className="flex items-center gap-1 text-[12px]">
                       <User className="w-3.5 h-3.5 text-[var(--text-3)]" />
                       <span>المسؤول: {step.owner_kind || 'المدير المختص'}</span>
                     </span>
                     {isDone && step.done_at && (
-                      <span className="text-[11px] text-[var(--text-3)] font-semibold num border-s border-[var(--line-soft)] ps-2">
+                      <span className="text-[12px] text-[var(--text-3)] font-semibold num border-s border-[var(--line-soft)] ps-2">
                         {formatArabicDate(step.done_at)}
                       </span>
                     )}
@@ -253,7 +252,7 @@ export default function WorkflowTimelineMotion({
                     whileTap={{ scale: 0.94 }}
                     onClick={() => handleComplete(step.id, step.step_order)}
                     disabled={animatingStepId === step.id}
-                    className="px-5 py-2.5 rounded-full font-black text-xs sm:text-sm bg-[var(--accent)] hover:bg-[color:color-mix(in_srgb,var(--accent)_86%,#000)] text-white dark:text-slate-950 transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                    className="btn btn-primary"
                   >
                     <span>إكمال الخطوة</span>
                     <CheckCheck className="w-5 h-5 stroke-[2.5]" />
@@ -269,7 +268,7 @@ export default function WorkflowTimelineMotion({
                     <span>تراجع</span>
                   </button>
                 ) : (
-                  <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/80 px-3 py-1.5 rounded-xl flex items-center gap-1.5 border border-slate-200 dark:border-slate-700/60">
+                  <span className="text-[12px] font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/80 px-3 py-1.5 rounded-xl flex items-center gap-1.5 border border-slate-200 dark:border-slate-700/60">
                     <Lock className="w-3.5 h-3.5" />
                     <span>مغلقة</span>
                   </span>
@@ -291,7 +290,7 @@ export default function WorkflowTimelineMotion({
           <button
             type="button"
             onClick={onTransferToDeposit}
-            className="w-full py-4 px-6 rounded-2xl font-black text-sm bg-[var(--brand)] hover:brightness-110 active:scale-98 text-white flex items-center justify-center gap-2.5 transition cursor-pointer border border-white/20"
+            className="btn btn-primary w-full"
           >
             <ShieldCheck className="w-5 h-5" />
             <span>اكتمل التأسيس — إدخال بيانات الشهادة والتحويل لمسار إطلاق الوديعة ←</span>

@@ -80,7 +80,7 @@ export default function UserViewModal({ setViewingUser, viewingUser, auditLogs }
                   <div key={a.id} className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--line-soft)] text-xs flex flex-col gap-1">
                     <span className="font-bold text-[var(--accent)]">{a.action}</span>
                     <span className="text-[var(--text-2)]">{a.details}</span>
-                    <span className="text-[10px] text-[var(--text-3)] mt-1">
+                    <span className="text-[12px] text-[var(--text-3)] mt-1">
                       بواسطة: {a.performedBy} • {formatDate(a.timestamp, true)}
                     </span>
                   </div>

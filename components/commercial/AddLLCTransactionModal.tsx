@@ -1,5 +1,7 @@
 'use client'
 
+import { activeManagerName } from '@/lib/company-manager'
+import { baghdadDay } from '@/lib/date'
 import { useState, useEffect, useRef } from 'react'
 import { toast } from 'sonner'
 import { Mi } from '@/components/ui/Mi'
@@ -10,7 +12,7 @@ import { checkClearance } from '@/components/clearance/ClearanceAlert'
 import { useModalBodyLock } from '@/lib/hooks/useModalBodyLock'
 import { createLLCTransactionAction } from '@/app/(app)/commercial/llc/actions'
 import { getActiveLawyersAction } from '@/app/(app)/settings/users/actions'
-import type { Company } from '@/types/database'
+import type { Company, CompanyWithWorkflow } from '@/types/database'
 
 interface Props {
   isOpen: boolean
@@ -67,7 +69,7 @@ export default function AddLLCTransactionModal({
 
   // Transaction Fields
   const [managerName, setManagerName] = useState('')
-  const [txStartDate, setTxStartDate] = useState(new Date().toISOString().slice(0, 10))
+  const [txStartDate, setTxStartDate] = useState(baghdadDay())
   const [lacks, setLacks] = useState('')
   const [notes, setNotes] = useState('')
   const [fee, setFee] = useState('')
@@ -93,7 +95,7 @@ export default function AddLLCTransactionModal({
     setSelectedCompany(null)
     setCompanySearch('')
     setManagerName('')
-    setTxStartDate(new Date().toISOString().slice(0, 10))
+    setTxStartDate(baghdadDay())
     setLacks('')
     setNotes('')
     setFee('')
@@ -259,18 +261,18 @@ export default function AddLLCTransactionModal({
                   اسم الشركة (اختيار من المسجلة أو كتابة يدوية) *
                 </label>
                 {selectedCompany ? (
-                  <span style={{ fontSize: '11.5px', color: 'var(--ok)', fontWeight: 700 }}>
+                  <span style={{ fontSize: '12px', color: 'var(--ok)', fontWeight: 700 }}>
                     ✓ شركة مسجلة بالنظام
                   </span>
                 ) : companySearch.trim() ? (
-                  <span style={{ fontSize: '11.5px', color: 'var(--accent)', fontWeight: 700 }}>
+                  <span style={{ fontSize: '12px', color: 'var(--accent)', fontWeight: 700 }}>
                     ✎ كتابة يدوية
                   </span>
                 ) : null}
               </div>
 
               <div style={{ position: 'relative', width: '100%' }}>
-                <input
+                <input aria-label="ابحث عن شركة مسجلة أو اكتب اسم الشركة يدوياً"
                   id="llc-co-search"
                   type="text"
                   className="input"
@@ -337,7 +339,7 @@ export default function AddLLCTransactionModal({
                         e.preventDefault()
                         setSelectedCompany(c)
                         setCompanySearch(c.name)
-                        if (c.manager) setManagerName(c.manager)
+                        setManagerName(activeManagerName(c as CompanyWithWorkflow))
                         if (c.phone) setPhone(c.phone)
                         if (c.capital) setCapitalBefore(formatNumberWithCommas(c.capital))
                         setIsDropdownOpen(false)
@@ -355,7 +357,7 @@ export default function AddLLCTransactionModal({
                       }}
                     >
                       <span style={{ fontWeight: 700 }}>{c.name}</span>
-                      <span style={{ fontSize: '11px', color: 'var(--text-3)' }}>({c.kind || 'شركة'})</span>
+                      <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>({c.kind || 'شركة'})</span>
                     </div>
                   ))}
                 </div>
@@ -458,7 +460,7 @@ export default function AddLLCTransactionModal({
             {/* 4. حقل النواقص */}
             <div className="field">
               <label htmlFor="llc-lacks" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span className="material-symbols-outlined text-[16px] text-amber-500">warning</span>
+                <span className="material-symbols-outlined text-[16px] text-[var(--warn)]">warning</span>
                 <span>النواقص والمستندات المطلوبة (إن وجدت)</span>
               </label>
               <textarea
@@ -487,7 +489,7 @@ export default function AddLLCTransactionModal({
             {/* 6. الأتعاب، الهاتف والمحامي المكلف (اختياري) */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '12px', background: 'var(--surface-2)', padding: '12px', borderRadius: 'var(--r-sm)', border: '1px solid var(--line-soft)' }}>
               <div className="field" style={{ marginBottom: 0 }}>
-                <label htmlFor="llc-fee" style={{ fontSize: '11.5px' }}>المبلغ / الأتعاب (د.ع)</label>
+                <label htmlFor="llc-fee" style={{ fontSize: '12px' }}>المبلغ / الأتعاب (د.ع)</label>
                 <input
                   id="llc-fee"
                   type="text"
@@ -499,7 +501,7 @@ export default function AddLLCTransactionModal({
               </div>
 
               <div className="field" style={{ marginBottom: 0 }}>
-                <label htmlFor="llc-phone" style={{ fontSize: '11.5px' }}>هاتف المتابعة</label>
+                <label htmlFor="llc-phone" style={{ fontSize: '12px' }}>هاتف المتابعة</label>
                 <input
                   id="llc-phone"
                   type="text"
@@ -511,7 +513,7 @@ export default function AddLLCTransactionModal({
               </div>
 
               <div className="field" style={{ marginBottom: 0 }}>
-                <label htmlFor="llc-priority" style={{ fontSize: '11.5px' }}>الأولوية</label>
+                <label htmlFor="llc-priority" style={{ fontSize: '12px' }}>الأولوية</label>
                 <select
                   id="llc-priority"
                   className="input"
@@ -526,7 +528,7 @@ export default function AddLLCTransactionModal({
               </div>
 
               <div className="field" style={{ marginBottom: 0 }}>
-                <label htmlFor="llc-lawyer" style={{ fontSize: '11.5px', fontWeight: 700, color: 'var(--accent)' }}>
+                <label htmlFor="llc-lawyer" style={{ fontSize: '12px', fontWeight: 700, color: 'var(--accent)' }}>
                   المحامي المكلّف / المسؤول *
                 </label>
                 <select

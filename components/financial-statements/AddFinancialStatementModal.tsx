@@ -1,5 +1,6 @@
 'use client'
 
+import { baghdadDay } from '@/lib/date'
 import { useState, useEffect, useRef } from 'react'
 import { isEstablishedCompany } from '@/lib/company-status'
 import { Mi } from '@/components/ui/Mi'
@@ -207,10 +208,10 @@ export default function AddFinancialStatementModal({
         const updated = { ...r, [field]: value }
         // Auto-set today date when enabling switch if date was empty
         if (field === 'tax_submitted' && value === true && !r.date_submitted_tax) {
-          updated.date_submitted_tax = new Date().toISOString().slice(0, 10)
+          updated.date_submitted_tax = baghdadDay()
         }
         if (field === 'registrar_submitted' && value === true && !r.date_submitted_registrar) {
-          updated.date_submitted_registrar = new Date().toISOString().slice(0, 10)
+          updated.date_submitted_registrar = baghdadDay()
         }
         return updated
       })
@@ -251,9 +252,9 @@ export default function AddFinancialStatementModal({
       const res = await updateFinancialStatementAction(editingStatement.id, {
         year: editYear,
         date_received: editDateReceived,
-        date_submitted_tax: editTaxSubmitted ? (editDateSubmittedTax || new Date().toISOString().slice(0, 10)) : '',
-        date_submitted_registrar: editRegistrarSubmitted ? (editDateSubmittedRegistrar || new Date().toISOString().slice(0, 10)) : '',
-        date_submitted: editRegistrarSubmitted ? (editDateSubmittedRegistrar || new Date().toISOString().slice(0, 10)) : '',
+        date_submitted_tax: editTaxSubmitted ? (editDateSubmittedTax || baghdadDay()) : '',
+        date_submitted_registrar: editRegistrarSubmitted ? (editDateSubmittedRegistrar || baghdadDay()) : '',
+        date_submitted: editRegistrarSubmitted ? (editDateSubmittedRegistrar || baghdadDay()) : '',
         tax_submitted: editTaxSubmitted,
         registrar_submitted: editRegistrarSubmitted,
         notes: editNotes,
@@ -285,9 +286,9 @@ export default function AddFinancialStatementModal({
         rows: rows.map(r => ({
           year: r.year,
           date_received: r.date_received,
-          date_submitted_tax: r.tax_submitted ? (r.date_submitted_tax || new Date().toISOString().slice(0, 10)) : undefined,
-          date_submitted_registrar: r.registrar_submitted ? (r.date_submitted_registrar || new Date().toISOString().slice(0, 10)) : undefined,
-          date_submitted: r.registrar_submitted ? (r.date_submitted_registrar || new Date().toISOString().slice(0, 10)) : undefined,
+          date_submitted_tax: r.tax_submitted ? (r.date_submitted_tax || baghdadDay()) : undefined,
+          date_submitted_registrar: r.registrar_submitted ? (r.date_submitted_registrar || baghdadDay()) : undefined,
+          date_submitted: r.registrar_submitted ? (r.date_submitted_registrar || baghdadDay()) : undefined,
           notes: r.notes,
         })),
       })
@@ -306,7 +307,7 @@ export default function AddFinancialStatementModal({
   }
 
   const setTodayDate = (setter: (val: string) => void) => {
-    setter(new Date().toISOString().slice(0, 10))
+    setter(baghdadDay())
   }
 
   return createPortal(
@@ -367,7 +368,7 @@ export default function AddFinancialStatementModal({
               color: 'var(--text)',
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span style={{ color: '#d97706', fontSize: '16px' }}><Mi n="account_balance" /></span>
+                <span style={{ color: 'var(--warn)', fontSize: '16px' }}><Mi n="account_balance" /></span>
                 <span>مهلة الضرائب القانونية: <strong>31 تموز (31/7)</strong></span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -382,7 +383,7 @@ export default function AddFinancialStatementModal({
                 الشركة المعنية (مسجلة بالنظام أو خارجية) *
               </label>
               <div style={{ position: 'relative', width: '100%' }}>
-                <input
+                <input aria-label="ابحث عن شركة مسجلة أو اكتب اسم شركة خارجية"
                   id="fs-company-search"
                   type="text"
                   className="input"
@@ -407,7 +408,7 @@ export default function AddFinancialStatementModal({
                       top: '50%',
                       transform: 'translateY(-50%)',
                       color: 'var(--ok)',
-                      fontSize: '11.5px',
+                      fontSize: '12px',
                       fontWeight: 700,
                       background: 'var(--ok-soft)',
                       padding: '2px 8px',
@@ -425,7 +426,7 @@ export default function AddFinancialStatementModal({
                       top: '50%',
                       transform: 'translateY(-50%)',
                       color: 'var(--accent)',
-                      fontSize: '11.5px',
+                      fontSize: '12px',
                       fontWeight: 700,
                       background: 'var(--accent-soft)',
                       padding: '2px 8px',
@@ -488,7 +489,7 @@ export default function AddFinancialStatementModal({
                         }}
                       >
                         <span style={{ fontWeight: 700 }}>{c.name}</span>
-                        <span style={{ fontSize: '11px', color: 'var(--text-3)', background: 'var(--surface-2)', padding: '2px 6px', borderRadius: '4px' }}>
+                        <span style={{ fontSize: '12px', color: 'var(--text-3)', background: 'var(--surface-2)', padding: '2px 6px', borderRadius: '4px' }}>
                           {c.kind}
                         </span>
                       </div>
@@ -549,7 +550,7 @@ export default function AddFinancialStatementModal({
                         type="button"
                         onClick={() => setTodayDate(setEditDateReceived)}
                         className="btn btn-ghost"
-                        style={{ padding: '0 10px', fontSize: '11px', whiteSpace: 'nowrap' }}
+                        style={{ padding: '0 10px', fontSize: '12px', whiteSpace: 'nowrap' }}
                       >
                         اليوم
                       </button>
@@ -578,7 +579,7 @@ export default function AddFinancialStatementModal({
                           const checked = e.target.checked
                           setEditTaxSubmitted(checked)
                           if (checked && !editDateSubmittedTax) {
-                            setEditDateSubmittedTax(new Date().toISOString().slice(0, 10))
+                            setEditDateSubmittedTax(baghdadDay())
                           }
                         }}
                         style={{ width: '18px', height: '18px', accentColor: 'var(--accent)', cursor: 'pointer' }}
@@ -587,7 +588,7 @@ export default function AddFinancialStatementModal({
                         <div style={{ fontSize: '13px', fontWeight: 800, color: 'var(--text)' }}>
                           تم التسليم للهيئة العامة للضرائب <Mi n="account_balance" />
                         </div>
-                        <div style={{ fontSize: '11px', color: 'var(--text-3)' }}>
+                        <div style={{ fontSize: '12px', color: 'var(--text-3)' }}>
                           المهلة القصوى: 31/07/{editYear + 1}
                         </div>
                       </div>
@@ -595,7 +596,7 @@ export default function AddFinancialStatementModal({
 
                     {editTaxSubmitted && (
                       <div className="field" style={{ margin: 0 }}>
-                        <label style={{ fontSize: '11.5px', fontWeight: 600, color: 'var(--text-2)' }}>تاريخ التسليم للضرائب</label>
+                        <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-2)' }}>تاريخ التسليم للضرائب</label>
                         <div style={{ display: 'flex', gap: '6px' }}>
                           <input aria-label="تاريخ التسليم للضرائب"
                             type="date"
@@ -609,7 +610,7 @@ export default function AddFinancialStatementModal({
                             type="button"
                             onClick={() => setTodayDate(setEditDateSubmittedTax)}
                             className="btn btn-ghost"
-                            style={{ padding: '0 10px', fontSize: '11px', whiteSpace: 'nowrap' }}
+                            style={{ padding: '0 10px', fontSize: '12px', whiteSpace: 'nowrap' }}
                           >
                             اليوم
                           </button>
@@ -636,7 +637,7 @@ export default function AddFinancialStatementModal({
                           const checked = e.target.checked
                           setEditRegistrarSubmitted(checked)
                           if (checked && !editDateSubmittedRegistrar) {
-                            setEditDateSubmittedRegistrar(new Date().toISOString().slice(0, 10))
+                            setEditDateSubmittedRegistrar(baghdadDay())
                           }
                         }}
                         style={{ width: '18px', height: '18px', accentColor: 'var(--accent)', cursor: 'pointer' }}
@@ -645,7 +646,7 @@ export default function AddFinancialStatementModal({
                         <div style={{ fontSize: '13px', fontWeight: 800, color: 'var(--text)' }}>
                           تم التسليم لدائرة تسجيل الشركات <Mi n="domain" />
                         </div>
-                        <div style={{ fontSize: '11px', color: 'var(--text-3)' }}>
+                        <div style={{ fontSize: '12px', color: 'var(--text-3)' }}>
                           المهلة القصوى: 07/10/{editYear + 1}
                         </div>
                       </div>
@@ -653,7 +654,7 @@ export default function AddFinancialStatementModal({
 
                     {editRegistrarSubmitted && (
                       <div className="field" style={{ margin: 0 }}>
-                        <label style={{ fontSize: '11.5px', fontWeight: 600, color: 'var(--text-2)' }}>تاريخ التسليم لمسجل الشركات</label>
+                        <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-2)' }}>تاريخ التسليم لمسجل الشركات</label>
                         <div style={{ display: 'flex', gap: '6px' }}>
                           <input aria-label="تاريخ التسليم لمسجل الشركات"
                             type="date"
@@ -667,7 +668,7 @@ export default function AddFinancialStatementModal({
                             type="button"
                             onClick={() => setTodayDate(setEditDateSubmittedRegistrar)}
                             className="btn btn-ghost"
-                            style={{ padding: '0 10px', fontSize: '11px', whiteSpace: 'nowrap' }}
+                            style={{ padding: '0 10px', fontSize: '12px', whiteSpace: 'nowrap' }}
                           >
                             اليوم
                           </button>
@@ -766,9 +767,9 @@ export default function AddFinancialStatementModal({
                           />
                           <button
                             type="button"
-                            onClick={() => handleRowChange(row.rowId, 'date_received', new Date().toISOString().slice(0, 10))}
+                            onClick={() => handleRowChange(row.rowId, 'date_received', baghdadDay())}
                             className="btn btn-ghost"
-                            style={{ padding: '0 10px', fontSize: '11px', whiteSpace: 'nowrap' }}
+                            style={{ padding: '0 10px', fontSize: '12px', whiteSpace: 'nowrap' }}
                           >
                             اليوم
                           </button>
@@ -800,7 +801,7 @@ export default function AddFinancialStatementModal({
                             <div style={{ fontSize: '13px', fontWeight: 800, color: 'var(--text)' }}>
                               تم التسليم للضرائب <Mi n="account_balance" />
                             </div>
-                            <div style={{ fontSize: '11px', color: 'var(--text-3)' }}>
+                            <div style={{ fontSize: '12px', color: 'var(--text-3)' }}>
                               المهلة: 31/07/{row.year + 1}
                             </div>
                           </div>
@@ -808,7 +809,7 @@ export default function AddFinancialStatementModal({
 
                         {row.tax_submitted && (
                           <div className="field" style={{ margin: 0 }}>
-                            <label style={{ fontSize: '11.5px', fontWeight: 600, color: 'var(--text-2)' }}>تاريخ التسليم للضرائب</label>
+                            <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-2)' }}>تاريخ التسليم للضرائب</label>
                             <div style={{ display: 'flex', gap: '6px' }}>
                               <input aria-label="تاريخ التسليم للضرائب"
                                 type="date"
@@ -820,9 +821,9 @@ export default function AddFinancialStatementModal({
                               />
                               <button
                                 type="button"
-                                onClick={() => handleRowChange(row.rowId, 'date_submitted_tax', new Date().toISOString().slice(0, 10))}
+                                onClick={() => handleRowChange(row.rowId, 'date_submitted_tax', baghdadDay())}
                                 className="btn btn-ghost"
-                                style={{ padding: '0 10px', fontSize: '11px', whiteSpace: 'nowrap' }}
+                                style={{ padding: '0 10px', fontSize: '12px', whiteSpace: 'nowrap' }}
                               >
                                 اليوم
                               </button>
@@ -852,7 +853,7 @@ export default function AddFinancialStatementModal({
                             <div style={{ fontSize: '13px', fontWeight: 800, color: 'var(--text)' }}>
                               تم التسليم لمسجل الشركات <Mi n="domain" />
                             </div>
-                            <div style={{ fontSize: '11px', color: 'var(--text-3)' }}>
+                            <div style={{ fontSize: '12px', color: 'var(--text-3)' }}>
                               المهلة: 07/10/{row.year + 1}
                             </div>
                           </div>
@@ -860,7 +861,7 @@ export default function AddFinancialStatementModal({
 
                         {row.registrar_submitted && (
                           <div className="field" style={{ margin: 0 }}>
-                            <label style={{ fontSize: '11.5px', fontWeight: 600, color: 'var(--text-2)' }}>تاريخ التسليم لمسجل الشركات</label>
+                            <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-2)' }}>تاريخ التسليم لمسجل الشركات</label>
                             <div style={{ display: 'flex', gap: '6px' }}>
                               <input aria-label="تاريخ التسليم لمسجل الشركات"
                                 type="date"
@@ -872,9 +873,9 @@ export default function AddFinancialStatementModal({
                               />
                               <button
                                 type="button"
-                                onClick={() => handleRowChange(row.rowId, 'date_submitted_registrar', new Date().toISOString().slice(0, 10))}
+                                onClick={() => handleRowChange(row.rowId, 'date_submitted_registrar', baghdadDay())}
                                 className="btn btn-ghost"
-                                style={{ padding: '0 10px', fontSize: '11px', whiteSpace: 'nowrap' }}
+                                style={{ padding: '0 10px', fontSize: '12px', whiteSpace: 'nowrap' }}
                               >
                                 اليوم
                               </button>

@@ -1,8 +1,10 @@
 'use client'
 
 /** تعديل المعاملة */
+import { activeManagerName } from '@/lib/company-manager'
+import { baghdadDay } from '@/lib/date'
 import type { useRouter } from 'next/navigation'
-import type { Dispatch, SetStateAction } from 'react'
+import { useState, type Dispatch, type SetStateAction } from 'react'
 import { toast } from 'sonner'
 import { showError } from '@/components/ui/ConfirmDialog'
 import { TX_TYPES, formatNumberWithCommas } from '@/lib/constants'
@@ -20,12 +22,14 @@ interface Props {
   triggerToast: (msg: string) => void
   router: ReturnType<typeof useRouter>
   companies: Company[]
-  getPersonInCharge: (co?: CompanyWithWorkflow | Company | null) => { name: string; roleLabel: string; }
   lawyerList: { id: string; name: string; }[]
   handleDelete: (txId: string) => Promise<void>
 }
 
-export default function TransactionEditModal({ setEditTx, editTx, setLocalRows, companyMap, triggerToast, router, companies, getPersonInCharge, lawyerList, handleDelete }: Props) {
+export default function TransactionEditModal({ setEditTx, editTx, setLocalRows, companyMap, triggerToast, router, companies, lawyerList, handleDelete }: Props) {
+  // حقلا الاسم والمدير يتبعان الشركة المختارة، حتى لا يُحفظ اسم شركة أو مديرها على شركة أخرى
+  const [companyId, setCompanyId] = useState(editTx.company_id || '')
+  const company = companyMap.get(companyId)
   return (
     <Portal>
     <div id="modal-root" className="on">
@@ -87,16 +91,15 @@ export default function TransactionEditModal({ setEditTx, editTx, setLocalRows, 
               setLocalRows(prev =>
                 prev.map(t => {
                   if (t.id !== editTx.id && t.company_id !== company_id) return t
-                  const currentCo = (t.company_id ? companyMap.get(t.company_id) || t.companies : t.companies) as CompanyWithWorkflow | undefined
-                  const updatedCo = currentCo
-                    ? {
-                        ...currentCo,
-                        name: company_name || currentCo.name,
-                        manager: manager_name || currentCo.manager,
-                      }
-                    : company_id && company_name
-                    ? ({ id: company_id, name: company_name, manager: manager_name } as CompanyWithWorkflow)
-                    : null
+                  const currentCo = (companyMap.get(company_id || '') || t.companies) as CompanyWithWorkflow | undefined
+                  const updatedCo = {
+                    ...currentCo,
+                    id: company_id || currentCo?.id,
+                    name: company_name || currentCo?.name,
+                    managers: manager_name ? [{ name: manager_name, active: true }] : currentCo?.managers,
+                  } as CompanyWithWorkflow
+                  // باقي معاملات الشركة: تتغير بيانات الشركة فقط
+                  if (t.id !== editTx.id) return { ...t, companies: updatedCo as unknown as Company } as TransactionFull
 
                   return {
                     ...t,
@@ -132,7 +135,8 @@ export default function TransactionEditModal({ setEditTx, editTx, setLocalRows, 
                 <select
                   name="company_id"
                   className="input"
-                  defaultValue={editTx.company_id || ''}
+                  value={companyId}
+                  onChange={e => setCompanyId(e.target.value)}
                   required
                 >
                   <option value="" disabled>اختر الشركة المرتبطة...</option>
@@ -149,10 +153,11 @@ export default function TransactionEditModal({ setEditTx, editTx, setLocalRows, 
                   اسم الشركة (التصحيح) <span style={{ color: 'var(--bad)' }}>*</span>
                 </label>
                 <input
+                  key={companyId}
                   name="company_name"
                   type="text"
                   className="input"
-                  defaultValue={(editTx.company_id ? companyMap.get(editTx.company_id)?.name : editTx.companies?.name) || ''}
+                  defaultValue={company?.name || editTx.companies?.name || ''}
                   placeholder="اسم الشركة الكلي..."
                   required
                 />
@@ -181,13 +186,14 @@ export default function TransactionEditModal({ setEditTx, editTx, setLocalRows, 
 
               <div className="field">
                 <label>
-                  الشخص المسؤول / المدير المفوض
+                  المدير المفوض
                 </label>
                 <input
+                  key={companyId}
                   name="manager_name"
                   type="text"
                   className="input"
-                  defaultValue={getPersonInCharge(editTx.company_id ? companyMap.get(editTx.company_id) || editTx.companies : editTx.companies).name.replace('سجل غير مكتمل', '')}
+                  defaultValue={activeManagerName(company)}
                   placeholder="اسم المدير المفوض..."
                 />
               </div>
@@ -216,7 +222,7 @@ export default function TransactionEditModal({ setEditTx, editTx, setLocalRows, 
                   name="tx_date"
                   type="date"
                   className="input num"
-                  defaultValue={editTx.tx_date || new Date().toISOString().slice(0, 10)}
+                  defaultValue={editTx.tx_date || baghdadDay()}
                 />
               </div>
             </div>

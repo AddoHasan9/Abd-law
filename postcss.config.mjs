@@ -1,1 +1,2 @@
-export default { plugins: { 'postcss-import': {}, tailwindcss: {}, autoprefixer: {} } }
+const config = { plugins: { 'postcss-import': {}, tailwindcss: {}, autoprefixer: {} } }
+export default config

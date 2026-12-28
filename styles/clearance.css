@@ -40,7 +40,7 @@ html[data-theme="dark"] .cl-hint { color: #fcd34d; }
 .cl-steps i .material-symbols-outlined { font-size: 16px; }
 .cl-steps b { font-size: 12.5px; color: var(--text); }
 .cl-steps span { min-height: 17px; }
-.cl-steps .is-done i { border-color: var(--ok); background: var(--ok); color: #fff; }
+.cl-steps .is-done i { border-color: var(--ok); background: var(--ok); color: var(--on-fill); }
 .cl-steps .is-now i { border-color: var(--t); color: var(--t); box-shadow: 0 0 0 4px color-mix(in srgb, var(--t) 16%, transparent); }
 .cl-steps .is-now span { font-weight: 800; color: var(--t); }
 .cl-bar { position: relative; height: 8px; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
@@ -112,7 +112,7 @@ html[data-theme="dark"] .cl-hint { color: #fcd34d; }
 .shx-head h4 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; font-weight: 800; color: var(--text); }
 .shx-row { position: relative; display: grid; grid-template-columns: 1.6fr 1.1fr 1.2fr .7fr auto; align-items: end; gap: 8px; padding: 10px; border: 1px solid var(--line-soft); border-radius: 14px; background: var(--surface); }
 .shx-row .field { min-width: 0; margin: 0; }
-.shx-row label i { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-inline-end: 2px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-style: normal; font-size: 11px; font-weight: 800; }
+.shx-row label i { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-inline-end: 2px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-style: normal; font-size: 12px; font-weight: 800; }
 .shx-del { color: var(--bad); }
 .shx-sum { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 18px; padding: 10px 14px; border-radius: 14px; background: var(--surface-3); font-size: 13px; color: var(--text-2); }
 .shx-sum b { color: var(--text); }
@@ -124,4 +124,4 @@ html[data-theme="dark"] .cl-hint { color: #fcd34d; }
   .shx-row .field:first-child { grid-column: 1 / -1; }
   .shx-del { position: absolute; top: 6px; inset-inline-end: 6px; }
 }
-.dpc .cl-steps span { font-size: 11px; }
+.dpc .cl-steps span { font-size: 12px; }

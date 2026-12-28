@@ -12,6 +12,8 @@
  * ⚫ < 0 أيام     ← منتهية الصلاحية (Expired).
  */
 
+import { cache } from 'react'
+import { daysBetween } from '@/lib/constants'
 import { requirePermission } from '@/lib/auth/require-permission'
 import { createClient } from '@/lib/supabase/server'
 
@@ -72,14 +74,7 @@ export function calculateExpiryDaysAndPriority(expiryDateStr: string): {
   badgeClass: string
   colorTheme: ExpiryAlertItem['colorTheme']
 } {
-  const today = new Date()
-  today.setHours(0, 0, 0, 0)
-
-  const expDate = new Date(expiryDateStr)
-  expDate.setHours(0, 0, 0, 0)
-
-  const diffTime = expDate.getTime() - today.getTime()
-  const daysLeft = Math.ceil(diffTime / (1000 * 60 * 60 * 24))
+  const daysLeft = daysBetween(expiryDateStr)
 
   if (daysLeft < 0) {
     const absDays = Math.abs(daysLeft)
@@ -163,7 +158,7 @@ export function calculateExpiryDaysAndPriority(expiryDateStr: string): {
 }
 
 /** يجلب كافة التنبيهات النشطة للهويات القانونية التي تفصلها 60 يوماً أو أقل عن الانتهاء مع فرز ذكي */
-export async function getActiveExpiryAlerts(): Promise<ExpiryAlertItem[]> {
+export const getActiveExpiryAlerts = cache(async (): Promise<ExpiryAlertItem[]> => {
   const accessDenied = await requirePermission('government_ids', 'view')
   if (accessDenied) return []
 
@@ -272,4 +267,4 @@ export async function getActiveExpiryAlerts(): Promise<ExpiryAlertItem[]> {
 
     return a.daysLeft - b.daysLeft
   })
-}
+})

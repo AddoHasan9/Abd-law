@@ -1,5 +1,6 @@
 'use server'
 
+import { baghdadDay } from '@/lib/date'
 import { dbWrite, rethrowDbError } from '@/lib/data/db-guard'
 import { requireRecordAccess } from '@/lib/auth/record-access'
 import { revalidatePath } from 'next/cache'
@@ -353,7 +354,7 @@ export async function markStatementTaxSubmittedAction(id: string, dateSubmitted?
   // فحص الصلاحية على الخادم (لا يكفي إخفاء الزر في الواجهة)
   const denied = await requirePermission('financial_statements', 'submit')
   if (denied) return denied
-  const submitDate = dateSubmitted || new Date().toISOString().slice(0, 10)
+  const submitDate = dateSubmitted || baghdadDay()
   return updateFinancialStatementAction(id, { date_submitted_tax: submitDate, tax_submitted: true })
 }
 
@@ -361,7 +362,7 @@ export async function markStatementRegistrarSubmittedAction(id: string, dateSubm
   // فحص الصلاحية على الخادم (لا يكفي إخفاء الزر في الواجهة)
   const denied = await requirePermission('financial_statements', 'submit')
   if (denied) return denied
-  const submitDate = dateSubmitted || new Date().toISOString().slice(0, 10)
+  const submitDate = dateSubmitted || baghdadDay()
   return updateFinancialStatementAction(id, { date_submitted_registrar: submitDate, date_submitted: submitDate, registrar_submitted: true })
 }
 
@@ -369,7 +370,7 @@ export async function markStatementSubmittedAction(id: string, dateSubmitted?: s
   // فحص الصلاحية على الخادم (لا يكفي إخفاء الزر في الواجهة)
   const denied = await requirePermission('financial_statements', 'submit')
   if (denied) return denied
-  const submitDate = dateSubmitted || new Date().toISOString().slice(0, 10)
+  const submitDate = dateSubmitted || baghdadDay()
   return updateFinancialStatementAction(id, {
     date_submitted_registrar: submitDate,
     date_submitted_tax: submitDate,

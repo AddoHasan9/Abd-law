@@ -3,13 +3,16 @@
  */
 'use server'
 
+import { baghdadDay } from '@/lib/date'
 import { findCompanyByName } from '@/lib/data/company-name'
 import { dbWrite, rethrowDbError } from '@/lib/data/db-guard'
+import { setActiveManager } from '@/lib/data/company-managers'
+import { saveShareholders } from '@/lib/data/company-shareholders'
 import { requireRecordAccess } from '@/lib/auth/record-access'
 import { revalidatePath } from 'next/cache'
 import { createAdminClient, createClient } from '@/lib/supabase/server'
 import { WORKFLOW, sanitizeFormationWorkflowSteps } from '@/lib/constants'
-import type { WfState, CompanyWithWorkflow, CompanyManager, CompanyShareholder, CompanyIDRecord, FinancialStatement, DepositStage, Trademark, TaxAssessment } from '@/types/database'
+import type { WorkflowStep, WfState, CompanyWithWorkflow, CompanyManager, CompanyShareholder, CompanyIDRecord, FinancialStatement, DepositStage, Trademark, TaxAssessment } from '@/types/database'
 import { createNotificationAction } from '@/app/(app)/notifications/actions'
 import { logTimelineEvent, getCompanyTimeline, type TimelineEvent } from '@/lib/data/timeline'
 import { getCurrentUserProfile, requirePermission } from '@/lib/auth/require-permission'
@@ -190,7 +193,7 @@ export async function createCompanyFormationAction(payload: {
       status: status === 'done' ? 'done' : 'progress',
       priority: 'medium',
       fee: payload.fee || 0,
-      tx_date: payload.tx_date || new Date().toISOString().slice(0, 10),
+      tx_date: payload.tx_date || baghdadDay(),
       due_date: payload.due_date || null,
       description: `تأسيس شركة: ${company.name}`,
       lacks: payload.lacks || null,
@@ -354,71 +357,8 @@ export async function updateCompanyDetailsAction(
       return { success: false, error: 'تعذّر الحفظ في قاعدة البيانات. تحقق من الاتصال وحاول مجدداً' }
     }
 
-    // تفعيل وتحديث المدير المفوض في جدول company_managers بشكل مستقل (دون مساس بحقل manager في جدول الشركات)
-    // جلب المدير الحالي والمساهمين الحاليين دفعة واحدة، حتى لا نعيد الكتابة إن لم يتغير شيء
-    const [{ data: currentManagers }, { data: currentShareholders }] = await Promise.all([
-      supabase.from('company_managers').select('name').eq('company_id', companyId).eq('active', true),
-      supabase.from('company_shareholders').select('id, name, share_amount, share_percentage, notes').eq('company_id', companyId),
-    ])
-    const currentManagerName = (currentManagers?.[0]?.name || '').trim()
-
-    if (payload.manager !== undefined && payload.manager.trim() && payload.manager.trim() !== currentManagerName) {
-      const managerName = payload.manager.trim()
-      const managerObj = {
-        id: generateUUID(),
-        company_id: companyId,
-        name: managerName,
-        active: true,
-        created_at: new Date().toISOString(),
-      }
-      const { error: deactivateErr } = await supabase
-        .from('company_managers')
-        .update({ active: false })
-        .eq('company_id', companyId)
-      const { error: managerErr } = await supabase.from('company_managers').insert(managerObj)
-
-      if (!deactivateErr && !managerErr) {
-        await logTimelineEvent({
-          company_id: companyId,
-          event_type: 'manager_changed',
-          title: `تعيين المدير المفوض: ${managerName}`,
-          related_link: `/commercial/companies/${companyId}`,
-        })
-      } else {
-        console.warn('company_managers update notice:', deactivateErr?.message || managerErr?.message)
-      }
-    }
-
-    // تحديث الشركاء والمساهمين في جدول company_shareholders وملف القرص المحلي
-    if (payload.shareholders !== undefined && Array.isArray(payload.shareholders)) {
-      const shObjs: CompanyShareholder[] = payload.shareholders
-        .filter(sh => sh.name && sh.name.trim())
-        .map(sh => ({
-          id: sh.id || generateUUID(),
-          company_id: companyId,
-          name: sh.name.trim(),
-          share_amount: sh.share_amount || null,
-          share_percentage: sh.share_percentage || null,
-          notes: sh.phone ? `هاتف: ${sh.phone}` : null,
-          created_at: new Date().toISOString(),
-        }))
-
-      const sig = (list: Array<{ name: string; share_amount?: number | null; share_percentage?: number | null; notes?: string | null }>) =>
-        JSON.stringify(list.map(x => [x.name.trim(), Number(x.share_amount) || 0, Number(x.share_percentage) || 0, x.notes || '']).sort())
-      const unchanged = sig(shObjs) === sig((currentShareholders || []) as typeof shObjs)
-
-      try {
-        if (!unchanged) {
-          await dbWrite(supabase.from('company_shareholders').delete().eq('company_id', companyId), 'company_shareholders')
-          if (shObjs.length > 0) {
-            await dbWrite(supabase.from('company_shareholders').insert(shObjs), 'company_shareholders')
-          }
-        }
-      } catch (shErr) {
-        rethrowDbError(shErr)
-        console.warn('company_shareholders update notice:', shErr)
-      }
-    }
+    if (payload.manager?.trim()) await setActiveManager(supabase, companyId, payload.manager)
+    if (payload.shareholders) await saveShareholders(supabase, companyId, payload.shareholders)
 
     if (payload.cert_date !== undefined || payload.name !== undefined) await syncClearanceReminder(supabase, companyId)
 
@@ -469,7 +409,7 @@ export async function advanceCompanyStepAction(stepId: string, currentState: WfS
     if (rowDenied) return rowDenied
 
     const nextState: WfState = currentState === 'doing' || currentState === 'wait' ? 'done' : 'doing'
-    const today = new Date().toISOString().slice(0, 10)
+    const today = baghdadDay()
 
     if (nextState === 'done') {
       const { error } = await supabase.from('workflow_steps').update({ state: 'done', done_at: today }).eq('id', row.id)
@@ -530,7 +470,7 @@ export async function launchDepositWorkflowAction(companyId: string) {
 
     if (!depositId) {
       const newDepId = generateUUID()
-      const startedAt = new Date().toISOString().slice(0, 10)
+      const startedAt = baghdadDay()
 
       const stagesPayload = [
         { id: generateUUID(), deposit_id: newDepId, stage_key: 'submit',    stage_order: 1, label: 'أُرسلت على النظام (حاسمة)', critical: true,  state: 'idle' as const, at_date: null },
@@ -640,7 +580,7 @@ export async function addCompanyDocumentAction(companyId: string, payload: { nam
         title: payload.name.trim(),
         kind: payload.category || 'عام',
         storage_path: payload.url || null,
-        doc_date: new Date().toISOString().slice(0, 10),
+        doc_date: baghdadDay(),
       })
       .select()
       .single()
@@ -675,142 +615,48 @@ export async function getCompany360DataAction(companyId: string) {
   try {
     const supabase = await createClient()
 
-    // 1. Fetch company record
-    let company: CompanyWithWorkflow | null = null
-    try {
-      const { data: coData } = await supabase
-        .from('companies')
-        .select('*')
-        .eq('id', companyId)
-        .maybeSingle()
+    const of = (table: string, order: string, ascending = false) => supabase.from(table).select('*').eq('company_id', companyId).order(order, { ascending })
+    const rows = async <T>(query: PromiseLike<{ data: unknown; error: { message: string } | null }>) => ((await query).data ?? []) as T[]
 
-      if (coData) {
-        const { data: stepsData } = await supabase
-          .from('workflow_steps')
-          .select('*')
-          .eq('company_id', companyId)
-          .order('step_order', { ascending: true })
+    // كل الأقسام بطلب متوازٍ واحد
+    const [{ data: company }, steps, managers, shareholders, ids, financialStatements, taxAssessments, { data: deposit }, documents, trademarks, timeline] = await Promise.all([
+      supabase.from('companies').select('*').eq('id', companyId).maybeSingle(),
+      rows<WorkflowStep>(of('workflow_steps', 'step_order', true)),
+      rows<CompanyManager>(of('company_managers', 'created_at')),
+      rows<CompanyShareholder>(of('company_shareholders', 'created_at', true)),
+      rows<CompanyIDRecord>(of('company_ids', 'created_at')),
+      rows<FinancialStatement>(of('financial_statements', 'year')),
+      rows<TaxAssessment>(of('tax_assessments', 'year')),
+      supabase.from('deposits').select('*, deposit_stages(*)').eq('company_id', companyId).order('stage_order', { referencedTable: 'deposit_stages' }).maybeSingle(),
+      rows<{ id: string; title?: string; name?: string; kind?: string; category?: string; storage_path?: string; created_at: string }>(of('documents', 'created_at')),
+      rows<Trademark>(of('trademarks', 'created_at')),
+      getCompanyTimeline(companyId),
+    ])
+    if (!company) return { success: false, error: 'لم يتم العثور على الشركة' }
 
-        const isEst = coData.status === 'established' || Boolean(coData.deposit_released) || Boolean(coData.cert_date)
-        company = {
-          ...coData,
-          workflow_steps: sanitizeFormationWorkflowSteps(stepsData, companyId, isEst, coData.created_at),
-        } as CompanyWithWorkflow
-      }
-    } catch (e) {
-      rethrowDbError(e)
-      console.warn('getCompany360DataAction primary fetch warning:', e)
-    }
-
-    // 2. Comprehensive Fallback: getCompany / listCompanies / disk / memory
-    if (!company) {
-      const { listCompanies } = await import('@/lib/data/companies')
-      const allCompanies = await listCompanies()
-      company = allCompanies.find(c => c.id === companyId) || null
-    }
-
-    if (!company) {
-      return { success: false, error: 'لم يتم العثور على الشركة' }
-    }
-
-    const isCompanyEst = company.status === 'established' || Boolean(company.deposit_released) || Boolean(company.cert_date)
-    company.workflow_steps = sanitizeFormationWorkflowSteps(company.workflow_steps, company.id, isCompanyEst, company.created_at)
-
-    // 3. Fetch related records individually with try-catch blocks to prevent join exceptions
-    let idsData: CompanyIDRecord[] = []
-    let fsData: FinancialStatement[] = []
-    let depositData: { id: string; started_at: string; deposit_stages: DepositStage[] } | null = null
-    let managersData: CompanyManager[] = []
-    let shareholdersData: CompanyShareholder[] = []
-    let documentsData: Array<{ id: string; title?: string; name?: string; kind?: string; category?: string; storage_path?: string; created_at: string }> = []
-    const trademarksData: Trademark[] = []
-    let timelineData: TimelineEvent[] = []
-
-    try {
-      const { data } = await supabase.from('company_ids').select('*').eq('company_id', companyId)
-      if (data) idsData = data as CompanyIDRecord[]
-    } catch (dbErr) {
-    rethrowDbError(dbErr)}
-
-    try {
-      const { data } = await supabase.from('financial_statements').select('*').eq('company_id', companyId)
-      if (data) fsData = data as FinancialStatement[]
-    } catch (dbErr) {
-    rethrowDbError(dbErr)}
-
-    try {
-      const { data: dep } = await supabase.from('deposits').select('*').eq('company_id', companyId).maybeSingle()
-      if (dep) {
-        const { data: stData } = await supabase.from('deposit_stages').select('*').eq('deposit_id', dep.id).order('stage_order', { ascending: true })
-        depositData = {
-          ...dep,
-          deposit_stages: stData || [],
-        } as unknown as typeof depositData
-      }
-    } catch (dbErr) {
-    rethrowDbError(dbErr)}
-
-    try {
-      const { data } = await supabase.from('company_managers').select('*').eq('company_id', companyId).order('created_at', { ascending: false })
-      if (data) managersData = data as CompanyManager[]
-    } catch (dbErr) {
-    rethrowDbError(dbErr)}
-
-    try {
-      const { data } = await supabase.from('company_shareholders').select('*').eq('company_id', companyId).order('created_at', { ascending: true })
-      if (data) shareholdersData = data as CompanyShareholder[]
-    } catch (dbErr) {
-    rethrowDbError(dbErr)}
-
-    try {
-      const { data } = await supabase.from('documents').select('*').eq('company_id', companyId).order('created_at', { ascending: false })
-      if (data) documentsData = data as unknown as typeof documentsData
-    } catch (dbErr) {
-    rethrowDbError(dbErr)}
-
-    try {
-      timelineData = await getCompanyTimeline(companyId)
-    } catch (dbErr) {
-    rethrowDbError(dbErr)}
-
-    const finalManagers = managersData?.length ? managersData : (company.managers || [])
-    const finalShareholders = shareholdersData?.length ? shareholdersData : (company.shareholders || [])
-
-    // 8. Fetch Tax Assessments for Company
-    let taxAssessmentsData: TaxAssessment[] = []
-    try {
-      const { data: taxDb } = await supabase
-        .from('tax_assessments')
-        .select('*')
-        .eq('company_id', companyId)
-        .order('year', { ascending: false })
-      if (taxDb) taxAssessmentsData = taxDb as TaxAssessment[]
-    } catch (dbErr) {
-    rethrowDbError(dbErr)}
-
-    const finalTaxAssessments = [...taxAssessmentsData].sort((a, b) => b.year - a.year)
-
+    const isEstablished = company.status === 'established' || Boolean(company.deposit_released) || Boolean(company.cert_date)
     return {
       success: true,
       data: {
         company: {
           ...company,
-          managers: finalManagers,
-          shareholders: finalShareholders,
-        },
-        ids: idsData || [],
-        financialStatements: fsData || [],
-        taxAssessments: finalTaxAssessments || [],
-        deposit: depositData || null,
-        documents: (documentsData || []).map(d => ({
+          workflow_steps: sanitizeFormationWorkflowSteps(steps, companyId, isEstablished, company.created_at),
+          managers,
+          shareholders,
+        } as CompanyWithWorkflow,
+        ids,
+        financialStatements,
+        taxAssessments,
+        deposit: deposit as { id: string; started_at: string; deposit_stages: DepositStage[] } | null,
+        documents: documents.map(d => ({
           id: d.id,
           name: d.title || d.name || 'مستند بدون عنوان',
           category: d.kind || d.category || 'عام',
           url: d.storage_path || undefined,
           created_at: d.created_at,
         })),
-        trademarks: trademarksData || [],
-        timeline: timelineData || [],
+        trademarks,
+        timeline,
       },
     }
   } catch (err) {

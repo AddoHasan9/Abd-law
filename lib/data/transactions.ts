@@ -4,6 +4,7 @@
  * ملاحظة أمنية: لا حاجة لتصفية معاملات المحامي يدوياً —
  * سياسة RLS تتكفّل بذلك على مستوى القاعدة.
  */
+import { baghdadDay } from '@/lib/date'
 import { txType } from '@/lib/constants'
 import { requirePermission } from '@/lib/auth/require-permission'
 import { createAdminClient, createClient } from '@/lib/supabase/server'
@@ -11,7 +12,6 @@ import type { TransactionFull, Company } from '@/types/database'
 import { listCompanies } from '@/lib/data/companies'
 
 const SELECT_PRIMARY = '*'
-const SELECT_WITH_RELATIONS = '*, clients(id,name), companies(id,name), profiles!transactions_lawyer_id_fkey(id,name)'
 const SELECT_FALLBACK = '*, clients(id,name), companies(id,name)'
 
 export async function listTransactions(filters?: {
@@ -106,7 +106,7 @@ export async function listTransactions(filters?: {
             type: 'tasis',
             status: tStatus as 'progress' | 'done' | 'new' | 'doing' | 'wait' | 'lacks' | 'paused' | 'closed',
             priority: 'medium',
-            tx_date: co.created_at ? co.created_at.slice(0, 10) : new Date().toISOString().slice(0, 10),
+            tx_date: co.created_at ? co.created_at.slice(0, 10) : baghdadDay(),
             due_date: null,
             description: `تأسيس شركة: ${co.name}`,
             services: ['tasis'],
@@ -229,41 +229,4 @@ export async function listTransactions(filters?: {
   return result.sort(
     (a, b) => new Date(b.created_at || '').getTime() - new Date(a.created_at || '').getTime()
   )
-}
-
-export async function getTransaction(id: string): Promise<TransactionFull | null> {
-  const accessDenied = await requirePermission('transactions', 'view')
-  if (accessDenied) return null
-
-  const supabase = await createClient()
-  const selectQueries = [SELECT_PRIMARY, SELECT_WITH_RELATIONS, SELECT_FALLBACK]
-
-  for (const selectClause of selectQueries) {
-    try {
-      const { data, error } = await supabase
-        .from('transactions')
-        .select(selectClause)
-        .eq('id', id)
-        .single()
-
-      if (!error && data) {
-        return data as unknown as TransactionFull
-      }
-    } catch {
-      /* try next */
-    }
-  }
-
-  return null
-}
-
-export async function countsByType(): Promise<Record<string, number>> {
-  const txs = await listTransactions()
-  const map: Record<string, number> = {}
-  txs.forEach(t => {
-    if (t.type) {
-      map[t.type] = (map[t.type] || 0) + 1
-    }
-  })
-  return map
 }

@@ -39,13 +39,12 @@ const LLC_TYPE_BADGES: Record<string, { label: string; bg: string; color: string
   'certify': { label: 'تصديق الأوراق', bg: 'rgba(16, 185, 129, 0.08)', color: '#059669', border: '1px solid rgba(16, 185, 129, 0.25)' },
   'mgr-renew': { label: 'استمرار تعيين', bg: 'rgba(168, 85, 247, 0.08)', color: '#9333ea', border: '1px solid rgba(168, 85, 247, 0.25)' },
   'activity': { label: 'إضافة وحذف نشاط', bg: 'rgba(6, 182, 212, 0.08)', color: '#0891b2', border: '1px solid rgba(6, 182, 212, 0.25)' },
-  'relocation': { label: 'نقل مقر', bg: 'rgba(245, 158, 11, 0.08)', color: '#d97706', border: '1px solid rgba(245, 158, 11, 0.25)' },
+  'relocation': { label: 'نقل مقر', bg: 'rgba(245, 158, 11, 0.08)', color: 'var(--warn)', border: '1px solid rgba(245, 158, 11, 0.25)' },
   'final-acc': { label: 'حسابات ختامية', bg: 'rgba(20, 184, 166, 0.08)', color: '#0d9488', border: '1px solid rgba(20, 184, 166, 0.25)' },
 }
 
 export default function LLCClient({ transactions = [], companies = [], lawyers = [] }: Props) {
   const router = useRouter()
-  const [activeTab, setActiveTab] = useState<string>('all')
   const [searchTerm, setSearchTerm] = useState('')
   const [isAddModalOpen, setIsAddModalOpen] = useState(false)
   const companyMap = useMemo(() => new Map((companies as CompanyWithWorkflow[]).map(c => [c.id, c])), [companies])
@@ -59,8 +58,6 @@ export default function LLCClient({ transactions = [], companies = [], lawyers =
   const llcTransactions = transactions.filter(t => LLC_TYPE_KEYS.has(t.type))
 
   const filteredTransactions = llcTransactions.filter(t => {
-    if (activeTab !== 'all' && t.type !== activeTab) return false
-
     const coName = t.companies?.name || ''
     const desc = t.description || ''
     const lacks = t.lacks || ''
@@ -119,7 +116,7 @@ export default function LLCClient({ transactions = [], companies = [], lawyers =
           <span style={{ position: 'absolute', right: '14px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-3)', pointerEvents: 'none', display: 'flex', alignItems: 'center' }}>
             <Icon name="search" />
           </span>
-          <input
+          <input aria-label="ابحث باسم الشركة، الوصف، أو النواقص"
             type="text"
             className="input search-input"
             value={searchTerm}
@@ -226,7 +223,7 @@ export default function LLCClient({ transactions = [], companies = [], lawyers =
                             </span>
                           )}
                           {tx.lacks ? (
-                            <div className="flex items-center gap-1.5 text-rose-600 dark:text-rose-400 text-xs font-bold">
+                            <div className="flex items-center gap-1.5 text-[var(--bad)] text-xs font-bold">
                               <span className="material-symbols-outlined text-[15px] shrink-0">warning</span>
                               <span className="line-clamp-1" title={tx.lacks}>{tx.lacks}</span>
                             </div>

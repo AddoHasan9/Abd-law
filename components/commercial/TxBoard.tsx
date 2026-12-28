@@ -36,7 +36,6 @@ export default function TxBoard({ rows }: { rows: TransactionFull[] }) {
     const res = await updateWorkflowStatusAction({
       entityId: t.id,
       entityType: 'transaction',
-      companyId: t.company_id,
       fromStatus: from,
       toStatus: to,
     }).catch(() => ({ success: false, error: 'تعذّر الاتصال بالخادم' }))

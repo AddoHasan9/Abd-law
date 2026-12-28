@@ -1,5 +1,6 @@
 'use client'
 
+import { baghdadDay } from '@/lib/date'
 import { dataUrlToBlob } from '@/components/ui/AttachmentField'
 
 import { useState, useEffect } from 'react'
@@ -66,7 +67,7 @@ export default function DepositsClient({ deposits = [], companyId, clearances = 
     const row = newState === 'done' && stage.state !== 'done' ? clearanceOf(depositsList.find(d => d.deposit_stages.some(s => s.id === stage.id))?.company_id || '') : undefined
     if (row && ['receipt', 'unknown'].includes(stageOf(row.clearance, row.cert_date, baghdadNow().date)) && !(await showClearance(row, 'كمّل المحطة'))) return
 
-    const targetDate = newState === 'done' ? (atDate || new Date().toISOString().slice(0, 10)) : null
+    const targetDate = newState === 'done' ? (atDate || baghdadDay()) : null
 
     // 1. Optimistic Local State Update
     setDepositsList(prev =>
@@ -138,7 +139,7 @@ export default function DepositsClient({ deposits = [], companyId, clearances = 
         prev.map(dep => ({
           ...dep,
           deposit_stages: dep.deposit_stages.map((s: DepositStage) =>
-            s.id === stageId ? { ...s, state: 'done', at_date: new Date().toISOString().slice(0, 10), notes: dataUrl } : s
+            s.id === stageId ? { ...s, state: 'done', at_date: baghdadDay(), notes: dataUrl } : s
           ),
         }))
       )
@@ -326,7 +327,7 @@ export default function DepositsClient({ deposits = [], companyId, clearances = 
                 setEditDate={setEditDate}
                 onEdit={stage => {
                   setEditingStageId(stage ? stage.id : null)
-                  if (stage) setEditDate(stage.at_date || new Date().toISOString().slice(0, 10))
+                  if (stage) setEditDate(stage.at_date || baghdadDay())
                 }}
                 onToggle={handleToggleStage}
                 onUpload={handleBarcodeUpload}

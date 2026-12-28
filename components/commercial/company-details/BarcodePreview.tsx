@@ -46,14 +46,14 @@ export default function BarcodePreview({ setBarcodePreviewOpen, isBarcodePdf, co
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '12px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span className="material-symbols-outlined text-emerald-500 text-[22px]">
+            <span className="material-symbols-outlined text-[var(--ok)] text-[22px]">
               {isBarcodePdf ? 'picture_as_pdf' : 'qr_code_2'}
             </span>
             <div>
               <h3 style={{ margin: 0, fontSize: '15px', fontWeight: 800, color: 'var(--text)' }}>
                 {isBarcodePdf ? 'معاينة مستند PDF الوديعة الرسمي' : 'معاينة باركود / QR الشركة الرسمي'}
               </h3>
-              <span style={{ fontSize: '11px', color: 'var(--text-3)' }}>
+              <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>
                 {company.name} — المحطة الرابعة لإطلاق الوديعة
               </span>
             </div>

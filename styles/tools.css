@@ -20,7 +20,7 @@
 .tool-head { display: flex; align-items: center; gap: 14px; }
 .tool-head h1 { margin: 0; font-size: 20px; font-weight: 800; color: var(--text); }
 .tool-head p { margin: 2px 0 0; font-size: 13px; color: var(--text-3); }
-.tool-head-icon { width: 48px; height: 48px; flex: none; border-radius: 14px; display: grid; place-items: center; background: var(--accent); color: #fff; box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 30%, transparent); }
+.tool-head-icon { width: 48px; height: 48px; flex: none; border-radius: 14px; display: grid; place-items: center; background: var(--accent); color: var(--on-fill); box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 30%, transparent); }
 .tool-head-icon .material-symbols-outlined { font-size: 26px; }
 
 /* منطقة الإسقاط: «درج» الأوراق */
@@ -58,12 +58,12 @@
   padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface);
   font-size: 13px; font-weight: 700; color: var(--text-2); transition: border-color .15s ease, background-color .15s ease, color .15s ease;
 }
-.tool-choice-row button small { font-size: 11px; font-weight: 500; color: var(--text-3); text-align: center; line-height: 1.5; }
+.tool-choice-row button small { font-size: 12px; font-weight: 500; color: var(--text-3); text-align: center; line-height: 1.5; }
 .tool-choice-row button.is-on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 .tool-choice-row button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tool-field { display: flex; flex-direction: column; gap: 6px; }
 .tool-field > span { font-size: 12.5px; font-weight: 800; color: var(--text-2); }
-.tool-field small { font-size: 11.5px; color: var(--text-3); }
+.tool-field small { font-size: 12px; color: var(--text-3); }
 
 /* أقسام الختم */
 .tool-section { border: 1px solid var(--line-soft); border-radius: 16px; overflow: hidden; }
@@ -126,7 +126,7 @@
 .tool-insert {
   position: absolute; top: calc(50% - 30px); inset-inline-end: -16px; z-index: 2;
   width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
-  background: var(--accent); color: #fff; border: 2px solid var(--surface-2); opacity: 0; transform: scale(.8);
+  background: var(--accent); color: var(--on-fill); border: 2px solid var(--surface-2); opacity: 0; transform: scale(.8);
   transition: opacity .15s ease, transform .15s ease;
 }
 .tool-insert .material-symbols-outlined { font-size: 16px; }
@@ -137,20 +137,20 @@
   border-radius: 6px; border: 2px dashed color-mix(in srgb, var(--accent) 35%, var(--line)); background: transparent;
   color: var(--accent); font-size: 13px; font-weight: 800;
 }
-.tool-page-add small { font-size: 11px; color: var(--text-3); font-weight: 500; }
+.tool-page-add small { font-size: 12px; color: var(--text-3); font-weight: 500; }
 .tool-page-add .material-symbols-outlined { font-size: 30px; }
 
 /* صور ← PDF */
 .tool-thumbs { list-style: none; margin: 0; padding: 14px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); background: var(--surface-2); border-radius: 16px; }
 .tool-thumbs li { position: relative; display: flex; flex-direction: column; gap: 4px; }
 .tool-thumbs img { width: 100%; aspect-ratio: 1 / 1.414; object-fit: cover; border-radius: 6px; background: #fff; box-shadow: 0 6px 14px -8px rgba(15,23,42,.3); }
-.tool-thumb-n { position: absolute; top: 6px; inset-inline-start: 6px; min-width: 22px; height: 22px; padding: 0 6px; display: grid; place-items: center; border-radius: 99px; background: rgba(15,23,42,.7); color: #fff; font-size: 11.5px; font-weight: 800; }
+.tool-thumb-n { position: absolute; top: 6px; inset-inline-start: 6px; min-width: 22px; height: 22px; padding: 0 6px; display: grid; place-items: center; border-radius: 99px; background: rgba(15,23,42,.7); color: #fff; font-size: 12px; font-weight: 800; }
 .tool-thumb-actions { display: flex; justify-content: center; }
 
 /* قائمة الدمج */
 .tool-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .tool-list li { display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 12px; border-radius: 14px; background: var(--surface-2); }
-.tool-list-n { width: 26px; height: 26px; flex: none; display: grid; place-items: center; border-radius: 8px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 800; }
+.tool-list-n { width: 26px; height: 26px; flex: none; display: grid; place-items: center; border-radius: 8px; background: var(--accent); color: var(--on-fill); font-size: 12px; font-weight: 800; }
 
 @media (max-width: 640px) {
   .tools-hub-head h1 { font-size: 19px; }
@@ -171,9 +171,9 @@
   border-radius: 99px; border: 1px solid var(--line); background: var(--surface);
   font-size: 13px; font-weight: 700; color: var(--text-2); transition: background-color .15s ease, color .15s ease, border-color .15s ease;
 }
-.tools-filter button .num { font-size: 11px; min-width: 18px; height: 18px; padding: 0 5px; display: grid; place-items: center; border-radius: 99px; background: var(--surface-2); color: var(--text-3); }
-.tools-filter button.is-on { background: var(--accent); border-color: var(--accent); color: #fff; }
-.tools-filter button.is-on .num { background: rgba(255,255,255,.25); color: #fff; }
+.tools-filter button .num { font-size: 12px; min-width: 18px; height: 18px; padding: 0 5px; display: grid; place-items: center; border-radius: 99px; background: var(--surface-2); color: var(--text-3); }
+.tools-filter button.is-on { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+.tools-filter button.is-on .num { background: color-mix(in srgb, var(--on-ink) 22%, transparent); color: var(--on-ink); }
 
 .tools-cards { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
 .tool-card.is-wide { grid-column: 1 / -1; }

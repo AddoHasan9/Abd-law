@@ -1,5 +1,6 @@
 'use client'
 
+import { baghdadDay } from '@/lib/date'
 import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
 import type { DeadlineItem } from './DeadlineCard'
@@ -18,7 +19,7 @@ export function FSAlertBanner({ deadlines }: { deadlines: DeadlineItem[] }) {
   const overdue = items.filter(d => d.daysLeft < 0)
   const soon = items.filter(d => d.daysLeft >= 0)
   const signature = items.map(d => d.id).join('|')
-  const key = `fs-alert-hidden:${new Date().toISOString().slice(0, 10)}`
+  const key = `fs-alert-hidden:${baghdadDay()}`
   const [hidden, setHidden] = useState(true)
   const [open, setOpen] = useState(false)
 
@@ -41,14 +42,14 @@ export function FSAlertBanner({ deadlines }: { deadlines: DeadlineItem[] }) {
         <div className="fs-alert-text">
           <b>الحسابات الختامية</b>
           <span>
-            {overdue.length > 0 && <>متأخرة: <b className="num">{overdue.length}</b> {overdue.some(d => (d.amount ?? 0) > 0) ? '(غرامة جارية)' : ''}</>}
+            {overdue.length > 0 && <>ختامية متأخرة: <b className="num">{overdue.length}</b> {overdue.some(d => (d.amount ?? 0) > 0) && <span className="fs-alert-more">(غرامة جارية)</span>}</>}
             {overdue.length > 0 && soon.length > 0 && ' · '}
-            {soon.length > 0 && <>تقترب مهلتها: <b className="num">{soon.length}</b> — أقربها بعد <b className="num">{soon[0].daysLeft}</b> يوم</>}
+            {soon.length > 0 && <>تقترب مهلتها: <b className="num">{soon.length}</b><span className="fs-alert-more"> — أقربها بعد <b className="num">{soon[0].daysLeft}</b> يوم</span></>}
           </span>
         </div>
         <div className="fs-alert-actions">
           <button type="button" className="btn btn-sm fs-alert-btn" onClick={() => setOpen(v => !v)} aria-expanded={open}>
-            {open ? 'إخفاء القائمة' : 'عرض الشركات'}
+            <span>{open ? 'إخفاء' : 'عرض'}<span className="fs-alert-more">{open ? ' القائمة' : ' الشركات'}</span></span>
           </button>
           <button type="button" className="icon-btn fs-alert-close" onClick={hide} aria-label="إخفاء التنبيه لليوم" title="إخفاء لليوم">
             <span className="material-symbols-outlined" aria-hidden>close</span>

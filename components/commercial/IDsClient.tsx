@@ -1,5 +1,6 @@
 'use client'
 
+import { daysBetween } from '@/lib/constants'
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { useOpenOnNewParam } from '@/lib/hooks/useOpenOnNewParam'
 import { AttachmentChip } from '@/components/ui/AttachmentField'
@@ -32,7 +33,7 @@ const ID_TYPE_CONFIG: Record<string, { label: string; icon: string; tagClass: st
   chamber_id: { label: 'هوية الغرفة التجارية', icon: 'badge', tagClass: 'tag-cat-orange', color: '#F97316' },
   tax_id: { label: 'هوية ضريبية', icon: 'doc', tagClass: 'tag-cat-green', color: '#10B981' },
   importer_id: { label: 'هوية مستورد', icon: 'globe', tagClass: 'tag-cat-blue', color: '#0284C7' },
-  planning_id: { label: 'هوية التخطيط', icon: 'build', tagClass: 'tag-cat-amber', color: '#F59E0B' },
+  planning_id: { label: 'هوية التخطيط', icon: 'build', tagClass: 'tag-cat-amber', color: 'var(--warn)' },
 }
 
 export default function IDsClient({ companies = [], initialCompanyId }: Props) {
@@ -76,9 +77,7 @@ export default function IDsClient({ companies = [], initialCompanyId }: Props) {
   // Helper to calculate days remaining
   const calculateDaysRemaining = (expiryDateStr?: string | null) => {
     if (!expiryDateStr) return null
-    const exp = new Date(expiryDateStr).getTime()
-    const now = Date.now()
-    return Math.ceil((exp - now) / (1000 * 60 * 60 * 24))
+    return daysBetween(expiryDateStr)
   }
 
   const handleDelete = async (id: string, name?: string | null) => {
@@ -119,8 +118,8 @@ export default function IDsClient({ companies = [], initialCompanyId }: Props) {
       if (!isComplete || r.status === 'in_progress') {
         inProgress++
       } else {
-        done++
         const days = calculateDaysRemaining(r.expiry_date)
+        if (days === null || days >= 0) done++
         if (days !== null && days <= 60) {
           expiring++
         }
@@ -138,7 +137,7 @@ export default function IDsClient({ companies = [], initialCompanyId }: Props) {
 
       // Status filter
       if (statusFilter === 'in_progress' && (isComplete && r.status !== 'in_progress')) return false
-      if (statusFilter === 'done' && (!isComplete || r.status === 'in_progress')) return false
+      if (statusFilter === 'done' && (!isComplete || r.status === 'in_progress' || (days !== null && days < 0))) return false
       if (statusFilter === 'expiring' && (!isComplete || days === null || days > 60)) return false
 
       // Type filter
@@ -234,7 +233,7 @@ export default function IDsClient({ companies = [], initialCompanyId }: Props) {
             <option value="planning_id">هوية التخطيط</option>
           </select>
 
-          <input
+          <input aria-label="بحث باسم الشركة، الرقم، أو المدير"
             type="text"
             className="input text-xs"
             value={searchQuery}
@@ -279,8 +278,8 @@ export default function IDsClient({ companies = [], initialCompanyId }: Props) {
                   const typeMeta = ID_TYPE_CONFIG[r.id_type] || { label: r.id_type, tagClass: 'tag-gray', color: '#64748B' }
                   const isDone = r.status === 'done' || Boolean(r.id_number || r.issue_date)
                   const daysRemaining = calculateDaysRemaining(r.expiry_date)
-                  const isExpiringSoon = daysRemaining !== null && daysRemaining <= 60 && daysRemaining > 0
-                  const isExpired = daysRemaining !== null && daysRemaining <= 0
+                  const isExpiringSoon = daysRemaining !== null && daysRemaining <= 60 && daysRemaining >= 0
+                  const isExpired = daysRemaining !== null && daysRemaining < 0
 
                   return (
                     <tr
@@ -342,7 +341,7 @@ export default function IDsClient({ companies = [], initialCompanyId }: Props) {
                           <div className="flex flex-col gap-0.5 items-center">
                             {r.id_number && <span className="num font-bold text-[var(--text)]">{r.id_number}</span>}
                             {r.expiry_date && (
-                              <span className={`num whitespace-nowrap ${isExpired ? 'text-rose-600 font-bold' : isExpiringSoon ? 'text-amber-600 font-bold' : 'text-[var(--text-3)]'}`}>
+                              <span className={`num whitespace-nowrap ${isExpired ? 'text-[var(--bad)] font-bold' : isExpiringSoon ? 'text-[var(--warn)] font-bold' : 'text-[var(--text-3)]'}`}>
                                 ينتهي {r.expiry_date}
                               </span>
                             )}
@@ -355,28 +354,28 @@ export default function IDsClient({ companies = [], initialCompanyId }: Props) {
                       {/* Status Badge */}
                       <td className="py-3.5 px-3 text-center align-middle">
                         {r.status === 'lacks' ? (
-                          <span className="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/10 text-rose-600 border border-rose-500/20">
+                          <span className="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/10 text-[var(--bad)] border border-rose-500/20">
                             <Mi n="warning" />بها نواقص
                           </span>
                         ) : r.status === 'paused' ? (
-                          <span className="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/10 text-amber-700 border border-amber-500/20">
+                          <span className="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/10 text-[var(--warn)] border border-amber-500/20">
                             <Mi n="pause_circle" />متوقفة مؤقتاً
                           </span>
                         ) : !isDone || r.status === 'in_progress' ? (
-                          <span className="inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+                          <span className="inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-[var(--warn)] border border-amber-500/30">
                             <span className="w-2.5 h-2.5 border-2 border-amber-500 border-t-transparent rounded-full animate-spin flex-none" />
                             <span>قيد الإصدار</span>
                           </span>
                         ) : isExpired ? (
-                          <span className="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/15 text-rose-600 border border-rose-500/30">
+                          <span className="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/15 text-[var(--bad)] border border-rose-500/30">
                             منتهية الصلاحية
                           </span>
                         ) : isExpiringSoon ? (
-                          <span className="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+                          <span className="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-[var(--warn)] border border-amber-500/30">
                             توشك على الانتهاء
                           </span>
                         ) : (
-                          <span className="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+                          <span className="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-[var(--ok)] border border-emerald-500/20">
                             سارية المفعول
                           </span>
                         )}

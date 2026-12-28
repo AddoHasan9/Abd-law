@@ -19,12 +19,12 @@ const ROLE_BADGES: Record<UserRole, { label: string; badgeClass: string; desc: s
   },
   manager: {
     label: 'مدير العمليات',
-    badgeClass: 'bg-emerald-500/15 text-emerald-500 border border-emerald-500/30',
+    badgeClass: 'bg-emerald-500/15 text-[var(--ok)] border border-emerald-500/30',
     desc: 'إدارة وتوجيه المعاملات وسير العمل وفرق المحامين والموظفين',
   },
   lawyer: {
     label: 'محامي ومستشار',
-    badgeClass: 'bg-amber-500/15 text-amber-500 border border-amber-500/30',
+    badgeClass: 'bg-amber-500/15 text-[var(--warn)] border border-amber-500/30',
     desc: 'تولّي وتنفيذ المعاملات والمهام الموكلة إليه حصراً',
   },
   staff: {
@@ -117,7 +117,7 @@ export default function UsersTable({ filteredProfiles, activeMenuUser, setActive
                 <span
                   className={`px-3 py-1 rounded-full text-xs font-bold inline-flex items-center gap-1.5 ${
                     u.active
-                      ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30'
+                      ? 'bg-emerald-500/15 text-[var(--ok)] border border-emerald-500/30'
                       : 'bg-slate-500/15 text-slate-400 border border-slate-500/30'
                   }`}
                 >

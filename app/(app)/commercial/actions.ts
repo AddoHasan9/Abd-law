@@ -3,10 +3,12 @@
  */
 'use server'
 
-import { requireRecordAccess } from '@/lib/auth/record-access'
+import { baghdadDay } from '@/lib/date'
+import { requireCompanyEdit, requireRecordAccess } from '@/lib/auth/record-access'
 import { getCurrentUserProfile } from '@/lib/auth/require-permission'
 import { findCompanyByName } from '@/lib/data/company-name'
-import { dbWrite, rethrowDbError } from '@/lib/data/db-guard'
+import { DbWriteError, dbWrite, rethrowDbError } from '@/lib/data/db-guard'
+import { managerWouldChange, setActiveManager } from '@/lib/data/company-managers'
 import { revalidatePath } from 'next/cache'
 import { createAdminClient } from '@/lib/supabase/server'
 import type { TxPriority } from '@/types/database'
@@ -91,7 +93,7 @@ export async function createTransactionAction(formData: FormData) {
       phone,
       lawyer_id,
       assigned_lawyer_name: lawyer_name || null,
-      tx_date: new Date().toISOString().slice(0, 10),
+      tx_date: baghdadDay(),
       created_at: new Date().toISOString(),
     }
 
@@ -228,43 +230,28 @@ export async function updateTransactionDetailsAction(
     const isSynthetic = txId.startsWith('tx_')
     const realTxId = isSynthetic ? generateUUID() : txId
 
-    // 1. تحديث اسم الشركة إن عُدّل
+    // 1. هل يغيّر الطلب بيانات الشركة نفسها؟ ذلك يحتاج صلاحية تعديل الشركات، ويُفحص قبل أي حفظ
     const targetCompanyId = payload.company_id
+    let newCompanyName: string | null = null
+    let newManager: string | null = null
     if (targetCompanyId) {
-      if (payload.company_name) {
-        const { error: coError } = await supabase
-          .from('companies')
-          .update({ name: payload.company_name })
-          .eq('id', targetCompanyId)
-
-        if (coError) {
-          console.warn('Supabase company update error:', coError)
-        }
-
+      const companyDenied = await requireRecordAccess('companies', targetCompanyId)
+      if (companyDenied) return companyDenied
+      const { data: company } = await dbWrite(supabase.from('companies').select('name').eq('id', targetCompanyId).single(), 'companies')
+      const name = payload.company_name?.trim()
+      if (name && name !== company?.name?.trim()) newCompanyName = name
+      const manager = payload.manager_name?.trim()
+      if (manager && await managerWouldChange(supabase, targetCompanyId, manager)) newManager = manager
+      if (newCompanyName || newManager) {
+        const editDenied = await requireCompanyEdit(targetCompanyId)
+        if (editDenied) return editDenied
       }
-
-      // 2. تحديث المدير المفوض عبر جدول company_managers (مطابقة لقاعدة AGENTS.md)
-      if (payload.manager_name) {
-        const mgrObj = {
-          id: generateUUID(),
-          company_id: targetCompanyId,
-          name: payload.manager_name,
-          active: true,
-          created_at: new Date().toISOString(),
-        }
-
-        const { error: mgrError } = await supabase
-          .from('company_managers')
-          .upsert(mgrObj)
-
-        if (mgrError) {
-          console.warn('Supabase company_managers error:', mgrError)
-        }
-
-      }
+      // تُحفظ قبل المعاملة: إن رُفض الاسم لأنه مكرر لا تُضاف معاملة تتكرر عند إعادة المحاولة
+      if (newCompanyName) await dbWrite(supabase.from('companies').update({ name: newCompanyName }).eq('id', targetCompanyId), 'companies')
+      if (newManager) await setActiveManager(supabase, targetCompanyId, newManager)
     }
 
-    // 3. حفظ المعاملة في قاعدة بيانات Supabase
+    // 2. حفظ المعاملة
     const txDataToSave: Record<string, unknown> = {}
     if (payload.company_id !== undefined) txDataToSave.company_id = payload.company_id
     if (payload.type !== undefined) txDataToSave.type = payload.type
@@ -287,15 +274,7 @@ export async function updateTransactionDetailsAction(
     }
 
     if (existsInDb) {
-      const { error: updateError } = await supabase
-        .from('transactions')
-        .update(txDataToSave)
-        .eq('id', txId)
-
-      if (updateError) {
-        console.error('Supabase transaction update error:', updateError)
-        return { success: false, error: `فشل تحديث المعاملة: ${updateError.message}` }
-      }
+      await dbWrite(supabase.from('transactions').update(txDataToSave).eq('id', txId), 'transactions')
     } else {
       const insertObj = {
         id: realTxId,
@@ -307,16 +286,10 @@ export async function updateTransactionDetailsAction(
         fee: payload.fee || null,
         phone: payload.phone || null,
         lawyer_id: payload.lawyer_id || null,
-        tx_date: payload.tx_date || new Date().toISOString().slice(0, 10),
+        tx_date: payload.tx_date || baghdadDay(),
         created_at: new Date().toISOString(),
       }
-      const { error: insertError } = await supabase
-        .from('transactions')
-        .insert(insertObj)
-
-      if (insertError) {
-        console.warn('Supabase insert transaction error:', insertError)
-      }
+      await dbWrite(supabase.from('transactions').insert(insertObj), 'transactions')
     }
 
     if (targetCompanyId) {
@@ -345,7 +318,7 @@ export async function updateTransactionDetailsAction(
     return { success: true, updatedTx }
   } catch (err: unknown) {
     console.error('updateTransactionDetailsAction exception:', err)
-    return { success: false, error: 'حدث خطأ أثناء تعديل بيانات المعاملة' }
+    return { success: false, error: err instanceof DbWriteError ? err.message : 'حدث خطأ أثناء تعديل بيانات المعاملة' }
   }
 }
 
@@ -421,76 +394,5 @@ export async function deleteTransactionAction(txId: string) {
   } catch (err) {
     console.error('deleteTransactionAction exception:', err)
     return { success: false, error: 'تعذر حذف المعاملة' }
-  }
-}
-
-const CLOSING_STATUSES = ['completed', 'closed', 'cancelled', 'done', 'rejected']
-
-export async function updateTransactionStatusAction(txId: string, status: string, companyId?: string | null) {
-  if (companyId) {
-    const access = await requireRecordAccess('companies', companyId)
-    if (access) return access
-  }
-
-  // معرّف مولّد في الواجهة (tx_<الشركة>): نعثر على معاملة التأسيس الحقيقية للشركة
-  if (txId.startsWith('tx_') && companyId) {
-    const { data: realTx } = await createAdminClient()
-      .from('transactions')
-      .select('id')
-      .eq('company_id', companyId)
-      .in('type', ['formation', 'tasis'])
-      .order('created_at', { ascending: false })
-      .limit(1)
-      .maybeSingle()
-    if (!realTx) {
-      // لا توجد معاملة تأسيس مسجلة — نحدّث حالة الشركة فقط
-      const { error } = await createAdminClient().from('companies').update({ status: status === 'done' || status === 'completed' ? 'established' : status }).eq('id', companyId)
-      if (error) return { success: false, error: 'تعذّر حفظ حالة الشركة. حاول مجدداً' }
-      revalidatePath(`/commercial/companies/${companyId}`)
-      return { success: true }
-    }
-    txId = realTx.id
-  }
-
-  const rowDenied = await requireRecordAccess('transactions', txId)
-  if (rowDenied) return rowDenied
-
-  const denied = await requirePermission('transactions', CLOSING_STATUSES.includes(status) ? 'close' : 'edit')
-  if (denied) return denied
-
-  try {
-    const supabase = createAdminClient()
-
-    try {
-      const { error } = await supabase.from('transactions').update({ status }).eq('id', txId)
-      if (error) throw error
-      if (companyId) {
-        const { error: coErr } = await supabase
-          .from('companies')
-          .update({ status: status === 'done' || status === 'completed' ? 'established' : status })
-          .eq('id', companyId)
-        if (coErr) throw coErr
-      }
-    } catch (e) {
-      console.error('updateTransactionStatusAction DB error:', e)
-      return { success: false, error: 'تعذّر حفظ الحالة في قاعدة البيانات. حاول مجدداً' }
-    }
-
-    try {
-      revalidatePath('/commercial')
-      revalidatePath('/commercial/companies')
-      if (companyId) {
-        revalidatePath(`/commercial/companies/${companyId}`)
-      }
-      revalidatePath('/dashboard')
-    } catch (revalErr) {
-      rethrowDbError(revalErr)
-      console.warn('revalidatePath notice:', revalErr)
-    }
-
-    return { success: true }
-  } catch (err: unknown) {
-    console.error('updateTransactionStatusAction exception:', err)
-    return { success: false, error: 'تعذر تحديث حالة المعاملة' }
   }
 }
