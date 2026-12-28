@@ -10,7 +10,7 @@ import { checkClearance } from '@/components/clearance/ClearanceAlert'
 import { useModalBodyLock } from '@/lib/hooks/useModalBodyLock'
 import { createLLCTransactionAction } from '@/app/(app)/commercial/llc/actions'
 import { getActiveLawyersAction } from '@/app/(app)/settings/users/actions'
-import type { Company } from '@/types/database'
+import type { Company, CompanyWithWorkflow } from '@/types/database'
 
 interface Props {
   isOpen: boolean
@@ -337,7 +337,7 @@ export default function AddLLCTransactionModal({
                         e.preventDefault()
                         setSelectedCompany(c)
                         setCompanySearch(c.name)
-                        if (c.manager) setManagerName(c.manager)
+                        setManagerName((c as CompanyWithWorkflow).managers?.find(m => m.active)?.name || '')
                         if (c.phone) setPhone(c.phone)
                         if (c.capital) setCapitalBefore(formatNumberWithCommas(c.capital))
                         setIsDropdownOpen(false)

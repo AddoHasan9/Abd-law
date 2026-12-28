@@ -1,11 +1,11 @@
 'use server'
 
-import { requireRecordAccess } from '@/lib/auth/record-access'
+import { requireCompanyEdit, requireRecordAccess } from '@/lib/auth/record-access'
 import { dbWrite, rethrowDbError } from '@/lib/data/db-guard'
 import { revalidatePath } from 'next/cache'
 import { createAdminClient } from '@/lib/supabase/server'
 import { logTimelineEvent } from '@/lib/data/timeline'
-import type { CompanyManager } from '@/types/database'
+import { managerWouldChange, setActiveManager } from '@/lib/data/company-managers'
 import { requirePermission } from '@/lib/auth/require-permission'
 
 function generateUUID() {
@@ -59,6 +59,7 @@ export async function createLLCTransactionAction(payload: CreateLLCTransactionPa
 
     const compName = payload.company_name?.trim() || ''
     let targetCompanyId = payload.company_id?.trim() || ''
+    let isNewCompany = false
 
     if (!targetCompanyId && !compName) {
       return { success: false, error: 'يرجى اختيار شركة مسجلة أو كتابة اسم الشركة يدوياً' }
@@ -82,6 +83,7 @@ export async function createLLCTransactionAction(payload: CreateLLCTransactionPa
           } else {
             const newCompanyUUID = generateUUID()
             targetCompanyId = newCompanyUUID
+            isNewCompany = true
 
             const newCoRecord = {
               id: newCompanyUUID,
@@ -115,24 +117,12 @@ export async function createLLCTransactionAction(payload: CreateLLCTransactionPa
       targetCompanyId = generateUUID()
     }
 
-    // Save/Update Authorized Manager in company_managers strictly (AGENTS.md rule)
-    if (payload.manager_name?.trim()) {
-      const mgrName = payload.manager_name.trim()
-      const mgrObj: CompanyManager = {
-        id: generateUUID(),
-        company_id: targetCompanyId,
-        name: mgrName,
-        active: true,
-        created_at: new Date().toISOString(),
-      }
-
-      try {
-        await dbWrite(supabase.from('company_managers').insert(mgrObj), 'company_managers')
-      } catch (mgrErr) {
-        rethrowDbError(mgrErr)
-        console.warn('company_managers insert notice:', mgrErr)
-      }
-
+    // المدير المفوض: تغييره على شركة موجودة يحتاج صلاحية تعديل الشركات
+    const manager = payload.manager_name?.trim()
+    if (manager && await managerWouldChange(supabase, targetCompanyId, manager)) {
+      const editDenied = isNewCompany ? null : await requireCompanyEdit(targetCompanyId)
+      if (editDenied) return editDenied
+      await setActiveManager(supabase, targetCompanyId, manager)
     }
 
     // Prepare Transaction Object
@@ -251,6 +241,15 @@ export async function updateLLCTransactionAction(payload: UpdateLLCTransactionPa
     if (payload.seller_name !== undefined) updates.seller_name = payload.seller_name
     if (payload.buyer_name !== undefined) updates.buyer_name = payload.buyer_name
 
+    // تغيير المدير المفوض يحتاج صلاحية تعديل الشركات — يُفحص قبل أي حفظ
+    const manager = payload.manager_name?.trim()
+    const companyId = payload.company_id
+    const managerChanged = Boolean(manager && companyId && await managerWouldChange(supabase, companyId, manager))
+    if (managerChanged) {
+      const editDenied = await requireCompanyEdit(companyId!)
+      if (editDenied) return editDenied
+    }
+
     // DB update
     try {
       await dbWrite(supabase.from('transactions').update(updates).eq('id', txId), 'transactions')
@@ -259,22 +258,7 @@ export async function updateLLCTransactionAction(payload: UpdateLLCTransactionPa
       console.warn('Supabase update transaction error:', dbErr)
     }
 
-    // Update manager if provided
-    if (payload.manager_name?.trim() && payload.company_id) {
-      const mgrName = payload.manager_name.trim()
-      const mgrObj: CompanyManager = {
-        id: generateUUID(),
-        company_id: payload.company_id,
-        name: mgrName,
-        active: true,
-        created_at: new Date().toISOString(),
-      }
-      try {
-        await dbWrite(supabase.from('company_managers').insert(mgrObj), 'company_managers')
-      } catch (dbErr) {
-        rethrowDbError(dbErr)
-      }
-    }
+    if (managerChanged) await setActiveManager(supabase, companyId!, manager!)
 
     revalidatePath('/commercial/llc')
     revalidatePath('/commercial')

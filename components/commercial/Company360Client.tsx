@@ -27,7 +27,6 @@ advanceCompanyStepAction,
 } from '@/app/(app)/commercial/companies/actions'
 import { updateDepositStageStateAction, uploadCompanyBarcodeAction } from '@/app/(app)/commercial/deposits/actions'
 import { updateCompanyFSSettingsAction, createFinancialStatementAction } from '@/app/(app)/commercial/financial-statements/actions'
-import { updateTransactionStatusAction } from '@/app/(app)/commercial/actions'
 import { createTrademarkAction } from '@/app/(app)/commercial/trademarks/actions'
 import ReminderModal from '@/components/reminders/ReminderModal'
 import WorkflowTimelineMotion from '@/components/commercial/WorkflowTimelineMotion'
@@ -178,8 +177,6 @@ export default function Company360Client({
       cert_date: certDate,
       accounting_notes,
     })
-
-    await runAction(updateTransactionStatusAction(`tx_${company.id}`, companyStatusVal, company.id), 'الملف الشامل للشركة · الحفظ')
 
     setLoading(false)
     if (res.success && certDate && certDate !== company.cert_date) void checkClearance(company.id)

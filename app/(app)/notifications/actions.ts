@@ -1,37 +1,40 @@
 'use server'
 
 import { requirePermission } from '@/lib/auth/require-permission'
-import { rethrowDbError } from '@/lib/data/db-guard'
+import { dbWrite, rethrowDbError } from '@/lib/data/db-guard'
 import { revalidatePath } from 'next/cache'
-import { createAdminClient, createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/supabase/server'
 import type { NotificationItem, NotificationType } from '@/types/database'
 import { getCurrentUserProfile } from '@/lib/auth/require-permission'
 
+/** آخر إشعارات الموظف (العامة والخاصة به) مع حالة قراءته هو */
+async function visibleNotifications(userId: string): Promise<NotificationItem[]> {
+  const { data, error } = await createAdminClient()
+    .from('notifications')
+    .select('*, notification_reads(user_id)')
+    .or(`user_id.is.null,user_id.eq.${userId}`)
+    .eq('notification_reads.user_id', userId)
+    .order('created_at', { ascending: false })
+    .limit(40)
+  if (error) throw new Error(error.message)
+  return data.map(({ notification_reads, ...n }) => ({ ...n, is_read: notification_reads.length > 0 }))
+}
+
+const markRead = (userId: string, ids: string[]) =>
+  dbWrite(createAdminClient().from('notification_reads').upsert(ids.map(id => ({ notification_id: id, user_id: userId }))), 'notification_reads')
+
 export async function getNotificationsAction(): Promise<{ success: boolean; data: NotificationItem[]; unreadCount: number }> {
-  const accessDenied = await requirePermission('notifications', 'view')
-  if (accessDenied) return { success: false, data: [], unreadCount: 0 }
+  const failed = { success: false, data: [], unreadCount: 0 }
+  if (await requirePermission('notifications', 'view')) return failed
+  const profile = await getCurrentUserProfile()
+  if (!profile) return failed
 
   try {
-    const supabase = await createClient()
-    const { data, error } = await supabase
-      .from('notifications')
-      .select('*')
-      .order('created_at', { ascending: false })
-      .limit(40)
-
-    if (error) {
-      console.warn('getNotificationsAction fetch warning:', error.message)
-      return { success: true, data: [], unreadCount: 0 }
-    }
-
-    const notifs = (data || []) as NotificationItem[]
-    const unreadCount = notifs.filter(n => !n.is_read).length
-
-    return { success: true, data: notifs, unreadCount }
+    const data = await visibleNotifications(profile.id)
+    return { success: true, data, unreadCount: data.filter(n => !n.is_read).length }
   } catch (err) {
-    rethrowDbError(err)
     console.error('getNotificationsAction error:', err)
-    return { success: true, data: [], unreadCount: 0 }
+    return failed
   }
 }
 
@@ -60,7 +63,6 @@ export async function createNotificationAction(payload: {
         type: payload.type || 'general',
         related_company_id: payload.related_company_id || null,
         link_url: payload.link_url || (payload.related_company_id ? `/commercial/companies` : null),
-        is_read: false,
       })
       .select()
       .single()
@@ -87,56 +89,30 @@ export async function markNotificationReadAction(id: string) {
   const denied = await requirePermission('notifications', 'dismiss')
   if (denied) return denied
   const profile = await getCurrentUserProfile()
-  if (!profile) {
-    return { success: false, error: 'يجب تسجيل الدخول لتحديث الإشعار' }
-  }
+  if (!profile) return { success: false, error: 'يجب تسجيل الدخول لتحديث الإشعار' }
 
   try {
-    const supabase = createAdminClient()
-    const { error } = await supabase
-      .from('notifications')
-      .update({ is_read: true })
-      .eq('id', id)
-
-    if (error) {
-      console.error('markNotificationReadAction error:', error.message)
-      return { success: false, error: 'تعذر إتمام العملية — حاول مرة أخرى' }
-    }
-
-    revalidatePath('/commercial')
-    revalidatePath('/dashboard')
+    await markRead(profile.id, [id])
     return { success: true }
-  } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : 'فشل تحديث الإشعار'
-    return { success: false, error: message }
+  } catch (err) {
+    console.error('markNotificationReadAction error:', err)
+    return { success: false, error: 'تعذر تحديث الإشعار — حاول مرة أخرى' }
   }
 }
 
+/** يعلّم إشعارات هذا الموظف وحده كمقروءة، ولا يمس حالة زملائه */
 export async function markAllNotificationsReadAction() {
   const denied = await requirePermission('notifications', 'dismiss')
   if (denied) return denied
   const profile = await getCurrentUserProfile()
-  if (!profile) {
-    return { success: false, error: 'يجب تسجيل الدخول لتحديث الإشعارات' }
-  }
+  if (!profile) return { success: false, error: 'يجب تسجيل الدخول لتحديث الإشعارات' }
 
   try {
-    const supabase = createAdminClient()
-    const { error } = await supabase
-      .from('notifications')
-      .update({ is_read: true })
-      .eq('is_read', false)
-
-    if (error) {
-      console.error('markAllNotificationsReadAction error:', error.message)
-      return { success: false, error: 'تعذر إتمام العملية — حاول مرة أخرى' }
-    }
-
-    revalidatePath('/commercial')
-    revalidatePath('/dashboard')
+    const unread = (await visibleNotifications(profile.id)).filter(n => !n.is_read).map(n => n.id)
+    if (unread.length) await markRead(profile.id, unread)
     return { success: true }
-  } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : 'فشل تحديث الإشعارات'
-    return { success: false, error: message }
+  } catch (err) {
+    console.error('markAllNotificationsReadAction error:', err)
+    return { success: false, error: 'تعذر تحديث الإشعارات — حاول مرة أخرى' }
   }
 }

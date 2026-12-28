@@ -5,6 +5,8 @@
 
 import { findCompanyByName } from '@/lib/data/company-name'
 import { dbWrite, rethrowDbError } from '@/lib/data/db-guard'
+import { setActiveManager } from '@/lib/data/company-managers'
+import { saveShareholders } from '@/lib/data/company-shareholders'
 import { requireRecordAccess } from '@/lib/auth/record-access'
 import { revalidatePath } from 'next/cache'
 import { createAdminClient, createClient } from '@/lib/supabase/server'
@@ -354,71 +356,8 @@ export async function updateCompanyDetailsAction(
       return { success: false, error: 'تعذّر الحفظ في قاعدة البيانات. تحقق من الاتصال وحاول مجدداً' }
     }
 
-    // تفعيل وتحديث المدير المفوض في جدول company_managers بشكل مستقل (دون مساس بحقل manager في جدول الشركات)
-    // جلب المدير الحالي والمساهمين الحاليين دفعة واحدة، حتى لا نعيد الكتابة إن لم يتغير شيء
-    const [{ data: currentManagers }, { data: currentShareholders }] = await Promise.all([
-      supabase.from('company_managers').select('name').eq('company_id', companyId).eq('active', true),
-      supabase.from('company_shareholders').select('id, name, share_amount, share_percentage, notes').eq('company_id', companyId),
-    ])
-    const currentManagerName = (currentManagers?.[0]?.name || '').trim()
-
-    if (payload.manager !== undefined && payload.manager.trim() && payload.manager.trim() !== currentManagerName) {
-      const managerName = payload.manager.trim()
-      const managerObj = {
-        id: generateUUID(),
-        company_id: companyId,
-        name: managerName,
-        active: true,
-        created_at: new Date().toISOString(),
-      }
-      const { error: deactivateErr } = await supabase
-        .from('company_managers')
-        .update({ active: false })
-        .eq('company_id', companyId)
-      const { error: managerErr } = await supabase.from('company_managers').insert(managerObj)
-
-      if (!deactivateErr && !managerErr) {
-        await logTimelineEvent({
-          company_id: companyId,
-          event_type: 'manager_changed',
-          title: `تعيين المدير المفوض: ${managerName}`,
-          related_link: `/commercial/companies/${companyId}`,
-        })
-      } else {
-        console.warn('company_managers update notice:', deactivateErr?.message || managerErr?.message)
-      }
-    }
-
-    // تحديث الشركاء والمساهمين في جدول company_shareholders وملف القرص المحلي
-    if (payload.shareholders !== undefined && Array.isArray(payload.shareholders)) {
-      const shObjs: CompanyShareholder[] = payload.shareholders
-        .filter(sh => sh.name && sh.name.trim())
-        .map(sh => ({
-          id: sh.id || generateUUID(),
-          company_id: companyId,
-          name: sh.name.trim(),
-          share_amount: sh.share_amount || null,
-          share_percentage: sh.share_percentage || null,
-          notes: sh.phone ? `هاتف: ${sh.phone}` : null,
-          created_at: new Date().toISOString(),
-        }))
-
-      const sig = (list: Array<{ name: string; share_amount?: number | null; share_percentage?: number | null; notes?: string | null }>) =>
-        JSON.stringify(list.map(x => [x.name.trim(), Number(x.share_amount) || 0, Number(x.share_percentage) || 0, x.notes || '']).sort())
-      const unchanged = sig(shObjs) === sig((currentShareholders || []) as typeof shObjs)
-
-      try {
-        if (!unchanged) {
-          await dbWrite(supabase.from('company_shareholders').delete().eq('company_id', companyId), 'company_shareholders')
-          if (shObjs.length > 0) {
-            await dbWrite(supabase.from('company_shareholders').insert(shObjs), 'company_shareholders')
-          }
-        }
-      } catch (shErr) {
-        rethrowDbError(shErr)
-        console.warn('company_shareholders update notice:', shErr)
-      }
-    }
+    if (payload.manager?.trim()) await setActiveManager(supabase, companyId, payload.manager)
+    if (payload.shareholders) await saveShareholders(supabase, companyId, payload.shareholders)
 
     if (payload.cert_date !== undefined || payload.name !== undefined) await syncClearanceReminder(supabase, companyId)
 
@@ -723,7 +662,7 @@ export async function getCompany360DataAction(companyId: string) {
     let managersData: CompanyManager[] = []
     let shareholdersData: CompanyShareholder[] = []
     let documentsData: Array<{ id: string; title?: string; name?: string; kind?: string; category?: string; storage_path?: string; created_at: string }> = []
-    const trademarksData: Trademark[] = []
+    let trademarksData: Trademark[] = []
     let timelineData: TimelineEvent[] = []
 
     try {
@@ -759,6 +698,12 @@ export async function getCompany360DataAction(companyId: string) {
     try {
       const { data } = await supabase.from('company_shareholders').select('*').eq('company_id', companyId).order('created_at', { ascending: true })
       if (data) shareholdersData = data as CompanyShareholder[]
+    } catch (dbErr) {
+    rethrowDbError(dbErr)}
+
+    try {
+      const { data } = await supabase.from('trademarks').select('*').eq('company_id', companyId).order('created_at', { ascending: false })
+      if (data) trademarksData = data as Trademark[]
     } catch (dbErr) {
     rethrowDbError(dbErr)}
 

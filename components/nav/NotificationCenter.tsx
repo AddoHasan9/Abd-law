@@ -74,7 +74,8 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
 
 
   const handleMarkAllRead = async () => {
-    await runAction(markAllNotificationsReadAction(), 'الإشعارات · تسجيل التسليم')
+    const res = await runAction(markAllNotificationsReadAction(), 'الإشعارات · تعليم الكل كمقروء')
+    if (!res?.success) return
     setNotifications(prev => prev.map(n => ({ ...n, is_read: true })))
     setUnreadCount(0)
   }
@@ -249,7 +250,8 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
                     key={item.id}
                     onClick={async () => {
                       if (!item.is_read) {
-                        await runAction(markNotificationReadAction(item.id), 'الإشعارات · تسجيل التسليم')
+                        const res = await runAction(markNotificationReadAction(item.id), 'الإشعارات · تعليم كمقروء')
+                        if (!res?.success) return
                         setNotifications(prev =>
                           prev.map(n => (n.id === item.id ? { ...n, is_read: true } : n))
                         )

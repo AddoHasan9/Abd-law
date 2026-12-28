@@ -14,7 +14,7 @@ import { deleteTransactionAction } from '@/app/(app)/commercial/actions'
 import { getActiveLawyersAction } from '@/app/(app)/settings/users/actions'
 import { LLC_TX_TYPES } from './AddLLCTransactionModal'
 import { WORKFLOW_STATUS_LIST } from '@/lib/workflow-status'
-import type { TransactionFull, Company } from '@/types/database'
+import type { TransactionFull, Company, CompanyWithWorkflow } from '@/types/database'
 
 interface Props {
   isOpen: boolean
@@ -81,7 +81,7 @@ export default function LLCTransactionDetailsModal({
     if (!isOpen || !transaction) return
     setTxType(transaction.type || 'capital-up')
     setCompanyName(transaction.companies?.name || '')
-    setManagerName(transaction.companies?.manager || '')
+    setManagerName((transaction.companies as CompanyWithWorkflow | null)?.managers?.find(m => m.active)?.name || '')
     setStatus(transaction.status || 'new')
     setTxStartDate(transaction.tx_date || '')
     setLacks(transaction.lacks || '')

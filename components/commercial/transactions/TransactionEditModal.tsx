@@ -2,7 +2,7 @@
 
 /** تعديل المعاملة */
 import type { useRouter } from 'next/navigation'
-import type { Dispatch, SetStateAction } from 'react'
+import { useState, type Dispatch, type SetStateAction } from 'react'
 import { toast } from 'sonner'
 import { showError } from '@/components/ui/ConfirmDialog'
 import { TX_TYPES, formatNumberWithCommas } from '@/lib/constants'
@@ -20,12 +20,14 @@ interface Props {
   triggerToast: (msg: string) => void
   router: ReturnType<typeof useRouter>
   companies: Company[]
-  getPersonInCharge: (co?: CompanyWithWorkflow | Company | null) => { name: string; roleLabel: string; }
   lawyerList: { id: string; name: string; }[]
   handleDelete: (txId: string) => Promise<void>
 }
 
-export default function TransactionEditModal({ setEditTx, editTx, setLocalRows, companyMap, triggerToast, router, companies, getPersonInCharge, lawyerList, handleDelete }: Props) {
+export default function TransactionEditModal({ setEditTx, editTx, setLocalRows, companyMap, triggerToast, router, companies, lawyerList, handleDelete }: Props) {
+  // حقلا الاسم والمدير يتبعان الشركة المختارة، حتى لا يُحفظ اسم شركة أو مديرها على شركة أخرى
+  const [companyId, setCompanyId] = useState(editTx.company_id || '')
+  const company = companyMap.get(companyId)
   return (
     <Portal>
     <div id="modal-root" className="on">
@@ -132,7 +134,8 @@ export default function TransactionEditModal({ setEditTx, editTx, setLocalRows, 
                 <select
                   name="company_id"
                   className="input"
-                  defaultValue={editTx.company_id || ''}
+                  value={companyId}
+                  onChange={e => setCompanyId(e.target.value)}
                   required
                 >
                   <option value="" disabled>اختر الشركة المرتبطة...</option>
@@ -149,10 +152,11 @@ export default function TransactionEditModal({ setEditTx, editTx, setLocalRows, 
                   اسم الشركة (التصحيح) <span style={{ color: 'var(--bad)' }}>*</span>
                 </label>
                 <input
+                  key={companyId}
                   name="company_name"
                   type="text"
                   className="input"
-                  defaultValue={(editTx.company_id ? companyMap.get(editTx.company_id)?.name : editTx.companies?.name) || ''}
+                  defaultValue={company?.name || editTx.companies?.name || ''}
                   placeholder="اسم الشركة الكلي..."
                   required
                 />
@@ -181,13 +185,14 @@ export default function TransactionEditModal({ setEditTx, editTx, setLocalRows, 
 
               <div className="field">
                 <label>
-                  الشخص المسؤول / المدير المفوض
+                  المدير المفوض
                 </label>
                 <input
+                  key={companyId}
                   name="manager_name"
                   type="text"
                   className="input"
-                  defaultValue={getPersonInCharge(editTx.company_id ? companyMap.get(editTx.company_id) || editTx.companies : editTx.companies).name.replace('سجل غير مكتمل', '')}
+                  defaultValue={company?.managers?.find(m => m.active)?.name || ''}
                   placeholder="اسم المدير المفوض..."
                 />
               </div>

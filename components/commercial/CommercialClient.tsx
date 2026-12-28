@@ -683,7 +683,6 @@ export default function CommercialClient({ heading = 'المعاملات الت�
           triggerToast={triggerToast}
           router={router}
           companies={companies}
-          getPersonInCharge={getPersonInCharge}
           lawyerList={lawyerList}
           handleDelete={handleDelete}
         />

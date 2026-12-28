@@ -62,7 +62,7 @@ export async function listCompanies(): Promise<CompanyWithWorkflow[]> {
     const companyIds = companiesData.map(c => c.id)
     const [stepsRes, managersRes, shareholdersRes] = await Promise.all([
       supabase.from('workflow_steps').select('*').in('company_id', companyIds),
-      supabase.from('company_managers').select('*').in('company_id', companyIds),
+      supabase.from('company_managers').select('*').in('company_id', companyIds).order('created_at', { ascending: false }),
       supabase.from('company_shareholders').select('*').in('company_id', companyIds),
     ])
     const group = <T extends { company_id: string }>(rows: T[] | null) => {
@@ -120,7 +120,7 @@ export async function getCompany(id: string): Promise<CompanyWithWorkflow | null
     const supabase = await createClient()
     const [{ data: rawCompany }, { data: dbManagers }, { data: dbShareholders }] = await Promise.all([
       supabase.from('companies').select('*, workflow_steps(*)').eq('id', id).single(),
-      supabase.from('company_managers').select('*').eq('company_id', id).order('start_date', { ascending: false }),
+      supabase.from('company_managers').select('*').eq('company_id', id).order('created_at', { ascending: false }),
       supabase.from('company_shareholders').select('*').eq('company_id', id),
     ])
     if (!rawCompany) return null
