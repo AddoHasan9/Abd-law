@@ -120,7 +120,7 @@ test('notification reads migration: per-user state, old reads preserved, no dire
       create table notifications(id uuid primary key default gen_random_uuid(), user_id uuid, title text, is_read boolean not null default false);
       insert into profiles values ('${u1}'),('${u2}');
       insert into notifications(user_id,title,is_read) values (null,'all-read',true),(null,'all-unread',false),('${u1}','own-read',true);`)
-    await db.exec(fs.readFileSync(path.join(root, 'supabase/migrations/202612280001_notification_reads.sql'), 'utf8'))
+    await db.exec(fs.readFileSync(path.join(root, 'supabase/migrations/20261228054732_notification_reads.sql'), 'utf8'))
     const titles = async u => (await db.query(`select n.title from notification_reads r join notifications n on n.id=r.notification_id where r.user_id='${u}' order by 1`)).rows.map(r => r.title)
     assert.deepEqual(await titles(u1), ['all-read', 'own-read'])
     assert.deepEqual(await titles(u2), ['all-read'])
