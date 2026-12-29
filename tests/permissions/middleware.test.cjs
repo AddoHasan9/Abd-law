@@ -8,10 +8,10 @@ const never = () => new Promise(() => {})
 const USER = { data: { user: { id: 'u1' } }, error: null }
 const { middleware } = (() => {
   const state = {}
-  const client = { auth: { getUser: () => state.getUser() }, from: () => ({ select: () => ({ eq: () => ({ maybeSingle: () => state.profile() }) }) }) }
+  const client = { auth: { getUser: () => state.getUser(state.setAll) }, from: () => ({ select: () => ({ eq: () => ({ maybeSingle: () => state.profile() }) }) }) }
   const mod = load('middleware.ts', {
     'next/server': { NextResponse },
-    '@supabase/ssr': { createServerClient: () => client },
+    '@supabase/ssr': { createServerClient: (_url, _key, { cookies }) => { state.setAll = cookies.setAll; return client } },
     '@supabase/supabase-js': { isAuthRetryableFetchError },
     '@/lib/permissions': { isUserRole: r => r === 'admin' },
   })
@@ -50,4 +50,12 @@ test('network failures are not reported as a disabled account', async () => {
   assert.equal((await middleware('/dashboard', { getUser: async () => { throw new Error('boom') } })).status, 503)
   assert.equal((await middleware('/dashboard', { profile: async () => ({ data: null, error: { message: 'timeout' } }) })).status, 503)
   assert.equal((await middleware('/reset-password', { getUser: async () => ({ data: { user: null }, error: network }) })).headers.get('x-middleware-next'), '1')
+})
+
+test('a session renewed during the check is kept when the request is blocked', async () => {
+  const getUser = async setAll => { setAll([{ name: 'sb-x-auth-token', value: 'renewed', options: { path: '/' } }]); return USER }
+  for (const profile of [async () => ({ data: null, error: { message: 'timeout' } }), async () => ({ data: null, error: null })]) {
+    const res = await middleware('/dashboard', { getUser, profile })
+    assert.equal(res.cookies.get('sb-x-auth-token')?.value, 'renewed')
+  }
 })

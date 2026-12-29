@@ -98,14 +98,19 @@ export async function middleware(request: NextRequest) {
 
   const access = await readAccessInTime(supabase)
   if (isPublic || access === 'ok') return response
-  if (access === 'unreachable') return unreachablePage()
 
-  const url = request.nextUrl.clone()
-  url.pathname = '/login'
-  url.search = access === 'account_unavailable' ? '?error=account_unavailable' : ''
-  const redirect = NextResponse.redirect(url)
-  response.cookies.getAll().forEach(cookie => redirect.cookies.set(cookie))
-  return redirect
+  let blocked: NextResponse
+  if (access === 'unreachable') {
+    blocked = unreachablePage()
+  } else {
+    const url = request.nextUrl.clone()
+    url.pathname = '/login'
+    url.search = access === 'account_unavailable' ? '?error=account_unavailable' : ''
+    blocked = NextResponse.redirect(url)
+  }
+  // الجلسة قد تكون تجدّدت أثناء التحقق: كوكيزها تُحفظ حتى لو مُنع الطلب
+  response.cookies.getAll().forEach(cookie => blocked.cookies.set(cookie))
+  return blocked
 }
 
 export const config = {
