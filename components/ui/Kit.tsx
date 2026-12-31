@@ -20,11 +20,11 @@ export function GlassCard({
   ...props
 }: GlassCardProps) {
   const variantStyles = {
-    default: 'glass-card rounded-2xl p-6 border border-border-glass bg-surface/95 shadow-md',
-    subtle: 'glass-card rounded-xl p-4 border border-border-glass/60 bg-surface-2/60 shadow-xs',
-    gradient: 'glass-card rounded-2xl p-6 border border-border-glass bg-gradient-to-br from-surface to-surface-2 shadow-lg',
-    interactive: 'glass-card rounded-2xl p-6 border border-border-glass bg-surface/95 shadow-md hover:-translate-y-1 hover:shadow-lg hover:border-primary/40 transition duration-300 cursor-pointer',
-    outline: 'rounded-2xl p-6 border border-border bg-transparent',
+    default: 'glass-card rounded-lg p-6 border border-border-glass bg-surface/95 shadow-card',
+    subtle: 'glass-card rounded-lg p-4 border border-border-glass/60 bg-surface-2/60 shadow-card',
+    gradient: 'glass-card rounded-lg p-6 border border-border-glass bg-gradient-to-br from-surface to-surface-2 shadow-card',
+    interactive: 'glass-card rounded-lg p-6 border border-border-glass bg-surface/95 shadow-card hover:-translate-y-1 hover:shadow-card hover:border-primary/40 transition duration-300 cursor-pointer',
+    outline: 'rounded-lg p-6 border border-border bg-transparent',
   }
 
   return (
@@ -51,15 +51,15 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     const inputId = id || (label ? `input-${label.replace(/\s+/g, '-').toLowerCase()}` : undefined)
 
     return (
-      <div className="flex flex-col gap-1.5 w-full text-right" dir="rtl">
+      <div className="flex flex-col gap-2 w-full text-right" dir="rtl">
         {label && (
-          <label htmlFor={inputId} className="text-xs font-semibold text-text-2 select-none">
+          <label htmlFor={inputId} className="text-xs font-medium text-text-2 select-none">
             {label}
           </label>
         )}
         <div className="relative w-full">
           {icon && (
-            <span className="material-symbols-outlined absolute right-3.5 top-1/2 -translate-y-1/2 text-text-3 text-[18px] pointer-events-none select-none">
+            <span className="material-symbols-outlined absolute right-3.5 top-1/2 -translate-y-1/2 text-text-3 text-xl pointer-events-none select-none">
               {icon}
             </span>
           )}
@@ -67,10 +67,10 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             id={inputId}
             ref={ref}
             className={cn(
-              'flex h-10 w-full rounded-xl bg-surface-2/80 border text-text placeholder:text-text-3 text-sm font-medium transition duration-150',
+              'flex h-10 w-full rounded-md bg-surface-2/80 border text-text placeholder:text-text-3 text-sm font-medium transition duration-150',
               'border-border hover:border-text-3/50 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20',
               'disabled:cursor-not-allowed disabled:opacity-50',
-              icon ? 'pr-11 pl-3.5' : 'px-3.5',
+              icon ? 'pr-11 pl-4' : 'px-4',
               error && 'border-destructive focus:border-destructive focus:ring-destructive/20',
               className
             )}
@@ -78,9 +78,9 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           />
         </div>
         {error ? (
-          <span className="text-xs font-bold text-destructive animate-fade-in">{error}</span>
+          <span className="text-xs font-medium text-destructive animate-fade-in">{error}</span>
         ) : hint ? (
-          <span className="text-[12px] text-text-3">{hint}</span>
+          <span className="text-xs text-text-3">{hint}</span>
         ) : null}
       </div>
     )
@@ -102,9 +102,9 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     const textareaId = id || (label ? `textarea-${label.replace(/\s+/g, '-').toLowerCase()}` : undefined)
 
     return (
-      <div className="flex flex-col gap-1.5 w-full text-right" dir="rtl">
+      <div className="flex flex-col gap-2 w-full text-right" dir="rtl">
         {label && (
-          <label htmlFor={textareaId} className="text-xs font-semibold text-text-2 select-none">
+          <label htmlFor={textareaId} className="text-xs font-medium text-text-2 select-none">
             {label}
           </label>
         )}
@@ -113,7 +113,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           ref={ref}
           rows={rows}
           className={cn(
-            'flex w-full rounded-xl bg-surface-2/80 border p-3 text-text placeholder:text-text-3 text-sm font-medium transition-all duration-150',
+            'flex w-full rounded-lg bg-surface-2/80 border p-3 text-text placeholder:text-text-3 text-sm font-medium transition-all duration-150',
             'border-border hover:border-text-3/50 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20',
             'disabled:cursor-not-allowed disabled:opacity-50 resize-y min-h-[80px]',
             error && 'border-destructive focus:border-destructive focus:ring-destructive/20',
@@ -122,9 +122,9 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           {...props}
         />
         {error ? (
-          <span className="text-xs font-bold text-destructive">{error}</span>
+          <span className="text-xs font-medium text-destructive">{error}</span>
         ) : hint ? (
-          <span className="text-[12px] text-text-3">{hint}</span>
+          <span className="text-xs text-text-3">{hint}</span>
         ) : null}
       </div>
     )
@@ -146,9 +146,9 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
     const selectId = id || (label ? `select-${label.replace(/\s+/g, '-').toLowerCase()}` : undefined)
 
     return (
-      <div className="flex flex-col gap-1.5 w-full text-right" dir="rtl">
+      <div className="flex flex-col gap-2 w-full text-right" dir="rtl">
         {label && (
-          <label htmlFor={selectId} className="text-xs font-semibold text-text-2 select-none">
+          <label htmlFor={selectId} className="text-xs font-medium text-text-2 select-none">
             {label}
           </label>
         )}
@@ -157,7 +157,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
             id={selectId}
             ref={ref}
             className={cn(
-              'flex h-10 w-full appearance-none rounded-xl bg-surface-2/80 border px-3.5 py-2 pl-9 text-text text-sm font-semibold transition duration-150 cursor-pointer',
+              'flex h-10 w-full appearance-none rounded-md bg-surface-2/80 border px-4 py-2 pl-8 text-text text-sm font-medium transition duration-150 cursor-pointer',
               'border-border hover:border-text-3/50 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20',
               'disabled:cursor-not-allowed disabled:opacity-50',
               error && 'border-destructive focus:border-destructive focus:ring-destructive/20',
@@ -167,14 +167,14 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
           >
             {children}
           </select>
-          <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-3 text-[18px] pointer-events-none select-none">
+          <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-3 text-xl pointer-events-none select-none">
             expand_more
           </span>
         </div>
         {error ? (
-          <span className="text-xs font-bold text-destructive">{error}</span>
+          <span className="text-xs font-medium text-destructive">{error}</span>
         ) : hint ? (
-          <span className="text-[12px] text-text-3">{hint}</span>
+          <span className="text-xs text-text-3">{hint}</span>
         ) : null}
       </div>
     )
@@ -204,20 +204,20 @@ export function Button({
   ...props
 }: ButtonProps) {
   const variantStyles = {
-    primary: 'bg-primary text-[var(--on-fill)] shadow-sm hover:brightness-110 hover:shadow active:scale-[0.98]',
+    primary: 'bg-primary text-[var(--on-fill)] shadow-card hover:brightness-110 hover:shadow-card active:scale-[0.98]',
     secondary: 'bg-surface-2 text-text border border-border hover:bg-surface-3 active:scale-[0.98]',
     outline: 'bg-transparent text-text border border-border hover:bg-surface-2 active:scale-[0.98]',
     ghost: 'bg-transparent text-text-2 hover:text-text hover:bg-surface-2 active:scale-[0.98]',
-    danger: 'bg-destructive text-[var(--on-fill)] shadow-sm hover:brightness-110 hover:shadow active:scale-[0.98]',
-    destructive: 'bg-destructive text-[var(--on-fill)] shadow-sm hover:brightness-110 hover:shadow active:scale-[0.98]',
-    success: 'bg-success text-[var(--on-fill)] shadow-sm hover:brightness-110 hover:shadow active:scale-[0.98]',
+    danger: 'bg-destructive text-[var(--on-fill)] shadow-card hover:brightness-110 hover:shadow-card active:scale-[0.98]',
+    destructive: 'bg-destructive text-[var(--on-fill)] shadow-card hover:brightness-110 hover:shadow-card active:scale-[0.98]',
+    success: 'bg-success text-[var(--on-fill)] shadow-card hover:brightness-110 hover:shadow-card active:scale-[0.98]',
   }
 
   const sizeStyles = {
-    sm: 'h-8 px-3 text-xs rounded-lg gap-1.5',
-    md: 'h-10 px-4 text-sm rounded-xl gap-2',
-    lg: 'h-12 px-6 text-base rounded-xl gap-2.5',
-    icon: 'h-10 w-10 p-0 rounded-xl justify-center',
+    sm: 'h-8 px-3 text-xs rounded-lg gap-2',
+    md: 'h-10 px-4 text-sm rounded-md gap-2',
+    lg: 'h-12 px-6 text-base rounded-md gap-3',
+    icon: 'h-10 w-10 p-0 rounded-md justify-center',
   }
 
   return (
@@ -225,7 +225,7 @@ export function Button({
       type={type}
       disabled={disabled || loading}
       className={cn(
-        'inline-flex items-center justify-center font-bold whitespace-nowrap transition duration-150 select-none cursor-pointer',
+        'inline-flex items-center justify-center font-medium whitespace-nowrap transition duration-150 select-none cursor-pointer',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-1',
         'disabled:pointer-events-none disabled:opacity-50',
         variantStyles[variant],
@@ -237,7 +237,7 @@ export function Button({
       {loading ? (
         <span className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin flex-shrink-0" />
       ) : icon ? (
-        <span className="material-symbols-outlined text-[18px] flex-shrink-0">{icon}</span>
+        <span className="material-symbols-outlined text-xl flex-shrink-0">{icon}</span>
       ) : null}
       {children && <span>{children}</span>}
     </button>
@@ -275,13 +275,13 @@ export function Badge({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold whitespace-nowrap transition-colors duration-150 select-none',
+        'inline-flex items-center gap-1 px-3 py-0.5 rounded-md text-xs font-medium whitespace-nowrap transition-colors duration-150 select-none',
         variantStyles[variant],
         className
       )}
       {...props}
     >
-      {icon && <span className="material-symbols-outlined text-[14px]">{icon}</span>}
+      {icon && <span className="material-symbols-outlined text-sm">{icon}</span>}
       <span>{children}</span>
     </span>
   )
@@ -347,7 +347,7 @@ export function Modal({
     >
       <div
         className={cn(
-          'w-full bg-surface border border-border-glass rounded-2xl shadow-2xl overflow-hidden flex flex-col my-auto transition duration-200 animate-scale-in text-text',
+          'w-full bg-surface border border-border-glass rounded-lg shadow-modal overflow-hidden flex flex-col my-auto transition duration-200 animate-scale-in text-text',
           sizeStyles[size],
           className
         )}
@@ -384,8 +384,8 @@ export function ModalHeader({
       {children || (
         <div className="flex items-center gap-3 min-w-0">
           {icon && (
-            <div className="w-9 h-9 rounded-xl bg-primary-soft text-primary flex items-center justify-center flex-none">
-              <span className="material-symbols-outlined text-[20px]">{icon}</span>
+            <div className="w-9 h-9 rounded-md bg-primary-soft text-primary flex items-center justify-center flex-none">
+              <span className="material-symbols-outlined text-xl">{icon}</span>
             </div>
           )}
           <div className="min-w-0">
@@ -401,7 +401,7 @@ export function ModalHeader({
           aria-label="إغلاق"
           className="w-8 h-8 rounded-lg flex items-center justify-center text-text-3 hover:text-text hover:bg-surface-3 transition-colors cursor-pointer"
         >
-          <span className="material-symbols-outlined text-[20px]">close</span>
+          <span className="material-symbols-outlined text-xl">close</span>
         </button>
       )}
     </div>
@@ -451,7 +451,7 @@ export interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> {
 export function Skeleton({ className, ...props }: SkeletonProps) {
   return (
     <div
-      className={cn('animate-pulse rounded-xl bg-surface-3/80', className)}
+      className={cn('animate-pulse rounded-lg bg-surface-3/80', className)}
       {...props}
     />
   )
@@ -476,13 +476,13 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center p-8 sm:p-12 text-center rounded-2xl border border-dashed border-border bg-surface-2/30 gap-3 my-4',
+        'flex flex-col items-center justify-center p-8 sm:p-12 text-center rounded-lg border border-dashed border-border bg-surface-2/30 gap-3 my-4',
         className
       )}
       dir="rtl"
     >
-      <div className="w-12 h-12 rounded-2xl bg-surface-3 text-text-3 flex items-center justify-center shadow-xs">
-        <span className="material-symbols-outlined text-[24px]">{icon}</span>
+      <div className="w-12 h-12 rounded-lg bg-surface-3 text-text-3 flex items-center justify-center shadow-card">
+        <span className="material-symbols-outlined text-2xl">{icon}</span>
       </div>
       <div className="flex flex-col gap-1 max-w-sm">
         <h4 className="text-sm font-bold text-text">{title}</h4>

@@ -58,7 +58,7 @@ export function AnimatedTabs<T extends string = string>({
         WebkitOverflowScrolling: 'touch',
         scrollBehavior: 'smooth',
       }}
-      className={`animated-tabs-track rounded-xl bg-[color:color-mix(in_srgb,var(--surface-2)_90%,transparent)] border border-[var(--glass-border)] overflow-x-auto scrollbar-none select-none relative shadow-2xs ${className}`}
+      className={`animated-tabs-track rounded-lg bg-[color:color-mix(in_srgb,var(--surface-2)_90%,transparent)] border border-[var(--glass-border)] overflow-x-auto scrollbar-none select-none relative shadow-card ${className}`}
       role="tablist"
     >
       {tabs.map(tab => {
@@ -88,11 +88,11 @@ export function AnimatedTabs<T extends string = string>({
               alignItems: 'center',
               flexShrink: 0,
               whiteSpace: 'nowrap',
-              gap: '6px',
+              gap: '8px',
             }}
             className={`animated-tab-btn relative z-10 ${
-              isSmall ? 'px-2.5 py-1 text-[12px]' : 'px-3 py-1.5 text-xs'
-            } font-bold rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer shrink-0 ${
+              isSmall ? 'px-3 py-1 text-xs' : 'px-3 py-2 text-xs'
+            } font-medium rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer shrink-0 ${
               isActive
                 ? (variant === 'primary' ? 'text-[var(--accent)]' : 'text-[var(--text)]')
                 : 'text-[var(--text-3)] hover:text-[var(--text)] hover:bg-[color:color-mix(in_srgb,var(--surface-3)_40%,transparent)]'
@@ -102,7 +102,7 @@ export function AnimatedTabs<T extends string = string>({
             {isActive && (
               <motion.span
                 layoutId={`tab-pill-${layoutId}`}
-                className={`absolute inset-0 rounded-lg shadow-xs z-[-1] ${
+                className={`absolute inset-0 rounded-lg shadow-card z-[-1] ${
                   variant === 'primary'
                     ? 'bg-[var(--surface)] border border-[color:color-mix(in_srgb,var(--accent)_22%,var(--line-soft))]'
                     : 'bg-[var(--surface)] text-[var(--text)] border border-[var(--glass-border)]'
@@ -116,7 +116,7 @@ export function AnimatedTabs<T extends string = string>({
             )}
 
             {tab.icon && (
-              <span className="flex items-center justify-center text-[15px] opacity-90">
+              <span className="flex items-center justify-center text-base opacity-90">
                 {tab.icon}
               </span>
             )}
@@ -125,7 +125,7 @@ export function AnimatedTabs<T extends string = string>({
 
             {tab.count !== undefined && tab.count !== null && (
               <span
-                className={`num text-[12px] px-1.5 py-0.5 rounded-full font-bold transition-colors ${
+                className={`num text-xs px-2 py-0.5 rounded-full font-medium transition-colors ${
                   isActive
                     ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
                     : 'bg-[var(--surface-3)] text-[var(--text-3)]'

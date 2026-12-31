@@ -56,8 +56,8 @@ export default function CompanyInfoTab({ company, certNo, certDate, depositRelea
           style={{
             background: 'color-mix(in srgb, var(--ok-fill) 8%, transparent)',
             border: '1px solid color-mix(in srgb, var(--ok-fill) 25%, transparent)',
-            padding: '14px 16px',
-            borderRadius: 'var(--r-md)',
+            padding: '16px 16px',
+            borderRadius: 'var(--r-sm)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -65,22 +65,22 @@ export default function CompanyInfoTab({ company, certNo, certDate, depositRelea
             flexWrap: 'wrap',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <div
               style={{
                 width: '36px',
                 height: '36px',
-                borderRadius: '10px',
+                borderRadius: 'var(--r-sm)',
                 background: 'var(--ok-fill)',
                 color: 'var(--on-fill)',
                 display: 'grid',
                 placeItems: 'center',
               }}
             >
-              <span className="material-symbols-outlined text-[20px]">check_circle</span>
+              <span className="material-symbols-outlined text-xl">check_circle</span>
             </div>
             <div>
-              <div style={{ fontSize: '13.5px', fontWeight: 800, color: 'var(--ok)' }}>
+              <div style={{ fontSize: 'var(--fs-3)', fontWeight: 500, color: 'var(--ok)' }}>
                 تم إطلاق الوديعة واكتمال تأسيس الشركة بنجاح ✓
               </div>
               <div className="flex items-center gap-3 text-xs text-[var(--text-2)] mt-0.5 flex-wrap">
@@ -102,7 +102,7 @@ export default function CompanyInfoTab({ company, certNo, certDate, depositRelea
           </div>
 
           {barcodeUrl && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', background: 'var(--surface)', padding: '8px 12px', borderRadius: '8px', border: '1px solid var(--line-soft)', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', background: 'var(--surface)', padding: '8px 12px', borderRadius: 'var(--r-sm)', border: '1px solid var(--line-soft)', flexWrap: 'wrap' }}>
               <div
                 onClick={() => setBarcodePreviewOpen(true)}
                 style={{
@@ -114,38 +114,38 @@ export default function CompanyInfoTab({ company, certNo, certDate, depositRelea
                 title="اضغط للمعاينة والتكبير"
               >
                 {isBarcodePdf ? (
-                  <div style={{ width: '34px', height: '34px', borderRadius: '6px', background: 'color-mix(in srgb, var(--bad-fill) 12%, transparent)', color: 'var(--bad)', display: 'grid', placeItems: 'center' }}>
-                    <span className="material-symbols-outlined text-[20px]">picture_as_pdf</span>
+                  <div style={{ width: '34px', height: '34px', borderRadius: 'var(--r-xs)', background: 'color-mix(in srgb, var(--bad-fill) 12%, transparent)', color: 'var(--bad)', display: 'grid', placeItems: 'center' }}>
+                    <span className="material-symbols-outlined text-xl">picture_as_pdf</span>
                   </div>
                 ) : (
                   <img
                     src={barcodeUrl}
                     alt="Company Barcode"
-                    style={{ height: '36px', maxWidth: '60px', objectFit: 'contain', borderRadius: '4px', border: '1px solid var(--line-soft)' }}
+                    style={{ height: '36px', maxWidth: '60px', objectFit: 'contain', borderRadius: 'var(--r-xs)', border: '1px solid var(--line-soft)' }}
                   />
                 )}
-                <span style={{ fontSize: '12px', color: 'var(--text)', fontWeight: 700 }}>
+                <span style={{ fontSize: 'var(--fs-1)', color: 'var(--text)', fontWeight: 500 }}>
                   {isBarcodePdf ? 'مستند PDF الوديعة الرسمي' : 'باركود / QR الشركة الرسمي'}
                 </span>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginRight: 'auto' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginRight: 'auto' }}>
                 <button
                   type="button"
                   onClick={() => setBarcodePreviewOpen(true)}
                   className="btn btn-ghost"
-                  style={{ fontSize: '12px', padding: '3px 8px', color: 'var(--accent)' }}
+                  style={{ fontSize: 'var(--fs-1)', padding: '4px 8px', color: 'var(--accent)' }}
                 >
-                  <span className="material-symbols-outlined text-[14px]">visibility</span>
+                  <span className="material-symbols-outlined text-sm">visibility</span>
                   <span>معاينة</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleDownloadBarcode}
                   className="btn btn-ghost"
-                  style={{ fontSize: '12px', padding: '3px 8px', color: 'var(--ok)' }}
+                  style={{ fontSize: 'var(--fs-1)', padding: '4px 8px', color: 'var(--ok)' }}
                 >
-                  <span className="material-symbols-outlined text-[14px]">download</span>
+                  <span className="material-symbols-outlined text-sm">download</span>
                   <span>تحميل</span>
                 </button>
               </div>
@@ -198,10 +198,10 @@ export default function CompanyInfoTab({ company, certNo, certDate, depositRelea
       </div>
 
       {/* بيانات شهادة التأسيس والوديعة الرسمية */}
-      <div className="p-3.5 rounded-2xl bg-[var(--surface-2)] border border-[var(--line-soft)] flex flex-col gap-3">
+      <div className="p-4 rounded-lg bg-[var(--surface-2)] border border-[var(--line-soft)] flex flex-col gap-3">
         <div className="flex items-center gap-2">
-          <span className="material-symbols-outlined text-[18px] text-[var(--accent)]">workspace_premium</span>
-          <span className="text-xs font-bold text-[var(--text)]">بيانات شهادة التأسيس والوديعة الرسمية</span>
+          <span className="material-symbols-outlined text-xl text-[var(--accent)]">workspace_premium</span>
+          <span className="text-xs font-medium text-[var(--text)]">بيانات شهادة التأسيس والوديعة الرسمية</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -210,7 +210,7 @@ export default function CompanyInfoTab({ company, certNo, certDate, depositRelea
             <input
               id="modal-info-certno"
               type="text"
-              className="input num font-bold"
+              className="input num font-medium"
               value={certNo}
               onChange={e => setCertNo(e.target.value)}
               placeholder="مثال: 2026/5108/ت"
@@ -222,7 +222,7 @@ export default function CompanyInfoTab({ company, certNo, certDate, depositRelea
             <input
               id="modal-info-certdate"
               type="date"
-              className="input num font-bold"
+              className="input num font-medium"
               value={certDate}
               onChange={e => setCertDate(e.target.value)}
             />
@@ -233,7 +233,7 @@ export default function CompanyInfoTab({ company, certNo, certDate, depositRelea
             <input
               id="modal-info-deposit-date"
               type="date"
-              className="input num font-bold"
+              className="input num font-medium"
               value={depositReleasedAt ? depositReleasedAt.slice(0, 10) : ''}
               onChange={e => setDepositReleasedAt(e.target.value)}
             />

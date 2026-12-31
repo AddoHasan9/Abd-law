@@ -141,7 +141,7 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
           win.document.write(`
             <html>
               <head><title>معاينة باركود الشركة - ${company.name}</title></head>
-              <body style="margin:0;padding:40px;background:#0f172a;display:flex;align-items:center;justify-content:center;min-height:100vh;">
+              <body style="margin:0;padding:48px;background:#0f172a;display:flex;align-items:center;justify-content:center;min-height:100vh;">
                 <img src="${barcodeUrl}" style="max-width:90%;max-height:90vh;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,0.5);" />
               </body>
             </html>
@@ -432,19 +432,19 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
           flexDirection: 'column',
           maxHeight: '92vh',
           overflow: 'hidden',
-          borderRadius: '24px',
-          boxShadow: '0 25px 70px rgb(var(--shade) / .35)',
+          borderRadius: 'var(--r-lg)',
+          boxShadow: 'var(--sh-modal)',
         } as React.CSSProperties}
       >
         
         {/* Head */}
-        <div className="modal-head" style={{ padding: '18px 26px', flexShrink: 0, borderBottom: '1px solid var(--line-soft)' }}>
-          <div className="co-ico" style={{ width: '44px', height: '44px', borderRadius: '14px', background: 'var(--accent-soft)', color: 'var(--accent)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+        <div className="modal-head" style={{ padding: '16px 24px', flexShrink: 0, borderBottom: '1px solid var(--line-soft)' }}>
+          <div className="co-ico" style={{ width: '44px', height: '44px', borderRadius: 'var(--r-sm)', background: 'var(--accent-soft)', color: 'var(--accent)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
             <Icon name="build" style={{ width: '22px', height: '22px' }} />
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-              <h3 style={{ margin: 0, fontSize: '17px', fontWeight: 800, color: 'var(--text)' }}>{company.name}</h3>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+              <h3 style={{ margin: 0, fontSize: 'var(--fs-4)', fontWeight: 700, color: 'var(--text)' }}>{company.name}</h3>
               {/* حالة الشركة للقراءة فقط — تحددها محطات التأسيس والوديعة (نفس شارة البطاقة) */}
               {(() => {
                 const est = company.status === 'established' || company.deposit_released || company.external
@@ -453,7 +453,7 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
                 return <span className={`co-chip ${cls}`}><span className="co-chip-dot" aria-hidden />{label}</span>
               })()}
             </div>
-            <span style={{ fontSize: '12px', color: 'var(--text-3)', marginTop: '3px', display: 'block' }}>تعديل ومتابعة بيانات الشركة وتحديث المحطات والمستندات</span>
+            <span style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)', marginTop: '4px', display: 'block' }}>تعديل ومتابعة بيانات الشركة وتحديث المحطات والمستندات</span>
           </div>
           <button type="button" onClick={onClose} className="icon-btn" aria-label="إغلاق">
             <Icon name="x" />
@@ -475,7 +475,7 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
             position: 'sticky',
             top: 0,
             zIndex: 30,
-            boxShadow: '0 4px 14px rgb(var(--shade) / .03)',
+            boxShadow: 'var(--sh-card)',
             userSelect: 'none',
           }}
           className="tabs-strip"
@@ -505,7 +505,7 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
         <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden' }}>
           <div className="modal-body custom-scrollbar" style={{ display: 'flex', flexDirection: 'column', gap: '16px', flex: 1, overflowY: 'auto' }}>
             {message && (
-              <div style={{ padding: '10px 14px', borderRadius: 'var(--r-md)', background: message.type === 'ok' ? 'var(--ok-soft)' : 'var(--bad-soft)', color: message.type === 'ok' ? 'var(--ok)' : 'var(--bad)', fontSize: '13px', fontWeight: 600 }}>
+              <div style={{ padding: '12px 16px', borderRadius: 'var(--r-sm)', background: message.type === 'ok' ? 'var(--ok-soft)' : 'var(--bad-soft)', color: message.type === 'ok' ? 'var(--ok)' : 'var(--bad)', fontSize: 'var(--fs-2)', fontWeight: 500 }}>
                 {message.text}
               </div>
             )}
@@ -647,7 +647,7 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
           </div>
 
           {/* Footer Actions */}
-          <div className="modal-foot" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', flexWrap: 'wrap', gap: '10px' }}>
+          <div className="modal-foot" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', flexWrap: 'wrap', gap: '12px' }}>
             {canDeleteCompany ? (
               <button
                 type="button"
@@ -658,16 +658,16 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
                   color: 'var(--bad)',
                   border: '1px solid color-mix(in srgb, var(--bad-fill) 30%, transparent)',
                   background: 'color-mix(in srgb, var(--bad-fill) 8%, transparent)',
-                  fontSize: '12.5px',
-                  fontWeight: 700,
+                  fontSize: 'var(--fs-2)',
+                  fontWeight: 500,
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '6px',
-                  padding: '8px 14px',
+                  gap: '8px',
+                  padding: '8px 16px',
                 }}
                 title="حذف الشركة نهائياً من كافة أقسام وجداول النظام"
               >
-                <span className="material-symbols-outlined text-[17px]">delete</span>
+                <span className="material-symbols-outlined text-base">delete</span>
                 <span>حذف الشركة نهائياً</span>
               </button>
             ) : (
@@ -676,8 +676,8 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
 
             <div style={{ display: 'flex', gap: '8px' }}>
               {activeTab === 'workflow' && (
-                <span className="hidden sm:inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--text-3)]">
-                  <span className="material-symbols-outlined text-[16px] text-[var(--ok)]" aria-hidden>cloud_done</span>
+                <span className="hidden sm:inline-flex items-center gap-2 text-xs font-medium text-[var(--text-3)]">
+                  <span className="material-symbols-outlined text-base text-[var(--ok)]" aria-hidden>cloud_done</span>
                   خطوات سير العمل تُحفظ تلقائياً
                 </span>
               )}

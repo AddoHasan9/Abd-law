@@ -123,7 +123,31 @@ export default function DashboardClient({ stats, profiles = [], companies = [] }
       </FadeInStagger>
 
       <div className="bx-grid">
-        {/* 2. أحدث المعاملات */}
+        {/* 2. المهل القريبة */}
+        <section className="bx-card bx-s3 hz-col-dl" style={{ animationDelay: '.14s' }} aria-labelledby="bx-dl-h">
+          <div className="bx-card-head">
+            <h2 id="bx-dl-h">المهل القريبة والحرجة</h2>
+            {deadlinesTotal > 0 && <span className="dl-urgent num">{deadlinesTotal} عاجل ومستحق</span>}
+          </div>
+          {deadlines.length ? (
+            <div className="dl-list">
+              {deadlines.map((d, i) => (
+                <Link key={d.key} href={d.href} className={`dl-row ${d.late ? 'is-late' : 'is-soon'}${i === 0 && d.late ? ' is-top' : ''}`}>
+                  <i className="dl-dot" aria-hidden />
+                  <span className="dl-main">
+                    <b>{d.company}</b>
+                    <span>{d.what}</span>
+                  </span>
+                  <em className="dl-chip">{d.chip}</em>
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <div className="bx-empty">لا توجد مهل قريبة</div>
+          )}
+        </section>
+
+        {/* 3. أحدث المعاملات */}
         <section className="bx-card bx-s6 hz-col-tx" style={{ animationDelay: '.08s' }} aria-labelledby="bx-tx-h">
           <div className="bx-card-head">
             <h2 id="bx-tx-h">أحدث المعاملات</h2>
@@ -160,30 +184,6 @@ export default function DashboardClient({ stats, profiles = [], companies = [] }
           <Link href="/commercial" className="bx-link" style={{ alignSelf: 'flex-start' }}>كل المعاملات ({recentTxs.length}) ←</Link>
         </section>
 
-        {/* 3. المهل القريبة */}
-        <section className="bx-card bx-s3 hz-col-dl" style={{ animationDelay: '.14s' }} aria-labelledby="bx-dl-h">
-          <div className="bx-card-head">
-            <h2 id="bx-dl-h">المهل القريبة والحرجة</h2>
-            {deadlinesTotal > 0 && <span className="dl-urgent num">{deadlinesTotal} عاجل ومستحق</span>}
-          </div>
-          {deadlines.length ? (
-            <div className="dl-list">
-              {deadlines.map(d => (
-                <Link key={d.key} href={d.href} className={`dl-row ${d.late ? 'is-late' : 'is-soon'}`}>
-                  <i className="dl-dot" aria-hidden />
-                  <span className="dl-main">
-                    <b>{d.company}</b>
-                    <span>{d.what}</span>
-                  </span>
-                  <em className="dl-chip">{d.chip}</em>
-                </Link>
-              ))}
-            </div>
-          ) : (
-            <div className="bx-empty">لا توجد مهل قريبة</div>
-          )}
-        </section>
-
         {/* 4. مسار التأسيس */}
         <section className="bx-card bx-s3 hz-col-form" style={{ animationDelay: '.2s' }} aria-labelledby="bx-form-h">
           <div className="bx-card-head">
@@ -202,12 +202,12 @@ export default function DashboardClient({ stats, profiles = [], companies = [] }
             </div>
           </div>
           {forming.length ? (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               {forming.slice(0, 3).map(c => (
                 <Link key={c.id} href={`/commercial/companies?id=${c.id}`} className="bx-prog">
                   <span className="bx-prog-top"><b>{c.name}</b><span className="num">{c.done}/{c.total}</span></span>
                   <span className="bx-track"><span className="bx-fill" style={{ width: `${(c.done / Math.max(1, c.total)) * 100}%` }} /></span>
-                  {c.current && <span style={{ fontSize: 12, color: 'var(--text-3)' }}>الآن: {c.current}</span>}
+                  {c.current && <span style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>الآن: {c.current}</span>}
                 </Link>
               ))}
             </div>
@@ -225,6 +225,7 @@ export default function DashboardClient({ stats, profiles = [], companies = [] }
             </div>
             <Link href="/commercial" className="bx-link">كل المعاملات ←</Link>
           </div>
+          {weekTotal === 0 ? <div className="bx-empty">ما تسجّلت معاملات هذا الأسبوع</div> : (
           <div className="bx-week" role="img" aria-label={`المعاملات المسجّلة هذا الأسبوع: ${week.map(d => `${d.label} ${d.isFuture ? '—' : d.count}`).join('، ')}`}>
             {week.map((d, i) => {
               // عمود أنيق: الرقم فوقه، مسار خفيف بكامل الارتفاع يمتلئ حسب العدد، واسم اليوم تحته
@@ -240,15 +241,16 @@ export default function DashboardClient({ stats, profiles = [], companies = [] }
               )
             })}
           </div>
+          )}
         </section>
 
         {/* 6. التذكيرات */}
-        <div className="bx-s4" style={{ minWidth: 0 }}>
+        <div className="bx-s4 hz-col-rem" style={{ minWidth: 0 }}>
           <RemindersWidget companies={companies} />
         </div>
 
         {/* 7. الفريق */}
-        <section className="bx-card bx-s6" style={{ animationDelay: '.32s' }} aria-labelledby="bx-team-h">
+        <section className="bx-card bx-s6 hz-col-team" style={{ animationDelay: '.32s' }} aria-labelledby="bx-team-h">
           <div className="bx-card-head">
             <h2 id="bx-team-h">الفريق</h2>
             <span className="bx-chip" style={{ background: 'var(--surface-2)', color: 'var(--text-2)' }}><span className="num">{team.length}</span> أعضاء</span>
@@ -269,7 +271,7 @@ export default function DashboardClient({ stats, profiles = [], companies = [] }
         </section>
 
         {/* 8. الإجراءات السريعة — تفتح نافذة الإضافة مباشرة */}
-        <section className="bx-card bx-s6" style={{ animationDelay: '.38s' }} aria-labelledby="bx-act-h">
+        <section className="bx-card bx-s6 hz-col-act" style={{ animationDelay: '.38s' }} aria-labelledby="bx-act-h">
           <div className="bx-card-head">
             <h2 id="bx-act-h">إجراءات سريعة</h2>
           </div>

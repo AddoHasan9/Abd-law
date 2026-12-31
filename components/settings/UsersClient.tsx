@@ -324,7 +324,7 @@ export default function UsersClient({ initialProfiles }: Props) {
               href="/settings/permissions"
               className="btn btn-ghost"
             >
-              <span className="material-symbols-outlined text-[18px]">key</span>
+              <span className="material-symbols-outlined text-xl">key</span>
               <span>مصفوفة الصلاحيات</span>
             </Link>
           )}
@@ -335,7 +335,7 @@ export default function UsersClient({ initialProfiles }: Props) {
               onClick={openAddModal}
               className="btn btn-primary"
             >
-              <span className="material-symbols-outlined text-[18px]">person_add</span>
+              <span className="material-symbols-outlined text-xl">person_add</span>
               <span>إضافة مستخدم جديد</span>
             </button>
           )}
@@ -347,7 +347,7 @@ export default function UsersClient({ initialProfiles }: Props) {
       {/* Alert Banner */}
       {message && (
         <div
-          className={`p-4 rounded-2xl text-sm font-bold flex items-center justify-between backdrop-blur-md shadow-md border ${
+          className={`p-4 rounded-lg text-sm font-medium flex items-center justify-between backdrop-blur-md shadow-card border ${
             message.type === 'ok'
               ? 'bg-ok/10 text-[var(--ok)] border-ok/20'
               : 'bg-bad/10 text-bad border-bad/20'
@@ -361,16 +361,16 @@ export default function UsersClient({ initialProfiles }: Props) {
       )}
 
       {/* 2. Compact Search & Filter Toolbar */}
-      <div className="glass-card rounded-[24px] p-5 flex flex-col lg:flex-row items-center justify-between gap-4 w-full">
+      <div className="glass-card rounded-lg p-6 flex flex-col lg:flex-row items-center justify-between gap-4 w-full">
         {/* Search Input */}
         <div className="relative flex-1 w-full">
-          <span className="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-[var(--text-3)] text-[20px] pointer-events-none">
+          <span className="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-[var(--text-3)] text-xl pointer-events-none">
             search
           </span>
           <input aria-label="بحث باسم المستخدم، البريد الإلكتروني، الهاتف، القسم"
             type="text"
-            style={{ paddingRight: '46px', paddingLeft: '14px' }}
-            className="w-full search-input pr-12 pl-4 py-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--glass-border)] text-[var(--text)] placeholder:text-[var(--text-3)] text-sm font-medium focus:outline-none focus:border-[var(--accent)] transition-all"
+            style={{ paddingRight: '48px', paddingLeft: '16px' }}
+            className="w-full search-input pr-12 pl-4 py-3 rounded-lg bg-[var(--surface-2)] border border-[var(--glass-border)] text-[var(--text)] placeholder:text-[var(--text-3)] text-sm font-medium focus:outline-none focus:border-[var(--accent)] transition-all"
             placeholder="بحث باسم المستخدم، البريد الإلكتروني، الهاتف، القسم..."
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
@@ -378,7 +378,7 @@ export default function UsersClient({ initialProfiles }: Props) {
         </div>
 
         {/* Filter Dropdowns */}
-        <div className="flex items-center gap-2.5 flex-wrap [&>select]:w-auto [&>select]:flex-1 [&>select]:min-w-[130px]">
+        <div className="flex items-center gap-3 flex-wrap [&>select]:w-auto [&>select]:flex-1 [&>select]:min-w-[130px]">
           {/* Role Filter */}
           <select
             className="input"
@@ -422,14 +422,14 @@ export default function UsersClient({ initialProfiles }: Props) {
           </select>
 
           {/* Counter Badge */}
-          <div className="px-3.5 py-2 rounded-xl bg-[var(--accent-soft)] border border-[color:color-mix(in_srgb,var(--accent)_20%,transparent)] text-[var(--accent)] text-xs font-bold whitespace-nowrap">
+          <div className="px-4 py-2 rounded-md bg-[var(--accent-soft)] border border-[color:color-mix(in_srgb,var(--accent)_20%,transparent)] text-[var(--accent)] text-xs font-medium whitespace-nowrap">
             {filteredProfiles.length} مستخدم
           </div>
         </div>
       </div>
 
       {/* 3. Modern Glassmorphism Users Table */}
-      <div className="glass-card rounded-[28px] shadow-xl w-full border border-[var(--glass-border)]">
+      <div className="glass-card rounded-lg shadow-modal w-full border border-[var(--glass-border)]">
         <div className="overflow-x-auto">
           <UsersTable
             filteredProfiles={filteredProfiles}
@@ -451,7 +451,7 @@ export default function UsersClient({ initialProfiles }: Props) {
             }}
           />
           <div
-            className="fixed z-[999999] min-w-[200px] max-w-[90vw] bg-[var(--surface)] border border-[var(--glass-border)] rounded-2xl shadow-2xl p-1.5 text-right flex flex-col gap-1 backdrop-blur-2xl animate-scale-in"
+            className="fixed z-[999999] min-w-[200px] max-w-[90vw] bg-[var(--surface)] border border-[var(--glass-border)] rounded-lg shadow-modal p-2 text-right flex flex-col gap-1 backdrop-blur-2xl animate-scale-in"
             style={{
               top: `${menuCoords.top}px`,
               right: `${menuCoords.right}px`,
@@ -468,9 +468,9 @@ export default function UsersClient({ initialProfiles }: Props) {
                 setMenuCoords(null)
                 setViewingUser(cur)
               }}
-              className="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-semibold text-[var(--text)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-right"
+              className="flex items-center gap-3 w-full px-3 py-2 rounded-md text-xs font-medium text-[var(--text)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-right"
             >
-              <span className="material-symbols-outlined text-[16px] text-[var(--accent)]">visibility</span>
+              <span className="material-symbols-outlined text-base text-[var(--accent)]">visibility</span>
               <span>عرض البيانات الكاملة</span>
             </button>
 
@@ -484,9 +484,9 @@ export default function UsersClient({ initialProfiles }: Props) {
                 setMenuCoords(null)
                 openEditModal(cur)
               }}
-              className="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-semibold text-[var(--text)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-right"
+              className="flex items-center gap-3 w-full px-3 py-2 rounded-md text-xs font-medium text-[var(--text)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-right"
             >
-              <span className="material-symbols-outlined text-[16px] text-[var(--warn)]">edit</span>
+              <span className="material-symbols-outlined text-base text-[var(--warn)]">edit</span>
               <span>تعديل البروفايل والدور</span>
             </button>
 
@@ -500,11 +500,11 @@ export default function UsersClient({ initialProfiles }: Props) {
                 setMenuCoords(null)
                 handleToggleActive(cur)
               }}
-              className={`flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-semibold hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-right ${
+              className={`flex items-center gap-3 w-full px-3 py-2 rounded-md text-xs font-medium hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-right ${
                 activeMenuUser.active ? 'text-[var(--warn)]' : 'text-[var(--ok)]'
               }`}
             >
-              <span className="material-symbols-outlined text-[16px]">
+              <span className="material-symbols-outlined text-base">
                 {activeMenuUser.active ? 'block' : 'check_circle'}
               </span>
               <span>{activeMenuUser.active ? 'تعطيل الحساب' : 'تفعيل الحساب'}</span>
@@ -520,9 +520,9 @@ export default function UsersClient({ initialProfiles }: Props) {
                 setMenuCoords(null)
                 setResetPassUser(cur)
               }}
-              className="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-semibold text-[var(--text-2)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-right"
+              className="flex items-center gap-3 w-full px-3 py-2 rounded-md text-xs font-medium text-[var(--text-2)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-right"
             >
-              <span className="material-symbols-outlined text-[16px] text-text3">lock_reset</span>
+              <span className="material-symbols-outlined text-base text-text3">lock_reset</span>
               <span>إعادة ضبط كلمة المرور</span>
             </button>
 
@@ -536,9 +536,9 @@ export default function UsersClient({ initialProfiles }: Props) {
                   setMenuCoords(null)
                   handleSoftDeleteUser(cur)
                 }}
-                className="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-semibold text-[var(--warn)] hover:bg-accent/10 transition-colors cursor-pointer text-right"
+                className="flex items-center gap-3 w-full px-3 py-2 rounded-md text-xs font-medium text-[var(--warn)] hover:bg-accent/10 transition-colors cursor-pointer text-right"
               >
-                <span className="material-symbols-outlined text-[16px]">archive</span>
+                <span className="material-symbols-outlined text-base">archive</span>
                 <span>أرشفة وتعطيل الحساب</span>
               </button>
             )}
@@ -553,9 +553,9 @@ export default function UsersClient({ initialProfiles }: Props) {
                   setMenuCoords(null)
                   handlePermanentDeleteUser(cur)
                 }}
-                className="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-semibold text-[var(--bad)] hover:bg-bad/10 transition-colors cursor-pointer text-right"
+                className="flex items-center gap-3 w-full px-3 py-2 rounded-md text-xs font-medium text-[var(--bad)] hover:bg-bad/10 transition-colors cursor-pointer text-right"
               >
-                <span className="material-symbols-outlined text-[16px]">delete_forever</span>
+                <span className="material-symbols-outlined text-base">delete_forever</span>
                 <span>حذف المستخدم نهائياً</span>
               </button>
             )}

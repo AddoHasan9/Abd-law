@@ -92,40 +92,23 @@ const config: Config = {
         'bad-fill': v('--bad-fill'),
         'on-fill': v('--on-fill'),
     },
+    // المقاييس نفسها في styles/tokens.css: أي قيمة خارجها لا تعمل
+    borderRadius: { none: '0', sm: 'var(--r-xs)', md: 'var(--r-sm)', lg: 'var(--r-lg)', full: 'var(--r-full)' },
+    boxShadow: { none: 'none', card: 'var(--sh-card)', modal: 'var(--sh-modal)' },
+    fontSize: {
+      xs: ['var(--fs-1)', '1.5'], ui: ['var(--fs-2)', '1.5'], sm: ['var(--fs-3)', '1.5'], base: ['var(--fs-4)', '1.5'],
+      xl: ['var(--fs-5)', '1.35'], '2xl': ['var(--fs-6)', '1.2'],
+    },
+    fontWeight: { normal: '400', medium: '500', bold: '700' },
     extend: {
       fontFamily: {
         ui: ['var(--font-ui)'],
         display: ['var(--font-display)'],
         sans: ['var(--font-ui)'],
       },
-      borderRadius: {
-        sm: 'var(--r-sm)', // 6px
-        md: 'var(--r-md)', // 10px
-        lg: 'var(--r-lg)', // 14px
-        xl: 'var(--r-xl)', // 18px
-        '2xl': '22px',
-        '3xl': '28px',
-        full: '9999px',
-      },
-      boxShadow: {
-        '2xs': '0 1px 1px 0 rgba(0, 0, 0, 0.04)',
-        xs: '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
-        sm: '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1)',
-        md: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1)',
-        lg: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)',
-        xl: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)',
-        '2xl': '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
-        popover: 'var(--shadow-3)',
-        glass: 'var(--glass-shadow)',
-        1: 'var(--shadow-1)',
-        2: 'var(--shadow-2)',
-        3: 'var(--shadow-3)',
-      },
-      spacing: { 4.5: '1.125rem', 5.5: '1.375rem' },
       borderWidth: { 1.5: '1.5px', 3: '3px' },
       scale: { 98: '.98' },
       opacity: { 12: '.12' },
-      dropShadow: { '2xs': '0 1px 1px rgba(0,0,0,.05)' },
       keyframes: {
         shake: {
           '0%,100%': { transform: 'translateX(0)' },

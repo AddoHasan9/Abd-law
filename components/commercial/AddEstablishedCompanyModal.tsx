@@ -221,7 +221,7 @@ export default function AddEstablishedCompanyModal({ isOpen, onClose, onSuccess 
             style={{
               width: '40px',
               height: '40px',
-              borderRadius: '12px',
+              borderRadius: 'var(--r-sm)',
               background: 'var(--accent-soft)',
               color: 'var(--accent)',
               display: 'grid',
@@ -231,8 +231,8 @@ export default function AddEstablishedCompanyModal({ isOpen, onClose, onSuccess 
             <Icon name="build2" />
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <h3 style={{ margin: 0, fontSize: '16px' }}>إضافة شركة متأسسة إلى قسم الشركات</h3>
-            <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>
+            <h3 style={{ margin: 0, fontSize: 'var(--fs-4)' }}>إضافة شركة متأسسة إلى قسم الشركات</h3>
+            <span style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>
               تسجيل بيانات الشركة كاملة لتكون مرجعاً تلقائياً في كافة المعاملات والخدمات
             </span>
           </div>
@@ -248,9 +248,9 @@ export default function AddEstablishedCompanyModal({ isOpen, onClose, onSuccess 
             style={{
               display: 'flex',
               flexDirection: 'column',
-              gap: '22px',
+              gap: '24px',
               overflowY: 'auto',
-              padding: '22px',
+              padding: '24px',
             }}
           >
             {error && (
@@ -260,8 +260,8 @@ export default function AddEstablishedCompanyModal({ isOpen, onClose, onSuccess 
             )}
 
             {/* 1. بيانات الشركة الأساسية */}
-            <div style={{ background: 'var(--surface-2)', padding: '16px', borderRadius: 'var(--r-md)', border: '1px solid var(--line-soft)' }}>
-              <h4 style={{ fontSize: '13.5px', fontWeight: 800, color: 'var(--accent)', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div style={{ background: 'var(--surface-2)', padding: '16px', borderRadius: 'var(--r-sm)', border: '1px solid var(--line-soft)' }}>
+              <h4 style={{ fontSize: 'var(--fs-3)', fontWeight: 700, color: 'var(--accent)', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Icon name="build" />
                 <span>بيانات وهوية الشركة الرسمية</span>
               </h4>
@@ -402,7 +402,7 @@ export default function AddEstablishedCompanyModal({ isOpen, onClose, onSuccess 
                 </div>
 
                 <div className="field">
-                  <label htmlFor="est-co-lawyer" style={{ fontWeight: 700, color: 'var(--accent)' }}>
+                  <label htmlFor="est-co-lawyer" style={{ fontWeight: 500, color: 'var(--accent)' }}>
                     المحامي المكلّف / المسؤول *
                   </label>
                   <select
@@ -423,8 +423,8 @@ export default function AddEstablishedCompanyModal({ isOpen, onClose, onSuccess 
             </div>
 
             {/* 2. بيانات المدير المفوض */}
-            <div style={{ background: 'var(--surface-2)', padding: '16px', borderRadius: 'var(--r-md)', border: '1px solid var(--line-soft)' }}>
-              <h4 style={{ fontSize: '13.5px', fontWeight: 800, color: 'var(--accent)', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div style={{ background: 'var(--surface-2)', padding: '16px', borderRadius: 'var(--r-sm)', border: '1px solid var(--line-soft)' }}>
+              <h4 style={{ fontSize: 'var(--fs-3)', fontWeight: 700, color: 'var(--accent)', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Icon name="badge" />
                 <span>المدير المفوض للشركة *</span>
               </h4>
@@ -465,9 +465,9 @@ export default function AddEstablishedCompanyModal({ isOpen, onClose, onSuccess 
             <ShareholdersEditor idPrefix="sh" rows={shareholders} capital={capital} onChange={setShareholders} requireNames />
 
             {/* 4. الميزانيات الخاصة بالشركة (الحسابات الختامية) */}
-            <div style={{ background: 'var(--surface-2)', padding: '16px', borderRadius: 'var(--r-md)', border: '1px solid var(--line-soft)' }}>
+            <div style={{ background: 'var(--surface-2)', padding: '16px', borderRadius: 'var(--r-sm)', border: '1px solid var(--line-soft)' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px', flexWrap: 'wrap', gap: '8px' }}>
-                <h4 style={{ fontSize: '13.5px', fontWeight: 800, color: 'var(--accent)', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <h4 style={{ fontSize: 'var(--fs-3)', fontWeight: 700, color: 'var(--accent)', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <Icon name="doc" />
                   <span>الحسابات الختامية والميزانيات</span>
                 </h4>
@@ -486,19 +486,19 @@ export default function AddEstablishedCompanyModal({ isOpen, onClose, onSuccess 
                     }}
                     style={{ width: '16px', height: '16px', accentColor: 'var(--accent)', cursor: 'pointer' }}
                   />
-                  <span style={{ fontSize: '12px', fontWeight: 700, color: enableFinancialStatements ? 'var(--accent)' : 'var(--text-3)' }}>
+                  <span style={{ fontSize: 'var(--fs-1)', fontWeight: 500, color: enableFinancialStatements ? 'var(--accent)' : 'var(--text-3)' }}>
                     تكليف المكتب بالحسابات الختامية
                   </span>
                 </label>
               </div>
 
               {!enableFinancialStatements ? (
-                <p style={{ fontSize: '12px', color: 'var(--text-3)', margin: 0, lineHeight: 1.5 }}>
+                <p style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)', margin: 0, lineHeight: 1.5 }}>
                   المكتب غير مكلّف بالحسابات الختامية لهذه الشركة حالياً (لن تظهر الشركة في المهل القانونية أو قسم الميزانيات إلا بعد التكليف).
                 </p>
               ) : (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '10px', paddingTop: '10px', borderTop: '1px dashed var(--line-soft)' }}>
-                  <p style={{ fontSize: '12px', color: 'var(--text-2)', margin: 0 }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '12px', paddingTop: '12px', borderTop: '1px dashed var(--line-soft)' }}>
+                  <p style={{ fontSize: 'var(--fs-1)', color: 'var(--text-2)', margin: 0 }}>
                     حدد السنوات المالية والميزانيات المنجزة سابقاً لهذه الشركة إن وجدت:
                   </p>
 
@@ -513,7 +513,7 @@ export default function AddEstablishedCompanyModal({ isOpen, onClose, onSuccess 
                           onClick={() => toggleFsYear(yr)}
                           aria-pressed={selected}
             className={`btn btn-ghost${selected ? ' is-on' : ''}`}
-                          style={{ fontSize: '12px', padding: '6px 14px' }}
+                          style={{ fontSize: 'var(--fs-1)', padding: '8px 16px' }}
                         >
                           {selected ? '✓ ' : '+ '} ميزانية {yr}
                         </button>
@@ -532,13 +532,13 @@ export default function AddEstablishedCompanyModal({ isOpen, onClose, onSuccess 
                       value={customYearInput}
                       onChange={e => setCustomYearInput(e.target.value)}
                       placeholder="سنة سابقة أخرى (مثال: 2019)"
-                      style={{ fontSize: '12.5px' }}
+                      style={{ fontSize: 'var(--fs-2)' }}
                     />
                     <button
                       type="button"
                       onClick={addCustomYear}
                       className="btn btn-ghost"
-                      style={{ fontSize: '12px' }}
+                      style={{ fontSize: 'var(--fs-1)' }}
                     >
                       إضافة سنة
                     </button>
@@ -548,12 +548,12 @@ export default function AddEstablishedCompanyModal({ isOpen, onClose, onSuccess 
             </div>
 
             {/* 5. الهويات الموجودة بالشركة */}
-            <div style={{ background: 'var(--surface-2)', padding: '16px', borderRadius: 'var(--r-md)', border: '1px solid var(--line-soft)' }}>
-              <h4 style={{ fontSize: '13.5px', fontWeight: 800, color: 'var(--accent)', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div style={{ background: 'var(--surface-2)', padding: '16px', borderRadius: 'var(--r-sm)', border: '1px solid var(--line-soft)' }}>
+              <h4 style={{ fontSize: 'var(--fs-3)', fontWeight: 700, color: 'var(--accent)', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Icon name="stamp" />
                 <span>الهويات والرقيمات الصادرة للشركة</span>
               </h4>
-              <p style={{ fontSize: '12px', color: 'var(--text-3)', margin: '0 0 14px 0' }}>
+              <p style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)', margin: '0 0 16px 0' }}>
                 قم بتفعيل وإدخال بيانات الهويات المتوفرة للشركة حالياً:
               </p>
 
@@ -563,14 +563,14 @@ export default function AddEstablishedCompanyModal({ isOpen, onClose, onSuccess 
                     key={idItem.id_type}
                     style={{
                       background: 'var(--surface)',
-                      padding: '12px 14px',
+                      padding: '12px 16px',
                       borderRadius: 'var(--r-sm)',
                       border: idItem.enabled ? '1px solid var(--accent)' : '1px solid var(--line-soft)',
                       transition: 'all 0.2s',
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: idItem.enabled ? '10px' : '0' }}>
-                      <label htmlFor={`est-id-toggle-${idItem.id_type}`} style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontWeight: 700, fontSize: '13px', margin: 0 }}>
+                      <label htmlFor={`est-id-toggle-${idItem.id_type}`} style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontWeight: 500, fontSize: 'var(--fs-2)', margin: 0 }}>
                         <input
                           id={`est-id-toggle-${idItem.id_type}`}
                           name={`id_enabled_${idItem.id_type}`}
@@ -582,16 +582,16 @@ export default function AddEstablishedCompanyModal({ isOpen, onClose, onSuccess 
                         <span>{ID_LABELS[idItem.id_type]}</span>
                       </label>
                       {idItem.enabled && (
-                        <span style={{ fontSize: '12px', color: 'var(--accent)', fontWeight: 700 }}>
+                        <span style={{ fontSize: 'var(--fs-1)', color: 'var(--accent)', fontWeight: 500 }}>
                           مفعلة
                         </span>
                       )}
                     </div>
 
                     {idItem.enabled && (
-                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '10px', paddingTop: '8px', borderTop: '1px solid var(--line-soft)' }}>
+                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '12px', paddingTop: '8px', borderTop: '1px solid var(--line-soft)' }}>
                         <div className="field" style={{ marginBottom: 0 }}>
-                          <label htmlFor={`est-id-num-${idItem.id_type}`} style={{ fontSize: '12px', color: 'var(--text-3)' }}>رقم الوثيقة / الهوية</label>
+                          <label htmlFor={`est-id-num-${idItem.id_type}`} style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>رقم الوثيقة / الهوية</label>
                           <input
                             id={`est-id-num-${idItem.id_type}`}
                             name={`id_number_${idItem.id_type}`}
@@ -605,7 +605,7 @@ export default function AddEstablishedCompanyModal({ isOpen, onClose, onSuccess 
                         </div>
 
                         <div className="field" style={{ marginBottom: 0 }}>
-                          <label htmlFor={`est-id-issue-${idItem.id_type}`} style={{ fontSize: '12px', color: 'var(--text-3)' }}>تاريخ الإصدار</label>
+                          <label htmlFor={`est-id-issue-${idItem.id_type}`} style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>تاريخ الإصدار</label>
                           <input
                             id={`est-id-issue-${idItem.id_type}`}
                             name={`id_issue_date_${idItem.id_type}`}
@@ -618,7 +618,7 @@ export default function AddEstablishedCompanyModal({ isOpen, onClose, onSuccess 
                         </div>
 
                         <div className="field" style={{ marginBottom: 0 }}>
-                          <label htmlFor={`est-id-expiry-${idItem.id_type}`} style={{ fontSize: '12px', color: 'var(--text-3)' }}>تاريخ الانتهاء</label>
+                          <label htmlFor={`est-id-expiry-${idItem.id_type}`} style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>تاريخ الانتهاء</label>
                           <input
                             id={`est-id-expiry-${idItem.id_type}`}
                             name={`id_expiry_date_${idItem.id_type}`}
@@ -632,7 +632,7 @@ export default function AddEstablishedCompanyModal({ isOpen, onClose, onSuccess 
 
                         {idItem.id_type === 'chamber_id' && (
                           <div className="field" style={{ marginBottom: 0 }}>
-                            <label htmlFor="est-id-chamber-grade" style={{ fontSize: '12px', color: 'var(--text-3)' }}>الدرجة</label>
+                            <label htmlFor="est-id-chamber-grade" style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>الدرجة</label>
                             <select
                               id="est-id-chamber-grade"
                               name="chamber_grade"
@@ -658,13 +658,13 @@ export default function AddEstablishedCompanyModal({ isOpen, onClose, onSuccess 
           </div>
 
           {/* Modal Foot */}
-          <div className="modal-foot" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          <div className="modal-foot" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {error && (
               <div className="login-err" style={{ width: '100%', marginBottom: 0 }}>
                 <Mi n="warning" />{error}
               </div>
             )}
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '10px', width: '100%' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '12px', width: '100%' }}>
               <button type="submit" className="btn btn-primary" disabled={loading} style={{ minWidth: '160px' }}>
                 {loading ? 'جاري الحفظ والتسجيل...' : 'حفظ الشركة في قسم الشركات'}
               </button>

@@ -39,7 +39,7 @@ export default function UserFormModal({ setIsAddModalOpen, editingUser, handleSa
             style={{
               width: '38px',
               height: '38px',
-              borderRadius: '12px',
+              borderRadius: 'var(--r-sm)',
               background: 'var(--accent-soft)',
               color: 'var(--accent)',
               display: 'grid',
@@ -50,10 +50,10 @@ export default function UserFormModal({ setIsAddModalOpen, editingUser, handleSa
             <Icon name="user" />
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800 }}>
+            <h3 style={{ margin: 0, fontSize: 'var(--fs-4)', fontWeight: 700 }}>
               {editingUser ? 'تعديل بيانات وصلاحيات المستخدم' : 'إضافة مستخدم جديد وتحديد الصلاحيات'}
             </h3>
-            <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>
+            <span style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>
               إدارة حسابات فريق العمل ورتب الأمان بالنظام
             </span>
           </div>
@@ -63,7 +63,7 @@ export default function UserFormModal({ setIsAddModalOpen, editingUser, handleSa
         </div>
 
         <form onSubmit={handleSaveUser} style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden' }}>
-          <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '14px', padding: '20px' }}>
+          <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '16px', padding: '24px' }}>
             {/* User ID (Read-only if editing) */}
             {editingUser && (
               <div className="field">
@@ -106,7 +106,7 @@ export default function UserFormModal({ setIsAddModalOpen, editingUser, handleSa
                 placeholder="مثال: أحمد الخزرجي"
                 value={name}
                 onChange={e => setName(e.target.value)}
-                className="input font-bold"
+                className="input font-medium"
               />
             </div>
 
@@ -118,7 +118,7 @@ export default function UserFormModal({ setIsAddModalOpen, editingUser, handleSa
                   value={role}
                   onChange={e => setRole(e.target.value as UserRole)}
                   disabled={!!editingUser && protectedUser(editingUser)}
-                  className="input font-bold"
+                  className="input font-medium"
                 >
                   {isSuperAdmin && <option value="super_admin">Super Admin (مدير النظام الأعلى)</option>}
                   <option value="admin">Admin (مدير النظام)</option>
@@ -153,8 +153,8 @@ export default function UserFormModal({ setIsAddModalOpen, editingUser, handleSa
             </div>
 
             {/* Active Toggle */}
-            <div className="p-3.5 rounded-xl bg-[var(--surface-2)] border border-[var(--line-soft)] flex items-center justify-between">
-              <span className="text-xs font-bold text-[var(--text)]">حالة الحساب (Active / Inactive)</span>
+            <div className="p-4 rounded-lg bg-[var(--surface-2)] border border-[var(--line-soft)] flex items-center justify-between">
+              <span className="text-xs font-medium text-[var(--text)]">حالة الحساب (Active / Inactive)</span>
               <input
                 type="checkbox"
                 checked={active}

@@ -287,9 +287,9 @@ export function WorkflowStatus({
   const displayConfig = getWorkflowStatusConfig(currentStatusKey)
 
   const sizeClasses = {
-    sm: 'h-6 px-2.5 text-[12px]',
-    md: 'h-8 px-3.5 text-xs',
-    lg: 'h-9 px-4 text-[13.5px]',
+    sm: 'h-6 px-3 text-xs',
+    md: 'h-8 px-4 text-xs',
+    lg: 'h-9 px-4 text-sm',
   }
 
   return (
@@ -301,7 +301,7 @@ export function WorkflowStatus({
         disabled={readOnly || isUpdating}
         onClick={toggleDropdown}
         className={cn(
-          'wf-status-btn inline-flex items-center justify-center gap-1.5 font-bold rounded-full whitespace-nowrap transition duration-150 select-none border',
+          'wf-status-btn inline-flex items-center justify-center gap-2 font-medium rounded-full whitespace-nowrap transition duration-150 select-none border',
           sizeClasses[size],
           readOnly ? 'cursor-default' : 'cursor-pointer hover:opacity-90 active:scale-[0.98]',
           isUpdating && 'opacity-60 pointer-events-none'
@@ -313,7 +313,7 @@ export function WorkflowStatus({
           color: 'var(--text-2)',
         }}
       >
-        <span aria-hidden style={{ width: 7, height: 7, borderRadius: 999, background: displayConfig.text, flex: 'none' }} />
+        <span aria-hidden style={{ width: 7, height: 7, borderRadius: 'var(--r-full)', background: displayConfig.text, flex: 'none' }} />
         <span>{displayConfig.label}</span>
       </button>
 
@@ -321,7 +321,7 @@ export function WorkflowStatus({
       {isOpen && dropdownCoords && typeof document !== 'undefined' && createPortal(
         <div
           ref={menuRef}
-          className="fixed z-[999999] min-w-[220px] bg-surface border border-border-glass rounded-xl shadow-2xl p-1.5 animate-scale-in text-right divide-y divide-border-soft"
+          className="fixed z-[999999] min-w-[220px] bg-surface border border-border-glass rounded-lg shadow-modal p-2 animate-scale-in text-right divide-y divide-border-soft"
           style={{
             top: dropdownCoords.top !== undefined ? `${dropdownCoords.top}px` : 'auto',
             bottom: dropdownCoords.bottom !== undefined ? `${dropdownCoords.bottom}px` : 'auto',
@@ -330,7 +330,7 @@ export function WorkflowStatus({
           onClick={e => e.stopPropagation()}
           dir="rtl"
         >
-          <div className="px-2.5 py-1 text-[12px] font-bold text-text-3 select-none">
+          <div className="px-3 py-1 text-xs font-medium text-text-3 select-none">
             حالة سير العمل
           </div>
           <div className="pt-1 flex flex-col gap-0.5">
@@ -342,9 +342,9 @@ export function WorkflowStatus({
                   type="button"
                   onClick={() => handleOptionClick(cfg.key)}
                   className={cn(
-                    'w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer text-right',
+                    'w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer text-right',
                     isSelected
-                      ? 'shadow-xs border'
+                      ? 'shadow-card border'
                       : 'hover:bg-surface-2 text-text-2 border border-transparent'
                   )}
                   style={
@@ -359,7 +359,7 @@ export function WorkflowStatus({
                 >
                   <span>{cfg.label}</span>
                   {isSelected && (
-                    <span className="text-[12px] px-1.5 py-0.5 rounded bg-surface/80 text-text font-bold">
+                    <span className="text-xs px-2 py-0.5 rounded-md bg-surface/80 text-text font-medium">
                       محددة
                     </span>
                   )}
@@ -373,8 +373,8 @@ export function WorkflowStatus({
 
       {/* Success Toast */}
       {toastMessage && (
-        <div className="fixed bottom-6 left-6 z-[99999] bg-success text-[var(--on-fill)] px-4 py-2.5 rounded-xl font-bold text-xs shadow-lg animate-fade-in flex items-center gap-2">
-          <span className="material-symbols-outlined text-[18px]">check_circle</span>
+        <div className="fixed bottom-6 left-6 z-[99999] bg-success text-[var(--on-fill)] px-4 py-3 rounded-md font-medium text-xs shadow-card animate-fade-in flex items-center gap-2">
+          <span className="material-symbols-outlined text-xl">check_circle</span>
           <span>{toastMessage}</span>
         </div>
       )}
@@ -387,7 +387,7 @@ export function WorkflowStatus({
           className="fixed inset-0 z-[99999] bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in text-right"
           dir="rtl"
         >
-          <div className="bg-surface border border-border-glass rounded-2xl w-full max-w-md p-6 shadow-2xl flex flex-col gap-4 animate-scale-in text-text">
+          <div className="bg-surface border border-border-glass rounded-lg w-full max-w-md p-6 shadow-modal flex flex-col gap-4 animate-scale-in text-text">
             <div className="flex items-center justify-between border-b border-border-soft pb-3">
               <h3 className="text-sm font-bold text-text">
                 تغيير حالة سير العمل: {getWorkflowStatusConfig(pendingTargetKey).label}
@@ -403,15 +403,15 @@ export function WorkflowStatus({
 
             {/* Modal Error Alert */}
             {modalError && (
-              <div className="p-3 rounded-xl bg-destructive/10 border border-destructive/30 text-destructive text-xs font-bold animate-shake">
+              <div className="p-3 rounded-lg bg-destructive/10 border border-destructive/30 text-destructive text-xs font-medium animate-shake">
                 {modalError}
               </div>
             )}
 
             {/* 1. Closed: Mandatory Closing Reason */}
             {pendingTargetKey === 'closed' && (
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-text-2">
+              <div className="flex flex-col gap-2">
+                <label className="text-xs font-medium text-text-2">
                   سبب الإغلاق <span className="text-destructive">* (إلزامي)</span>
                 </label>
                 <textarea
@@ -419,15 +419,15 @@ export function WorkflowStatus({
                   placeholder="أدخل سبب إغلاق المعاملة أو الملف..."
                   value={modalReasonInput}
                   onChange={e => setModalReasonInput(e.target.value)}
-                  className="flex w-full rounded-xl bg-surface-2 border border-border p-3 text-text placeholder:text-text-3 text-xs font-medium focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  className="flex w-full rounded-lg bg-surface-2 border border-border p-3 text-text placeholder:text-text-3 text-xs font-medium focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
                 />
               </div>
             )}
 
             {/* 2. Cancelled: Mandatory Cancellation Reason */}
             {pendingTargetKey === 'cancelled' && (
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-text-2">
+              <div className="flex flex-col gap-2">
+                <label className="text-xs font-medium text-text-2">
                   سبب الإلغاء <span className="text-destructive">* (إلزامي)</span>
                 </label>
                 <textarea
@@ -435,7 +435,7 @@ export function WorkflowStatus({
                   placeholder="أدخل سبب إلغاء المعاملة بالتفصيل..."
                   value={modalReasonInput}
                   onChange={e => setModalReasonInput(e.target.value)}
-                  className="flex w-full rounded-xl bg-surface-2 border border-border p-3 text-text placeholder:text-text-3 text-xs font-medium focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  className="flex w-full rounded-lg bg-surface-2 border border-border p-3 text-text placeholder:text-text-3 text-xs font-medium focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
                 />
               </div>
             )}
@@ -443,10 +443,10 @@ export function WorkflowStatus({
             {/* 3. Waiting for Client: Multi-Select Reasons */}
             {pendingTargetKey === 'waiting_client' && (
               <div className="flex flex-col gap-2">
-                <label className="text-xs font-semibold text-text-2">
+                <label className="text-xs font-medium text-text-2">
                   أسباب الانتظار من العميل (اختر سبب أو أكثر):
                 </label>
-                <div className="flex flex-col gap-1.5">
+                <div className="flex flex-col gap-2">
                   {WAITING_CLIENT_REASONS.map(reason => {
                     const isChecked = selectedMultiReasons.includes(reason)
                     return (
@@ -455,7 +455,7 @@ export function WorkflowStatus({
                         className={cn(
                           'flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium cursor-pointer border transition-colors',
                           isChecked
-                            ? 'bg-accent/10 border-accent/30 text-[var(--warn)] font-bold'
+                            ? 'bg-accent/10 border-accent/30 text-[var(--warn)] font-medium'
                             : 'bg-surface-2 border-border-soft text-text-2 hover:bg-surface-3'
                         )}
                       >
@@ -482,7 +482,7 @@ export function WorkflowStatus({
                     placeholder="حدد السبب الآخر..."
                     value={modalReasonInput}
                     onChange={e => setModalReasonInput(e.target.value)}
-                    className="flex h-9 w-full rounded-xl bg-surface-2 border border-border px-3 text-xs font-medium text-text placeholder:text-text-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 mt-1"
+                    className="flex h-9 w-full rounded-md bg-surface-2 border border-border px-3 text-xs font-medium text-text placeholder:text-text-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 mt-1"
                   />
                 )}
               </div>
@@ -491,10 +491,10 @@ export function WorkflowStatus({
             {/* 4. Waiting for Government: Select Reason */}
             {pendingTargetKey === 'waiting_government' && (
               <div className="flex flex-col gap-2">
-                <label className="text-xs font-semibold text-text-2">
+                <label className="text-xs font-medium text-text-2">
                   الجهة الحكومية المسببة للانتظار:
                 </label>
-                <div className="flex flex-col gap-1.5">
+                <div className="flex flex-col gap-2">
                   {WAITING_GOV_REASONS.map(reason => {
                     const isSelected = selectedGovReason === reason
                     return (
@@ -503,7 +503,7 @@ export function WorkflowStatus({
                         className={cn(
                           'flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium cursor-pointer border transition-colors',
                           isSelected
-                            ? 'bg-accent/10 border-accent/30 text-accent font-bold'
+                            ? 'bg-accent/10 border-accent/30 text-accent font-medium'
                             : 'bg-surface-2 border-border-soft text-text-2 hover:bg-surface-3'
                         )}
                       >
@@ -525,7 +525,7 @@ export function WorkflowStatus({
                     placeholder="حدد اسم الجهة الأخرى..."
                     value={modalReasonInput}
                     onChange={e => setModalReasonInput(e.target.value)}
-                    className="flex h-9 w-full rounded-xl bg-surface-2 border border-border px-3 text-xs font-medium text-text placeholder:text-text-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 mt-1"
+                    className="flex h-9 w-full rounded-md bg-surface-2 border border-border px-3 text-xs font-medium text-text placeholder:text-text-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 mt-1"
                   />
                 )}
               </div>
@@ -533,8 +533,8 @@ export function WorkflowStatus({
 
             {/* 5. Completed: Optional Notes */}
             {pendingTargetKey === 'completed' && (
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-text-2">
+              <div className="flex flex-col gap-2">
+                <label className="text-xs font-medium text-text-2">
                   ملاحظات الإنجاز <span className="text-text-3 font-normal">(اختياري)</span>
                 </label>
                 <textarea
@@ -542,7 +542,7 @@ export function WorkflowStatus({
                   placeholder="أدخل أي ملاحظات حول إنجاز هذا الملف..."
                   value={modalNotes}
                   onChange={e => setModalNotes(e.target.value)}
-                  className="flex w-full rounded-xl bg-surface-2 border border-border p-3 text-text placeholder:text-text-3 text-xs font-medium focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  className="flex w-full rounded-lg bg-surface-2 border border-border p-3 text-text placeholder:text-text-3 text-xs font-medium focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
                 />
               </div>
             )}
@@ -552,14 +552,14 @@ export function WorkflowStatus({
               pendingTargetKey === 'cancelled' ||
               pendingTargetKey === 'waiting_client' ||
               pendingTargetKey === 'waiting_government') && (
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-text-3">ملاحظات إضافية (اختياري)</label>
+              <div className="flex flex-col gap-2">
+                <label className="text-xs font-medium text-text-3">ملاحظات إضافية (اختياري)</label>
                 <input
                   type="text"
                   placeholder="ملاحظة إضافية للحرص والتدقيق..."
                   value={modalNotes}
                   onChange={e => setModalNotes(e.target.value)}
-                  className="flex h-9 w-full rounded-xl bg-surface-2 border border-border px-3 text-xs font-medium text-text placeholder:text-text-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  className="flex h-9 w-full rounded-md bg-surface-2 border border-border px-3 text-xs font-medium text-text placeholder:text-text-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
                 />
               </div>
             )}
@@ -569,14 +569,14 @@ export function WorkflowStatus({
               <button
                 type="button"
                 onClick={() => setPendingTargetKey(null)}
-                className="h-9 px-4 rounded-xl text-xs font-bold text-text-2 hover:bg-surface-2 transition-colors cursor-pointer"
+                className="h-9 px-4 rounded-md text-xs font-medium text-text-2 hover:bg-surface-2 transition-colors cursor-pointer"
               >
                 إلغاء
               </button>
               <button
                 type="button"
                 onClick={handleModalSubmit}
-                className="h-9 px-5 rounded-xl bg-primary text-[var(--on-fill)] text-xs font-bold shadow-sm hover:brightness-110 transition cursor-pointer"
+                className="h-9 px-6 rounded-md bg-primary text-[var(--on-fill)] text-xs font-medium shadow-card hover:brightness-110 transition cursor-pointer"
               >
                 تأكيد التحديث
               </button>

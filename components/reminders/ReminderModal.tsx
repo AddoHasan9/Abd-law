@@ -134,7 +134,7 @@ export default function ReminderModal({ isOpen, onClose, companies = [], editing
             style={{
               width: '36px',
               height: '36px',
-              borderRadius: '10px',
+              borderRadius: 'var(--r-sm)',
               background: 'var(--accent-soft)',
               color: 'var(--accent)',
               display: 'grid',
@@ -151,7 +151,7 @@ export default function ReminderModal({ isOpen, onClose, companies = [], editing
 
         {/* Form Body */}
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden' }}>
-          <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+          <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             {error && (
               <div className="login-err" style={{ marginBottom: 0 }}>
                 {error}
@@ -260,7 +260,7 @@ export default function ReminderModal({ isOpen, onClose, companies = [], editing
               </select>
             </div>
 
-            <span style={{ fontSize: '12px', color: 'var(--text-3)', lineHeight: 1.8 }}>
+            <span style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)', lineHeight: 1.8 }}>
               {dueDate
                 ? `🔔 ${assigneeId ? `يصل تنبيه بصوت لأجهزة ${assignees.find(a => a.id === assigneeId)?.name || 'المحامي المختار'}` : 'يصلك تنبيه بصوت على أجهزتك المفعّلة'} ${dueTime ? `الساعة ${dueTime}` : 'الساعة 9:00 صباحاً'} بتوقيت بغداد${repeat !== 'none' ? '، ويتكرر تلقائياً' : ''}. التذكير نفسه ظاهر للجميع.`
                 : 'بدون تاريخ يُحفظ التذكير كملاحظة بلا تنبيه. اختر تاريخاً (ووقتاً) لتصلك التنبيهات والتكرار.'}

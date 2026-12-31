@@ -198,7 +198,7 @@ export default function AddLLCTransactionModal({
             style={{
               width: '38px',
               height: '38px',
-              borderRadius: '12px',
+              borderRadius: 'var(--r-sm)',
               background: 'var(--accent-soft)',
               color: 'var(--accent)',
               display: 'grid',
@@ -208,8 +208,8 @@ export default function AddLLCTransactionModal({
             <Icon name="badge" />
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <h3 style={{ margin: 0, fontSize: '16px' }}>معاملة جديدة — قسم المحدودة</h3>
-            <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>
+            <h3 style={{ margin: 0, fontSize: 'var(--fs-4)' }}>معاملة جديدة — قسم المحدودة</h3>
+            <span style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>
               إدراج معاملة للشركات المحدودة مع إمكانية ربط شركة مسجلة أو إدخال يدوي
             </span>
           </div>
@@ -227,7 +227,7 @@ export default function AddLLCTransactionModal({
               flexDirection: 'column',
               gap: '16px',
               overflowY: 'auto',
-              padding: '20px',
+              padding: '24px',
             }}
           >
             {error && (
@@ -256,16 +256,16 @@ export default function AddLLCTransactionModal({
 
             {/* 2. اسم الشركة (اختيار من المسجلة أو كتابة يدوية) */}
             <div className="field" style={{ position: 'relative', width: '100%' }} ref={autocompleteRef}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
-                <label htmlFor="llc-co-search" style={{ margin: 0, fontSize: '13px', fontWeight: 700 }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
+                <label htmlFor="llc-co-search" style={{ margin: 0, fontSize: 'var(--fs-2)', fontWeight: 500 }}>
                   اسم الشركة (اختيار من المسجلة أو كتابة يدوية) *
                 </label>
                 {selectedCompany ? (
-                  <span style={{ fontSize: '12px', color: 'var(--ok)', fontWeight: 700 }}>
+                  <span style={{ fontSize: 'var(--fs-1)', color: 'var(--ok)', fontWeight: 500 }}>
                     ✓ شركة مسجلة بالنظام
                   </span>
                 ) : companySearch.trim() ? (
-                  <span style={{ fontSize: '12px', color: 'var(--accent)', fontWeight: 700 }}>
+                  <span style={{ fontSize: 'var(--fs-1)', color: 'var(--accent)', fontWeight: 500 }}>
                     ✎ كتابة يدوية
                   </span>
                 ) : null}
@@ -276,7 +276,7 @@ export default function AddLLCTransactionModal({
                   id="llc-co-search"
                   type="text"
                   className="input"
-                  style={{ width: '100%', minHeight: '44px', fontSize: '14px', padding: '10px 14px' }}
+                  style={{ width: '100%', minHeight: '44px', fontSize: 'var(--fs-3)', padding: '12px 16px' }}
                   value={companySearch}
                   onChange={e => {
                     setCompanySearch(e.target.value)
@@ -302,8 +302,8 @@ export default function AddLLCTransactionModal({
                     overflowY: 'auto',
                     background: 'var(--surface)',
                     border: '1px solid var(--line)',
-                    borderRadius: 'var(--r-md)',
-                    boxShadow: 'var(--shadow-3)',
+                    borderRadius: 'var(--r-sm)',
+                    boxShadow: 'var(--sh-modal)',
                     zIndex: 99999,
                   }}
                 >
@@ -315,16 +315,16 @@ export default function AddLLCTransactionModal({
                         setIsDropdownOpen(false)
                       }}
                       style={{
-                        padding: '10px 14px',
-                        fontSize: '12.5px',
+                        padding: '12px 16px',
+                        fontSize: 'var(--fs-2)',
                         cursor: 'pointer',
                         borderBottom: '1px solid var(--line-soft)',
                         background: 'var(--surface-2)',
                         color: 'var(--accent)',
-                        fontWeight: 700,
+                        fontWeight: 500,
                         display: 'flex',
                         alignItems: 'center',
-                        gap: '6px',
+                        gap: '8px',
                       }}
                     >
                       <Icon name="plus" />
@@ -345,8 +345,8 @@ export default function AddLLCTransactionModal({
                         setIsDropdownOpen(false)
                       }}
                       style={{
-                        padding: '10px 14px',
-                        fontSize: '13px',
+                        padding: '12px 16px',
+                        fontSize: 'var(--fs-2)',
                         cursor: 'pointer',
                         borderBottom: '1px solid var(--line-soft)',
                         background: selectedCompany?.id === c.id ? 'var(--accent-soft)' : 'transparent',
@@ -356,8 +356,8 @@ export default function AddLLCTransactionModal({
                         justifyContent: 'space-between',
                       }}
                     >
-                      <span style={{ fontWeight: 700 }}>{c.name}</span>
-                      <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>({c.kind || 'شركة'})</span>
+                      <span style={{ fontWeight: 500 }}>{c.name}</span>
+                      <span style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>({c.kind || 'شركة'})</span>
                     </div>
                   ))}
                 </div>
@@ -366,9 +366,9 @@ export default function AddLLCTransactionModal({
 
             {/* Specialized Section for Capital Up (زيادة رأس المال) */}
             {txType === 'capital-up' && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-xl bg-[color:color-mix(in_srgb,var(--accent)_10%,transparent)] border border-[color:color-mix(in_srgb,var(--accent)_25%,transparent)]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-lg bg-[color:color-mix(in_srgb,var(--accent)_10%,transparent)] border border-[color:color-mix(in_srgb,var(--accent)_25%,transparent)]">
                 <div className="field" style={{ margin: 0 }}>
-                  <label htmlFor="llc-cap-before" style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text)' }}>
+                  <label htmlFor="llc-cap-before" style={{ fontSize: 'var(--fs-1)', fontWeight: 500, color: 'var(--text)' }}>
                     <Mi n="payments" />رأس المال القديم (السابق)
                   </label>
                   <input
@@ -382,7 +382,7 @@ export default function AddLLCTransactionModal({
                 </div>
 
                 <div className="field" style={{ margin: 0 }}>
-                  <label htmlFor="llc-cap-after" style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text)' }}>
+                  <label htmlFor="llc-cap-after" style={{ fontSize: 'var(--fs-1)', fontWeight: 500, color: 'var(--text)' }}>
                     <Mi n="trending_up" />رأس المال بعد الزيادة (الجديد) *
                   </label>
                   <input
@@ -399,9 +399,9 @@ export default function AddLLCTransactionModal({
 
             {/* Specialized Section for Share Sale (بيع أسهم) */}
             {txType === 'share-sale' && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-xl bg-accent/10 border border-accent/25">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-lg bg-accent/10 border border-accent/25">
                 <div className="field" style={{ margin: 0 }}>
-                  <label htmlFor="llc-seller-name" style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text)' }}>
+                  <label htmlFor="llc-seller-name" style={{ fontSize: 'var(--fs-1)', fontWeight: 500, color: 'var(--text)' }}>
                     <Mi n="person" />اسم البائع (المتنازل) *
                   </label>
                   <input
@@ -415,7 +415,7 @@ export default function AddLLCTransactionModal({
                 </div>
 
                 <div className="field" style={{ margin: 0 }}>
-                  <label htmlFor="llc-buyer-name" style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text)' }}>
+                  <label htmlFor="llc-buyer-name" style={{ fontSize: 'var(--fs-1)', fontWeight: 500, color: 'var(--text)' }}>
                     <Mi n="handshake" />اسم المشتري (المتنازل له) *
                   </label>
                   <input
@@ -459,8 +459,8 @@ export default function AddLLCTransactionModal({
 
             {/* 4. حقل النواقص */}
             <div className="field">
-              <label htmlFor="llc-lacks" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span className="material-symbols-outlined text-[16px] text-[var(--warn)]">warning</span>
+              <label htmlFor="llc-lacks" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <span className="material-symbols-outlined text-base text-[var(--warn)]">warning</span>
                 <span>النواقص والمستندات المطلوبة (إن وجدت)</span>
               </label>
               <textarea
@@ -489,7 +489,7 @@ export default function AddLLCTransactionModal({
             {/* 6. الأتعاب، الهاتف والمحامي المكلف (اختياري) */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '12px', background: 'var(--surface-2)', padding: '12px', borderRadius: 'var(--r-sm)', border: '1px solid var(--line-soft)' }}>
               <div className="field" style={{ marginBottom: 0 }}>
-                <label htmlFor="llc-fee" style={{ fontSize: '12px' }}>المبلغ / الأتعاب (د.ع)</label>
+                <label htmlFor="llc-fee" style={{ fontSize: 'var(--fs-1)' }}>المبلغ / الأتعاب (د.ع)</label>
                 <input
                   id="llc-fee"
                   type="text"
@@ -501,7 +501,7 @@ export default function AddLLCTransactionModal({
               </div>
 
               <div className="field" style={{ marginBottom: 0 }}>
-                <label htmlFor="llc-phone" style={{ fontSize: '12px' }}>هاتف المتابعة</label>
+                <label htmlFor="llc-phone" style={{ fontSize: 'var(--fs-1)' }}>هاتف المتابعة</label>
                 <input
                   id="llc-phone"
                   type="text"
@@ -513,7 +513,7 @@ export default function AddLLCTransactionModal({
               </div>
 
               <div className="field" style={{ marginBottom: 0 }}>
-                <label htmlFor="llc-priority" style={{ fontSize: '12px' }}>الأولوية</label>
+                <label htmlFor="llc-priority" style={{ fontSize: 'var(--fs-1)' }}>الأولوية</label>
                 <select
                   id="llc-priority"
                   className="input"
@@ -528,7 +528,7 @@ export default function AddLLCTransactionModal({
               </div>
 
               <div className="field" style={{ marginBottom: 0 }}>
-                <label htmlFor="llc-lawyer" style={{ fontSize: '12px', fontWeight: 700, color: 'var(--accent)' }}>
+                <label htmlFor="llc-lawyer" style={{ fontSize: 'var(--fs-1)', fontWeight: 500, color: 'var(--accent)' }}>
                   المحامي المكلّف / المسؤول *
                 </label>
                 <select

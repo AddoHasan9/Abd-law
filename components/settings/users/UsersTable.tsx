@@ -45,16 +45,16 @@ export default function UsersTable({ filteredProfiles, activeMenuUser, setActive
   return (
     <table className="stackable w-full text-right text-sm border-collapse">
       <thead>
-        <tr className="bg-[var(--surface-2)] text-[var(--text-3)] text-xs font-bold uppercase tracking-wider border-b border-[var(--glass-border)]">
-          <th className="whitespace-nowrap py-3.5 px-3.5">الاسم الكامل</th>
-          <th className="whitespace-nowrap py-3.5 px-3.5">البريد الإلكتروني</th>
-          <th className="whitespace-nowrap py-3.5 px-3.5">الدور الوظيفي</th>
-          <th className="whitespace-nowrap py-3.5 px-3.5">القسم</th>
-          <th className="whitespace-nowrap py-3.5 px-3.5">الهاتف</th>
-          <th className="whitespace-nowrap py-3.5 px-3.5 text-center">الحالة</th>
-          <th className="whitespace-nowrap py-3.5 px-3.5">آخر دخول</th>
-          <th className="whitespace-nowrap py-3.5 px-3.5">تاريخ الإنشاء</th>
-          <th className="whitespace-nowrap py-3.5 px-3.5 text-center">الإجراءات</th>
+        <tr className="bg-[var(--surface-2)] text-[var(--text-3)] text-xs font-medium uppercase tracking-wider border-b border-[var(--glass-border)]">
+          <th className="whitespace-nowrap py-4 px-4">الاسم الكامل</th>
+          <th className="whitespace-nowrap py-4 px-4">البريد الإلكتروني</th>
+          <th className="whitespace-nowrap py-4 px-4">الدور الوظيفي</th>
+          <th className="whitespace-nowrap py-4 px-4">القسم</th>
+          <th className="whitespace-nowrap py-4 px-4">الهاتف</th>
+          <th className="whitespace-nowrap py-4 px-4 text-center">الحالة</th>
+          <th className="whitespace-nowrap py-4 px-4">آخر دخول</th>
+          <th className="whitespace-nowrap py-4 px-4">تاريخ الإنشاء</th>
+          <th className="whitespace-nowrap py-4 px-4 text-center">الإجراءات</th>
         </tr>
       </thead>
       <tbody className="divide-y divide-[color:color-mix(in_srgb,var(--glass-border)_50%,transparent)]">
@@ -70,10 +70,10 @@ export default function UsersTable({ filteredProfiles, activeMenuUser, setActive
               }`}
             >
               {/* Full Name & Avatar */}
-              <td className="py-3.5 px-3.5">
+              <td className="py-4 px-4">
                 <div className="flex items-center gap-3">
                   <div
-                    className={`w-10 h-10 rounded-full flex items-center justify-center font-extrabold text-base flex-none ${
+                    className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-base flex-none ${
                       u.role === 'super_admin'
                         ? 'bg-bad/20 text-bad border border-bad/30'
                         : u.active
@@ -84,63 +84,63 @@ export default function UsersTable({ filteredProfiles, activeMenuUser, setActive
                     {u.name.slice(0, 1)}
                   </div>
                   <div className="flex flex-col min-w-0">
-                    <span className="font-bold text-[var(--text)] truncate">{u.name}</span>
+                    <span className="font-medium text-[var(--text)] truncate">{u.name}</span>
                     <span className="text-xs text-[var(--text-3)] truncate">{u.title || 'عضو فريق'}</span>
                   </div>
                 </div>
               </td>
 
               {/* Email */}
-              <td className="py-3.5 px-3.5 text-xs text-[var(--text-2)] font-mono ltr text-right">
+              <td className="py-4 px-4 text-xs text-[var(--text-2)] font-mono ltr text-right">
                 {userEmail}
               </td>
 
               {/* Role Badge */}
-              <td className="py-3.5 px-3.5">
-                <span className={`inline-block whitespace-nowrap px-3 py-1 rounded-full text-xs font-extrabold shadow-sm ${roleBadge.badgeClass}`}>
+              <td className="py-4 px-4">
+                <span className={`inline-block whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium shadow-card ${roleBadge.badgeClass}`}>
                   {roleBadge.label}
                 </span>
               </td>
 
               {/* Department */}
-              <td className="py-3.5 px-3.5 text-xs font-medium text-[var(--text-2)]">
+              <td className="py-4 px-4 text-xs font-medium text-[var(--text-2)]">
                 {u.dept || 'عام'}
               </td>
 
               {/* Phone */}
-              <td className="py-3.5 px-3.5 text-xs font-semibold text-[var(--text-2)] num">
+              <td className="py-4 px-4 text-xs font-medium text-[var(--text-2)] num">
                 {u.phone || '—'}
               </td>
 
               {/* Status */}
-              <td className="py-3.5 px-3.5 text-center">
+              <td className="py-4 px-4 text-center">
                 <span
-                  className={`px-3 py-1 rounded-full text-xs font-bold inline-flex items-center gap-1.5 ${
+                  className={`px-3 py-1 rounded-full text-xs font-medium inline-flex items-center gap-2 ${
                     u.active
                       ? 'bg-ok/15 text-[var(--ok)] border border-ok/30'
                       : 'bg-text3/15 text-text3 border border-line'
                   }`}
                 >
-                  <span className={`w-1.5 h-1.5 rounded-full ${u.active ? 'bg-ok-fill shadow-[0_0_8px_color-mix(in_srgb,_var(--ok-fill)_80%,_transparent)]' : 'bg-surface-2'}`} />
+                  <span className={`w-1.5 h-1.5 rounded-full ${u.active ? 'bg-ok-fill ' : 'bg-surface-2'}`} />
                   <span>{u.active ? 'نشط' : 'معطّل'}</span>
                 </span>
               </td>
 
               {/* Last Login */}
-              <td className="py-3.5 px-3.5 text-xs text-[var(--text-3)]">
+              <td className="py-4 px-4 text-xs text-[var(--text-3)]">
                 {u.last_login ? formatDate(u.last_login, true) : 'لم يسجّل بعد'}
               </td>
 
               {/* Created Date */}
-              <td className="py-3.5 px-3.5 text-xs text-[var(--text-3)]">
+              <td className="py-4 px-4 text-xs text-[var(--text-3)]">
                 {formatDate(u.created_at)}
               </td>
 
               {/* Actions Menu */}
-              <td className="py-3.5 px-3.5 text-center">
+              <td className="py-4 px-4 text-center">
                 <button
                   type="button"
-                  className="w-8 h-8 rounded-xl bg-[var(--surface-2)] border border-[var(--glass-border)] text-[var(--text)] hover:bg-[var(--surface-3)] transition flex items-center justify-center mx-auto cursor-pointer"
+                  className="w-8 h-8 rounded-md bg-[var(--surface-2)] border border-[var(--glass-border)] text-[var(--text)] hover:bg-[var(--surface-3)] transition flex items-center justify-center mx-auto cursor-pointer"
                   onClick={e => {
                     e.stopPropagation()
                     if (activeMenuUser?.id === u.id) {
@@ -161,7 +161,7 @@ export default function UsersTable({ filteredProfiles, activeMenuUser, setActive
                   }}
                   aria-label="خيارات المستخدم"
                 >
-                  <span className="material-symbols-outlined text-[18px]">more_vert</span>
+                  <span className="material-symbols-outlined text-xl">more_vert</span>
                 </button>
               </td>
             </tr>

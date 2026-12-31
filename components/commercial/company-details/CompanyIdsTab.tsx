@@ -23,13 +23,13 @@ interface Props {
 
 export default function CompanyIdsTab({ canManageIDs, setEditingIDRecord, setIdModalType, setIsAddIDModalOpen, company, idLoading, companyIDs, canRenewIDs, canDeleteIDs, loadCompanyIDs }: Props) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', padding: '6px 0' }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', padding: '8px 0' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
         <div>
-          <h4 style={{ margin: 0, fontSize: '15px', fontWeight: 800, color: 'var(--text)' }}>
+          <h4 style={{ margin: 0, fontSize: 'var(--fs-4)', fontWeight: 700, color: 'var(--text)' }}>
             هويات وترخيصات الشركة (4 هويات أساسية)
           </h4>
-          <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>
+          <span style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>
             متابعة دورة حياة إصدار وتجديد هويات الغرفة التجارية، الضريبة، المستورد، والتخطيط
           </span>
         </div>
@@ -44,7 +44,7 @@ export default function CompanyIdsTab({ canManageIDs, setEditingIDRecord, setIdM
                 setIsAddIDModalOpen(true)
               }}
               className="btn btn-primary"
-              style={{ fontSize: '12.5px', padding: '6px 14px', fontWeight: 700 }}
+              style={{ fontSize: 'var(--fs-2)', padding: '8px 16px', fontWeight: 500 }}
             >
               <Icon name="plus" />
               <span>إصدار هوية جديدة</span>
@@ -54,7 +54,7 @@ export default function CompanyIdsTab({ canManageIDs, setEditingIDRecord, setIdM
           <a
             href={`/commercial/ids?companyId=${company.id}`}
             className="btn btn-ghost"
-            style={{ fontSize: '12.5px', padding: '6px 14px', textDecoration: 'none', border: '1px solid var(--line-soft)', fontWeight: 700 }}
+            style={{ fontSize: 'var(--fs-2)', padding: '8px 16px', textDecoration: 'none', border: '1px solid var(--line-soft)', fontWeight: 500 }}
           >
             <span>فتح مساحة عمل الهويات ←</span>
           </a>
@@ -62,7 +62,7 @@ export default function CompanyIdsTab({ canManageIDs, setEditingIDRecord, setIdM
       </div>
 
       {idLoading ? (
-        <div style={{ padding: '30px', textAlign: 'center', color: 'var(--text-3)' }}>جاري تحميل هويات الشركة...</div>
+        <div style={{ padding: '32px', textAlign: 'center', color: 'var(--text-3)' }}>جاري تحميل هويات الشركة...</div>
       ) : (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '12px' }}>
           {[
@@ -82,7 +82,7 @@ export default function CompanyIdsTab({ canManageIDs, setEditingIDRecord, setIdM
                 key={cat.type}
                 style={{
                   padding: '16px',
-                  borderRadius: '18px',
+                  borderRadius: 'var(--r-lg)',
                   background: isDone
                     ? 'color-mix(in srgb, var(--ok-fill) 6%, transparent)'
                     : isLacks
@@ -101,7 +101,7 @@ export default function CompanyIdsTab({ canManageIDs, setEditingIDRecord, setIdM
                     : isInProgress
                     ? '1.5px solid color-mix(in srgb, var(--accent-fill) 55%, transparent)'
                     : '1.5px solid var(--border)',
-                  boxShadow: 'var(--shadow-sm)',
+                  boxShadow: 'var(--sh-card)',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '12px',
@@ -109,30 +109,30 @@ export default function CompanyIdsTab({ canManageIDs, setEditingIDRecord, setIdM
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <div style={{ width: '28px', height: '28px', borderRadius: '8px', background: 'var(--accent-soft)', display: 'grid', placeItems: 'center' }}>
+                    <div style={{ width: '28px', height: '28px', borderRadius: 'var(--r-sm)', background: 'var(--accent-soft)', display: 'grid', placeItems: 'center' }}>
                       <Icon name={cat.icon as 'badge' | 'doc' | 'brief' | 'build'} style={{ width: '16px', height: '16px', color: 'var(--accent)' }} />
                     </div>
-                    <strong style={{ fontSize: '14px', color: 'var(--text)' }}>{cat.title}</strong>
+                    <strong style={{ fontSize: 'var(--fs-3)', color: 'var(--text)' }}>{cat.title}</strong>
                   </div>
 
                   {isDone ? (
-                    <span className="tag tag-ok" style={{ fontSize: '12px', fontWeight: 800 }}>✓ مكتملة ومُصدرة</span>
+                    <span className="tag tag-ok" style={{ fontSize: 'var(--fs-1)', fontWeight: 500 }}>✓ مكتملة ومُصدرة</span>
                   ) : isLacks ? (
-                    <span className="tag tag-bad" style={{ fontSize: '12px', fontWeight: 800 }}><Mi n="warning" />بها نواقص</span>
+                    <span className="tag tag-bad" style={{ fontSize: 'var(--fs-1)', fontWeight: 500 }}><Mi n="warning" />بها نواقص</span>
                   ) : isPaused ? (
-                    <span className="tag tag-gray" style={{ fontSize: '12px', fontWeight: 800 }}><Mi n="pause_circle" />متوقفة مؤقتاً</span>
+                    <span className="tag tag-gray" style={{ fontSize: 'var(--fs-1)', fontWeight: 500 }}><Mi n="pause_circle" />متوقفة مؤقتاً</span>
                   ) : isInProgress ? (
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-accent/15 text-[var(--warn)] border border-accent/30 shadow-xs">
+                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-accent/15 text-[var(--warn)] border border-accent/30 shadow-card">
                       <span className="w-3.5 h-3.5 border-2 border-accent/40 border-t-amber-400 rounded-full animate-spin flex-none" />
                       <span>قيد الإصدار</span>
                     </span>
                   ) : (
-                    <span className="tag tag-gray" style={{ fontSize: '12px', fontWeight: 700 }}>● غير مُصدرة</span>
+                    <span className="tag tag-gray" style={{ fontSize: 'var(--fs-1)', fontWeight: 500 }}>● غير مُصدرة</span>
                   )}
                 </div>
 
                 {rec ? (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', fontSize: '12.5px', color: 'var(--text-2)', background: 'var(--surface-3)', padding: '10px 12px', borderRadius: '12px', border: '1px solid var(--line-soft)' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: 'var(--fs-2)', color: 'var(--text-2)', background: 'var(--surface-3)', padding: '12px 12px', borderRadius: 'var(--r-sm)', border: '1px solid var(--line-soft)' }}>
                     {rec.id_number ? (
                       <div>رقم الهوية: <strong className="num text-[var(--accent)]">{rec.id_number}</strong></div>
                     ) : null}
@@ -149,17 +149,17 @@ export default function CompanyIdsTab({ canManageIDs, setEditingIDRecord, setIdM
                       {isDone ? (
                         <span>الإصدار: <strong className="num">{rec.issue_date || '—'}</strong> | الانتهاء: <strong className="num">{rec.expiry_date || '—'}</strong></span>
                       ) : isLacks ? (
-                        <span style={{ color: 'var(--bad)', fontWeight: 700 }}>توجد نواقص أو متطلبات متبقية {rec.notes ? `(${rec.notes})` : ''}</span>
+                        <span style={{ color: 'var(--bad)', fontWeight: 500 }}>توجد نواقص أو متطلبات متبقية {rec.notes ? `(${rec.notes})` : ''}</span>
                       ) : isPaused ? (
-                        <span style={{ color: 'var(--text-3)', fontWeight: 700 }}>المعاملة معلقة / متوقفة مؤقتاً</span>
+                        <span style={{ color: 'var(--text-3)', fontWeight: 500 }}>المعاملة معلقة / متوقفة مؤقتاً</span>
                       ) : (
-                        <span style={{ color: 'var(--warn)', fontWeight: 700 }}>المعاملة قيد الإجراء الحكومي</span>
+                        <span style={{ color: 'var(--warn)', fontWeight: 500 }}>المعاملة قيد الإجراء الحكومي</span>
                       )}
                     </div>
                   </div>
                 ) : (
-                  <div style={{ background: 'var(--surface-3)', padding: '10px 12px', borderRadius: '12px', border: '1px solid var(--line-soft)' }}>
-                    <p style={{ margin: 0, fontSize: '12px', color: 'var(--text-3)', lineHeight: 1.5 }}>
+                  <div style={{ background: 'var(--surface-3)', padding: '12px 12px', borderRadius: 'var(--r-sm)', border: '1px solid var(--line-soft)' }}>
+                    <p style={{ margin: 0, fontSize: 'var(--fs-1)', color: 'var(--text-3)', lineHeight: 1.5 }}>
                       {cat.desc}
                     </p>
                   </div>
@@ -177,7 +177,7 @@ export default function CompanyIdsTab({ canManageIDs, setEditingIDRecord, setIdM
                             setIsAddIDModalOpen(true)
                           }}
                           className={isInProgress ? 'btn btn-go' : 'btn btn-ghost'}
-                          style={{ flex: 1, fontSize: '12px', padding: '7px 10px', borderRadius: '10px' }}
+                          style={{ flex: 1, fontSize: 'var(--fs-1)', padding: '8px 12px', borderRadius: 'var(--r-sm)' }}
                         >
                           {isInProgress ? 'إكمال وتثبيت الهوية ✓' : 'تعديل / تجديد ✎'}
                         </button>
@@ -192,7 +192,7 @@ export default function CompanyIdsTab({ canManageIDs, setEditingIDRecord, setIdM
                             }
                           }}
                           className="btn btn-ghost"
-                          style={{ fontSize: '12px', padding: '7px 10px', color: 'var(--bad)', borderRadius: '10px' }}
+                          style={{ fontSize: 'var(--fs-1)', padding: '8px 12px', color: 'var(--bad)', borderRadius: 'var(--r-sm)' }}
                           title="حذف الهوية"
                         >
                           ✕
@@ -209,7 +209,7 @@ export default function CompanyIdsTab({ canManageIDs, setEditingIDRecord, setIdM
                           setIsAddIDModalOpen(true)
                         }}
                         className="btn btn-primary"
-                        style={{ flex: 1, fontSize: '12.5px', padding: '8px 12px', borderRadius: '10px', fontWeight: 700 }}
+                        style={{ flex: 1, fontSize: 'var(--fs-2)', padding: '8px 12px', borderRadius: 'var(--r-sm)', fontWeight: 500 }}
                       >
                         + بدء إصدار الهوية
                       </button>

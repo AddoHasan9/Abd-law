@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { applyTheme, currentTheme, onThemeChange } from '@/lib/theme'
-import { Sun, Moon } from 'lucide-react'
+import { Icon } from '@/components/ui/Icon'
 
 export function ThemeToggle() {
   const [dark, setDark] = useState(false)
@@ -32,12 +32,12 @@ export function ThemeToggle() {
     >
       {dark ? (
         <>
-          <Sun className="h-3.5 w-3.5" aria-hidden />
+          <Icon name="sun" className="h-3.5 w-3.5" aria-hidden />
           <span>نهاري</span>
         </>
       ) : (
         <>
-          <Moon className="h-3.5 w-3.5" aria-hidden />
+          <Icon name="moon" className="h-3.5 w-3.5" aria-hidden />
           <span>ليلي</span>
         </>
       )}

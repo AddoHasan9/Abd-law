@@ -192,21 +192,21 @@ export default function Sidebar({
     <aside id="sidebar" className="transition-all duration-300">
       {/* Brand Header with Refined Luxury Styling */}
       <div className="side-head group cursor-default">
-        <div className="w-[38px] h-[38px] rounded-xl bg-gradient-to-br from-white/10 to-white/[0.03] border border-white/15 p-1 flex items-center justify-center shadow-2xs group-hover:scale-105 group-hover:border-[color:color-mix(in_srgb,var(--accent)_50%,transparent)] transition-all duration-300 flex-none overflow-hidden">
+        <div className="w-[38px] h-[38px] rounded-lg bg-gradient-to-br from-white/10 to-white/[0.03] border border-white/15 p-1 flex items-center justify-center shadow-card group-hover:scale-105 group-hover:border-[color:color-mix(in_srgb,var(--accent)_50%,transparent)] transition-all duration-300 flex-none overflow-hidden">
           <Image
             src="/logo.png"
             alt="شعار مكتب المحامي عبدالحسن الخزرجي"
             width={34}
             height={34}
-            className="w-full h-full object-contain filter drop-shadow-2xs"
+            className="w-full h-full object-contain"
             priority
           />
         </div>
         <div className="flex-1 min-w-0 pr-0.5">
-          <div className="side-name tracking-tight font-black text-[13px] text-[var(--text)] leading-snug">
+          <div className="side-name tracking-tight font-medium text-ui text-[var(--text)] leading-snug">
             مكتب المحامي عبدالحسن الخزرجي
           </div>
-          <div className="side-role text-[12px] text-[var(--text-3)] font-bold mt-0.5 tracking-wide">
+          <div className="side-role text-xs text-[var(--text-3)] font-medium mt-0.5 tracking-wide">
             للمحاماة والاستشارات القانونية
           </div>
         </div>

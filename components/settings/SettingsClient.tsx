@@ -189,7 +189,7 @@ export default function SettingsClient() {
     return (
       <div className="flex flex-col items-center justify-center min-h-[50vh] gap-3">
         <div className="w-10 h-10 border-3 border-[color:color-mix(in_srgb,var(--accent)_20%,transparent)] border-t-[var(--accent)] rounded-full animate-spin" />
-        <span className="text-xs font-bold text-[var(--text-3)]">جاري تحميل إعدادات النظام ومسارات العمل...</span>
+        <span className="text-xs font-medium text-[var(--text-3)]">جاري تحميل إعدادات النظام ومسارات العمل...</span>
       </div>
     )
   }
@@ -200,11 +200,11 @@ export default function SettingsClient() {
       {/* Toast Alert */}
       {toastMsg && (
         <div
-          className={`fixed bottom-6 left-6 z-50 px-5 py-3 rounded-2xl font-bold text-xs shadow-2xl flex items-center gap-2.5 animate-scale-in text-on-fill ${
-            toastMsg.type === 'ok' ? 'bg-ok-fill border border-ok/40 shadow-ok/30' : 'bg-bad-fill border border-bad/40 shadow-bad/30'
+          className={`fixed bottom-6 left-6 z-50 px-6 py-3 rounded-lg font-medium text-xs shadow-modal flex items-center gap-3 animate-scale-in text-on-fill ${
+            toastMsg.type === 'ok' ? 'bg-ok-fill border border-ok/40/30' : 'bg-bad-fill border border-bad/40/30'
           }`}
         >
-          <span className="material-symbols-outlined text-[18px]">
+          <span className="material-symbols-outlined text-xl">
             {toastMsg.type === 'ok' ? 'check_circle' : 'error'}
           </span>
           <span>{toastMsg.text}</span>
@@ -222,16 +222,16 @@ export default function SettingsClient() {
         <div className="flex items-center gap-2">
           <Link
             href="/settings/users"
-            className="px-4 py-2 rounded-xl bg-[var(--surface-2)] border border-[var(--line-soft)] text-xs font-bold text-[var(--text-2)] hover:text-[var(--accent)] hover:border-[var(--accent)] transition flex items-center gap-1.5"
+            className="px-4 py-2 rounded-md bg-[var(--surface-2)] border border-[var(--line-soft)] text-xs font-medium text-[var(--text-2)] hover:text-[var(--accent)] hover:border-[var(--accent)] transition flex items-center gap-2"
           >
-            <span className="material-symbols-outlined text-[16px]">manage_accounts</span>
+            <span className="material-symbols-outlined text-base">manage_accounts</span>
             <span>المستخدمون</span>
           </Link>
           <Link
             href="/settings/permissions"
-            className="px-4 py-2 rounded-xl bg-[var(--surface-2)] border border-[var(--line-soft)] text-xs font-bold text-[var(--text-2)] hover:text-[var(--accent)] hover:border-[var(--accent)] transition flex items-center gap-1.5"
+            className="px-4 py-2 rounded-md bg-[var(--surface-2)] border border-[var(--line-soft)] text-xs font-medium text-[var(--text-2)] hover:text-[var(--accent)] hover:border-[var(--accent)] transition flex items-center gap-2"
           >
-            <span className="material-symbols-outlined text-[16px]">key</span>
+            <span className="material-symbols-outlined text-base">key</span>
             <span>الصلاحيات</span>
           </Link>
         </div>
@@ -240,43 +240,43 @@ export default function SettingsClient() {
       />
 
       {/* Tab Navigation */}
-      <div className="flex items-center gap-2 p-1.5 bg-[var(--surface-2)] border border-[var(--glass-border)] rounded-2xl w-fit">
+      <div className="flex items-center gap-2 p-2 bg-[var(--surface-2)] border border-[var(--glass-border)] rounded-lg w-fit">
         <button
           type="button"
           onClick={() => setActiveTab('workflows')}
-          className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-black text-xs transition cursor-pointer ${
+          className={`flex items-center gap-2 px-6 py-3 rounded-md font-medium text-xs transition cursor-pointer ${
             activeTab === 'workflows'
               ? 'bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-inset ring-[color:color-mix(in_srgb,var(--accent)_22%,transparent)]'
               : 'text-[var(--text-3)] hover:text-[var(--text)]'
           }`}
         >
-          <span className="material-symbols-outlined text-[18px]">account_tree</span>
+          <span className="material-symbols-outlined text-xl">account_tree</span>
           <span>محرك مسارات سير العمل</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('general')}
-          className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-black text-xs transition cursor-pointer ${
+          className={`flex items-center gap-2 px-6 py-3 rounded-md font-medium text-xs transition cursor-pointer ${
             activeTab === 'general'
               ? 'bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-inset ring-[color:color-mix(in_srgb,var(--accent)_22%,transparent)]'
               : 'text-[var(--text-3)] hover:text-[var(--text)]'
           }`}
         >
-          <span className="material-symbols-outlined text-[18px]">domain</span>
+          <span className="material-symbols-outlined text-xl">domain</span>
           <span>هوية المكتب وقواعد المهل</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('push')}
-          className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-black text-xs transition cursor-pointer ${
+          className={`flex items-center gap-2 px-6 py-3 rounded-md font-medium text-xs transition cursor-pointer ${
             activeTab === 'push'
               ? 'bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-inset ring-[color:color-mix(in_srgb,var(--accent)_22%,transparent)]'
               : 'text-[var(--text-3)] hover:text-[var(--text)]'
           }`}
         >
-          <span className="material-symbols-outlined text-[18px]">notifications_active</span>
+          <span className="material-symbols-outlined text-xl">notifications_active</span>
           <span>تنبيهات الهاتف</span>
         </button>
       </div>
@@ -305,10 +305,10 @@ export default function SettingsClient() {
         <div className="flex flex-col gap-6">
           
           {/* Top Selection Ribbon for Transaction Types */}
-          <div className="glass-card p-5 sm:p-6 rounded-[26px] bg-[var(--surface-glass)] backdrop-blur-[36px] border border-[var(--border)] shadow-xs flex flex-col gap-4">
+          <div className="glass-card p-6 sm:p-6 rounded-lg bg-[var(--surface-glass)] backdrop-blur-[36px] border border-[var(--border)] shadow-card flex flex-col gap-4">
             <div className="flex items-center justify-between flex-wrap gap-3">
               <div>
-                <h3 className="text-base font-extrabold text-[var(--text)]">اختر نوع المعاملة لتخصيص مسار عملها</h3>
+                <h3 className="text-base font-bold text-[var(--text)]">اختر نوع المعاملة لتخصيص مسار عملها</h3>
                 <p className="text-xs text-[var(--text-3)] mt-0.5">
                   يمكنك إضافة وتعديل وترتيب المحطات الخاصة بكل نوع معاملة في قسم المحدودة والأقسام التجارية
                 </p>
@@ -321,14 +321,14 @@ export default function SettingsClient() {
                   disabled={saving}
                   className="btn btn-primary"
                 >
-                  <span className="material-symbols-outlined text-[18px]">save</span>
+                  <span className="material-symbols-outlined text-xl">save</span>
                   <span>{saving ? 'جاري الحفظ...' : 'حفظ كافة المسارات'}</span>
                 </button>
               )}
             </div>
 
             {/* Type Selector Pills (Drag Scrollable) */}
-            <div ref={workflowTabsScrollRef} className="flex items-center gap-2.5 overflow-x-auto pb-2 scrollbar-none select-none">
+            <div ref={workflowTabsScrollRef} className="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-none select-none">
               {Object.keys(templates).map(key => {
                 const item = templates[key]
                 const isSelected = selectedTxKey === key
@@ -337,13 +337,13 @@ export default function SettingsClient() {
                     key={key}
                     type="button"
                     onClick={() => setSelectedTxKey(key)}
-                    className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-black transition flex-none cursor-pointer border ${
+                    className={`flex items-center gap-2 px-4 py-3 rounded-lg text-xs font-medium transition flex-none cursor-pointer border ${
                       isSelected
                         ? 'bg-accent-fill border-[var(--accent-fill)] text-[var(--on-fill)]'
                         : 'bg-[var(--surface-2)] border-[var(--line-soft)] text-[var(--text-2)] hover:text-[var(--text)] hover:bg-[var(--surface-3)]'
                     }`}
                   >
-                    <span className="material-symbols-outlined text-[16px]">
+                    <span className="material-symbols-outlined text-base">
                       {key === 'formation'
                         ? 'domain_add'
                         : key === 'share_sale'
@@ -359,7 +359,7 @@ export default function SettingsClient() {
                         : 'task_alt'}
                     </span>
                     <span>{item.txLabel}</span>
-                    <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[12px] num ${
+                    <span className={`w-5 h-5 rounded-full flex items-center justify-center text-xs num ${
                       isSelected ? 'bg-[color:color-mix(in_srgb,var(--on-fill)_20%,transparent)] text-[var(--on-fill)]' : 'bg-[var(--surface-3)] text-[var(--text-3)]'
                     }`}>
                       {item.steps.length}
@@ -372,14 +372,14 @@ export default function SettingsClient() {
 
           {/* Active Workflow Pipeline Editor & Preview */}
           {activeTemplate && (
-            <div className="glass-card p-5 sm:p-6 rounded-[26px] bg-[var(--surface-glass)] backdrop-blur-[36px] border border-[var(--border)] shadow-xs flex flex-col gap-6">
+            <div className="glass-card p-6 sm:p-6 rounded-lg bg-[var(--surface-glass)] backdrop-blur-[36px] border border-[var(--border)] shadow-card flex flex-col gap-6">
               
               {/* Header Info */}
               <div className="flex items-center justify-between border-b border-[var(--line-soft)] pb-4">
                 <div>
-                  <div className="flex items-center gap-2.5">
-                    <span className="text-base font-black text-[var(--text)]">{activeTemplate.txLabel}</span>
-                    <span className="px-2.5 py-0.5 rounded-md bg-[var(--accent-soft)] text-[var(--accent)] text-[12px] font-bold border border-[color:color-mix(in_srgb,var(--accent)_20%,transparent)]">
+                  <div className="flex items-center gap-3">
+                    <span className="text-base font-bold text-[var(--text)]">{activeTemplate.txLabel}</span>
+                    <span className="px-3 py-0.5 rounded-md bg-[var(--accent-soft)] text-[var(--accent)] text-xs font-medium border border-[color:color-mix(in_srgb,var(--accent)_20%,transparent)]">
                       {activeTemplate.steps.length} محطات معتمدة
                     </span>
                   </div>
@@ -389,17 +389,17 @@ export default function SettingsClient() {
 
               {/* Steps Visual Track (Live Blueprint Layout) */}
               <div className="space-y-3">
-                <div className="text-xs font-black text-[var(--text-3)] mb-2">تسلسل خطوات المسار في النظام:</div>
+                <div className="text-xs font-medium text-[var(--text-3)] mb-2">تسلسل خطوات المسار في النظام:</div>
                 
-                <div className="space-y-2.5">
+                <div className="space-y-3">
                   {activeTemplate.steps.map((step, idx) => (
                     <div
                       key={step.id}
-                      className="p-3.5 sm:p-4 rounded-2xl bg-[var(--surface-2)] border border-[var(--line-soft)] hover:border-[color:color-mix(in_srgb,var(--accent)_40%,transparent)] transition flex items-center justify-between gap-4 group"
+                      className="p-4 sm:p-4 rounded-lg bg-[var(--surface-2)] border border-[var(--line-soft)] hover:border-[color:color-mix(in_srgb,var(--accent)_40%,transparent)] transition flex items-center justify-between gap-4 group"
                     >
                       {editingStepId === step.id ? (
-                        <div className="flex-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-                          <div className="w-8 h-8 rounded-xl bg-accent-fill text-[var(--on-fill)] flex items-center justify-center font-black text-xs flex-none">
+                        <div className="flex-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                          <div className="w-8 h-8 rounded-md bg-accent-fill text-[var(--on-fill)] flex items-center justify-center font-medium text-xs flex-none">
                             <span className="num">{idx + 1}</span>
                           </div>
                           <input aria-label="اسم المحطة"
@@ -417,23 +417,23 @@ export default function SettingsClient() {
                             onChange={e => setEditingStepOwner(e.target.value)}
                             placeholder="الجهة المسؤولة"
                           />
-                          <div className="flex items-center gap-1.5 flex-none">
+                          <div className="flex items-center gap-2 flex-none">
                             <button
                               type="button"
                               onClick={handleSaveEditStep}
                               className="btn btn-primary btn-sm"
                               title="حفظ التعديل"
                             >
-                              <span className="material-symbols-outlined text-[15px]">check</span>
+                              <span className="material-symbols-outlined text-base">check</span>
                               <span>حفظ</span>
                             </button>
                             <button
                               type="button"
                               onClick={handleCancelEditStep}
-                              className="px-3.5 py-2 rounded-xl bg-[var(--surface-3)] text-[var(--text-3)] hover:text-text font-bold text-xs flex items-center gap-1 cursor-pointer"
+                              className="px-4 py-2 rounded-md bg-[var(--surface-3)] text-[var(--text-3)] hover:text-text font-medium text-xs flex items-center gap-1 cursor-pointer"
                               title="إلغاء التعديل"
                             >
-                              <span className="material-symbols-outlined text-[15px]">close</span>
+                              <span className="material-symbols-outlined text-base">close</span>
                               <span>إلغاء</span>
                             </button>
                           </div>
@@ -441,14 +441,14 @@ export default function SettingsClient() {
                       ) : (
                         <>
                           {/* Step Number & Details */}
-                          <div className="flex items-center gap-3.5">
-                            <div className="w-9 h-9 rounded-xl bg-ok/15 border border-ok/25 text-[var(--ok)] flex items-center justify-center font-black text-sm flex-none shadow-xs">
+                          <div className="flex items-center gap-4">
+                            <div className="w-9 h-9 rounded-md bg-ok/15 border border-ok/25 text-[var(--ok)] flex items-center justify-center font-bold text-sm flex-none shadow-card">
                               <span className="num">{idx + 1}</span>
                             </div>
                             <div>
-                              <div className="text-sm font-extrabold text-[var(--text)]">{step.label}</div>
-                              <div className="text-[12px] text-[var(--text-3)] font-semibold mt-0.5 flex items-center gap-1.5">
-                                <span className="material-symbols-outlined text-[13px]">person</span>
+                              <div className="text-sm font-bold text-[var(--text)]">{step.label}</div>
+                              <div className="text-xs text-[var(--text-3)] font-medium mt-0.5 flex items-center gap-2">
+                                <span className="material-symbols-outlined text-ui">person</span>
                                 <span>المسؤول: {step.owner}</span>
                               </div>
                             </div>
@@ -456,40 +456,40 @@ export default function SettingsClient() {
 
                           {/* Action Controls (Edit, Move Up, Move Down, Delete) */}
                           {canEdit && (
-                            <div className="flex items-center gap-1.5">
+                            <div className="flex items-center gap-2">
                               <button
                                 type="button"
                                 onClick={() => handleStartEditStep(step)}
-                                className="w-8 h-8 rounded-xl bg-[var(--surface-3)] text-[var(--text-2)] hover:text-[var(--accent)] hover:bg-[var(--surface)] border border-[var(--line-soft)] flex items-center justify-center transition-colors cursor-pointer"
+                                className="w-8 h-8 rounded-md bg-[var(--surface-3)] text-[var(--text-2)] hover:text-[var(--accent)] hover:bg-[var(--surface)] border border-[var(--line-soft)] flex items-center justify-center transition-colors cursor-pointer"
                                 title="تعديل اسم أو مسؤول المحطة"
                               >
-                                <span className="material-symbols-outlined text-[16px]">edit</span>
+                                <span className="material-symbols-outlined text-base">edit</span>
                               </button>
                               <button
                                 type="button"
                                 onClick={() => handleMoveStep(idx, 'up')}
                                 disabled={idx === 0}
-                                className="w-8 h-8 rounded-xl bg-[var(--surface-3)] text-[var(--text-2)] hover:text-[var(--accent)] hover:bg-[var(--surface)] border border-[var(--line-soft)] disabled:opacity-30 flex items-center justify-center transition-colors cursor-pointer"
+                                className="w-8 h-8 rounded-md bg-[var(--surface-3)] text-[var(--text-2)] hover:text-[var(--accent)] hover:bg-[var(--surface)] border border-[var(--line-soft)] disabled:opacity-30 flex items-center justify-center transition-colors cursor-pointer"
                                 title="تحريك لأعلى"
                               >
-                                <span className="material-symbols-outlined text-[16px]">arrow_upward</span>
+                                <span className="material-symbols-outlined text-base">arrow_upward</span>
                               </button>
                               <button
                                 type="button"
                                 onClick={() => handleMoveStep(idx, 'down')}
                                 disabled={idx === activeTemplate.steps.length - 1}
-                                className="w-8 h-8 rounded-xl bg-[var(--surface-3)] text-[var(--text-2)] hover:text-[var(--accent)] hover:bg-[var(--surface)] border border-[var(--line-soft)] disabled:opacity-30 flex items-center justify-center transition-colors cursor-pointer"
+                                className="w-8 h-8 rounded-md bg-[var(--surface-3)] text-[var(--text-2)] hover:text-[var(--accent)] hover:bg-[var(--surface)] border border-[var(--line-soft)] disabled:opacity-30 flex items-center justify-center transition-colors cursor-pointer"
                                 title="تحريك لأسفل"
                               >
-                                <span className="material-symbols-outlined text-[16px]">arrow_downward</span>
+                                <span className="material-symbols-outlined text-base">arrow_downward</span>
                               </button>
                               <button
                                 type="button"
                                 onClick={() => handleDeleteStep(step.id)}
-                                className="w-8 h-8 rounded-xl bg-bad/10 text-[var(--bad)] hover:bg-bad-fill hover:text-on-fill border border-bad/20 flex items-center justify-center transition-colors cursor-pointer mr-2"
+                                className="w-8 h-8 rounded-md bg-bad/10 text-[var(--bad)] hover:bg-bad-fill hover:text-on-fill border border-bad/20 flex items-center justify-center transition-colors cursor-pointer mr-2"
                                 title="حذف هذه الخطوة"
                               >
-                                <span className="material-symbols-outlined text-[16px]">delete</span>
+                                <span className="material-symbols-outlined text-base">delete</span>
                               </button>
                             </div>
                           )}
@@ -502,27 +502,27 @@ export default function SettingsClient() {
 
               {/* Add New Step Box */}
               {canEdit && (
-                <div className="p-4 sm:p-4.5 rounded-2xl bg-[var(--surface-2)] border border-dashed border-[var(--border)] flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shadow-xs">
+                <div className="p-4 sm:p-4 rounded-lg bg-[var(--surface-2)] border border-dashed border-[var(--border)] flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shadow-card">
                   <input aria-label="اسم المحطة الجديدة"
                     type="text"
                     placeholder="اسم المحطة الجديدة (مثال: تدقيق المشاور القانوني، كتاب الضرائب...)"
                     value={newStepLabel}
                     onChange={e => setNewStepLabel(e.target.value)}
-                    className="input grow bg-[var(--surface)] text-[var(--text)] placeholder:text-[var(--text-3)] border border-[var(--border)] focus:border-[var(--accent)] rounded-xl h-11 text-xs px-3.5"
+                    className="input grow bg-[var(--surface)] text-[var(--text)] placeholder:text-[var(--text-3)] border border-[var(--border)] focus:border-[var(--accent)] rounded-md h-11 text-xs px-4"
                   />
                   <input aria-label="الجهة المسؤولة"
                     type="text"
                     placeholder="الجهة المسؤولة (مثال: الموظف المختص، مدير القسم...)"
                     value={newStepOwner}
                     onChange={e => setNewStepOwner(e.target.value)}
-                    className="input w-full sm:w-56 bg-[var(--surface)] text-[var(--text)] placeholder:text-[var(--text-3)] border border-[var(--border)] focus:border-[var(--accent)] rounded-xl h-11 text-xs px-3.5"
+                    className="input w-full sm:w-56 bg-[var(--surface)] text-[var(--text)] placeholder:text-[var(--text-3)] border border-[var(--border)] focus:border-[var(--accent)] rounded-md h-11 text-xs px-4"
                   />
                   <button
                     type="button"
                     onClick={handleAddStep}
                     className="btn btn-primary"
                   >
-                    <span className="material-symbols-outlined text-[18px]">add</span>
+                    <span className="material-symbols-outlined text-xl">add</span>
                     <span>إضافة محطة</span>
                   </button>
                 </div>
@@ -534,15 +534,15 @@ export default function SettingsClient() {
 
       {/* TAB 2: GENERAL OFFICE SETTINGS */}
       {activeTab === 'general' && (
-        <form onSubmit={handleSaveGeneralSettings} className="glass-card p-5 sm:p-6 rounded-[26px] bg-[var(--surface-glass)] backdrop-blur-[36px] border border-[var(--border)] shadow-xs flex flex-col gap-6">
+        <form onSubmit={handleSaveGeneralSettings} className="glass-card p-6 sm:p-6 rounded-lg bg-[var(--surface-glass)] backdrop-blur-[36px] border border-[var(--border)] shadow-card flex flex-col gap-6">
           <div className="border-b border-[var(--line-soft)] pb-4">
-            <h3 className="text-base font-extrabold text-[var(--text)]">هوية المكتب وقواعد الاحتساب</h3>
+            <h3 className="text-base font-bold text-[var(--text)]">هوية المكتب وقواعد الاحتساب</h3>
             <p className="text-xs text-[var(--text-3)] mt-0.5">تعديل الاسم الرسمي المعتمد للمكتب وقواعد غرامات ومهل الوديعة المصرفية</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="field">
-              <label className="text-xs font-bold text-[var(--text)]">اسم المكتب الرسمي</label>
+              <label className="text-xs font-medium text-[var(--text)]">اسم المكتب الرسمي</label>
               <input
                 type="text"
                 className="input"
@@ -554,7 +554,7 @@ export default function SettingsClient() {
             </div>
 
             <div className="field">
-              <label className="text-xs font-bold text-[var(--text)]">العملة الافتراضية</label>
+              <label className="text-xs font-medium text-[var(--text)]">العملة الافتراضية</label>
               <input
                 type="text"
                 className="input"
@@ -566,7 +566,7 @@ export default function SettingsClient() {
             </div>
 
             <div className="field">
-              <label className="text-xs font-bold text-[var(--text)]">مهلة إطلاق الوديعة للشركات الفردية (يوم)</label>
+              <label className="text-xs font-medium text-[var(--text)]">مهلة إطلاق الوديعة للشركات الفردية (يوم)</label>
               <input
                 type="number"
                 className="input num"
@@ -578,7 +578,7 @@ export default function SettingsClient() {
             </div>
 
             <div className="field">
-              <label className="text-xs font-bold text-[var(--text)]">بدء التنبيه الأصفر قبل انتهاء المهلة (يوم)</label>
+              <label className="text-xs font-medium text-[var(--text)]">بدء التنبيه الأصفر قبل انتهاء المهلة (يوم)</label>
               <input
                 type="number"
                 className="input num"
@@ -590,7 +590,7 @@ export default function SettingsClient() {
             </div>
 
             <div className="field">
-              <label className="text-xs font-bold text-[var(--text)]">مبلغ الغرامة اليومية (د.ع)</label>
+              <label className="text-xs font-medium text-[var(--text)]">مبلغ الغرامة اليومية (د.ع)</label>
               <input
                 type="text"
                 className="input num"
@@ -602,7 +602,7 @@ export default function SettingsClient() {
             </div>
 
             <div className="field">
-              <label className="text-xs font-bold text-[var(--text)]">سقف الغرامة الأقصى (د.ع)</label>
+              <label className="text-xs font-medium text-[var(--text)]">سقف الغرامة الأقصى (د.ع)</label>
               <input
                 type="text"
                 className="input num"
@@ -621,7 +621,7 @@ export default function SettingsClient() {
                 disabled={saving}
                 className="btn btn-primary"
               >
-                <span className="material-symbols-outlined text-[18px]">save</span>
+                <span className="material-symbols-outlined text-xl">save</span>
                 <span>{saving ? 'جاري الحفظ...' : 'حفظ التغييرات'}</span>
               </button>
             </div>

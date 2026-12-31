@@ -149,7 +149,7 @@ export default function CompanyFSDetailsModal({
             style={{
               width: '38px',
               height: '38px',
-              borderRadius: '10px',
+              borderRadius: 'var(--r-sm)',
               background: 'var(--accent-soft)',
               color: 'var(--accent)',
               display: 'grid',
@@ -160,7 +160,7 @@ export default function CompanyFSDetailsModal({
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
             <h3 style={{ margin: 0 }}>تفاصيل الحسابات الختامية: {company.name}</h3>
-            <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>
+            <span style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>
               سجل تسليم الميزانيات للضرائب ومسجل الشركات والغرامات
             </span>
           </div>
@@ -170,45 +170,45 @@ export default function CompanyFSDetailsModal({
         </div>
 
         {/* Modal Scrollable Body */}
-        <div className="modal-body" style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '20px', padding: '20px' }}>
+        <div className="modal-body" style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '24px', padding: '24px' }}>
           
           {/* Top Summary Statistics Cards */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '10px' }}>
-            <div style={{ padding: '12px 14px', background: 'var(--surface-2)', border: '1px solid var(--line-soft)', borderRadius: 'var(--r-md)' }}>
-              <div style={{ fontSize: '12px', color: 'var(--text-3)', fontWeight: 600 }}>إجمالي السنوات المنجزة</div>
-              <div style={{ fontSize: '18px', fontWeight: 800, color: 'var(--ok)', marginTop: '2px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '12px' }}>
+            <div style={{ padding: '12px 16px', background: 'var(--surface-2)', border: '1px solid var(--line-soft)', borderRadius: 'var(--r-sm)' }}>
+              <div style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)', fontWeight: 500 }}>إجمالي السنوات المنجزة</div>
+              <div style={{ fontSize: 'var(--fs-5)', fontWeight: 700, color: 'var(--ok)', marginTop: '2px' }}>
                 {completedYearsCount} سنة
               </div>
             </div>
 
-            <div style={{ padding: '12px 14px', background: 'var(--surface-2)', border: '1px solid var(--line-soft)', borderRadius: 'var(--r-md)' }}>
-              <div style={{ fontSize: '12px', color: 'var(--text-3)', fontWeight: 600 }}>إجمالي السنوات المطلوبة</div>
-              <div style={{ fontSize: '18px', fontWeight: 800, color: 'var(--accent)', marginTop: '2px' }}>
+            <div style={{ padding: '12px 16px', background: 'var(--surface-2)', border: '1px solid var(--line-soft)', borderRadius: 'var(--r-sm)' }}>
+              <div style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)', fontWeight: 500 }}>إجمالي السنوات المطلوبة</div>
+              <div style={{ fontSize: 'var(--fs-5)', fontWeight: 700, color: 'var(--accent)', marginTop: '2px' }}>
                 {totalRequiredCount} سنة
               </div>
             </div>
 
-            <div style={{ padding: '12px 14px', background: pendingCount > 0 ? 'var(--warn-soft)' : 'var(--surface-2)', border: pendingCount > 0 ? '1px solid var(--warn)' : '1px solid var(--line-soft)', borderRadius: 'var(--r-md)' }}>
-              <div style={{ fontSize: '12px', color: pendingCount > 0 ? 'var(--warn)' : 'var(--text-3)', fontWeight: 600 }}>السنوات المستحقة</div>
-              <div style={{ fontSize: '18px', fontWeight: 800, color: pendingCount > 0 ? 'var(--warn)' : 'var(--text)', marginTop: '2px' }}>
+            <div style={{ padding: '12px 16px', background: pendingCount > 0 ? 'var(--warn-soft)' : 'var(--surface-2)', border: pendingCount > 0 ? '1px solid var(--warn)' : '1px solid var(--line-soft)', borderRadius: 'var(--r-sm)' }}>
+              <div style={{ fontSize: 'var(--fs-1)', color: pendingCount > 0 ? 'var(--warn)' : 'var(--text-3)', fontWeight: 500 }}>السنوات المستحقة</div>
+              <div style={{ fontSize: 'var(--fs-5)', fontWeight: 700, color: pendingCount > 0 ? 'var(--warn)' : 'var(--text)', marginTop: '2px' }}>
                 {pendingCount} سنة
               </div>
             </div>
 
-            <div style={{ padding: '12px 14px', background: totalPenaltyAmount > 0 ? 'var(--bad-soft)' : 'var(--surface-2)', border: totalPenaltyAmount > 0 ? '1px solid var(--bad)' : '1px solid var(--line-soft)', borderRadius: 'var(--r-md)' }}>
-              <div style={{ fontSize: '12px', color: totalPenaltyAmount > 0 ? 'var(--bad)' : 'var(--text-3)', fontWeight: 600 }}>إجمالي غرامات مسجل الشركات</div>
-              <div style={{ fontSize: '17px', fontWeight: 800, color: totalPenaltyAmount > 0 ? 'var(--bad)' : 'var(--text-3)', marginTop: '2px' }}>
+            <div style={{ padding: '12px 16px', background: totalPenaltyAmount > 0 ? 'var(--bad-soft)' : 'var(--surface-2)', border: totalPenaltyAmount > 0 ? '1px solid var(--bad)' : '1px solid var(--line-soft)', borderRadius: 'var(--r-sm)' }}>
+              <div style={{ fontSize: 'var(--fs-1)', color: totalPenaltyAmount > 0 ? 'var(--bad)' : 'var(--text-3)', fontWeight: 500 }}>إجمالي غرامات مسجل الشركات</div>
+              <div style={{ fontSize: 'var(--fs-4)', fontWeight: 700, color: totalPenaltyAmount > 0 ? 'var(--bad)' : 'var(--text-3)', marginTop: '2px' }}>
                 {formatMoney(totalPenaltyAmount)}
               </div>
             </div>
           </div>
 
           {/* General Information Card */}
-          <div style={{ padding: '14px 16px', background: 'var(--surface-2)', border: '1px solid var(--line-soft)', borderRadius: 'var(--r-md)', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--accent)', borderBottom: '1px solid var(--line-soft)', paddingBottom: '6px' }}>
+          <div style={{ padding: '16px 16px', background: 'var(--surface-2)', border: '1px solid var(--line-soft)', borderRadius: 'var(--r-sm)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <div style={{ fontSize: 'var(--fs-2)', fontWeight: 500, color: 'var(--accent)', borderBottom: '1px solid var(--line-soft)', paddingBottom: '8px' }}>
               معلومات الشركة العامة
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '10px', fontSize: '12.5px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px', fontSize: 'var(--fs-2)' }}>
               <div>
                 <span style={{ color: 'var(--text-3)' }}>اسم الشركة: </span>
                 <strong style={{ color: 'var(--text)' }}>{company.name}</strong>
@@ -229,16 +229,16 @@ export default function CompanyFSDetailsModal({
           </div>
 
           {/* Financial Statement History Timeline / Table */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--text)' }}>
+              <div style={{ fontSize: 'var(--fs-3)', fontWeight: 500, color: 'var(--text)' }}>
                 سجل تسليم الحسابات الختامية حسب السنوات ({historyList.length})
               </div>
               <button
                 type="button"
                 onClick={onAddYear}
                 className="btn btn-primary"
-                style={{ padding: '4px 12px', fontSize: '12px' }}
+                style={{ padding: '4px 12px', fontSize: 'var(--fs-1)' }}
               >
                 <Icon name="plus" />
                 <span>إضافة سنة جديدة</span>
@@ -247,40 +247,40 @@ export default function CompanyFSDetailsModal({
 
             <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
               <div style={{ overflowX: 'auto' }}>
-                <table className="stackable" style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
+                <table className="stackable" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--fs-2)' }}>
                   <thead>
                     <tr style={{ background: 'var(--surface-2)', borderBottom: '1px solid var(--line)' }}>
-                      <th style={{ padding: '10px 14px', textAlign: 'center' }}>السنة</th>
-                      <th style={{ padding: '10px 14px', textAlign: 'center' }}>استلام المستندات</th>
-                      <th style={{ padding: '10px 14px', textAlign: 'center' }}>تسليم الضرائب (31/7)</th>
-                      <th style={{ padding: '10px 14px', textAlign: 'center' }}>تسليم مسجل الشركات (7/10)</th>
-                      <th style={{ padding: '10px 14px', textAlign: 'center' }}>الغرامة</th>
-                      <th style={{ padding: '10px 14px', textAlign: 'center' }}>الملاحظات</th>
-                      <th style={{ padding: '10px 14px', textAlign: 'left' }}>إجراءات</th>
+                      <th style={{ padding: '12px 16px', textAlign: 'center' }}>السنة</th>
+                      <th style={{ padding: '12px 16px', textAlign: 'center' }}>استلام المستندات</th>
+                      <th style={{ padding: '12px 16px', textAlign: 'center' }}>تسليم الضرائب (31/7)</th>
+                      <th style={{ padding: '12px 16px', textAlign: 'center' }}>تسليم مسجل الشركات (7/10)</th>
+                      <th style={{ padding: '12px 16px', textAlign: 'center' }}>الغرامة</th>
+                      <th style={{ padding: '12px 16px', textAlign: 'center' }}>الملاحظات</th>
+                      <th style={{ padding: '12px 16px', textAlign: 'left' }}>إجراءات</th>
                     </tr>
                   </thead>
                   <tbody>
                     {historyList.map(item => (
                       <tr key={item.year} style={{ borderBottom: '1px solid var(--line-soft)' }}>
-                        <td style={{ padding: '12px 14px', textAlign: 'center', fontWeight: 800 }}>
+                        <td style={{ padding: '12px 16px', textAlign: 'center', fontWeight: 700 }}>
                           <div>السنة المالية {item.year}</div>
                         </td>
 
-                        <td style={{ padding: '12px 14px', textAlign: 'center', color: 'var(--text-2)' }}>
+                        <td style={{ padding: '12px 16px', textAlign: 'center', color: 'var(--text-2)' }}>
                           {item.dateReceived || '—'}
                         </td>
 
                         {/* Tax Commission Status */}
-                        <td style={{ padding: '12px 14px', textAlign: 'center' }}>
+                        <td style={{ padding: '12px 16px', textAlign: 'center' }}>
                           {item.isTaxSubmitted ? (
                             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px' }}>
-                              <span className="tag tag-ok" style={{ fontSize: '12px' }}>
+                              <span className="tag tag-ok" style={{ fontSize: 'var(--fs-1)' }}>
                                 ✓ مسلّمة ({item.dateSubmittedTax})
                               </span>
                             </div>
                           ) : (
                             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' }}>
-                              <span className={`tag ${item.taxTagClass}`} style={{ fontSize: '12px' }}>
+                              <span className={`tag ${item.taxTagClass}`} style={{ fontSize: 'var(--fs-1)' }}>
                                 {item.taxStatusLabel}
                               </span>
                               {item.statementObj && canSubmit && onMarkTaxSubmitted && (
@@ -288,7 +288,7 @@ export default function CompanyFSDetailsModal({
                                   type="button"
                                   onClick={() => onMarkTaxSubmitted(item.statementObj!.id)}
                                   className="btn btn-ghost"
-                                  style={{ padding: '1px 6px', fontSize: '12px', color: 'var(--warn)' }}
+                                  style={{ padding: '1px 8px', fontSize: 'var(--fs-1)', color: 'var(--warn)' }}
                                 >
                                   تسجيل تسليم الضرائب
                                 </button>
@@ -298,16 +298,16 @@ export default function CompanyFSDetailsModal({
                         </td>
 
                         {/* Registrar Status */}
-                        <td style={{ padding: '12px 14px', textAlign: 'center' }}>
+                        <td style={{ padding: '12px 16px', textAlign: 'center' }}>
                           {item.isRegistrarSubmitted ? (
                             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px' }}>
-                              <span className="tag tag-ok" style={{ fontSize: '12px' }}>
+                              <span className="tag tag-ok" style={{ fontSize: 'var(--fs-1)' }}>
                                 ✓ مسلّمة ({item.dateSubmittedRegistrar})
                               </span>
                             </div>
                           ) : (
                             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' }}>
-                              <span className={`tag ${item.registrarTagClass}`} style={{ fontSize: '12px' }}>
+                              <span className={`tag ${item.registrarTagClass}`} style={{ fontSize: 'var(--fs-1)' }}>
                                 {item.registrarStatusLabel}
                               </span>
                               {item.statementObj && canSubmit && onMarkRegistrarSubmitted && (
@@ -315,7 +315,7 @@ export default function CompanyFSDetailsModal({
                                   type="button"
                                   onClick={() => onMarkRegistrarSubmitted(item.statementObj!.id)}
                                   className="btn btn-ghost"
-                                  style={{ padding: '1px 6px', fontSize: '12px', color: 'var(--accent)' }}
+                                  style={{ padding: '1px 8px', fontSize: 'var(--fs-1)', color: 'var(--accent)' }}
                                 >
                                   تسجيل تسليم المسجل
                                 </button>
@@ -324,16 +324,16 @@ export default function CompanyFSDetailsModal({
                           )}
                         </td>
 
-                        <td style={{ padding: '12px 14px', textAlign: 'center', fontWeight: item.penaltyAmount > 0 ? 700 : 400, color: item.penaltyAmount > 0 ? 'var(--bad)' : 'var(--text-3)' }}>
+                        <td style={{ padding: '12px 16px', textAlign: 'center', fontWeight: item.penaltyAmount > 0 ? 700 : 400, color: item.penaltyAmount > 0 ? 'var(--bad)' : 'var(--text-3)' }}>
                           {item.penaltyAmount > 0 ? formatMoney(item.penaltyAmount) : 'لا يوجد'}
                         </td>
 
-                        <td style={{ padding: '12px 14px', textAlign: 'center', fontSize: '12px', color: 'var(--text-3)' }}>
+                        <td style={{ padding: '12px 16px', textAlign: 'center', fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>
                           {item.notes || '—'}
                         </td>
 
-                        <td style={{ padding: '12px 14px', textAlign: 'left' }}>
-                          <div style={{ display: 'flex', gap: '6px', justifyContent: 'flex-end' }}>
+                        <td style={{ padding: '12px 16px', textAlign: 'left' }}>
+                          <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end' }}>
                             {item.statementObj ? (
                               <>
                                 {(!item.isRegistrarSubmitted || !item.isTaxSubmitted) && canSubmit && (
@@ -341,7 +341,7 @@ export default function CompanyFSDetailsModal({
                                     type="button"
                                     onClick={() => onMarkSubmitted(item.statementObj!.id)}
                                     className="btn btn-go"
-                                    style={{ padding: '2px 8px', fontSize: '12px' }}
+                                    style={{ padding: '2px 8px', fontSize: 'var(--fs-1)' }}
                                     title="تسليم لكلا الدائرتين معاً اليوم"
                                   >
                                     تسليم كامل
@@ -351,7 +351,7 @@ export default function CompanyFSDetailsModal({
                                   type="button"
                                   onClick={() => onEditYear(item.statementObj!)}
                                   className="btn btn-ghost"
-                                  style={{ padding: '2px 6px', fontSize: '12px' }}
+                                  style={{ padding: '2px 8px', fontSize: 'var(--fs-1)' }}
                                 >
                                   <Mi n="edit" />تعديل
                                 </button>
@@ -359,7 +359,7 @@ export default function CompanyFSDetailsModal({
                                   <button
                                     type="button"
                                     onClick={() => onDeleteYear(item.statementObj!.id)}
-                                    style={{ border: 'none', background: 'none', color: 'var(--bad)', cursor: 'pointer', fontSize: '12px' }}
+                                    style={{ border: 'none', background: 'none', color: 'var(--bad)', cursor: 'pointer', fontSize: 'var(--fs-1)' }}
                                   >
                                     <Mi n="delete" />حذف
                                   </button>
@@ -370,7 +370,7 @@ export default function CompanyFSDetailsModal({
                                 type="button"
                                 onClick={onAddYear}
                                 className="btn btn-go"
-                                style={{ padding: '2px 8px', fontSize: '12px' }}
+                                style={{ padding: '2px 8px', fontSize: 'var(--fs-1)' }}
                               >
                                 <Mi n="add" />إثبات الميزانية
                               </button>
@@ -388,12 +388,12 @@ export default function CompanyFSDetailsModal({
         </div>
 
         {/* Modal Sticky Footer */}
-        <div className="modal-foot" style={{ flex: 'none', borderTop: '1px solid var(--line-soft)', padding: '14px 20px', background: 'var(--surface-2)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div className="modal-foot" style={{ flex: 'none', borderTop: '1px solid var(--line-soft)', padding: '16px 24px', background: 'var(--surface-2)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <button
             type="button"
             onClick={onAddYear}
             className="btn btn-primary"
-            style={{ padding: '6px 16px', fontSize: '12.5px' }}
+            style={{ padding: '8px 16px', fontSize: 'var(--fs-2)' }}
           >
             <Icon name="plus" />
             <span>إضافة سنة جديدة لهذه الشركة</span>

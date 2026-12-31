@@ -293,10 +293,10 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
             type="button"
             onClick={handleExportExcel}
             className="btn btn-ghost cursor-pointer"
-            style={{ padding: '8px 16px', fontSize: '13px' }}
+            style={{ padding: '8px 16px', fontSize: 'var(--fs-2)' }}
             title="تصدير سجل الحسابات الختامية إلى ملف بيانات إكسل"
           >
-            <span className="material-symbols-outlined" style={{ fontSize: 18 }}>download</span>
+            <span className="material-symbols-outlined" style={{ fontSize: 'var(--fs-5)' }}>download</span>
             <span>تصدير ملف إكسل</span>
           </button>
           {canCreateFS && (
@@ -308,7 +308,7 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
                 setIsAddModalOpen(true)
               }}
               className="btn btn-primary"
-              style={{ padding: '8px 16px', fontSize: '13px' }}
+              style={{ padding: '8px 16px', fontSize: 'var(--fs-2)' }}
             >
               <Icon name="plus" />
               <span>إضافة حسابات ختامية</span>
@@ -323,7 +323,7 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
       <div style={{ position: 'relative', maxWidth: '420px' }}>
         <span
           className="material-symbols-outlined"
-          style={{ position: 'absolute', right: '14px', top: '50%', transform: 'translateY(-50%)', fontSize: 19, color: 'var(--text-3)', pointerEvents: 'none' }}
+          style={{ position: 'absolute', right: '14px', top: '50%', transform: 'translateY(-50%)', fontSize: 'var(--fs-5)', color: 'var(--text-3)', pointerEvents: 'none' }}
         >
           search
         </span>
@@ -333,7 +333,7 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
           onChange={e => setSearchTerm(e.target.value)}
           placeholder="ابحث باسم الشركة أو السنة الماليّة..."
           className="input search-input"
-          style={{ paddingRight: '44px', paddingLeft: '14px' }}
+          style={{ paddingRight: '48px', paddingLeft: '16px' }}
         />
       </div>
 
@@ -360,7 +360,7 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
           onClick={() => setActiveTab('grouped')}
           aria-pressed={activeTab === 'grouped'}
             className={`btn btn-ghost${activeTab === 'grouped' ? ' is-on' : ''}`}
-          style={{ fontSize: '13px' }}
+          style={{ fontSize: 'var(--fs-2)' }}
         >
           سجل الشركات الرئيسي ({groupedCompanies.length})
         </button>
@@ -369,7 +369,7 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
           onClick={() => setActiveTab('required')}
           aria-pressed={activeTab === 'required'}
             className={`btn btn-ghost${activeTab === 'required' ? ' is-on' : ''}`}
-          style={{ fontSize: '13px' }}
+          style={{ fontSize: 'var(--fs-2)' }}
         >
           الميزانيات المستحقة تلقائياً ({requiredItems.length})
         </button>
@@ -378,7 +378,7 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
           onClick={() => setActiveTab('contact')}
           aria-pressed={activeTab === 'contact'}
             className={`btn btn-ghost${activeTab === 'contact' ? ' is-on' : ''}`}
-          style={{ fontSize: '13px' }}
+          style={{ fontSize: 'var(--fs-2)' }}
         >
           متابعة التواصل والاتصال
         </button>
@@ -390,22 +390,22 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
           
 
           {loading ? (
-            <div style={{ padding: '30px', textAlign: 'center', color: 'var(--text-3)' }}>جاري تحميل الحسابات الختامية...</div>
+            <div style={{ padding: '32px', textAlign: 'center', color: 'var(--text-3)' }}>جاري تحميل الحسابات الختامية...</div>
           ) : visibleGrouped.length === 0 ? (
-            <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-3)' }}>
+            <div style={{ padding: '48px', textAlign: 'center', color: 'var(--text-3)' }}>
               {searchTerm.trim() ? 'لا توجد شركة تطابق بحثك.' : 'لا توجد سجلات ميزانيات مضافة حالياً.'}
             </div>
           ) : (
             <div style={{ overflowX: 'auto' }}>
-              <table className="stackable" style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
+              <table className="stackable" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--fs-2)' }}>
                 <thead>
                   <tr style={{ background: 'var(--surface-2)', borderBottom: '1px solid var(--line)' }}>
-                    <th style={{ padding: '10px 14px', textAlign: 'right' }}>الشركة</th>
-                    <th style={{ padding: '10px 14px', textAlign: 'center' }}>عدد سنوات الميزانيات</th>
-                    <th style={{ padding: '10px 14px', textAlign: 'center' }}>آخر سنة ماليّة</th>
-                    <th style={{ padding: '10px 14px', textAlign: 'center' }}>الحالة العامة</th>
-                    <th style={{ padding: '10px 14px', textAlign: 'center' }}>حالة الغرامة</th>
-                    <th style={{ padding: '10px 14px', textAlign: 'left' }}>إجراءات</th>
+                    <th style={{ padding: '12px 16px', textAlign: 'right' }}>الشركة</th>
+                    <th style={{ padding: '12px 16px', textAlign: 'center' }}>عدد سنوات الميزانيات</th>
+                    <th style={{ padding: '12px 16px', textAlign: 'center' }}>آخر سنة ماليّة</th>
+                    <th style={{ padding: '12px 16px', textAlign: 'center' }}>الحالة العامة</th>
+                    <th style={{ padding: '12px 16px', textAlign: 'center' }}>حالة الغرامة</th>
+                    <th style={{ padding: '12px 16px', textAlign: 'left' }}>إجراءات</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -417,13 +417,13 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
                       onClick={e => { if (!(e.target as HTMLElement).closest('a,button')) setSelectedFSCompany(item) }}
                       title="عرض سجل الحسابات الختامية"
                     >
-                      <td style={{ padding: '14px 16px', fontWeight: 700 }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                      <td style={{ padding: '16px 16px', fontWeight: 500 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                           <div
                             style={{
                               width: '32px',
                               height: '32px',
-                              borderRadius: '8px',
+                              borderRadius: 'var(--r-sm)',
                               background: 'var(--accent-soft)',
                               color: 'var(--accent)',
                               display: 'grid',
@@ -431,37 +431,37 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
                               flexShrink: 0,
                             }}
                           >
-                            <span className="material-symbols-outlined text-[18px]">domain</span>
+                            <span className="material-symbols-outlined text-xl">domain</span>
                           </div>
                           {item.companyId ? (
-                            <Link href={`/commercial/companies/${item.companyId}`} className="id-co-link" style={{ color: 'var(--text)', fontWeight: 800, fontSize: '13.5px' }} title="فتح الملف الشامل للشركة">
+                            <Link href={`/commercial/companies/${item.companyId}`} className="id-co-link" style={{ color: 'var(--text)', fontWeight: 500, fontSize: 'var(--fs-3)' }} title="فتح الملف الشامل للشركة">
                               {item.companyName}
                             </Link>
                           ) : (
-                            <span style={{ color: 'var(--text)', fontWeight: 800, fontSize: '13.5px' }}>{item.companyName}</span>
+                            <span style={{ color: 'var(--text)', fontWeight: 500, fontSize: 'var(--fs-3)' }}>{item.companyName}</span>
                           )}
                         </div>
                       </td>
 
-                      <td style={{ padding: '12px 14px', textAlign: 'center', fontWeight: 700 }}>
+                      <td style={{ padding: '12px 16px', textAlign: 'center', fontWeight: 500 }}>
                         {item.yearsCount > 0 ? `${item.yearsCount} سنوات` : 'لا يوجد'}
                       </td>
 
-                      <td style={{ padding: '12px 14px', textAlign: 'center', fontWeight: 700, color: 'var(--text)' }}>
+                      <td style={{ padding: '12px 16px', textAlign: 'center', fontWeight: 500, color: 'var(--text)' }}>
                         {item.latestYear}
                       </td>
 
-                      <td style={{ padding: '12px 14px', textAlign: 'center' }}>
+                      <td style={{ padding: '12px 16px', textAlign: 'center' }}>
                         <span className={`tag ${item.overallTagClass}`}>
                           {item.overallStatusLabel}
                         </span>
                       </td>
 
-                      <td style={{ padding: '12px 14px', textAlign: 'center', color: item.totalPenalty > 0 ? 'var(--bad)' : 'var(--text-3)', fontWeight: item.totalPenalty > 0 ? 700 : 400 }}>
+                      <td style={{ padding: '12px 16px', textAlign: 'center', color: item.totalPenalty > 0 ? 'var(--bad)' : 'var(--text-3)', fontWeight: item.totalPenalty > 0 ? 700 : 400 }}>
                         {item.totalPenalty > 0 ? formatMoney(item.totalPenalty) : 'لا يوجد'}
                       </td>
 
-                      <td style={{ padding: '12px 14px', textAlign: 'left' }}>
+                      <td style={{ padding: '12px 16px', textAlign: 'left' }}>
                         <button type="button" onClick={() => setSelectedFSCompany(item)} className="id-icon-btn" title="عرض سجل الحسابات الختامية" aria-label="عرض سجل الحسابات الختامية">
                           <span className="material-symbols-outlined" aria-hidden>chevron_left</span>
                         </button>
@@ -478,25 +478,25 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
       {/* Tab 2: Required Statements (ERP Engine) */}
       {activeTab === 'required' && (
         <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
-          <div style={{ padding: '14px 18px', background: 'var(--surface-2)', borderBottom: '1px solid var(--line-soft)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <span style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--text)' }}>
+          <div style={{ padding: '16px 16px', background: 'var(--surface-2)', borderBottom: '1px solid var(--line-soft)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <span style={{ fontSize: 'var(--fs-3)', fontWeight: 500, color: 'var(--text)' }}>
               قائمة الميزانيات المطلوبة والمستحقة حسب نظام التتبع التلقائي
             </span>
-            <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>
+            <span style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>
               المهلة القانونية: 7 تشرين الأول (07/10) لكل سنة مالية
             </span>
           </div>
 
           <div style={{ overflowX: 'auto' }}>
-            <table className="stackable" style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
+            <table className="stackable" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--fs-2)' }}>
               <thead>
                 <tr style={{ background: 'var(--surface-2)', borderBottom: '1px solid var(--line)' }}>
-                  <th style={{ padding: '10px 14px', textAlign: 'right' }}>الشركة المعنية</th>
-                  <th style={{ padding: '10px 14px', textAlign: 'center' }}>السنة المطلوبة</th>
-                  <th style={{ padding: '10px 14px', textAlign: 'center' }}>الموعد النهائي</th>
-                  <th style={{ padding: '10px 14px', textAlign: 'center' }}>حالة المهلة والغرامة</th>
-                  <th style={{ padding: '10px 14px', textAlign: 'center' }}>متابعة التواصل</th>
-                  <th style={{ padding: '10px 14px', textAlign: 'left' }}>إجراءات</th>
+                  <th style={{ padding: '12px 16px', textAlign: 'right' }}>الشركة المعنية</th>
+                  <th style={{ padding: '12px 16px', textAlign: 'center' }}>السنة المطلوبة</th>
+                  <th style={{ padding: '12px 16px', textAlign: 'center' }}>الموعد النهائي</th>
+                  <th style={{ padding: '12px 16px', textAlign: 'center' }}>حالة المهلة والغرامة</th>
+                  <th style={{ padding: '12px 16px', textAlign: 'center' }}>متابعة التواصل</th>
+                  <th style={{ padding: '12px 16px', textAlign: 'left' }}>إجراءات</th>
                 </tr>
               </thead>
               <tbody>
@@ -504,36 +504,36 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
                   const groupItem = groupedCompanies.find(g => g.companyId === item.companyId)
                   return (
                     <tr key={`${item.companyId}_${item.requiredYear}`} style={{ borderBottom: '1px solid var(--line-soft)' }}>
-                      <td style={{ padding: '12px 14px' }}>
+                      <td style={{ padding: '12px 16px' }}>
                         <button
                           type="button"
                           onClick={() => groupItem && setSelectedFSCompany(groupItem)}
-                          style={{ background: 'none', border: 'none', color: 'var(--accent)', fontWeight: 700, cursor: 'pointer', padding: 0, fontSize: '13px' }}
+                          style={{ background: 'none', border: 'none', color: 'var(--accent)', fontWeight: 500, cursor: 'pointer', padding: 0, fontSize: 'var(--fs-2)' }}
                         >
                           {item.companyName}
                         </button>
                       </td>
 
-                      <td style={{ padding: '12px 14px', textAlign: 'center', fontWeight: 800, color: 'var(--accent)' }}>
+                      <td style={{ padding: '12px 16px', textAlign: 'center', fontWeight: 700, color: 'var(--accent)' }}>
                         السنة المالية {item.requiredYear}
                       </td>
 
-                      <td style={{ padding: '12px 14px', textAlign: 'center', color: 'var(--text-2)', fontWeight: 600 }}>
+                      <td style={{ padding: '12px 16px', textAlign: 'center', color: 'var(--text-2)', fontWeight: 500 }}>
                         07/10/{item.requiredYear + 1}
                       </td>
 
-                      <td style={{ padding: '12px 14px', textAlign: 'center' }}>
+                      <td style={{ padding: '12px 16px', textAlign: 'center' }}>
                         <span className={`tag ${item.tagClass}`}>
                           {item.statusLabel}
                         </span>
                       </td>
 
-                      <td style={{ padding: '12px 14px', textAlign: 'center' }}>
+                      <td style={{ padding: '12px 16px', textAlign: 'center' }}>
                         <select
                           className="input"
                           value={item.contactStatus}
                           onChange={e => handleContactStatusChange(item.companyId, item.requiredYear, e.target.value as FSContactStatus)}
-                          style={{ padding: '4px 8px', fontSize: '12px', height: '30px', minWidth: '130px' }}
+                          style={{ padding: '4px 8px', fontSize: 'var(--fs-1)', height: '30px', minWidth: '130px' }}
                         >
                           {Object.entries(FS_CONTACT_STATUS_LABELS).map(([k, v]) => (
                             <option key={k} value={k}>
@@ -543,7 +543,7 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
                         </select>
                       </td>
 
-                      <td style={{ padding: '12px 14px', textAlign: 'left' }}>
+                      <td style={{ padding: '12px 16px', textAlign: 'left' }}>
                         <button
                           type="button"
                           onClick={() => {
@@ -552,7 +552,7 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
                             setIsAddModalOpen(true)
                           }}
                           className="btn btn-go"
-                          style={{ padding: '4px 10px', fontSize: '12px' }}
+                          style={{ padding: '4px 12px', fontSize: 'var(--fs-1)' }}
                         >
                           + إضافة الميزانية
                         </button>
@@ -570,14 +570,14 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
       {activeTab === 'contact' && (
         <div className="card card-pad" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <h3 style={{ margin: 0, fontSize: '15px' }}>تتبع الاتصال والتواصل مع العملاء</h3>
-            <div style={{ display: 'flex', gap: '6px' }}>
+            <h3 style={{ margin: 0, fontSize: 'var(--fs-4)' }}>تتبع الاتصال والتواصل مع العملاء</h3>
+            <div style={{ display: 'flex', gap: '8px' }}>
               <button
                 type="button"
                 onClick={() => setContactFilter('all')}
                 aria-pressed={contactFilter === 'all'}
             className={`btn btn-ghost${contactFilter === 'all' ? ' is-on' : ''}`}
-                style={{ padding: '4px 10px', fontSize: '12px' }}
+                style={{ padding: '4px 12px', fontSize: 'var(--fs-1)' }}
               >
                 الكل
               </button>
@@ -588,7 +588,7 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
                   onClick={() => setContactFilter(k)}
                   aria-pressed={contactFilter === k}
             className={`btn btn-ghost${contactFilter === k ? ' is-on' : ''}`}
-                  style={{ padding: '4px 10px', fontSize: '12px' }}
+                  style={{ padding: '4px 12px', fontSize: 'var(--fs-1)' }}
                 >
                   {v.label}
                 </button>
@@ -603,27 +603,27 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
                 <div
                   key={`${item.companyId}_${item.requiredYear}`}
                   style={{
-                    padding: '14px',
+                    padding: '16px',
                     background: 'var(--surface-2)',
                     border: '1px solid var(--line-soft)',
-                    borderRadius: 'var(--r-md)',
+                    borderRadius: 'var(--r-sm)',
                     display: 'flex',
                     flexDirection: 'column',
-                    gap: '10px',
+                    gap: '12px',
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <strong style={{ fontSize: '13.5px', color: 'var(--text)' }}>{item.companyName}</strong>
+                    <strong style={{ fontSize: 'var(--fs-3)', color: 'var(--text)' }}>{item.companyName}</strong>
                     <span className={`tag ${FS_CONTACT_STATUS_LABELS[item.contactStatus].tagClass}`}>
                       {FS_CONTACT_STATUS_LABELS[item.contactStatus].label}
                     </span>
                   </div>
 
-                  <div style={{ fontSize: '12px', color: 'var(--text-2)' }}>
+                  <div style={{ fontSize: 'var(--fs-1)', color: 'var(--text-2)' }}>
                     سنة الميزانية: <strong>{item.requiredYear}</strong> — الموعد: <strong>07/10/{item.requiredYear}</strong>
                   </div>
 
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '6px', borderTop: '1px solid var(--line-soft)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '8px', borderTop: '1px solid var(--line-soft)' }}>
                     <span className={`tag ${item.tagClass}`}>{item.statusLabel}</span>
                     <button
                       type="button"
@@ -633,7 +633,7 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
                         setIsAddModalOpen(true)
                       }}
                       className="btn btn-go"
-                      style={{ padding: '4px 8px', fontSize: '12px' }}
+                      style={{ padding: '4px 8px', fontSize: 'var(--fs-1)' }}
                     >
                       + ثبت الميزانية
                     </button>
@@ -697,11 +697,11 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
             zIndex: 99999,
             backgroundColor: 'var(--ok-fill)',
             color: 'var(--on-fill)',
-            padding: '10px 18px',
-            borderRadius: '10px',
-            fontWeight: 600,
-            fontSize: '13px',
-            boxShadow: '0 10px 15px -3px rgb(var(--shade) / .15)',
+            padding: '12px 16px',
+            borderRadius: 'var(--r-sm)',
+            fontWeight: 500,
+            fontSize: 'var(--fs-2)',
+            boxShadow: 'var(--sh-card)',
           }}
         >
           {toastMsg}

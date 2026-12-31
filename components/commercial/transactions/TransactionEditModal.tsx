@@ -38,12 +38,12 @@ export default function TransactionEditModal({ setEditTx, editTx, setLocalRows, 
         
         {/* Modal Header */}
         <div className="modal-head">
-          <div className="co-ico" style={{ width: '40px', height: '40px', borderRadius: '12px', background: 'var(--accent-soft)', color: 'var(--accent)', display: 'grid', placeItems: 'center' }}>
+          <div className="co-ico" style={{ width: '40px', height: '40px', borderRadius: 'var(--r-sm)', background: 'var(--accent-soft)', color: 'var(--accent)', display: 'grid', placeItems: 'center' }}>
             <Icon name="doc" />
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <h3 style={{ margin: 0, fontSize: '16px' }}>تعديل وتصحيح بيانات المعاملة</h3>
-            <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>
+            <h3 style={{ margin: 0, fontSize: 'var(--fs-4)' }}>تعديل وتصحيح بيانات المعاملة</h3>
+            <span style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>
               تحديث حالة سير العمل، الشركة المرتبطة، الأتعاب، والمحامي المكلف
             </span>
           </div>
@@ -125,7 +125,7 @@ export default function TransactionEditModal({ setEditTx, editTx, setLocalRows, 
           }}
           style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden' }}
         >
-          <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+          <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             {/* 1. الشركة والمرتبط بها + تعديل اسم الشركة */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
               <div className="field">
@@ -315,9 +315,9 @@ export default function TransactionEditModal({ setEditTx, editTx, setLocalRows, 
                 handleDelete(txIdToDelete)
               }}
               className="btn btn-danger"
-              style={{ fontSize: '12.5px', padding: '8px 14px' }}
+              style={{ fontSize: 'var(--fs-2)', padding: '8px 16px' }}
             >
-              <span className="material-symbols-outlined text-[16px]">delete</span>
+              <span className="material-symbols-outlined text-base">delete</span>
               <span>حذف المعاملة</span>
             </button>
           </div>

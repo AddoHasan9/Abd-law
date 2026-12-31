@@ -191,15 +191,15 @@ export default function IDsClient({ companies = [], initialCompanyId }: Props) {
 
       {/* Focused Company Banner if routed from company */}
       {focusedCompanyId && (
-        <div className="flex items-center justify-between p-3.5 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent)] text-[var(--accent)] text-xs font-bold shadow-xs">
+        <div className="flex items-center justify-between p-4 rounded-lg bg-[var(--accent-soft)] border border-[var(--accent)] text-[var(--accent)] text-xs font-medium shadow-card">
           <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-[20px]">filter_alt</span>
+            <span className="material-symbols-outlined text-xl">filter_alt</span>
             <span>عرض هويات شركة: <strong>{companies.find(c => c.id === focusedCompanyId)?.name || 'الشركة المحددة'}</strong></span>
           </div>
           <button
             type="button"
             onClick={() => setFocusedCompanyId(null)}
-            className="px-3 py-1 rounded-lg bg-[var(--surface)] text-[var(--accent)] text-xs font-bold border border-[color:color-mix(in_srgb,var(--accent)_30%,transparent)] hover:bg-[var(--surface-2)] transition"
+            className="px-3 py-1 rounded-lg bg-[var(--surface)] text-[var(--accent)] text-xs font-medium border border-[color:color-mix(in_srgb,var(--accent)_30%,transparent)] hover:bg-[var(--surface-2)] transition"
           >
             إلغاء التحديد وعرض كافة الشركات
           </button>
@@ -215,10 +215,10 @@ export default function IDsClient({ companies = [], initialCompanyId }: Props) {
       </div>
 
       {/* Filters Bar */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-[var(--surface)] border border-[var(--glass-border)] shadow-xs">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-lg bg-[var(--surface)] border border-[var(--glass-border)] shadow-card">
         
         {/* Type & Search */}
-        <div className="flex items-center gap-2.5 flex-wrap w-full">
+        <div className="flex items-center gap-3 flex-wrap w-full">
           <select
             className="input text-xs"
             aria-label="نوع الهوية"
@@ -247,7 +247,7 @@ export default function IDsClient({ companies = [], initialCompanyId }: Props) {
       {/* Table Records */}
       <DataPanel icon="badge" title="سجل الهويات" subtitle="هويات الضريبة والغرفة التجارية والمستورد والتخطيط" count={filteredRecords.length} total={records.length} unit="هوية">
         {loading ? (
-          <div className="p-10 text-center text-[var(--text-3)]">
+          <div className="p-12 text-center text-[var(--text-3)]">
             <div className="skeleton w-28 h-4 mx-auto mb-3" />
             جاري جلب سجلات وتحديثات الهويات...
           </div>
@@ -263,7 +263,7 @@ export default function IDsClient({ companies = [], initialCompanyId }: Props) {
           <div className="overflow-x-auto w-full">
             <table className="stackable w-full border-collapse text-right text-xs table-auto">
               <thead>
-                <tr className="border-b border-[var(--border-soft)] bg-[color:color-mix(in_srgb,var(--surface-2)_80%,transparent)] text-xs text-[var(--text-2)] font-bold">
+                <tr className="border-b border-[var(--border-soft)] bg-[color:color-mix(in_srgb,var(--surface-2)_80%,transparent)] text-xs text-[var(--text-2)] font-medium">
                   <th className="py-3 px-3 text-right">الشركة</th>
                   <th className="py-3 px-2 text-center">نوع الهوية</th>
                   <th className="py-3 px-2 text-center">المدير المفوض</th>
@@ -289,59 +289,59 @@ export default function IDsClient({ companies = [], initialCompanyId }: Props) {
                       title="فتح الهوية"
                     >
                       {/* Company Name */}
-                      <td className="py-3.5 px-4">
+                      <td className="py-4 px-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-xl bg-surface-2 border border-line text-text-2 flex items-center justify-center shrink-0 shadow-xs">
-                            <span className="material-symbols-outlined text-[19px]">domain</span>
+                          <div className="w-9 h-9 rounded-md bg-surface-2 border border-line text-text-2 flex items-center justify-center shrink-0 shadow-card">
+                            <span className="material-symbols-outlined text-xl">domain</span>
                           </div>
                           {r.company_id ? (
                             <Link
                               href={`/commercial/companies/${r.company_id}`}
-                              className="id-co-link font-bold text-[13.5px] text-[var(--text)] leading-snug"
+                              className="id-co-link font-medium text-sm text-[var(--text)] leading-snug"
                               title="فتح الملف الشامل للشركة"
                             >
                               {r.company_name || 'شركة غير معرفة'}
                             </Link>
                           ) : (
-                            <span className="font-bold text-[13.5px] text-[var(--text)] leading-snug">{r.company_name || 'شركة غير معرفة'}</span>
+                            <span className="font-medium text-sm text-[var(--text)] leading-snug">{r.company_name || 'شركة غير معرفة'}</span>
                           )}
                         </div>
                       </td>
 
                       {/* ID Type */}
-                      <td className="py-3.5 px-3 text-center align-middle">
-                        <span className="inline-flex items-center whitespace-nowrap px-3 py-1 rounded-full text-xs font-bold bg-[color:color-mix(in_srgb,var(--accent)_10%,transparent)] text-[var(--accent)] border border-[color:color-mix(in_srgb,var(--accent)_20%,transparent)]">
+                      <td className="py-4 px-3 text-center align-middle">
+                        <span className="inline-flex items-center whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium bg-[color:color-mix(in_srgb,var(--accent)_10%,transparent)] text-[var(--accent)] border border-[color:color-mix(in_srgb,var(--accent)_20%,transparent)]">
                           {typeMeta.label}
                         </span>
                       </td>
 
                       {/* Manager */}
-                      <td className="py-3.5 px-3 text-center align-middle text-xs font-bold text-[var(--text-2)]">
+                      <td className="py-4 px-3 text-center align-middle text-xs font-medium text-[var(--text-2)]">
                         {r.manager_name || '—'}
                       </td>
 
                       {/* Chamber Grade */}
-                      <td className="py-3.5 px-3 text-center align-middle">
+                      <td className="py-4 px-3 text-center align-middle">
                         {r.id_type === 'chamber_id' && r.grade ? (
-                          <span className="inline-flex items-center whitespace-nowrap px-3 py-1 rounded-full text-xs font-bold bg-[color:color-mix(in_srgb,var(--accent)_10%,transparent)] text-[var(--accent)] border border-[color:color-mix(in_srgb,var(--accent)_20%,transparent)]">درجة {r.grade}</span>
+                          <span className="inline-flex items-center whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium bg-[color:color-mix(in_srgb,var(--accent)_10%,transparent)] text-[var(--accent)] border border-[color:color-mix(in_srgb,var(--accent)_20%,transparent)]">درجة {r.grade}</span>
                         ) : (
                           <span className="text-[var(--text-3)]">—</span>
                         )}
                       </td>
 
                       {/* Start Date */}
-                      <td className="py-3.5 px-3 text-center align-middle text-xs font-semibold text-[var(--text-2)] num whitespace-nowrap">
+                      <td className="py-4 px-3 text-center align-middle text-xs font-medium text-[var(--text-2)] num whitespace-nowrap">
                         {r.tx_start_date || r.created_at.slice(0, 10)}
                       </td>
 
                       {/* رقم الهوية والانتهاء — خلية واحدة («قيد الإصدار» تظهر في عمود الحالة فقط) */}
-                      <td className="py-3.5 px-3 text-center align-middle text-xs">
+                      <td className="py-4 px-3 text-center align-middle text-xs">
                         {attachments.has(r.id) && <AttachmentChip entity="company_id" entityId={r.id} name={attachments.get(r.id)} />}
                         {r.id_number || r.expiry_date ? (
                           <div className="flex flex-col gap-0.5 items-center">
-                            {r.id_number && <span className="num font-bold text-[var(--text)]">{r.id_number}</span>}
+                            {r.id_number && <span className="num font-medium text-[var(--text)]">{r.id_number}</span>}
                             {r.expiry_date && (
-                              <span className={`num whitespace-nowrap ${isExpired ? 'text-[var(--bad)] font-bold' : isExpiringSoon ? 'text-[var(--warn)] font-bold' : 'text-[var(--text-3)]'}`}>
+                              <span className={`num whitespace-nowrap ${isExpired ? 'text-[var(--bad)] font-medium' : isExpiringSoon ? 'text-[var(--warn)] font-medium' : 'text-[var(--text-3)]'}`}>
                                 ينتهي {r.expiry_date}
                               </span>
                             )}
@@ -352,37 +352,37 @@ export default function IDsClient({ companies = [], initialCompanyId }: Props) {
                       </td>
 
                       {/* Status Badge */}
-                      <td className="py-3.5 px-3 text-center align-middle">
+                      <td className="py-4 px-3 text-center align-middle">
                         {r.status === 'lacks' ? (
-                          <span className="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-bad/10 text-[var(--bad)] border border-bad/20">
+                          <span className="inline-flex items-center whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium bg-bad/10 text-[var(--bad)] border border-bad/20">
                             <Mi n="warning" />بها نواقص
                           </span>
                         ) : r.status === 'paused' ? (
-                          <span className="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-accent/10 text-[var(--warn)] border border-accent/20">
+                          <span className="inline-flex items-center whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium bg-accent/10 text-[var(--warn)] border border-accent/20">
                             <Mi n="pause_circle" />متوقفة مؤقتاً
                           </span>
                         ) : !isDone || r.status === 'in_progress' ? (
-                          <span className="inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-accent/15 text-[var(--warn)] border border-accent/30">
+                          <span className="inline-flex items-center gap-2 whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium bg-accent/15 text-[var(--warn)] border border-accent/30">
                             <span className="w-2.5 h-2.5 border-2 border-accent border-t-transparent rounded-full animate-spin flex-none" />
                             <span>قيد الإصدار</span>
                           </span>
                         ) : isExpired ? (
-                          <span className="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-bad/15 text-[var(--bad)] border border-bad/30">
+                          <span className="inline-flex items-center whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium bg-bad/15 text-[var(--bad)] border border-bad/30">
                             منتهية الصلاحية
                           </span>
                         ) : isExpiringSoon ? (
-                          <span className="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-accent/15 text-[var(--warn)] border border-accent/30">
+                          <span className="inline-flex items-center whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium bg-accent/15 text-[var(--warn)] border border-accent/30">
                             توشك على الانتهاء
                           </span>
                         ) : (
-                          <span className="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-ok/15 text-[var(--ok)] border border-ok/20">
+                          <span className="inline-flex items-center whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium bg-ok/15 text-[var(--ok)] border border-ok/20">
                             سارية المفعول
                           </span>
                         )}
                       </td>
 
                       {/* الإجراءات: زر واحد يفتح الهوية + حذف */}
-                      <td className="py-3.5 px-3 text-left align-middle whitespace-nowrap">
+                      <td className="py-4 px-3 text-left align-middle whitespace-nowrap">
                         <div className="id-actions">
                           {!isDone ? (
                             <button type="button" onClick={() => openEditModal(r)} className="btn btn-sm btn-primary" title="إكمال بيانات الهوية">

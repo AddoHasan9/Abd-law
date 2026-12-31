@@ -8,7 +8,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import * as z from 'zod'
 import { toast } from 'sonner'
-import { Mail, Lock, Eye, EyeOff, ArrowLeft, ShieldCheck, Loader2, Sparkles } from 'lucide-react'
+import { Icon } from '@/components/ui/Icon'
 import { createClient } from '@/lib/supabase/client'
 import { FadeInStagger } from '@/components/ui/FadeInStagger'
 
@@ -98,10 +98,10 @@ export default function LoginForm() {
   if (isRedirecting) {
     return (
       <div className="flex flex-col items-center justify-center h-full w-full max-w-[380px] mx-auto py-8 text-center text-right animate-in fade-in zoom-in-95 duration-300 select-none" dir="rtl">
-        <span className="w-9 h-9 mb-5 rounded-full border-[3px] border-[color:color-mix(in_srgb,var(--accent-fill)_25%,transparent)] border-t-[var(--accent-fill)] animate-spin" aria-hidden />
+        <span className="w-9 h-9 mb-6 rounded-full border-[3px] border-[color:color-mix(in_srgb,var(--accent-fill)_25%,transparent)] border-t-[var(--accent-fill)] animate-spin" aria-hidden />
 
         <div className="flex flex-col gap-2 items-center">
-          <div className="flex items-center gap-2 text-[var(--ok)] font-extrabold text-sm sm:text-base">
+          <div className="flex items-center gap-2 text-[var(--ok)] font-bold text-sm sm:text-base">
             <span className="w-2 h-2 rounded-full bg-ok-fill" />
             <span>تم التحقق من الحساب بنجاح</span>
           </div>
@@ -125,13 +125,13 @@ export default function LoginForm() {
             alt="شعار مكتب المحامي عبدالحسن الخزرجي"
             width={72}
             height={72}
-            className="object-contain w-full h-full drop-shadow-md"
+            className="object-contain w-full h-full"
             priority
           />
         </div>
 
         <span className="hz-login-badge">
-          <Sparkles className="w-3.5 h-3.5" aria-hidden />
+          <Icon name="spark" className="w-3.5 h-3.5" aria-hidden />
           منظومة العمل القانوني والشركات
         </span>
 
@@ -144,7 +144,7 @@ export default function LoginForm() {
       </div>
 
       {/* Form Content with GSAP Stagger Entrance */}
-      <FadeInStagger className="space-y-5">
+      <FadeInStagger className="space-y-6">
         <div className="text-right">
           <h1 className="hz-lf-title">
             تسجيل الدخول إلى حسابك
@@ -157,7 +157,7 @@ export default function LoginForm() {
         {/* Login Form */}
         <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
           {/* Email Field */}
-          <div className="space-y-1.5 text-right">
+          <div className="space-y-2 text-right">
             <label htmlFor="login-email" className="hz-lf-label">
               البريد الإلكتروني
             </label>
@@ -177,7 +177,7 @@ export default function LoginForm() {
                 className="auth-input hz-lf-input"
                 {...register('email')}
               />
-              <Mail aria-hidden className="hz-lf-ic" />
+              <Icon name="mail" aria-hidden className="hz-lf-ic" />
             </div>
             {errors.email && (
               <p id="login-email-error" role="alert" className="hz-lf-err">
@@ -187,7 +187,7 @@ export default function LoginForm() {
           </div>
 
           {/* Password Field */}
-          <div className="space-y-1.5 text-right">
+          <div className="space-y-2 text-right">
             <label htmlFor="login-password" className="hz-lf-label">
               كلمة المرور
             </label>
@@ -206,7 +206,7 @@ export default function LoginForm() {
                 className="auth-input hz-lf-input"
                 {...register('password')}
               />
-              <Lock aria-hidden className="hz-lf-ic" />
+              <Icon name="lock" aria-hidden className="hz-lf-ic" />
               <button
                 type="button"
                 onClick={() => setShowPassword(v => !v)}
@@ -215,9 +215,9 @@ export default function LoginForm() {
                 aria-label={showPassword ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'}
               >
                 {showPassword ? (
-                  <EyeOff aria-hidden className="h-[18px] w-[18px]" />
+                  <Icon name="eyeoff" aria-hidden className="h-[18px] w-[18px]" />
                 ) : (
-                  <Eye aria-hidden className="h-[18px] w-[18px]" />
+                  <Icon name="eye" aria-hidden className="h-[18px] w-[18px]" />
                 )}
               </button>
             </div>
@@ -249,13 +249,13 @@ export default function LoginForm() {
           >
             {isSubmitting ? (
               <div className="flex items-center gap-2">
-                <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+                <Icon name="loader" className="h-4 w-4 animate-spin" aria-hidden />
                 <span>جارٍ التحقق والدخول…</span>
               </div>
             ) : (
               <div className="flex items-center gap-2">
                 <span>دخول إلى المنظومة</span>
-                <ArrowLeft aria-hidden className="h-[18px] w-[18px] transition-transform group-hover:-translate-x-1" />
+                <Icon name="arrow" aria-hidden className="h-[18px] w-[18px] transition-transform group-hover:-translate-x-1" />
               </div>
             )}
           </button>
@@ -263,7 +263,7 @@ export default function LoginForm() {
 
         {/* Security Trust Badge */}
         <div className="hz-lf-mfoot">
-          <ShieldCheck className="h-4 w-4" aria-hidden />
+          <Icon name="shield" className="h-4 w-4" aria-hidden />
           <span>اتصال مشفّر ومحمي • إدارة المكتب</span>
         </div>
       </FadeInStagger>

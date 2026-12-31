@@ -240,7 +240,7 @@ export default function AddIDModal({
             style={{
               width: '38px',
               height: '38px',
-              borderRadius: '12px',
+              borderRadius: 'var(--r-sm)',
               background: 'var(--accent-soft)',
               color: 'var(--accent)',
               display: 'grid',
@@ -251,10 +251,10 @@ export default function AddIDModal({
             <Icon name="stamp" />
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800 }}>
+            <h3 style={{ margin: 0, fontSize: 'var(--fs-4)', fontWeight: 700 }}>
               {isEditMode ? `تعديل بيانات ${ID_TYPE_LABELS[idType]}` : `إضافة معاملة ${ID_TYPE_LABELS[idType]}`}
             </h3>
-            <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>
+            <span style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>
               {isEditMode ? 'تحديث وتثبيت وثيقة الهوية المسجلة' : 'تسجيل معاملة إصدار أو تجديد هوية وترخيص مهني'}
             </span>
           </div>
@@ -265,7 +265,7 @@ export default function AddIDModal({
 
         {/* Form Body */}
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden' }}>
-          <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '16px', padding: '20px' }}>
+          <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '16px', padding: '24px' }}>
             {error && (
               <div className="login-err" style={{ marginBottom: 0 }}>
                 {error}
@@ -274,8 +274,8 @@ export default function AddIDModal({
 
             {/* Type Selector */}
             {!isEditMode && (
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-text-2">نوع الهوية / الترخيص الحكومي *</label>
+              <div className="flex flex-col gap-2">
+                <label className="text-xs font-medium text-text-2">نوع الهوية / الترخيص الحكومي *</label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {(Object.keys(ID_TYPE_LABELS) as Array<'importer_id' | 'tax_id' | 'planning_id' | 'chamber_id'>).map(typeKey => (
                     <button
@@ -283,13 +283,13 @@ export default function AddIDModal({
                       type="button"
                       onClick={() => setIdType(typeKey)}
                       className={cn(
-                        'flex flex-col items-center justify-center p-3 rounded-xl border text-xs font-bold transition duration-150 cursor-pointer text-center gap-1.5',
+                        'flex flex-col items-center justify-center p-3 rounded-lg border text-xs font-medium transition duration-150 cursor-pointer text-center gap-2',
                         idType === typeKey
-                          ? 'border-primary bg-primary-soft text-primary shadow-xs'
+                          ? 'border-primary bg-primary-soft text-primary shadow-card'
                           : 'border-border bg-surface-2 text-text-2 hover:border-text-3/40'
                       )}
                     >
-                      <span className="material-symbols-outlined text-[20px]">
+                      <span className="material-symbols-outlined text-xl">
                         {typeKey === 'chamber_id' ? 'account_balance' : typeKey === 'importer_id' ? 'local_shipping' : typeKey === 'tax_id' ? 'receipt_long' : 'domain'}
                       </span>
                       <span>{ID_TYPE_LABELS[typeKey]}</span>
@@ -301,8 +301,8 @@ export default function AddIDModal({
 
             {/* Action Type (Issue vs Renew) */}
             {!isEditMode && (
-              <div className="flex items-center gap-4 p-3 rounded-xl bg-surface-2/60 border border-border-soft">
-                <span className="text-xs font-bold text-text-2">نوع الإجراء:</span>
+              <div className="flex items-center gap-4 p-3 rounded-lg bg-surface-2/60 border border-border-soft">
+                <span className="text-xs font-medium text-text-2">نوع الإجراء:</span>
                 <label className="flex items-center gap-2 text-xs font-medium cursor-pointer">
                   <input
                     type="radio"
@@ -327,8 +327,8 @@ export default function AddIDModal({
             )}
 
             {/* Company Selection */}
-            <div className="relative flex flex-col gap-1.5" ref={autocompleteRef}>
-              <label className="text-xs font-semibold text-text-2">الشركة المعنية *</label>
+            <div className="relative flex flex-col gap-2" ref={autocompleteRef}>
+              <label className="text-xs font-medium text-text-2">الشركة المعنية *</label>
               <div className="relative">
                 <input aria-label="ابحث عن الشركة أو اكتب اسم الشركة"
                   type="text"
@@ -340,16 +340,16 @@ export default function AddIDModal({
                   }}
                   onFocus={() => setIsDropdownOpen(true)}
                   placeholder="ابحث عن الشركة أو اكتب اسم الشركة..."
-                  className="flex h-10 w-full rounded-xl bg-surface-2 border border-border px-3.5 pl-10 text-sm font-medium text-text placeholder:text-text-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition"
+                  className="flex h-10 w-full rounded-md bg-surface-2 border border-border px-4 pl-12 text-sm font-medium text-text placeholder:text-text-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition"
                   required
                 />
-                <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-3 text-[18px]">
+                <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-3 text-xl">
                   business
                 </span>
               </div>
 
               {isDropdownOpen && filteredCompanies.length > 0 && (
-                <div className="absolute top-[calc(100%+4px)] right-0 left-0 max-h-48 overflow-y-auto bg-surface border border-border-glass rounded-xl shadow-xl z-20 divide-y divide-border-soft">
+                <div className="absolute top-[calc(100%+4px)] right-0 left-0 max-h-48 overflow-y-auto bg-surface border border-border-glass rounded-lg shadow-modal z-20 divide-y divide-border-soft">
                   {filteredCompanies.map(c => (
                     <button
                       key={c.id}
@@ -362,12 +362,12 @@ export default function AddIDModal({
                         setIsDropdownOpen(false)
                       }}
                       className={cn(
-                        'w-full flex items-center justify-between px-3.5 py-2.5 text-xs text-right hover:bg-surface-2 transition-colors cursor-pointer',
-                        selectedCompany?.id === c.id && 'bg-primary-soft text-primary font-bold'
+                        'w-full flex items-center justify-between px-4 py-3 text-xs text-right hover:bg-surface-2 transition-colors cursor-pointer',
+                        selectedCompany?.id === c.id && 'bg-primary-soft text-primary font-medium'
                       )}
                     >
-                      <span className="font-bold text-text truncate">{c.name}</span>
-                      <span className="text-[12px] text-text-3 flex-none mr-2">({c.kind || 'شركة'})</span>
+                      <span className="font-medium text-text truncate">{c.name}</span>
+                      <span className="text-xs text-text-3 flex-none mr-2">({c.kind || 'شركة'})</span>
                     </button>
                   ))}
                 </div>
@@ -376,15 +376,15 @@ export default function AddIDModal({
 
             {/* Chamber ID Grade */}
             {idType === 'chamber_id' && (
-              <div className="flex flex-col gap-1.5 p-3 rounded-xl bg-surface-2/60 border border-border-soft">
-                <label htmlFor="id-chamber-grade" className="text-xs font-bold text-primary">
+              <div className="flex flex-col gap-2 p-3 rounded-lg bg-surface-2/60 border border-border-soft">
+                <label htmlFor="id-chamber-grade" className="text-xs font-medium text-primary">
                   درجة الغرفة التجارية *
                 </label>
                 <select
                   id="id-chamber-grade"
                   value={grade}
                   onChange={e => setGrade(e.target.value)}
-                  className="flex h-10 w-full rounded-xl bg-surface border border-border px-3.5 text-sm font-semibold text-text focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 cursor-pointer"
+                  className="flex h-10 w-full rounded-md bg-surface border border-border px-4 text-sm font-medium text-text focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 cursor-pointer"
                   required
                 >
                   {CHAMBER_GRADES.map(g => (
@@ -397,8 +397,8 @@ export default function AddIDModal({
             )}
 
             {/* Manager Name */}
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="id-mgr-name" className="text-xs font-semibold text-text-2">
+            <div className="flex flex-col gap-2">
+              <label htmlFor="id-mgr-name" className="text-xs font-medium text-text-2">
                 اسم المدير المفوض المسؤول
               </label>
               <input
@@ -407,21 +407,21 @@ export default function AddIDModal({
                 value={managerName}
                 onChange={e => setManagerName(e.target.value)}
                 placeholder="اسم المدير المفوض..."
-                className="flex h-10 w-full rounded-xl bg-surface-2 border border-border px-3.5 text-sm font-medium text-text placeholder:text-text-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                className="flex h-10 w-full rounded-md bg-surface-2 border border-border px-4 text-sm font-medium text-text placeholder:text-text-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
               />
             </div>
 
             {/* Lawyer & Start Date */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="flex flex-col gap-1.5">
-                <label htmlFor="id-lawyer" className="text-xs font-bold text-primary">
+              <div className="flex flex-col gap-2">
+                <label htmlFor="id-lawyer" className="text-xs font-medium text-primary">
                   المحامي المكلّف / المسؤول *
                 </label>
                 <select
                   id="id-lawyer"
                   value={lawyerId}
                   onChange={e => setLawyerId(e.target.value)}
-                  className="flex h-10 w-full rounded-xl bg-surface-2 border border-border px-3.5 text-sm font-semibold text-text focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 cursor-pointer"
+                  className="flex h-10 w-full rounded-md bg-surface-2 border border-border px-4 text-sm font-medium text-text focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 cursor-pointer"
                   required
                 >
                   {lawyers.map(l => (
@@ -430,8 +430,8 @@ export default function AddIDModal({
                 </select>
               </div>
 
-              <div className="flex flex-col gap-1.5">
-                <label htmlFor="id-start-date" className="text-xs font-semibold text-text-2">
+              <div className="flex flex-col gap-2">
+                <label htmlFor="id-start-date" className="text-xs font-medium text-text-2">
                   تاريخ بدء المعاملة *
                 </label>
                 <input
@@ -439,21 +439,21 @@ export default function AddIDModal({
                   type="date"
                   value={txStartDate}
                   onChange={e => setTxStartDate(e.target.value)}
-                  className="flex h-10 w-full rounded-xl bg-surface-2 border border-border px-3.5 text-sm font-medium text-text focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  className="flex h-10 w-full rounded-md bg-surface-2 border border-border px-4 text-sm font-medium text-text focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
                   required
                 />
               </div>
             </div>
 
             {/* Status Selection */}
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-bold text-text">حالة المعاملة الحالية *</label>
+            <div className="flex flex-col gap-2">
+              <label className="text-xs font-medium text-text">حالة المعاملة الحالية *</label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 <button
                   type="button"
                   onClick={() => setStatus('in_progress')}
                   className={cn(
-                    'flex items-center justify-center gap-1.5 h-9 px-3 rounded-xl border text-xs font-bold transition cursor-pointer',
+                    'flex items-center justify-center gap-2 h-9 px-3 rounded-md border text-xs font-medium transition cursor-pointer',
                     status === 'in_progress'
                       ? 'border-accent/50 bg-accent/15 text-[var(--warn)]'
                       : 'border-border bg-surface-2 text-text-3 hover:text-text'
@@ -467,7 +467,7 @@ export default function AddIDModal({
                   type="button"
                   onClick={() => setStatus('done')}
                   className={cn(
-                    'flex items-center justify-center gap-1.5 h-9 px-3 rounded-xl border text-xs font-bold transition cursor-pointer',
+                    'flex items-center justify-center gap-2 h-9 px-3 rounded-md border text-xs font-medium transition cursor-pointer',
                     status === 'done'
                       ? 'border-ok/50 bg-ok/15 text-[var(--ok)]'
                       : 'border-border bg-surface-2 text-text-3 hover:text-text'
@@ -481,7 +481,7 @@ export default function AddIDModal({
                   type="button"
                   onClick={() => setStatus('lacks')}
                   className={cn(
-                    'flex items-center justify-center gap-1.5 h-9 px-3 rounded-xl border text-xs font-bold transition cursor-pointer',
+                    'flex items-center justify-center gap-2 h-9 px-3 rounded-md border text-xs font-medium transition cursor-pointer',
                     status === 'lacks'
                       ? 'border-bad/50 bg-bad/15 text-[var(--bad)]'
                       : 'border-border bg-surface-2 text-text-3 hover:text-text'
@@ -495,7 +495,7 @@ export default function AddIDModal({
                   type="button"
                   onClick={() => setStatus('paused')}
                   className={cn(
-                    'flex items-center justify-center gap-1.5 h-9 px-3 rounded-xl border text-xs font-bold transition cursor-pointer',
+                    'flex items-center justify-center gap-2 h-9 px-3 rounded-md border text-xs font-medium transition cursor-pointer',
                     status === 'paused'
                       ? 'border-border-soft bg-surface-3 text-text-2'
                       : 'border-border bg-surface-2 text-text-3 hover:text-text'
@@ -508,12 +508,12 @@ export default function AddIDModal({
             </div>
 
             {/* Issued Document Details (Optional) */}
-            <div className="flex flex-col gap-3 p-4 rounded-xl bg-surface-2/60 border border-border-soft">
-              <span className="text-xs font-bold text-text-2">
+            <div className="flex flex-col gap-3 p-4 rounded-lg bg-surface-2/60 border border-border-soft">
+              <span className="text-xs font-medium text-text-2">
                 بيانات الوثيقة المُصدرة (تُملأ عند اكتمال واستلام الهوية)
               </span>
 
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-2">
                 <label htmlFor="id-number" className="text-xs font-medium text-text-3">
                   رقم الهوية / الوثيقة (إن وُجد)
                 </label>
@@ -523,12 +523,12 @@ export default function AddIDModal({
                   value={idNumber}
                   onChange={e => setIdNumber(e.target.value)}
                   placeholder="مثال: TX-2026-9901 أو رقم الهوية..."
-                  className="flex h-10 w-full rounded-xl bg-surface border border-border px-3.5 text-sm font-medium text-text font-mono placeholder:text-text-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  className="flex h-10 w-full rounded-md bg-surface border border-border px-4 text-sm font-medium text-text font-mono placeholder:text-text-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="flex flex-col gap-1.5">
+                <div className="flex flex-col gap-2">
                   <label htmlFor="id-issue-date" className="text-xs font-medium text-text-3">
                     تاريخ الإصدار
                   </label>
@@ -537,11 +537,11 @@ export default function AddIDModal({
                     type="date"
                     value={issueDate}
                     onChange={e => setIssueDate(e.target.value)}
-                    className="flex h-10 w-full rounded-xl bg-surface border border-border px-3.5 text-sm font-medium text-text focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    className="flex h-10 w-full rounded-md bg-surface border border-border px-4 text-sm font-medium text-text focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
                   />
                 </div>
 
-                <div className="flex flex-col gap-1.5">
+                <div className="flex flex-col gap-2">
                   <label htmlFor="id-expiry-date" className="text-xs font-medium text-text-3">
                     تاريخ الانتهاء
                   </label>
@@ -550,7 +550,7 @@ export default function AddIDModal({
                     type="date"
                     value={expiryDate}
                     onChange={e => setExpiryDate(e.target.value)}
-                    className="flex h-10 w-full rounded-xl bg-surface border border-border px-3.5 text-sm font-medium text-text focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    className="flex h-10 w-full rounded-md bg-surface border border-border px-4 text-sm font-medium text-text focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
                   />
                 </div>
               </div>
@@ -565,8 +565,8 @@ export default function AddIDModal({
             />
 
             {/* Notes */}
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="id-notes" className="text-xs font-semibold text-text-2">
+            <div className="flex flex-col gap-2">
+              <label htmlFor="id-notes" className="text-xs font-medium text-text-2">
                 ملاحظات إضافية أو متطلبات
               </label>
               <input
@@ -575,7 +575,7 @@ export default function AddIDModal({
                 value={notes}
                 onChange={e => setNotes(e.target.value)}
                 placeholder="أي ملاحظات خاصة بالمعاملة..."
-                className="flex h-10 w-full rounded-xl bg-surface-2 border border-border px-3.5 text-sm font-medium text-text placeholder:text-text-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                className="flex h-10 w-full rounded-md bg-surface-2 border border-border px-4 text-sm font-medium text-text placeholder:text-text-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
               />
             </div>
           </div>

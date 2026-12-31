@@ -95,20 +95,20 @@ export default function DeadlineCard({ deadlines = [], item = null }: Props) {
     <div
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="side-deadline w-full flex-none mt-2.5 mb-1"
+      className="side-deadline w-full flex-none mt-3 mb-1"
     >
       {items.length === 0 ? (
         /* لا مهل قريبة: بطاقة هادئة بسطرين بدل نص دعائي */
         <Link
           href="/commercial/financial-statements"
-          className="flex items-center gap-2.5 rounded-2xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] p-3 border border-[var(--line-soft)] transition"
+          className="flex items-center gap-3 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] p-3 border border-[var(--line-soft)] transition"
         >
           <span className="w-8 h-8 rounded-full bg-ok/12 text-[var(--ok)] grid place-items-center shrink-0">
-            <span className="material-symbols-outlined text-[18px]" aria-hidden>event_available</span>
+            <span className="material-symbols-outlined text-xl" aria-hidden>event_available</span>
           </span>
           <span className="flex flex-col min-w-0 leading-tight">
-            <span className="text-[12.5px] font-extrabold text-[var(--text)]">لا توجد مهل قريبة</span>
-            <span className="text-[12px] text-[var(--text-3)] mt-0.5">المهل القانونية كلها ضمن المدة</span>
+            <span className="text-ui font-medium text-[var(--text)]">لا توجد مهل قريبة</span>
+            <span className="text-xs text-[var(--text-3)] mt-0.5">المهل القانونية كلها ضمن المدة</span>
           </span>
         </Link>
       ) : (
@@ -125,7 +125,7 @@ export default function DeadlineCard({ deadlines = [], item = null }: Props) {
           return (
             <Link
               href={current.linkUrl}
-              className={`block rounded-xl p-2 transition relative overflow-hidden group shadow-2xs ${
+              className={`block rounded-lg p-2 transition relative overflow-hidden group shadow-card ${
                 late
                   ? 'bg-gradient-to-b from-bad/[0.08] to-bad/[0.02] border border-bad/30 hover:border-bad/50'
                   : warn
@@ -136,7 +136,7 @@ export default function DeadlineCard({ deadlines = [], item = null }: Props) {
               {/* Top Sub-Header: Category Pill + Micro Controls */}
               <div className="flex items-center justify-between mb-1">
                 <span
-                  className={`text-[12px] font-bold px-1.5 py-0.5 rounded-md ${
+                  className={`text-xs font-medium px-2 py-0.5 rounded-md ${
                     late
                       ? 'bg-bad/15 text-[var(--bad)] border border-bad/30'
                       : warn
@@ -159,18 +159,18 @@ export default function DeadlineCard({ deadlines = [], item = null }: Props) {
                     <button
                       type="button"
                       onClick={handlePrev}
-                      className="w-4 h-4 rounded-md bg-[var(--surface)] border border-[var(--line-soft)] text-[var(--text-2)] hover:text-[var(--text)] hover:bg-[var(--surface-3)] flex items-center justify-center text-[12px] font-bold cursor-pointer transition-colors"
+                      className="w-4 h-4 rounded-md bg-[var(--surface)] border border-[var(--line-soft)] text-[var(--text-2)] hover:text-[var(--text)] hover:bg-[var(--surface-3)] flex items-center justify-center text-xs font-medium cursor-pointer transition-colors"
                       title="السابق"
                     >
                       ›
                     </button>
-                    <span className="text-[12px] font-mono font-bold text-[var(--text-3)] px-0.5">
+                    <span className="text-xs font-mono font-medium text-[var(--text-3)] px-0.5">
                       {currentIndex + 1}/{items.length}
                     </span>
                     <button
                       type="button"
                       onClick={handleNext}
-                      className="w-4 h-4 rounded-md bg-[var(--surface)] border border-[var(--line-soft)] text-[var(--text-2)] hover:text-[var(--text)] hover:bg-[var(--surface-3)] flex items-center justify-center text-[12px] font-bold cursor-pointer transition-colors"
+                      className="w-4 h-4 rounded-md bg-[var(--surface)] border border-[var(--line-soft)] text-[var(--text-2)] hover:text-[var(--text)] hover:bg-[var(--surface-3)] flex items-center justify-center text-xs font-medium cursor-pointer transition-colors"
                       title="التالي"
                     >
                       ‹
@@ -188,20 +188,20 @@ export default function DeadlineCard({ deadlines = [], item = null }: Props) {
                 }}
               >
                 <div
-                  className="text-xs font-bold text-[var(--text)] leading-snug line-clamp-1"
+                  className="text-xs font-medium text-[var(--text)] leading-snug line-clamp-1"
                   title={companyDisplayName}
                 >
                   {companyDisplayName}
                 </div>
 
-                <div className="text-[12px] text-[var(--text-3)] font-medium mt-0.5 line-clamp-1">
+                <div className="text-xs text-[var(--text-3)] font-medium mt-0.5 line-clamp-1">
                   {serviceDetail}
                 </div>
 
                 {/* Timing & Penalty Status Row */}
-                <div className="flex items-center justify-between gap-1 pt-1.5 mt-1 border-t border-dashed border-[var(--line-soft)]">
+                <div className="flex items-center justify-between gap-1 pt-2 mt-1 border-t border-dashed border-[var(--line-soft)]">
                   <span
-                    className={`text-[12px] font-bold ${
+                    className={`text-xs font-medium ${
                       late ? 'text-[var(--bad)]' : warn ? 'text-[var(--warn)]' : 'text-[var(--text-2)]'
                     }`}
                   >
@@ -211,14 +211,14 @@ export default function DeadlineCard({ deadlines = [], item = null }: Props) {
                   </span>
 
                   {late && current.amount && current.amount > 0 ? (
-                    <span className="text-[12px] font-mono font-extrabold text-[var(--bad)]">
+                    <span className="text-xs font-mono font-medium text-[var(--bad)]">
                       {formatMoney(current.amount)}
                     </span>
                   ) : null}
                 </div>
 
                 {/* Progress Bar */}
-                <div className="w-full h-1 rounded-full bg-[var(--surface-3)] mt-1.5 overflow-hidden">
+                <div className="w-full h-1 rounded-full bg-[var(--surface-3)] mt-2 overflow-hidden">
                   <div
                     className={`h-full transition-all duration-300 ${
                       late ? 'bg-bad-fill' : warn ? 'bg-accent-fill' : 'bg-accent-fill'

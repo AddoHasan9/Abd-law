@@ -24,7 +24,7 @@ export default function ResetPasswordModal({ setResetPassUser, resetPassUser, ha
             style={{
               width: '38px',
               height: '38px',
-              borderRadius: '12px',
+              borderRadius: 'var(--r-sm)',
               background: 'var(--surface-2)',
               color: 'var(--text-2)',
               display: 'grid',
@@ -35,8 +35,8 @@ export default function ResetPasswordModal({ setResetPassUser, resetPassUser, ha
             <Icon name="key" />
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800 }}>إعادة ضبط كلمة المرور</h3>
-            <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>تحديث كلمة المرور لحساب {resetPassUser.name}</span>
+            <h3 style={{ margin: 0, fontSize: 'var(--fs-4)', fontWeight: 700 }}>إعادة ضبط كلمة المرور</h3>
+            <span style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>تحديث كلمة المرور لحساب {resetPassUser.name}</span>
           </div>
           <button type="button" onClick={() => setResetPassUser(null)} className="icon-btn" aria-label="إغلاق">
             <Icon name="x" />
@@ -44,7 +44,7 @@ export default function ResetPasswordModal({ setResetPassUser, resetPassUser, ha
         </div>
 
         <form onSubmit={handleResetPassword} style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden' }}>
-          <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '14px', padding: '20px' }}>
+          <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '16px', padding: '24px' }}>
             <p className="text-xs text-[var(--text-2)] leading-relaxed m-0">
               أنت تقوم بإعادة ضبط كلمة المرور للحساب: <strong className="text-[var(--text)]">{resetPassUser.name}</strong> ({resetPassUser.email})
             </p>

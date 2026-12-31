@@ -8,7 +8,6 @@ import { emptyPermissionsMatrix } from '@/lib/permissions'
  * المهل والغرامات الحية، ثم يمرّرها للغلاف.
  */
 import AppShell from '@/components/nav/AppShell'
-import { IconSprite } from '@/components/ui/Icon'
 import { getProfile, getSettings } from '@/lib/data/session'
 import { listCompaniesLite, submittedMap } from '@/lib/data/companies'
 import type { Company } from '@/types/database'
@@ -113,7 +112,6 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   return (
     <>
-      <IconSprite />
       <AppShell
         profile={profile}
         permissions={permissions}

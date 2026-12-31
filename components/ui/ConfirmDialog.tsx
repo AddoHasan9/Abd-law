@@ -144,24 +144,24 @@ export function ConfirmHost() {
         dir="rtl"
       >
         <div className="flex items-start gap-3">
-          <span className={`w-11 h-11 rounded-2xl grid place-items-center shrink-0 ${tone.ring}`} aria-hidden>
-            <span className="material-symbols-outlined text-[22px]">{icon}</span>
+          <span className={`w-11 h-11 rounded-lg grid place-items-center shrink-0 ${tone.ring}`} aria-hidden>
+            <span className="material-symbols-outlined text-xl">{icon}</span>
           </span>
           <div className="min-w-0 pt-0.5">
-            <h2 id="confirm-title" className="text-[15.5px] font-extrabold text-[var(--text)] leading-snug">{pending.title}</h2>
+            <h2 id="confirm-title" className="text-base font-bold text-[var(--text)] leading-snug">{pending.title}</h2>
             {pending.message && (
-              <p id="confirm-msg" className="mt-1.5 text-[13px] leading-relaxed text-[var(--text-2)] whitespace-pre-line">{pending.message}</p>
+              <p id="confirm-msg" className="mt-2 text-ui leading-relaxed text-[var(--text-2)] whitespace-pre-line">{pending.message}</p>
             )}
             {pending.where && (
-              <p className="mt-2 inline-flex items-center gap-1 text-[12px] font-bold text-[var(--text-3)] bg-[var(--surface-2)] rounded-lg px-2 py-1">
-                <span className="material-symbols-outlined text-[14px]" aria-hidden>location_on</span>
+              <p className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[var(--text-3)] bg-[var(--surface-2)] rounded-lg px-2 py-1">
+                <span className="material-symbols-outlined text-sm" aria-hidden>location_on</span>
                 {pending.where}
               </p>
             )}
           </div>
         </div>
-        <div className="mt-5 flex flex-col sm:flex-row sm:justify-start gap-2">
-          <button ref={confirmBtn} type="button" onClick={() => close(true)} className={`h-11 sm:h-10 px-5 rounded-xl text-[13.5px] font-bold transition ${tone.btn}`}>
+        <div className="mt-6 flex flex-col sm:flex-row sm:justify-start gap-2">
+          <button ref={confirmBtn} type="button" onClick={() => close(true)} className={`h-11 sm:h-10 px-6 rounded-md text-sm font-medium transition ${tone.btn}`}>
             {pending.confirmText ?? (pending.tone === 'danger' ? 'حذف' : 'تأكيد')}
           </button>
           {pending.mode === 'alert' ? (
@@ -173,13 +173,13 @@ export function ConfirmHost() {
                 void navigator.clipboard?.writeText(text)
                 close(true)
               }}
-              className="h-11 sm:h-10 px-5 rounded-xl text-[13.5px] font-bold border border-[var(--line)] text-[var(--text-2)] hover:bg-[var(--surface-2)] transition inline-flex items-center justify-center gap-1.5"
+              className="h-11 sm:h-10 px-6 rounded-md text-sm font-medium border border-[var(--line)] text-[var(--text-2)] hover:bg-[var(--surface-2)] transition inline-flex items-center justify-center gap-2"
             >
-              <span className="material-symbols-outlined text-[16px]" aria-hidden>content_copy</span>
+              <span className="material-symbols-outlined text-base" aria-hidden>content_copy</span>
               نسخ التفاصيل
             </button>
           ) : (
-            <button ref={cancelBtn} type="button" onClick={() => close(false)} className="h-11 sm:h-10 px-5 rounded-xl text-[13.5px] font-bold border border-[var(--line)] text-[var(--text-2)] hover:bg-[var(--surface-2)] transition">
+            <button ref={cancelBtn} type="button" onClick={() => close(false)} className="h-11 sm:h-10 px-6 rounded-md text-sm font-medium border border-[var(--line)] text-[var(--text-2)] hover:bg-[var(--surface-2)] transition">
               {pending.cancelText ?? 'إلغاء'}
             </button>
           )}

@@ -21,25 +21,25 @@ interface Props {
 
 export default function CompanyFinancialTab({ company, isCompanyEstablished, loading, setLoading, setMessage, router }: Props) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', padding: '10px 0' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', padding: '12px 0' }}>
       <div
         style={{
-          padding: '20px',
+          padding: '24px',
           background: 'var(--surface-2)',
           border: '1px solid var(--line-soft)',
-          borderRadius: 'var(--r-md)',
+          borderRadius: 'var(--r-sm)',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
           textAlign: 'center',
-          gap: '14px',
+          gap: '16px',
         }}
       >
         <div
           style={{
             width: '48px',
             height: '48px',
-            borderRadius: '14px',
+            borderRadius: 'var(--r-sm)',
             background: company.financial_statements_enabled ? 'var(--ok-soft)' : 'var(--line-soft)',
             color: company.financial_statements_enabled ? 'var(--ok)' : 'var(--text-3)',
             display: 'grid',
@@ -50,20 +50,20 @@ export default function CompanyFinancialTab({ company, isCompanyEstablished, loa
         </div>
 
         <div>
-          <h4 style={{ fontSize: '15px', fontWeight: 800, margin: '0 0 4px 0' }}>
+          <h4 style={{ fontSize: 'var(--fs-4)', fontWeight: 700, margin: '0 0 4px 0' }}>
             حالة تكليف الحسابات الختامية
           </h4>
-          <div style={{ fontSize: '13px', color: 'var(--text-2)' }}>
+          <div style={{ fontSize: 'var(--fs-2)', color: 'var(--text-2)' }}>
             الحالة الحالية:{' '}
             {company.financial_statements_enabled ? (
-              <span className="tag tag-ok" style={{ fontWeight: 700 }}>✓ مكلّفة بالحسابات الختامية</span>
+              <span className="tag tag-ok" style={{ fontWeight: 500 }}>✓ مكلّفة بالحسابات الختامية</span>
             ) : (
-              <span className="tag tag-gray" style={{ fontWeight: 700 }}>● غير مكلّف</span>
+              <span className="tag tag-gray" style={{ fontWeight: 500 }}>● غير مكلّف</span>
             )}
           </div>
         </div>
 
-        <p style={{ fontSize: '12px', color: 'var(--text-3)', maxWidth: '420px', margin: 0, lineHeight: 1.6 }}>
+        <p style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)', maxWidth: '420px', margin: 0, lineHeight: 1.6 }}>
           {company.financial_statements_enabled
             ? 'تم تكليف المكتب بمتابعة الحسابات الختامية والميزانيات السنوية لهذه الشركة. يمكنك إدارة السنوات والغرامات والتذكيرات من مساحة العمل المستقلة.'
             : !isCompanyEstablished
@@ -73,7 +73,7 @@ export default function CompanyFinancialTab({ company, isCompanyEstablished, loa
 
         {!company.financial_statements_enabled ? (
           !isCompanyEstablished ? (
-            <div style={{ padding: '10px 20px', background: 'color-mix(in srgb, var(--bad-fill) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--bad-fill) 25%, transparent)', borderRadius: 'var(--r-md)', fontSize: '12.5px', color: 'var(--bad)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <div style={{ padding: '12px 24px', background: 'color-mix(in srgb, var(--bad-fill) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--bad-fill) 25%, transparent)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-2)', color: 'var(--bad)', fontWeight: 500, display: 'flex', alignItems: 'center', gap: '8px' }}>
               <span><Mi n="block" />الحسابات الختامية ممنوعة للشركات قيد التأسيس</span>
             </div>
           ) : (
@@ -95,17 +95,17 @@ export default function CompanyFinancialTab({ company, isCompanyEstablished, loa
                 }
               }}
               className="btn btn-go"
-              style={{ padding: '10px 22px', fontSize: '13.5px', fontWeight: 700 }}
+              style={{ padding: '12px 24px', fontSize: 'var(--fs-3)', fontWeight: 500 }}
             >
               ✓ تكليف المكتب بالحسابات الختامية
             </button>
           )
         ) : (
-          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center' }}>
+          <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center' }}>
             <a
               href={`/commercial/financial-statements?companyId=${company.id}`}
               className="btn btn-primary"
-              style={{ padding: '10px 22px', fontSize: '13.5px', fontWeight: 700, textDecoration: 'none' }}
+              style={{ padding: '12px 24px', fontSize: 'var(--fs-3)', fontWeight: 500, textDecoration: 'none' }}
             >
               فتح مساحة عمل الحسابات الختامية ←
             </a>
@@ -127,7 +127,7 @@ export default function CompanyFinancialTab({ company, isCompanyEstablished, loa
                 }
               }}
               className="btn btn-ghost"
-              style={{ padding: '10px 18px', fontSize: '12.5px', color: 'var(--bad)' }}
+              style={{ padding: '12px 16px', fontSize: 'var(--fs-2)', color: 'var(--bad)' }}
             >
               إلغاء التكليف
             </button>

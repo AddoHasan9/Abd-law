@@ -106,10 +106,10 @@ export default function AuditLogsClient({ initialLogs }: Props) {
       </GlassCard>
 
       {/* Logs Table */}
-      <div className="rounded-2xl border border-border-glass bg-surface shadow-md overflow-hidden">
+      <div className="rounded-lg border border-border-glass bg-surface shadow-card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="stackable w-full text-right text-xs">
-            <thead className="bg-surface-2/60 border-b border-border-soft text-text-3 font-bold">
+            <thead className="bg-surface-2/60 border-b border-border-soft text-text-3 font-medium">
               <tr>
                 <th className="px-4 py-3">الوقت والتاريخ</th>
                 <th className="px-4 py-3">نوع الإجراء</th>
@@ -123,7 +123,7 @@ export default function AuditLogsClient({ initialLogs }: Props) {
                 <tr>
                   <td colSpan={5} className="py-12 text-center text-text-3">
                     <div className="flex flex-col items-center justify-center gap-2">
-                      <span className="material-symbols-outlined text-[32px] text-text-3/60">history</span>
+                      <span className="material-symbols-outlined text-2xl text-text-3/60">history</span>
                       <span>لا توجد سجلات تطابق البحث</span>
                     </div>
                   </td>
@@ -145,9 +145,9 @@ export default function AuditLogsClient({ initialLogs }: Props) {
 
                   return (
                     <tr key={log.id} className="hover:bg-surface-2/40 transition-colors">
-                      <td className="px-4 py-3 whitespace-nowrap text-text-3 font-mono text-[12px]">
+                      <td className="px-4 py-3 whitespace-nowrap text-text-3 font-mono text-xs">
                         <div>{formattedDate}</div>
-                        <div className="text-[12px] text-text-3">{formattedTime}</div>
+                        <div className="text-xs text-text-3">{formattedTime}</div>
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap">
                         <Badge variant={actionMeta.variant}>
@@ -155,20 +155,20 @@ export default function AuditLogsClient({ initialLogs }: Props) {
                         </Badge>
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap">
-                        <span className="px-2 py-0.5 rounded bg-surface-2 text-text-2 text-[12px] font-semibold border border-border-soft">
+                        <span className="px-2 py-0.5 rounded-md bg-surface-2 text-text-2 text-xs font-medium border border-border-soft">
                           {CATEGORY_LABELS[log.category] || log.category}
                         </span>
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap">
-                        <div className="font-bold text-text">{log.user_name || log.user_email || 'مستخدم النظام'}</div>
+                        <div className="font-medium text-text">{log.user_name || log.user_email || 'مستخدم النظام'}</div>
                         {log.user_role && (
-                          <div className="text-[12px] text-text-3">{log.user_role}</div>
+                          <div className="text-xs text-text-3">{log.user_role}</div>
                         )}
                       </td>
                       <td className="px-4 py-3 text-text leading-relaxed">
                         <div>{log.details}</div>
                         {log.entity_name && (
-                          <div className="text-[12px] text-primary font-bold mt-0.5">
+                          <div className="text-xs text-primary font-medium mt-0.5">
                             الهدف: {log.entity_name}
                           </div>
                         )}

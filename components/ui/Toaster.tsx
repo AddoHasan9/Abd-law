@@ -12,7 +12,7 @@ export function Toaster() {
       toastOptions={{
         style: {
           fontFamily: 'var(--font-ui)',
-          borderRadius: '12px',
+          borderRadius: 'var(--r-sm)',
           padding: '12px 16px',
         },
       }}

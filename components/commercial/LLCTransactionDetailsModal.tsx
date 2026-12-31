@@ -174,7 +174,7 @@ export default function LLCTransactionDetailsModal({
             style={{
               width: '38px',
               height: '38px',
-              borderRadius: '12px',
+              borderRadius: 'var(--r-sm)',
               background: 'var(--accent-soft)',
               color: 'var(--accent)',
               display: 'grid',
@@ -184,10 +184,10 @@ export default function LLCTransactionDetailsModal({
             <Icon name="badge" />
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <h3 style={{ margin: 0, fontSize: '16px' }}>
+            <h3 style={{ margin: 0, fontSize: 'var(--fs-4)' }}>
               تفاصيل وتعديل المعاملة: {companyName || 'شركة محدودة'}
             </h3>
-            <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>
+            <span style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>
               تعديل تفاصيل المعاملة، الحالة، النواقص والبيانات المخصصة
             </span>
           </div>
@@ -205,7 +205,7 @@ export default function LLCTransactionDetailsModal({
               flexDirection: 'column',
               gap: '16px',
               overflowY: 'auto',
-              padding: '20px',
+              padding: '24px',
             }}
           >
             {error && (
@@ -215,7 +215,7 @@ export default function LLCTransactionDetailsModal({
             )}
 
             {/* Row 1: Company Name & 360 link */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '10px', alignItems: 'flex-end' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '12px', alignItems: 'flex-end' }}>
               <div className="field" style={{ margin: 0 }}>
                 <label htmlFor="edit-co-name">اسم الشركة *</label>
                 <input
@@ -279,12 +279,12 @@ export default function LLCTransactionDetailsModal({
                   gap: '12px',
                   background: 'color-mix(in srgb, var(--text-3) 8%, transparent)',
                   border: '1px solid color-mix(in srgb, var(--text-3) 25%, transparent)',
-                  padding: '14px',
-                  borderRadius: 'var(--r-md)',
+                  padding: '16px',
+                  borderRadius: 'var(--r-sm)',
                 }}
               >
                 <div className="field" style={{ margin: 0 }}>
-                  <label htmlFor="edit-cap-before" style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text)' }}>
+                  <label htmlFor="edit-cap-before" style={{ fontSize: 'var(--fs-1)', fontWeight: 500, color: 'var(--text)' }}>
                     <Mi n="payments" />رأس المال القديم (السابق)
                   </label>
                   <input
@@ -298,7 +298,7 @@ export default function LLCTransactionDetailsModal({
                 </div>
 
                 <div className="field" style={{ margin: 0 }}>
-                  <label htmlFor="edit-cap-after" style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text)' }}>
+                  <label htmlFor="edit-cap-after" style={{ fontSize: 'var(--fs-1)', fontWeight: 500, color: 'var(--text)' }}>
                     <Mi n="trending_up" />رأس المال بعد الزيادة (الجديد)
                   </label>
                   <input
@@ -322,12 +322,12 @@ export default function LLCTransactionDetailsModal({
                   gap: '12px',
                   background: 'color-mix(in srgb, var(--accent-fill) 8%, transparent)',
                   border: '1px solid color-mix(in srgb, var(--accent-fill) 25%, transparent)',
-                  padding: '14px',
-                  borderRadius: 'var(--r-md)',
+                  padding: '16px',
+                  borderRadius: 'var(--r-sm)',
                 }}
               >
                 <div className="field" style={{ margin: 0 }}>
-                  <label htmlFor="edit-seller-name" style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text)' }}>
+                  <label htmlFor="edit-seller-name" style={{ fontSize: 'var(--fs-1)', fontWeight: 500, color: 'var(--text)' }}>
                     <Mi n="person" />اسم البائع (المتنازل)
                   </label>
                   <input
@@ -341,7 +341,7 @@ export default function LLCTransactionDetailsModal({
                 </div>
 
                 <div className="field" style={{ margin: 0 }}>
-                  <label htmlFor="edit-buyer-name" style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text)' }}>
+                  <label htmlFor="edit-buyer-name" style={{ fontSize: 'var(--fs-1)', fontWeight: 500, color: 'var(--text)' }}>
                     <Mi n="handshake" />اسم المشتري (المتنازل له)
                   </label>
                   <input
@@ -384,8 +384,8 @@ export default function LLCTransactionDetailsModal({
 
             {/* Row 4: Lacks */}
             <div className="field">
-              <label htmlFor="edit-lacks" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span className="material-symbols-outlined text-[16px] text-[var(--warn)]">warning</span>
+              <label htmlFor="edit-lacks" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <span className="material-symbols-outlined text-base text-[var(--warn)]">warning</span>
                 <span>النواقص والمستندات المطلوبة</span>
               </label>
               <textarea
@@ -414,7 +414,7 @@ export default function LLCTransactionDetailsModal({
             {/* Row 6: Fee, Phone, Priority, Lawyer */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '12px', background: 'var(--surface-2)', padding: '12px', borderRadius: 'var(--r-sm)', border: '1px solid var(--line-soft)' }}>
               <div className="field" style={{ marginBottom: 0 }}>
-                <label htmlFor="edit-fee" style={{ fontSize: '12px' }}>المبلغ / الأتعاب (د.ع)</label>
+                <label htmlFor="edit-fee" style={{ fontSize: 'var(--fs-1)' }}>المبلغ / الأتعاب (د.ع)</label>
                 <input
                   id="edit-fee"
                   type="text"
@@ -426,7 +426,7 @@ export default function LLCTransactionDetailsModal({
               </div>
 
               <div className="field" style={{ marginBottom: 0 }}>
-                <label htmlFor="edit-phone" style={{ fontSize: '12px' }}>هاتف المتابعة</label>
+                <label htmlFor="edit-phone" style={{ fontSize: 'var(--fs-1)' }}>هاتف المتابعة</label>
                 <input
                   id="edit-phone"
                   type="text"
@@ -438,7 +438,7 @@ export default function LLCTransactionDetailsModal({
               </div>
 
               <div className="field" style={{ marginBottom: 0 }}>
-                <label htmlFor="edit-priority" style={{ fontSize: '12px' }}>الأولوية</label>
+                <label htmlFor="edit-priority" style={{ fontSize: 'var(--fs-1)' }}>الأولوية</label>
                 <select
                   id="edit-priority"
                   className="input"
@@ -453,7 +453,7 @@ export default function LLCTransactionDetailsModal({
               </div>
 
               <div className="field" style={{ marginBottom: 0 }}>
-                <label htmlFor="edit-lawyer" style={{ fontSize: '12px', fontWeight: 700, color: 'var(--accent)' }}>
+                <label htmlFor="edit-lawyer" style={{ fontSize: 'var(--fs-1)', fontWeight: 500, color: 'var(--accent)' }}>
                   المحامي المكلّف / المسؤول *
                 </label>
                 <select
@@ -493,9 +493,9 @@ export default function LLCTransactionDetailsModal({
               onClick={handleDelete}
               className="btn btn-danger"
               disabled={loading || deleting}
-              style={{ fontSize: '12.5px', padding: '8px 14px' }}
+              style={{ fontSize: 'var(--fs-2)', padding: '8px 16px' }}
             >
-              <span className="material-symbols-outlined text-[16px]">delete</span>
+              <span className="material-symbols-outlined text-base">delete</span>
               <span>{deleting ? 'جاري الحذف...' : 'حذف المعاملة'}</span>
             </button>
           </div>

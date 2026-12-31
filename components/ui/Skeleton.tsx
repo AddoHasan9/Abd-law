@@ -35,12 +35,12 @@ export function Skeleton({
 /** هيكل الكرت الزجاجي (Skeleton Glass Card) */
 export function SkeletonCard({ rows = 3 }: { rows?: number }) {
   return (
-    <div className="glass-card rounded-[24px] p-6 flex flex-col gap-4 border border-[var(--glass-border)] w-full">
+    <div className="glass-card rounded-lg p-6 flex flex-col gap-4 border border-[var(--glass-border)] w-full">
       <div className="flex items-center justify-between">
         <Skeleton width="40%" height="24px" borderRadius="10px" />
         <Skeleton width="60px" height="20px" borderRadius="999px" />
       </div>
-      <div className="flex flex-col gap-2.5 my-2">
+      <div className="flex flex-col gap-3 my-2">
         {Array.from({ length: rows }).map((_, i) => (
           <Skeleton key={i} width={i % 2 === 0 ? '90%' : '75%'} height="16px" borderRadius="6px" />
         ))}
@@ -55,7 +55,7 @@ export function SkeletonCard({ rows = 3 }: { rows?: number }) {
 /** هيكل جدول البيانات (Skeleton Table) */
 export function SkeletonTable({ rows = 5, cols = 6 }: { rows?: number; cols?: number }) {
   return (
-    <div className="glass-card rounded-[28px] overflow-hidden shadow-xl w-full border border-[var(--glass-border)]">
+    <div className="glass-card rounded-lg overflow-hidden shadow-modal w-full border border-[var(--glass-border)]">
       <div className="p-4 bg-[var(--surface-2)] border-b border-[var(--glass-border)] flex items-center justify-between">
         <Skeleton width="200px" height="20px" borderRadius="8px" />
         <Skeleton width="100px" height="32px" borderRadius="999px" />

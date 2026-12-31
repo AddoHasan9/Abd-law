@@ -11,7 +11,6 @@ CommandGroup,
 CommandItem,
 CommandSeparator,
 } from '@/components/ui/command'
-import { Sun, Moon, User } from 'lucide-react'
 import { NAV } from '@/lib/nav'
 import { Icon } from '@/components/ui/Icon'
 
@@ -80,7 +79,7 @@ export default function CommandPalette({
               onSelect={() => runCommand(onOpenProfile)}
               className="flex items-center gap-2 cursor-pointer"
             >
-              <User className="h-4 w-4 text-[var(--accent)]" />
+              <Icon name="user" className="h-4 w-4 text-[var(--accent)]" />
               <span>عرض وتعديل الملف الشخصي</span>
             </CommandItem>
           )}
@@ -90,8 +89,8 @@ export default function CommandPalette({
               onSelect={() => runCommand(onToggleTheme)}
               className="flex items-center gap-2 cursor-pointer"
             >
-              <Sun className="h-4 w-4 text-[var(--warn)] dark:hidden" />
-              <Moon className="h-4 w-4 text-[var(--accent)] hidden dark:block" />
+              <Icon name="sun" className="h-4 w-4 text-[var(--warn)] dark:hidden" />
+              <Icon name="moon" className="h-4 w-4 text-[var(--accent)] hidden dark:block" />
               <span>تبديل المظهر (فاتح / داكن)</span>
             </CommandItem>
           )}

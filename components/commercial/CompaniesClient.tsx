@@ -194,19 +194,19 @@ export default function CompaniesClient({ initialCompanies, clearances = [] }: P
         <div
           style={{
             padding: '12px 16px',
-            borderRadius: 'var(--r-md)',
+            borderRadius: 'var(--r-sm)',
             background: 'var(--ok-soft)',
             border: '1px solid var(--ok)',
             color: 'var(--ok)',
-            fontWeight: 700,
-            fontSize: '13px',
+            fontWeight: 500,
+            fontSize: 'var(--fs-2)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
           }}
         >
           <span>✓ {notification}</span>
-          <button type="button" onClick={() => setNotification(null)} style={{ border: 'none', background: 'none', color: 'var(--ok)', cursor: 'pointer', fontWeight: 800 }}>
+          <button type="button" onClick={() => setNotification(null)} style={{ border: 'none', background: 'none', color: 'var(--ok)', cursor: 'pointer', fontWeight: 700 }}>
             ✕
           </button>
         </div>
@@ -224,7 +224,7 @@ export default function CompaniesClient({ initialCompanies, clearances = [] }: P
             type="button"
             className="btn btn-primary"
             onClick={() => setIsNewCompanyOpen(true)}
-            style={{ padding: '8px 18px', fontSize: '13.5px', fontWeight: 700 }}
+            style={{ padding: '8px 16px', fontSize: 'var(--fs-3)', fontWeight: 500 }}
           >
             <Icon name="plus" />
             <span>تأسيس شركة جديدة</span>
@@ -276,7 +276,7 @@ export default function CompaniesClient({ initialCompanies, clearances = [] }: P
             value={searchTerm}
             onChange={e => setSearchTerm(e.target.value)}
             placeholder="ابحث باسم الشركة، المدير، رقم الشهادة، أو المهمة..."
-            style={{ paddingRight: '44px', paddingLeft: '14px', fontSize: '13px' }}
+            style={{ paddingRight: '48px', paddingLeft: '16px', fontSize: 'var(--fs-2)' }}
           />
         </div>
 

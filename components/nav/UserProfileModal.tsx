@@ -140,13 +140,13 @@ export default function UserProfileModal({ isOpen, onClose, profile }: Props) {
         }
       >
         {/* Modal Header */}
-        <div className="modal-head" style={{ borderBottom: '1px solid var(--line-soft)', padding: '16px 20px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <div className="modal-head" style={{ borderBottom: '1px solid var(--line-soft)', padding: '16px 24px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <div
               style={{
                 width: '36px',
                 height: '36px',
-                borderRadius: '10px',
+                borderRadius: 'var(--r-sm)',
                 background: 'var(--accent-soft)',
                 color: 'var(--accent)',
                 display: 'grid',
@@ -156,8 +156,8 @@ export default function UserProfileModal({ isOpen, onClose, profile }: Props) {
               <Icon name="user" style={{ width: 20, height: 20 }} />
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800 }}>الملف الشخصي</h3>
-              <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>
+              <h3 style={{ margin: 0, fontSize: 'var(--fs-4)', fontWeight: 700 }}>الملف الشخصي</h3>
+              <span style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>
                 معلومات الحساب والبيانات الشخصية الخاصة بك
               </span>
             </div>
@@ -173,7 +173,7 @@ export default function UserProfileModal({ isOpen, onClose, profile }: Props) {
         </div>
 
         {/* Modal Body */}
-        <form onSubmit={handleSubmit} className="modal-body" style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '18px', overflowY: 'auto' }}>
+        <form onSubmit={handleSubmit} className="modal-body" style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '16px', overflowY: 'auto' }}>
           {error && (
             <div className="login-err" style={{ margin: 0 }}>
               {error}
@@ -181,7 +181,7 @@ export default function UserProfileModal({ isOpen, onClose, profile }: Props) {
           )}
 
           {success && (
-            <div style={{ padding: '10px 14px', background: 'var(--ok-soft)', border: '1px solid var(--ok)', borderRadius: 'var(--r-md)', color: 'var(--ok)', fontSize: '13px', fontWeight: 700 }}>
+            <div style={{ padding: '12px 16px', background: 'var(--ok-soft)', border: '1px solid var(--ok)', borderRadius: 'var(--r-sm)', color: 'var(--ok)', fontSize: 'var(--fs-2)', fontWeight: 500 }}>
               {success}
             </div>
           )}
@@ -192,7 +192,7 @@ export default function UserProfileModal({ isOpen, onClose, profile }: Props) {
               display: 'flex',
               alignItems: 'center',
               gap: '16px',
-              padding: '14px',
+              padding: '16px',
               borderRadius: 'var(--r-lg)',
               background: 'var(--surface-2)',
               border: '1px solid var(--line-soft)',
@@ -206,13 +206,13 @@ export default function UserProfileModal({ isOpen, onClose, profile }: Props) {
                   borderRadius: '50%',
                   background: 'linear-gradient(135deg, var(--accent) 0%, var(--accent-fill) 100%)',
                   color: 'var(--on-fill)',
-                  fontSize: '24px',
-                  fontWeight: 800,
+                  fontSize: 'var(--fs-6)',
+                  fontWeight: 700,
                   display: 'grid',
                   placeItems: 'center',
                   overflow: 'hidden',
                   border: '3px solid var(--surface)',
-                  boxShadow: 'var(--shadow-1)',
+                  boxShadow: 'var(--sh-card)',
                 }}
               >
                 {avatarUrl ? (
@@ -238,7 +238,7 @@ export default function UserProfileModal({ isOpen, onClose, profile }: Props) {
                   display: 'grid',
                   placeItems: 'center',
                   cursor: 'pointer',
-                  fontSize: '12px',
+                  fontSize: 'var(--fs-1)',
                 }}
                 title="تغيير الصورة الشخصية"
                 aria-label="تغيير الصورة الشخصية"
@@ -254,15 +254,15 @@ export default function UserProfileModal({ isOpen, onClose, profile }: Props) {
               />
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '3px', flex: 1, minWidth: 0 }}>
-              <div style={{ fontSize: '15px', fontWeight: 800, color: 'var(--text)' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', flex: 1, minWidth: 0 }}>
+              <div style={{ fontSize: 'var(--fs-4)', fontWeight: 700, color: 'var(--text)' }}>
                 {displayName}
               </div>
-              <div style={{ fontSize: '12px', color: 'var(--text-3)' }}>
+              <div style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>
                 {profile?.email || 'muntadhar@khazraji-law.com'}
               </div>
               <div style={{ marginTop: '2px' }}>
-                <span className="tag tag-blue" style={{ fontSize: '12px', fontWeight: 700 }}>
+                <span className="tag tag-blue" style={{ fontSize: 'var(--fs-1)', fontWeight: 500 }}>
                   {roleLabel}
                 </span>
               </div>
@@ -270,9 +270,9 @@ export default function UserProfileModal({ isOpen, onClose, profile }: Props) {
           </div>
 
           {/* Form Fields Grid */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }}>
             <div className="field">
-              <label style={{ fontSize: '12.5px', fontWeight: 700, color: 'var(--text)', marginBottom: '5px' }}>
+              <label style={{ fontSize: 'var(--fs-2)', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>
                 الاسم الكامل *
               </label>
               <input
@@ -286,7 +286,7 @@ export default function UserProfileModal({ isOpen, onClose, profile }: Props) {
             </div>
 
             <div className="field">
-              <label style={{ fontSize: '12.5px', fontWeight: 700, color: 'var(--text)', marginBottom: '5px' }}>
+              <label style={{ fontSize: 'var(--fs-2)', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>
                 رقم الهاتف
               </label>
               <input
@@ -299,7 +299,7 @@ export default function UserProfileModal({ isOpen, onClose, profile }: Props) {
             </div>
 
             <div className="field">
-              <label style={{ fontSize: '12.5px', fontWeight: 700, color: 'var(--text)', marginBottom: '5px' }}>
+              <label style={{ fontSize: 'var(--fs-2)', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>
                 العمر (بالسنوات)
               </label>
               <input
@@ -314,7 +314,7 @@ export default function UserProfileModal({ isOpen, onClose, profile }: Props) {
             </div>
 
             <div className="field">
-              <label style={{ fontSize: '12.5px', fontWeight: 700, color: 'var(--text)', marginBottom: '5px' }}>
+              <label style={{ fontSize: 'var(--fs-2)', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>
                 الجنس
               </label>
               <div style={{ display: 'flex', gap: '8px' }}>
@@ -324,12 +324,12 @@ export default function UserProfileModal({ isOpen, onClose, profile }: Props) {
                   style={{
                     flex: 1,
                     padding: '8px 12px',
-                    borderRadius: 'var(--r-md)',
+                    borderRadius: 'var(--r-sm)',
                     border: gender === 'male' ? '1.5px solid var(--accent)' : '1px solid var(--line-soft)',
                     background: gender === 'male' ? 'var(--accent-soft)' : 'var(--surface-2)',
                     color: gender === 'male' ? 'var(--accent)' : 'var(--text)',
-                    fontWeight: 700,
-                    fontSize: '13px',
+                    fontWeight: 500,
+                    fontSize: 'var(--fs-2)',
                     cursor: 'pointer',
                     transition: 'all 150ms ease',
                   }}
@@ -342,12 +342,12 @@ export default function UserProfileModal({ isOpen, onClose, profile }: Props) {
                   style={{
                     flex: 1,
                     padding: '8px 12px',
-                    borderRadius: 'var(--r-md)',
+                    borderRadius: 'var(--r-sm)',
                     border: gender === 'female' ? '1.5px solid var(--bad)' : '1px solid var(--line-soft)',
                     background: gender === 'female' ? 'color-mix(in srgb, var(--bad-fill) 10%, transparent)' : 'var(--surface-2)',
                     color: gender === 'female' ? 'var(--bad)' : 'var(--text)',
-                    fontWeight: 700,
-                    fontSize: '13px',
+                    fontWeight: 500,
+                    fontSize: 'var(--fs-2)',
                     cursor: 'pointer',
                     transition: 'all 150ms ease',
                   }}
@@ -359,7 +359,7 @@ export default function UserProfileModal({ isOpen, onClose, profile }: Props) {
           </div>
 
           {/* Modal Footer Buttons */}
-          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', paddingTop: '10px', borderTop: '1px solid var(--line-soft)', marginTop: '6px' }}>
+          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px', paddingTop: '12px', borderTop: '1px solid var(--line-soft)', marginTop: '8px' }}>
             <button
               type="button"
               onClick={onClose}
@@ -372,7 +372,7 @@ export default function UserProfileModal({ isOpen, onClose, profile }: Props) {
               type="submit"
               className="btn btn-primary"
               disabled={loading}
-              style={{ minWidth: '130px', fontWeight: 700 }}
+              style={{ minWidth: '130px', fontWeight: 500 }}
             >
               {loading ? 'جاري الحفظ...' : 'حفظ التغييرات'}
             </button>

@@ -187,12 +187,12 @@ export default function NewCompanyModal({ isOpen, onClose }: Props) {
         
         {/* Head */}
         <div className="modal-head">
-          <div className="co-ico" style={{ width: '40px', height: '40px', borderRadius: '12px', background: 'var(--accent-soft)', color: 'var(--accent)', display: 'grid', placeItems: 'center' }}>
+          <div className="co-ico" style={{ width: '40px', height: '40px', borderRadius: 'var(--r-sm)', background: 'var(--accent-soft)', color: 'var(--accent)', display: 'grid', placeItems: 'center' }}>
             <Icon name="build" />
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
             <h3>تأسيس شركة جديدة</h3>
-            <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>إدخال تفاصيل العميل، الأتعاب، المساهمين، والخدمات المشمولة</span>
+            <span style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>إدخال تفاصيل العميل، الأتعاب، المساهمين، والخدمات المشمولة</span>
           </div>
           <button type="button" onClick={onClose} className="icon-btn" aria-label="إغلاق">
             <Icon name="x" />
@@ -201,15 +201,15 @@ export default function NewCompanyModal({ isOpen, onClose }: Props) {
 
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="cs-form">
-          <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+          <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
           {/* 1. بيانات الشركة الأساسية */}
           <div style={{ borderBottom: '1px solid var(--line-soft)', paddingBottom: '16px' }}>
-            <h4 style={{ fontSize: '14.5px', fontWeight: 700, color: 'var(--accent)', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <h4 style={{ fontSize: 'var(--fs-3)', fontWeight: 700, color: 'var(--accent)', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
               <Icon name="build" />
               <span>بيانات الشركة والتأسيس</span>
             </h4>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               <div className="field">
                 <label htmlFor="modal-co-name">اسم الشركة *</label>
                 <input
@@ -224,7 +224,7 @@ export default function NewCompanyModal({ isOpen, onClose }: Props) {
                 />
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }}>
                 <div className="field">
                   <label htmlFor="modal-co-capital">رأس المال (د.ع) *</label>
                   <input
@@ -284,12 +284,12 @@ export default function NewCompanyModal({ isOpen, onClose }: Props) {
 
           {/* 3. الأتعاب والخدمات المشمولة */}
           <div style={{ borderBottom: '1px solid var(--line-soft)', paddingBottom: '16px' }}>
-            <h4 style={{ fontSize: '14.5px', fontWeight: 700, color: 'var(--accent)', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <h4 style={{ fontSize: 'var(--fs-3)', fontWeight: 700, color: 'var(--accent)', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
               <Icon name="wallet" />
               <span>تفاصيل المعاملة والأتعاب والخدمات</span>
             </h4>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px' }}>
                 <div className="field">
                   <label htmlFor="modal-tx-status">حالة المعاملة</label>
@@ -329,7 +329,7 @@ export default function NewCompanyModal({ isOpen, onClose }: Props) {
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px' }}>
                 <div className="field">
-                  <label htmlFor="modal-tx-lawyer" style={{ fontWeight: 700, color: 'var(--accent)' }}>
+                  <label htmlFor="modal-tx-lawyer" style={{ fontWeight: 500, color: 'var(--accent)' }}>
                     المحامي المكلّف / المسؤول *
                   </label>
                   <select
@@ -370,7 +370,7 @@ export default function NewCompanyModal({ isOpen, onClose }: Props) {
           </div>
 
           {/* 4. الملاحظات والنواقص */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '14px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px' }}>
             <div className="field">
               <label htmlFor="modal-co-notes">ملاحظات المعاملة والتفاصيل</label>
               <textarea
@@ -397,13 +397,13 @@ export default function NewCompanyModal({ isOpen, onClose }: Props) {
           </div>
 
           {/* Foot */}
-          <div className="modal-foot" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          <div className="modal-foot" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {error && (
               <div className="login-err" style={{ width: '100%', marginBottom: 0 }}>
                 <Mi n="warning" />{error}
               </div>
             )}
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '10px', width: '100%' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '12px', width: '100%' }}>
               <button type="submit" className="btn btn-primary" disabled={loading} style={{ minWidth: '160px' }}>
                 {loading ? 'جاري التأسيس...' : 'تأسيس الشركة'}
               </button>

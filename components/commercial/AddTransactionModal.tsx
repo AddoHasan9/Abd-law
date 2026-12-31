@@ -127,7 +127,7 @@ export default function AddTransactionModal({ isOpen, onClose, companies, lawyer
         
         {/* Head */}
         <div className="modal-head">
-          <div className="co-ico" style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'var(--accent-soft)', color: 'var(--accent)', display: 'grid', placeItems: 'center' }}>
+          <div className="co-ico" style={{ width: '36px', height: '36px', borderRadius: 'var(--r-sm)', background: 'var(--accent-soft)', color: 'var(--accent)', display: 'grid', placeItems: 'center' }}>
             <Icon name="brief" />
           </div>
           <h3>أضف معاملة تجارية جديدة</h3>
@@ -138,7 +138,7 @@ export default function AddTransactionModal({ isOpen, onClose, companies, lawyer
 
         {/* Form Container */}
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden' }}>
-          <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+          <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             {error && (
               <div className="login-err" style={{ marginBottom: 0 }}>
                 {error}
@@ -147,16 +147,16 @@ export default function AddTransactionModal({ isOpen, onClose, companies, lawyer
 
             {/* Dual Searchable Company Input */}
             <div className="field" style={{ position: 'relative', width: '100%' }} ref={autocompleteRef}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
-                <label htmlFor="tx-co-search" style={{ margin: 0, fontSize: '13px', fontWeight: 700 }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
+                <label htmlFor="tx-co-search" style={{ margin: 0, fontSize: 'var(--fs-2)', fontWeight: 500 }}>
                   الشركة المرتبطة (اختيار مسجلة أو كتابة يدوية) <span style={{ color: 'var(--bad)' }}>*</span>
                 </label>
                 {selectedCompany ? (
-                  <span style={{ fontSize: '12px', color: 'var(--ok)', fontWeight: 700 }}>
+                  <span style={{ fontSize: 'var(--fs-1)', color: 'var(--ok)', fontWeight: 500 }}>
                     ✓ شركة مسجلة
                   </span>
                 ) : companySearch.trim() ? (
-                  <span style={{ fontSize: '12px', color: 'var(--accent)', fontWeight: 700 }}>
+                  <span style={{ fontSize: 'var(--fs-1)', color: 'var(--accent)', fontWeight: 500 }}>
                     ✎ كتابة يدوية
                   </span>
                 ) : null}
@@ -167,7 +167,7 @@ export default function AddTransactionModal({ isOpen, onClose, companies, lawyer
                   id="tx-co-search"
                   type="text"
                   className="input"
-                  style={{ width: '100%', minHeight: '44px', fontSize: '14px', padding: '10px 14px' }}
+                  style={{ width: '100%', minHeight: '44px', fontSize: 'var(--fs-3)', padding: '12px 16px' }}
                   value={companySearch}
                   onChange={e => {
                     setCompanySearch(e.target.value)
@@ -195,8 +195,8 @@ export default function AddTransactionModal({ isOpen, onClose, companies, lawyer
                     overflowY: 'auto',
                     background: 'var(--surface)',
                     border: '1px solid var(--line)',
-                    borderRadius: 'var(--r-md)',
-                    boxShadow: 'var(--shadow-3)',
+                    borderRadius: 'var(--r-sm)',
+                    boxShadow: 'var(--sh-modal)',
                     zIndex: 99999,
                   }}
                 >
@@ -208,16 +208,16 @@ export default function AddTransactionModal({ isOpen, onClose, companies, lawyer
                         setIsDropdownOpen(false)
                       }}
                       style={{
-                        padding: '10px 14px',
-                        fontSize: '12.5px',
+                        padding: '12px 16px',
+                        fontSize: 'var(--fs-2)',
                         cursor: 'pointer',
                         borderBottom: '1px solid var(--line-soft)',
                         background: 'var(--surface-2)',
                         color: 'var(--accent)',
-                        fontWeight: 700,
+                        fontWeight: 500,
                         display: 'flex',
                         alignItems: 'center',
-                        gap: '6px',
+                        gap: '8px',
                       }}
                     >
                       <Icon name="plus" />
@@ -235,8 +235,8 @@ export default function AddTransactionModal({ isOpen, onClose, companies, lawyer
                         setIsDropdownOpen(false)
                       }}
                       style={{
-                        padding: '10px 14px',
-                        fontSize: '13px',
+                        padding: '12px 16px',
+                        fontSize: 'var(--fs-2)',
                         cursor: 'pointer',
                         borderBottom: '1px solid var(--line-soft)',
                         background: selectedCompany?.id === c.id ? 'var(--accent-soft)' : 'transparent',
@@ -246,8 +246,8 @@ export default function AddTransactionModal({ isOpen, onClose, companies, lawyer
                         justifyContent: 'space-between',
                       }}
                     >
-                      <span style={{ fontWeight: 700 }}>{c.name}</span>
-                      <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>({c.kind || 'شركة'})</span>
+                      <span style={{ fontWeight: 500 }}>{c.name}</span>
+                      <span style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>({c.kind || 'شركة'})</span>
                     </div>
                   ))}
                 </div>
@@ -277,7 +277,7 @@ export default function AddTransactionModal({ isOpen, onClose, companies, lawyer
               </div>
 
               <div className="field">
-                <label htmlFor="tx-lawyer" style={{ fontWeight: 700, color: 'var(--accent)' }}>
+                <label htmlFor="tx-lawyer" style={{ fontWeight: 500, color: 'var(--accent)' }}>
                   المحامي المكلّف / المسؤول *
                 </label>
                 <select id="tx-lawyer" name="lawyer_id" className="input" required defaultValue={activeLawyers[0]?.id || ''}>

@@ -333,7 +333,7 @@ export default function CommercialClient({ heading = 'المعاملات الت�
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
       <PageHeader icon="work" tone="indigo" title={heading} subtitle="كل المعاملات التجارية وحالاتها والمحامين المكلفين بها" />
 
       {/* Toast Notification */}
@@ -347,11 +347,11 @@ export default function CommercialClient({ heading = 'المعاملات الت�
             zIndex: 99999,
             backgroundColor: 'var(--ok-fill)',
             color: 'var(--on-fill)',
-            padding: '10px 18px',
-            borderRadius: '10px',
-            fontWeight: 600,
-            fontSize: '13px',
-            boxShadow: '0 10px 15px -3px rgb(var(--shade) / .15)',
+            padding: '12px 16px',
+            borderRadius: 'var(--r-sm)',
+            fontWeight: 500,
+            fontSize: 'var(--fs-2)',
+            boxShadow: 'var(--sh-card)',
           }}
         >
           {toastMsg}
@@ -361,9 +361,9 @@ export default function CommercialClient({ heading = 'المعاملات الت�
 
       {/* Incomplete Records Warning Banner */}
       {incompleteCount > 0 && (
-        <div className="p-4 rounded-2xl bg-accent/10 border border-accent/30 text-[var(--warn)] flex items-center justify-between flex-wrap gap-3 font-semibold text-xs shadow-xs">
-          <div className="flex items-center gap-2.5">
-            <span className="material-symbols-outlined text-[20px] text-[var(--warn)]">warning</span>
+        <div className="p-4 rounded-lg bg-accent/10 border border-accent/30 text-[var(--warn)] flex items-center justify-between flex-wrap gap-3 font-medium text-xs shadow-card">
+          <div className="flex items-center gap-3">
+            <span className="material-symbols-outlined text-xl text-[var(--warn)]">warning</span>
             <span>
               تنبيه سلامة البيانات: يرجى الملاحظة أنه يوجد <strong className="text-[var(--warn)] num">{incompleteCount}</strong> سجل غير مكتمل (ينقصه اسم الشركة أو نوع الخدمة).
             </span>
@@ -371,9 +371,9 @@ export default function CommercialClient({ heading = 'المعاملات الت�
           <button
             type="button"
             onClick={() => setOnlyIncompleteFilter(!onlyIncompleteFilter)}
-            className={`px-3.5 py-1.5 rounded-xl border text-xs font-bold transition ${
+            className={`px-4 py-2 rounded-md border text-xs font-medium transition ${
               onlyIncompleteFilter
-                ? 'bg-accent-fill text-on-fill border-accent shadow-xs'
+                ? 'bg-accent-fill text-on-fill border-accent shadow-card'
                 : 'bg-transparent text-[var(--warn)] border-accent/40 hover:bg-accent/15'
             }`}
           >
@@ -383,17 +383,17 @@ export default function CommercialClient({ heading = 'المعاملات الت�
       )}
 
       {/* Toolbar with Search, Filters & Action Button */}
-      <div className="bg-[var(--surface-glass)] p-3 sm:p-4 rounded-[20px] border border-[var(--border)] shadow-xs flex flex-col gap-3">
+      <div className="bg-[var(--surface-glass)] p-3 sm:p-4 rounded-lg border border-[var(--border)] shadow-card flex flex-col gap-3">
         {/* Row 1: Search Bar & Primary Actions */}
-        <div className="flex items-center gap-2.5 flex-wrap sm:flex-nowrap">
+        <div className="flex items-center gap-3 flex-wrap sm:flex-nowrap">
           <div className="relative flex-1 min-w-[200px]">
-            <span className="material-symbols-outlined absolute right-3.5 top-1/2 -translate-y-1/2 text-[18px] text-[var(--text-3)] pointer-events-none">
+            <span className="material-symbols-outlined absolute right-3.5 top-1/2 -translate-y-1/2 text-xl text-[var(--text-3)] pointer-events-none">
               search
             </span>
             <input aria-label="ابحث بالشركة، المحامي، أو الملاحظات"
               type="text"
-              style={{ paddingRight: '44px', paddingLeft: '36px' }}
-              className="w-full h-10 search-input rounded-xl bg-[var(--surface-2)] border border-[var(--line-soft)] focus:border-[var(--accent)] focus:bg-[var(--surface)] text-xs font-medium text-[var(--text)] placeholder:text-[var(--text-3)] transition-all outline-none"
+              style={{ paddingRight: '48px', paddingLeft: '32px' }}
+              className="w-full h-10 search-input rounded-md bg-[var(--surface-2)] border border-[var(--line-soft)] focus:border-[var(--accent)] focus:bg-[var(--surface)] text-xs font-medium text-[var(--text)] placeholder:text-[var(--text-3)] transition-all outline-none"
               placeholder="ابحث بالشركة، المحامي، أو الملاحظات..."
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
@@ -402,7 +402,7 @@ export default function CommercialClient({ heading = 'المعاملات الت�
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute left-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[var(--surface-3)] text-[var(--text-3)] hover:text-[var(--text)] text-[12px] flex items-center justify-center cursor-pointer"
+                className="absolute left-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[var(--surface-3)] text-[var(--text-3)] hover:text-[var(--text)] text-xs flex items-center justify-center cursor-pointer"
                 title="مسح البحث"
               >
                 ✕
@@ -416,7 +416,7 @@ export default function CommercialClient({ heading = 'المعاملات الت�
             onClick={handleExportExcel}
             title="تصدير جدول المعاملات إلى ملف بيانات إكسل"
           >
-            <span className="material-symbols-outlined text-[18px]">download</span>
+            <span className="material-symbols-outlined text-xl">download</span>
             <span>تصدير ملف إكسل</span>
           </button>
 
@@ -424,10 +424,10 @@ export default function CommercialClient({ heading = 'المعاملات الت�
             <button
               type="button"
               onClick={clearFilters}
-              className="h-10 px-3 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-[var(--text-3)] hover:text-bad font-bold text-xs flex items-center justify-center gap-1.5 transition border border-[var(--line-soft)] shrink-0 cursor-pointer"
+              className="h-10 px-3 rounded-md bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-[var(--text-3)] hover:text-bad font-medium text-xs flex items-center justify-center gap-2 transition border border-[var(--line-soft)] shrink-0 cursor-pointer"
               title="إعادة تعيين جميع الفلاتر"
             >
-              <span className="material-symbols-outlined text-[16px]">filter_alt_off</span>
+              <span className="material-symbols-outlined text-base">filter_alt_off</span>
               <span>مسح الفلاتر</span>
             </button>
           )}
@@ -505,7 +505,7 @@ export default function CommercialClient({ heading = 'المعاملات الت�
             text="ستظهر هنا كل المعاملات المسجلة في القسم التجاري فور إضافتها."
           />
         ) : !filteredRows.length ? (
-          <div className="py-14 px-6 text-center text-sm font-semibold text-[var(--text-3)]">
+          <div className="py-12 px-6 text-center text-sm font-medium text-[var(--text-3)]">
             لا توجد معاملات مطابقة للفلاتر المحددة.
           </div>
         ) : view === 'board' ? (
@@ -551,7 +551,7 @@ export default function CommercialClient({ heading = 'المعاملات الت�
           {/* Floating Dropdown Card */}
           <div
             ref={menuRef}
-            className="menu-pop fixed z-[999999] min-w-[200px] max-w-[90vw] bg-[var(--surface)] border border-[var(--glass-border)] rounded-2xl shadow-2xl p-1.5 text-right flex flex-col gap-1 backdrop-blur-2xl animate-scale-in"
+            className="menu-pop fixed z-[999999] min-w-[200px] max-w-[90vw] bg-[var(--surface)] border border-[var(--glass-border)] rounded-lg shadow-modal p-2 text-right flex flex-col gap-1 backdrop-blur-2xl animate-scale-in"
             role="menu"
             style={{
               top: `${menuCoords.top}px`,
@@ -580,9 +580,9 @@ export default function CommercialClient({ heading = 'المعاملات الت�
                 }
               }}
               role="menuitem"
-              className="menu-item flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-semibold text-[var(--text)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-right"
+              className="menu-item flex items-center gap-3 w-full px-3 py-2 rounded-md text-xs font-medium text-[var(--text)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-right"
             >
-              <span className="material-symbols-outlined text-[16px] text-[var(--accent)]">visibility</span>
+              <span className="material-symbols-outlined text-base text-[var(--accent)]">visibility</span>
               <span>{activeMenuTx.type === 'formation' || activeMenuTx.type === 'tasis' ? 'فتح تفاصيل وسير عمل التأسيس' : 'فتح تفاصيل الشركة'}</span>
             </button>
 
@@ -596,9 +596,9 @@ export default function CommercialClient({ heading = 'المعاملات الت�
                 setEditTx(cur)
               }}
               role="menuitem"
-              className="menu-item flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-semibold hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-right"
+              className="menu-item flex items-center gap-3 w-full px-3 py-2 rounded-md text-xs font-medium hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-right"
             >
-              <span className="material-symbols-outlined text-[16px] text-[var(--warn)]">edit_note</span>
+              <span className="material-symbols-outlined text-base text-[var(--warn)]">edit_note</span>
               <span>{(!activeMenuTx.company_id || !activeMenuTx.type) ? 'تصحيح وإكمال السجل' : 'تعديل المعاملة'}</span>
             </button>
 
@@ -612,9 +612,9 @@ export default function CommercialClient({ heading = 'المعاملات الت�
                 setAssignLawyerTx(cur)
               }}
               role="menuitem"
-              className="menu-item flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-semibold text-[var(--text)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-right"
+              className="menu-item flex items-center gap-3 w-full px-3 py-2 rounded-md text-xs font-medium text-[var(--text)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-right"
             >
-              <span className="material-symbols-outlined text-[16px] text-[var(--accent)]">person_add</span>
+              <span className="material-symbols-outlined text-base text-[var(--accent)]">person_add</span>
               <span>تعيين المحامي المسؤول</span>
             </button>
 
@@ -628,9 +628,9 @@ export default function CommercialClient({ heading = 'المعاملات الت�
                 handleArchive(id)
               }}
               role="menuitem"
-              className="menu-item flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-semibold text-[var(--text-2)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-right"
+              className="menu-item flex items-center gap-3 w-full px-3 py-2 rounded-md text-xs font-medium text-[var(--text-2)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-right"
             >
-              <span className="material-symbols-outlined text-[16px] text-text3">archive</span>
+              <span className="material-symbols-outlined text-base text-text3">archive</span>
               <span>أرشفة المعاملة</span>
             </button>
 
@@ -646,9 +646,9 @@ export default function CommercialClient({ heading = 'المعاملات الت�
                 handleDelete(id)
               }}
               role="menuitem"
-              className="menu-item flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-semibold text-[var(--bad)] hover:bg-bad/10 transition-colors cursor-pointer text-right"
+              className="menu-item flex items-center gap-3 w-full px-3 py-2 rounded-md text-xs font-medium text-[var(--bad)] hover:bg-bad/10 transition-colors cursor-pointer text-right"
             >
-              <span className="material-symbols-outlined text-[16px] text-[var(--bad)]">delete</span>
+              <span className="material-symbols-outlined text-base text-[var(--bad)]">delete</span>
               <span>حذف المعاملة</span>
             </button>
           </div>

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Tajawal } from 'next/font/google'
 import { MATERIAL_ICONS_HREF } from '@/lib/icon-names'
+import { IconSprite } from '@/components/ui/Icon'
 import { Toaster } from '@/components/ui/Toaster'
 import { ConfirmHost } from '@/components/ui/ConfirmDialog'
 import { ModalManager } from '@/components/ui/ModalManager'
@@ -13,11 +14,10 @@ import '@/styles/cases.css'
 import '@/styles/clearance.css'
 import '@/styles/horizon.css'
 
-// IBM Plex Sans Arabic: أوضح للأرقام والنص العربي في الجداول (أوزانه حتى 700؛ الأثقل يُعرض 700)
 const plex = Tajawal({
   // خط الموقع: Tajawal (اختيار المستخدم) — عربي + لاتيني
   subsets: ['arabic', 'latin'],
-  weight: ['400', '500', '700', '800'],
+  weight: ['400', '500', '700'],
   variable: '--font-plex',
   display: 'swap',
 })
@@ -76,6 +76,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="min-h-screen antialiased bg-[var(--bg)] text-[var(--text)] transition-colors duration-200">
+        <IconSprite />
         <QueryProvider>
           <Toaster />
           <ConfirmHost />

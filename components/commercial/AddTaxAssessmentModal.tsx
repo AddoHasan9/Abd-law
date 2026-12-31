@@ -205,7 +205,7 @@ export default function AddTaxAssessmentModal({
             style={{
               width: '38px',
               height: '38px',
-              borderRadius: '12px',
+              borderRadius: 'var(--r-sm)',
               background: 'var(--accent-soft)',
               color: 'var(--accent)',
               display: 'grid',
@@ -216,10 +216,10 @@ export default function AddTaxAssessmentModal({
             <Icon name="doc" />
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800 }}>
+            <h3 style={{ margin: 0, fontSize: 'var(--fs-4)', fontWeight: 700 }}>
               {editingAssessment ? 'تعديل ملف التحاسب الضريبي' : 'فتح وإضافة ملف تحاسب ضريبي جديد'}
             </h3>
-            <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>
+            <span style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>
               متابعة التحاسب عن العقود والاستيرادات وإصدار براءة الذمة الضريبية
             </span>
           </div>
@@ -230,7 +230,7 @@ export default function AddTaxAssessmentModal({
 
         {/* Form Body */}
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden' }}>
-          <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '16px', padding: '20px' }}>
+          <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '16px', padding: '24px' }}>
             {error && (
               <div className="login-err" style={{ marginBottom: 0 }}>
                 {error}
@@ -270,7 +270,7 @@ export default function AddTaxAssessmentModal({
                   value={year}
                   onChange={e => setYear(Number(e.target.value))}
                   className="input num"
-                  style={{ fontWeight: 700, color: 'var(--accent)' }}
+                  style={{ fontWeight: 500, color: 'var(--accent)' }}
                   required
                 >
                   {yearOptions.map(y => (
@@ -345,76 +345,76 @@ export default function AddTaxAssessmentModal({
             </div>
 
             {/* 5. Contracts & Commitments Details Block */}
-            <div style={{ padding: '14px 16px', borderRadius: '14px', background: 'var(--surface-2)', border: '1px solid var(--line-soft)', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <div style={{ padding: '16px 16px', borderRadius: 'var(--r-sm)', background: 'var(--surface-2)', border: '1px solid var(--line-soft)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <div style={{ width: '28px', height: '28px', borderRadius: '8px', background: 'var(--accent-soft)', color: 'var(--accent)', display: 'grid', placeItems: 'center' }}>
+                <div style={{ width: '28px', height: '28px', borderRadius: 'var(--r-sm)', background: 'var(--accent-soft)', color: 'var(--accent)', display: 'grid', placeItems: 'center' }}>
                   <Icon name="doc" style={{ width: '16px', height: '16px' }} />
                 </div>
                 <div>
-                  <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text)' }}>العقود والتعهدات الخاضعة للتحاسب</span>
-                  <p style={{ fontSize: '12px', color: 'var(--text-3)', margin: 0 }}>تثبيت تفاصيل العقود المبرمة وجهات التعاقد ومبالغها</p>
+                  <span style={{ fontSize: 'var(--fs-2)', fontWeight: 500, color: 'var(--text)' }}>العقود والتعهدات الخاضعة للتحاسب</span>
+                  <p style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)', margin: 0 }}>تثبيت تفاصيل العقود المبرمة وجهات التعاقد ومبالغها</p>
                 </div>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '10px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '12px' }}>
                 <div className="field" style={{ margin: 0 }}>
-                  <label htmlFor="tax-f7" style={{ fontSize: '12px' }}>تفاصيل العقود المبرمة والجهات</label>
+                  <label htmlFor="tax-f7" style={{ fontSize: 'var(--fs-1)' }}>تفاصيل العقود المبرمة والجهات</label>
                   <input id="tax-f7"
                     type="text"
                     placeholder="مثال: عقد تجهيز مع وزارة التجارة، عقد خدمات..."
                     value={contractsInfo}
                     onChange={e => setContractsInfo(e.target.value)}
                     className="input"
-                    style={{ height: '36px', fontSize: '12.5px' }}
+                    style={{ height: '36px', fontSize: 'var(--fs-2)' }}
                   />
                 </div>
                 <div className="field" style={{ margin: 0 }}>
-                  <label htmlFor="tax-f8" style={{ fontSize: '12px' }}>إجمالي مبالغ العقود (د.ع)</label>
+                  <label htmlFor="tax-f8" style={{ fontSize: 'var(--fs-1)' }}>إجمالي مبالغ العقود (د.ع)</label>
                   <input id="tax-f8"
                     type="text"
                     placeholder="مثال: 50,000,000"
                     value={contractsAmount}
                     onChange={e => setContractsAmount(formatNumberWithCommas(e.target.value))}
                     className="input num"
-                    style={{ height: '36px', fontSize: '12.5px' }}
+                    style={{ height: '36px', fontSize: 'var(--fs-2)' }}
                   />
                 </div>
               </div>
             </div>
 
             {/* 6. Imports & Customs Manifest Block */}
-            <div style={{ padding: '14px 16px', borderRadius: '14px', background: 'var(--surface-2)', border: '1px solid var(--line-soft)', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <div style={{ padding: '16px 16px', borderRadius: 'var(--r-sm)', background: 'var(--surface-2)', border: '1px solid var(--line-soft)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <div style={{ width: '28px', height: '28px', borderRadius: '8px', background: 'var(--accent-soft)', color: 'var(--accent)', display: 'grid', placeItems: 'center' }}>
+                <div style={{ width: '28px', height: '28px', borderRadius: 'var(--r-sm)', background: 'var(--accent-soft)', color: 'var(--accent)', display: 'grid', placeItems: 'center' }}>
                   <Icon name="brief" style={{ width: '16px', height: '16px' }} />
                 </div>
                 <div>
-                  <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text)' }}>الاستيرادات والمنافيست الجمركي</span>
-                  <p style={{ fontSize: '12px', color: 'var(--text-3)', margin: 0 }}>تثبيت الإجازات الاستيرادية والمنافذ الحدودية والقيم الإجمالية</p>
+                  <span style={{ fontSize: 'var(--fs-2)', fontWeight: 500, color: 'var(--text)' }}>الاستيرادات والمنافيست الجمركي</span>
+                  <p style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)', margin: 0 }}>تثبيت الإجازات الاستيرادية والمنافذ الحدودية والقيم الإجمالية</p>
                 </div>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '10px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '12px' }}>
                 <div className="field" style={{ margin: 0 }}>
-                  <label htmlFor="tax-f9" style={{ fontSize: '12px' }}>تفاصيل الإجازات الاستيرادية والمنافذ</label>
+                  <label htmlFor="tax-f9" style={{ fontSize: 'var(--fs-1)' }}>تفاصيل الإجازات الاستيرادية والمنافذ</label>
                   <input id="tax-f9"
                     type="text"
                     placeholder="مثال: استيراد قطع غيار عبر منفذ أم قصر، منفذ سفوان..."
                     value={importsInfo}
                     onChange={e => setImportsInfo(e.target.value)}
                     className="input"
-                    style={{ height: '36px', fontSize: '12.5px' }}
+                    style={{ height: '36px', fontSize: 'var(--fs-2)' }}
                   />
                 </div>
                 <div className="field" style={{ margin: 0 }}>
-                  <label htmlFor="tax-f10" style={{ fontSize: '12px' }}>قيمة الاستيرادات الإجمالية</label>
+                  <label htmlFor="tax-f10" style={{ fontSize: 'var(--fs-1)' }}>قيمة الاستيرادات الإجمالية</label>
                   <input id="tax-f10"
                     type="text"
                     placeholder="مثال: 120,000,000"
                     value={importsAmount}
                     onChange={e => setImportsAmount(formatNumberWithCommas(e.target.value))}
                     className="input num"
-                    style={{ height: '36px', fontSize: '12.5px' }}
+                    style={{ height: '36px', fontSize: 'var(--fs-2)' }}
                   />
                 </div>
               </div>
@@ -429,7 +429,7 @@ export default function AddTaxAssessmentModal({
                   value={status}
                   onChange={e => setStatus(e.target.value as typeof status)}
                   className="input"
-                  style={{ fontWeight: 700 }}
+                  style={{ fontWeight: 500 }}
                 >
                   <option value="in_progress">قيد الإجراء والمراجعة</option>
                   <option value="auditing">قيد التدقيق والتخمين</option>
@@ -451,14 +451,14 @@ export default function AddTaxAssessmentModal({
             </div>
 
             {status === 'tax_cleared' && (
-              <div style={{ padding: '14px 16px', borderRadius: '14px', background: 'var(--ok-soft)', border: '1px solid var(--ok)', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <div style={{ padding: '16px 16px', borderRadius: 'var(--r-sm)', background: 'var(--ok-soft)', border: '1px solid var(--ok)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                <span style={{ fontSize: 'var(--fs-2)', fontWeight: 500, color: 'var(--text)', display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <Icon name="check" style={{ width: '16px', height: '16px', color: 'var(--ok)' }} />
                   <span>بيانات براءة الذمة الضريبية الصادرة:</span>
                 </span>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                   <div className="field" style={{ margin: 0 }}>
-                    <label htmlFor="tax-f13" style={{ fontSize: '12px' }}>رقم كتاب براءة الذمة</label>
+                    <label htmlFor="tax-f13" style={{ fontSize: 'var(--fs-1)' }}>رقم كتاب براءة الذمة</label>
                     <input id="tax-f13"
                       type="text"
                       placeholder="رقم كتاب البراءة"
@@ -468,7 +468,7 @@ export default function AddTaxAssessmentModal({
                     />
                   </div>
                   <div className="field" style={{ margin: 0 }}>
-                    <label htmlFor="tax-f14" style={{ fontSize: '12px' }}>رقم وصل الدفع الضريبي</label>
+                    <label htmlFor="tax-f14" style={{ fontSize: 'var(--fs-1)' }}>رقم وصل الدفع الضريبي</label>
                     <input id="tax-f14"
                       type="text"
                       placeholder="رقم وصل الدفع"

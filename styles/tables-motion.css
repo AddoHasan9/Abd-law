@@ -4,8 +4,8 @@
 .data-panel {
   background: var(--surface);
   border: 1px solid var(--line-soft);
-  border-radius: 20px;
-  box-shadow: var(--shadow-1, 0 1px 3px rgb(var(--shade) / .06));
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-card);
   overflow: hidden;
 }
 .data-panel-head {
@@ -13,7 +13,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px 18px;
+  padding: 16px 16px;
   background: color-mix(in srgb, var(--accent) 7%, var(--surface));
   border-bottom: 1px solid color-mix(in srgb, var(--accent) 16%, var(--line-soft));
 }
@@ -26,38 +26,38 @@
 .data-panel-icon {
   width: 40px;
   height: 40px;
-  border-radius: 12px;
+  border-radius: var(--r-sm);
   flex: none;
   display: grid;
   place-items: center;
   background: var(--accent);
   color: var(--on-fill);
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 30%, transparent);
+  box-shadow: none;
 }
-.data-panel-icon .material-symbols-outlined { font-size: 20px; }
+.data-panel-icon .material-symbols-outlined { font-size: var(--fs-5); }
 .data-panel-head h2 {
   margin: 0;
-  font-size: 15.5px;
-  font-weight: 800;
+  font-size: var(--fs-4);
+  font-weight: 700;
   line-height: 1.35;
   color: var(--text);
 }
 .data-panel-head p {
   margin: 2px 0 0;
-  font-size: 12px;
+  font-size: var(--fs-1);
   font-weight: 500;
   line-height: 1.5;
   color: var(--text-3);
 }
 .data-panel-count {
   white-space: nowrap;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: var(--fs-1);
+  font-weight: 500;
   color: var(--accent);
   background: var(--surface);
   border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
   padding: 4px 12px;
-  border-radius: 999px;
+  border-radius: var(--r-full);
 }
 /* رأس أعمدة الجدول: أهدأ من رأس القائمة وأوضح من الصفوف */
 .data-panel thead tr {
@@ -65,26 +65,26 @@
   border-bottom: 1px solid var(--line-soft);
 }
 .data-panel thead th {
-  font-size: 12px !important;
-  font-weight: 700 !important;
+  font-size: var(--fs-1) !important;
+  font-weight: 500 !important;
   color: var(--text-3) !important;
-  padding-top: 10px !important;
-  padding-bottom: 10px !important;
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
   white-space: nowrap;
 }
 .data-panel tbody tr { background: var(--surface); }
 @media (max-width: 640px) {
-  .data-panel { border-radius: 16px; }
-  .data-panel-head { padding: 12px 14px; align-items: flex-start; }
-  .data-panel-icon { width: 36px; height: 36px; border-radius: 10px; }
-  .data-panel-head h2 { font-size: 14.5px; }
+  .data-panel { border-radius: var(--r-lg); }
+  .data-panel-head { padding: 12px 16px; align-items: flex-start; }
+  .data-panel-icon { width: 36px; height: 36px; border-radius: var(--r-sm); }
+  .data-panel-head h2 { font-size: var(--fs-3); }
   .data-panel-head p { display: none; }
 }
 
 /* شريط تمرير رفيع للقوائم الداخلية (كان الصنف مستخدماً بدون تعريف) */
 .custom-scrollbar { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
-.custom-scrollbar::-webkit-scrollbar-thumb { background: var(--line); border-radius: 99px; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: var(--line); border-radius: var(--r-full); }
 
 /* ============================================================
    نظام الحركة الموحّد — CSS فقط، خفيف، ويحترم «تقليل الحركة»
@@ -207,9 +207,9 @@
   max-width: 420px;
   background: var(--surface);
   border: 1px solid var(--line-soft);
-  border-radius: 20px;
-  padding: 20px;
-  box-shadow: 0 24px 48px -12px rgb(var(--shade) / .35);
+  border-radius: var(--r-lg);
+  padding: 24px;
+  box-shadow: var(--sh-modal);
   animation: confirmIn .22s var(--ease-out, ease-out) both;
 }
 .confirm-veil.is-closing { animation: confirmVeilOut .14s ease-in both; }
@@ -223,8 +223,8 @@
   .confirm-veil { place-items: end center; padding: 0; }
   .confirm-card {
     max-width: none;
-    border-radius: 22px 22px 0 0;
-    padding: 20px 18px calc(18px + env(safe-area-inset-bottom));
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
+    padding: 24px 16px calc(16px + env(safe-area-inset-bottom));
     animation-name: confirmSheetIn;
   }
   @keyframes confirmSheetIn { from { transform: translateY(100%); } }

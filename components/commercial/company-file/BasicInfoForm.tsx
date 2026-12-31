@@ -38,11 +38,11 @@ export default function BasicInfoForm({ handleSaveBasicInfo, name, canEdit, setN
   return (
     <form onSubmit={handleSaveBasicInfo} className="card card-pad" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '8px' }}>
-        <h3 style={{ margin: 0, fontSize: '15px', color: 'var(--accent)', fontWeight: 800 }}>البيانات الأساسية والمالية التفصيلية</h3>
-        <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>رأس المال والأتعاب والرسوم الرسمية</span>
+        <h3 style={{ margin: 0, fontSize: 'var(--fs-4)', color: 'var(--accent)', fontWeight: 700 }}>البيانات الأساسية والمالية التفصيلية</h3>
+        <span style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>رأس المال والأتعاب والرسوم الرسمية</span>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }}>
         <div className="field">
           <label htmlFor="co360-name">اسم الشركة الرسمية *</label>
           <input id="co360-name" type="text" className="input" value={name} disabled={!canEdit} onChange={e => setName(e.target.value)} required />
@@ -85,25 +85,25 @@ export default function BasicInfoForm({ handleSaveBasicInfo, name, canEdit, setN
       </div>
 
       {/* Accounting Expenses & Breakdown Sub-section */}
-      <div style={{ background: 'var(--surface-2)', padding: '16px', borderRadius: 'var(--r-md)', border: '1px solid var(--line-soft)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-        <div style={{ fontSize: '13px', fontWeight: 800, color: 'var(--accent)' }}>
+      <div style={{ background: 'var(--surface-2)', padding: '16px', borderRadius: 'var(--r-sm)', border: '1px solid var(--line-soft)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+        <div style={{ fontSize: 'var(--fs-2)', fontWeight: 500, color: 'var(--accent)' }}>
           تفاصيل التكاليف والأتعاب المحاسبية والرسوم الحكومية
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px' }}>
           <div className="field">
-            <label htmlFor="co360-accountant" style={{ fontSize: '12px' }}>أتعاب المحاسب (د.ع)</label>
+            <label htmlFor="co360-accountant" style={{ fontSize: 'var(--fs-1)' }}>أتعاب المحاسب (د.ع)</label>
             <input id="co360-accountant" type="text" className="input num" value={accountantFee} disabled={!canEdit} onChange={e => setAccountantFee(formatNumberWithCommas(e.target.value))} placeholder="0" />
           </div>
           <div className="field">
-            <label htmlFor="co360-registration" style={{ fontSize: '12px' }}>رسوم التسجيل (د.ع)</label>
+            <label htmlFor="co360-registration" style={{ fontSize: 'var(--fs-1)' }}>رسوم التسجيل (د.ع)</label>
             <input id="co360-registration" type="text" className="input num" value={registrationFee} disabled={!canEdit} onChange={e => setRegistrationFee(formatNumberWithCommas(e.target.value))} placeholder="0" />
           </div>
           <div className="field">
-            <label htmlFor="co360-gov" style={{ fontSize: '12px' }}>الرسوم الحكومية (د.ع)</label>
+            <label htmlFor="co360-gov" style={{ fontSize: 'var(--fs-1)' }}>الرسوم الحكومية (د.ع)</label>
             <input id="co360-gov" type="text" className="input num" value={govFee} disabled={!canEdit} onChange={e => setGovFee(formatNumberWithCommas(e.target.value))} placeholder="0" />
           </div>
           <div className="field">
-            <label htmlFor="co360-other" style={{ fontSize: '12px' }}>مصاريف أخرى (د.ع)</label>
+            <label htmlFor="co360-other" style={{ fontSize: 'var(--fs-1)' }}>مصاريف أخرى (د.ع)</label>
             <input id="co360-other" type="text" className="input num" value={otherExpenses} disabled={!canEdit} onChange={e => setOtherExpenses(formatNumberWithCommas(e.target.value))} placeholder="0" />
           </div>
         </div>
@@ -115,7 +115,7 @@ export default function BasicInfoForm({ handleSaveBasicInfo, name, canEdit, setN
       </div>
 
       {canEdit && (
-        <div style={{ display: 'flex', justifyContent: 'flex-end', paddingTop: '6px' }}>
+        <div style={{ display: 'flex', justifyContent: 'flex-end', paddingTop: '8px' }}>
           <button type="submit" className="btn btn-primary" disabled={loading}>
             {loading ? 'جاري الحفظ...' : 'حفظ التغييرات الأساسية والمالية'}
           </button>

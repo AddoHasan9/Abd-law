@@ -55,6 +55,15 @@ const SYMBOLS = {
   "plus": <symbol key="plus" id="ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M5 12h14" /></symbol>,
   "chev": <symbol key="chev" id="ic-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></symbol>,
   "build2": <symbol key="build2" id="ic-build2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3 3 8v11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8z" /><path d="M9.5 21v-6h5v6" /></symbol>,
+  "mail": <symbol key="mail" id="ic-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="4" width="20" height="16" rx="3" /><path d="m3 7 8 5.5a2 2 0 0 0 2 0L21 7" /></symbol>,
+  "lock": <symbol key="lock" id="ic-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5" /><path d="M8 11V7.5a4 4 0 0 1 8 0V11" /></symbol>,
+  "eye": <symbol key="eye" id="ic-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /></symbol>,
+  "eyeoff": <symbol key="eyeoff" id="ic-eyeoff" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M9.9 5.2A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-2.5 3.4M6.3 6.7A16 16 0 0 0 2 12s3.6 7 10 7a10 10 0 0 0 4.7-1.2M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18" /></symbol>,
+  "loader": <symbol key="loader" id="ic-loader" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a9 9 0 1 1-6.2-8.550" /></symbol>,
+  "arrow": <symbol key="arrow" id="ic-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M11 6l-6 6 6 6" /></symbol>,
+  "tick": <symbol key="tick" id="ic-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></symbol>,
+  "ticks": <symbol key="ticks" id="ic-ticks" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="m2 12.5 4.5 4.5L15 8M11.5 16.5l.5.5L22 7" /></symbol>,
+  "receipt": <symbol key="receipt" id="ic-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 3v18l2.5-1.5L10 21l2-1.5L14 21l2.5-1.5L19 21V3l-2.5 1.5L14 3l-2 1.5L10 3 7.5 4.5 5 3Z" /><path d="M9 9h6M9 13h6" /></symbol>,
 }
 
 /** يُدرَج مرة واحدة في التخطيط — يعرّف كل الرموز */

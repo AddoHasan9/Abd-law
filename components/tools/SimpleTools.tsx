@@ -183,8 +183,8 @@ export function MergePdf() {
                 <li key={f.id}>
                   <span className="tool-list-n num">{i + 1}</span>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-bold text-[13px]">{f.file.name}</p>
-                    <p className="text-[12px] text-[var(--text-3)] num">{f.pages} صفحة — {formatBytes(f.file.size)}</p>
+                    <p className="truncate font-medium text-ui">{f.file.name}</p>
+                    <p className="text-xs text-[var(--text-3)] num">{f.pages} صفحة — {formatBytes(f.file.size)}</p>
                   </div>
                   <button type="button" className="tool-mini" aria-label="تقديم" onClick={() => move(i, -1)} disabled={i === 0}><span className="material-symbols-outlined">keyboard_arrow_up</span></button>
                   <button type="button" className="tool-mini" aria-label="تأخير" onClick={() => move(i, 1)} disabled={i === files.length - 1}><span className="material-symbols-outlined">keyboard_arrow_down</span></button>

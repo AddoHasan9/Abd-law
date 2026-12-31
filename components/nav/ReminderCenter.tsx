@@ -142,7 +142,7 @@ export default function ReminderCenter() {
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <Icon name="clock" style={{ color: 'var(--accent)' }} />
-              <span style={{ fontSize: '14px', fontWeight: 700 }}>التذكيرات الشخصية</span>
+              <span style={{ fontSize: 'var(--fs-3)', fontWeight: 500 }}>التذكيرات الشخصية</span>
             </div>
             <button
               type="button"
@@ -155,10 +155,10 @@ export default function ReminderCenter() {
                 border: 'none',
                 background: 'var(--accent-fill)',
                 color: 'var(--on-fill)',
-                padding: '4px 10px',
+                padding: '4px 12px',
                 borderRadius: 'var(--r-sm)',
-                fontSize: '12px',
-                fontWeight: 700,
+                fontSize: 'var(--fs-1)',
+                fontWeight: 500,
                 cursor: 'pointer',
               }}
             >
@@ -169,11 +169,11 @@ export default function ReminderCenter() {
           {/* List */}
           <div style={{ flex: 1, overflowY: 'auto', padding: '8px 0' }}>
             {loading && activeReminders.length === 0 ? (
-              <div style={{ padding: '24px', textAlign: 'center', color: 'var(--text-3)', fontSize: '13px' }}>
+              <div style={{ padding: '24px', textAlign: 'center', color: 'var(--text-3)', fontSize: 'var(--fs-2)' }}>
                 جاري جلب التذكيرات...
               </div>
             ) : activeReminders.length === 0 ? (
-              <div style={{ padding: '32px 16px', textAlign: 'center', color: 'var(--text-3)', fontSize: '12.5px' }}>
+              <div style={{ padding: '32px 16px', textAlign: 'center', color: 'var(--text-3)', fontSize: 'var(--fs-2)' }}>
                 لا توجد تذكيرات قائمة حالياً 
               </div>
             ) : (
@@ -198,17 +198,17 @@ export default function ReminderCenter() {
                   />}
 
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text)' }}>
+                    <div style={{ fontSize: 'var(--fs-2)', fontWeight: 500, color: 'var(--text)' }}>
                       {item.title}
                     </div>
 
                     {item.notes && (
-                      <div style={{ fontSize: '12px', color: 'var(--text-2)', lineHeight: 1.4 }}>
+                      <div style={{ fontSize: 'var(--fs-1)', color: 'var(--text-2)', lineHeight: 1.4 }}>
                         {item.notes}
                       </div>
                     )}
 
-                    <div style={{ fontSize: '12px', color: 'var(--text-3)', marginTop: '2px', display: 'flex', gap: '8px' }}>
+                    <div style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)', marginTop: '2px', display: 'flex', gap: '8px' }}>
                       {item.due_date && (
                         <span><Mi n="event" />{item.due_date}{item.due_time && <><Mi n="schedule" className="ms-2" />{item.due_time}</>}{repeatShort(item.repeat) && <span className="rem-repeat">🔁 {repeatShort(item.repeat)}</span>}</span>
                       )}

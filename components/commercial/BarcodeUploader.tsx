@@ -146,7 +146,7 @@ export default function BarcodeUploader({
           win.document.write(`
             <html>
               <head><title>معاينة باركود الشركة</title></head>
-              <body style="margin:0;padding:40px;background:#0f172a;display:flex;align-items:center;justify-content:center;min-height:100vh;">
+              <body style="margin:0;padding:48px;background:#0f172a;display:flex;align-items:center;justify-content:center;min-height:100vh;">
                 <img src="${fileUrl}" style="max-width:90%;max-height:90vh;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,0.5);" />
               </body>
             </html>
@@ -176,10 +176,10 @@ export default function BarcodeUploader({
         <div
           style={{
             position: 'relative',
-            padding: '14px 12px',
+            padding: '16px 12px',
             background: 'var(--accent-soft)',
             border: '1.5px dashed color-mix(in srgb, var(--text-3) 50%, transparent)',
-            borderRadius: '12px',
+            borderRadius: 'var(--r-sm)',
             display: 'flex',
             alignItems: 'center',
             gap: '12px',
@@ -204,7 +204,7 @@ export default function BarcodeUploader({
             style={{
               width: '36px',
               height: '36px',
-              borderRadius: '10px',
+              borderRadius: 'var(--r-sm)',
               background: 'var(--accent-soft)',
               color: 'var(--accent)',
               display: 'grid',
@@ -212,15 +212,15 @@ export default function BarcodeUploader({
               flexShrink: 0,
             }}
           >
-            <span className="material-symbols-outlined text-[20px] animate-spin">sync</span>
+            <span className="material-symbols-outlined text-xl animate-spin">sync</span>
           </div>
 
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '12px', fontWeight: 800, color: 'var(--text)' }}>
+              <span style={{ fontSize: 'var(--fs-1)', fontWeight: 500, color: 'var(--text)' }}>
                 جاري معالجة وثيقة / باركود الوديعة...
               </span>
-              <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--accent)' }} className="num">
+              <span style={{ fontSize: 'var(--fs-1)', fontWeight: 500, color: 'var(--accent)' }} className="num">
                 {uploadProgress}%
               </span>
             </div>
@@ -230,9 +230,9 @@ export default function BarcodeUploader({
                 width: '100%',
                 height: '4px',
                 background: 'var(--surface-3)',
-                borderRadius: '999px',
+                borderRadius: 'var(--r-full)',
                 overflow: 'hidden',
-                marginTop: '6px',
+                marginTop: '8px',
               }}
             >
               <div
@@ -241,7 +241,7 @@ export default function BarcodeUploader({
                   height: '100%',
                   background: 'linear-gradient(90deg, var(--accent), var(--accent-fill))',
                   transition: 'width 0.25s ease',
-                  borderRadius: '999px',
+                  borderRadius: 'var(--r-full)',
                 }}
               />
             </div>
@@ -260,7 +260,7 @@ export default function BarcodeUploader({
             else void showError('تعذّر تحميل الملف المحفوظ. حاول مجدداً', 'الباركود')
           }}
         >
-          <span className="material-symbols-outlined text-[18px]" aria-hidden>qr_code_2</span>
+          <span className="material-symbols-outlined text-xl" aria-hidden>qr_code_2</span>
           {fetching ? 'جارٍ التحميل…' : 'عرض الملف المحفوظ'}
         </button>
       ) : fileUrl ? (
@@ -269,7 +269,7 @@ export default function BarcodeUploader({
           style={{
             background: 'linear-gradient(135deg, color-mix(in srgb, var(--ok-fill) 8%, transparent) 0%, var(--surface) 100%)',
             border: '1px solid color-mix(in srgb, var(--ok-fill) 30%, transparent)',
-            borderRadius: '10px',
+            borderRadius: 'var(--r-sm)',
             padding: '8px 12px',
             display: 'flex',
             alignItems: 'center',
@@ -278,7 +278,7 @@ export default function BarcodeUploader({
             flexWrap: 'wrap',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             {/* Thumbnail or PDF Badge */}
             {isPdf ? (
               <button
@@ -287,7 +287,7 @@ export default function BarcodeUploader({
                 style={{
                   width: '36px',
                   height: '36px',
-                  borderRadius: '8px',
+                  borderRadius: 'var(--r-sm)',
                   background: 'color-mix(in srgb, var(--bad-fill) 12%, transparent)',
                   border: '1px solid color-mix(in srgb, var(--bad-fill) 30%, transparent)',
                   color: 'var(--bad)',
@@ -298,7 +298,7 @@ export default function BarcodeUploader({
                 }}
                 title="اضغط لمعاينة وتنزيل ملف PDF"
               >
-                <span className="material-symbols-outlined text-[20px]">picture_as_pdf</span>
+                <span className="material-symbols-outlined text-xl">picture_as_pdf</span>
               </button>
             ) : (
               <button
@@ -307,7 +307,7 @@ export default function BarcodeUploader({
                 style={{
                   position: 'relative',
                   cursor: 'pointer',
-                  borderRadius: '8px',
+                  borderRadius: 'var(--r-sm)',
                   overflow: 'hidden',
                   border: '1px solid color-mix(in srgb, var(--ok-fill) 40%, transparent)',
                   background: 'var(--surface)',
@@ -338,27 +338,27 @@ export default function BarcodeUploader({
 
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                <span className="material-symbols-outlined text-[var(--ok)] text-[16px]">verified</span>
-                <span style={{ fontSize: '12px', fontWeight: 800, color: 'var(--ok)' }}>
+                <span className="material-symbols-outlined text-[var(--ok)] text-base">verified</span>
+                <span style={{ fontSize: 'var(--fs-1)', fontWeight: 500, color: 'var(--ok)' }}>
                   {isPdf ? 'مستند PDF الوديعة معتمد ✓' : 'باركود / QR الشركة معتمد ✓'}
                 </span>
               </div>
-              <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>
+              <span style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>
                 {isPdf ? 'ملف PDF إلكتروني رسمي' : 'أُغلقت المحطة الرابعة'}
               </span>
             </div>
           </div>
 
           {/* Action Buttons */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <button
               type="button"
               onClick={() => setLightboxOpen(true)}
               className="btn btn-ghost"
-              style={{ fontSize: '12px', padding: '3px 8px', display: 'flex', alignItems: 'center', gap: '3px', color: 'var(--text)' }}
+              style={{ fontSize: 'var(--fs-1)', padding: '4px 8px', display: 'flex', alignItems: 'center', gap: '4px', color: 'var(--text)' }}
               title="معاينة وتكبير المستند"
             >
-              <span className="material-symbols-outlined text-[14px]">
+              <span className="material-symbols-outlined text-sm">
                 {isPdf ? 'visibility' : 'fullscreen'}
               </span>
               <span>معاينة</span>
@@ -368,10 +368,10 @@ export default function BarcodeUploader({
               type="button"
               onClick={handleDownloadFile}
               className="btn btn-ghost"
-              style={{ fontSize: '12px', padding: '3px 8px', display: 'flex', alignItems: 'center', gap: '3px', color: 'var(--ok)' }}
+              style={{ fontSize: 'var(--fs-1)', padding: '4px 8px', display: 'flex', alignItems: 'center', gap: '4px', color: 'var(--ok)' }}
               title="تحميل الملف إلى جهازك"
             >
-              <span className="material-symbols-outlined text-[14px]">download</span>
+              <span className="material-symbols-outlined text-sm">download</span>
               <span>تحميل</span>
             </button>
 
@@ -380,10 +380,10 @@ export default function BarcodeUploader({
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 className="btn btn-ghost"
-                style={{ fontSize: '12px', padding: '3px 8px', color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: '3px' }}
+                style={{ fontSize: 'var(--fs-1)', padding: '4px 8px', color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: '4px' }}
                 title="تحديث أو استبدال الملف"
               >
-                <span className="material-symbols-outlined text-[14px]">sync</span>
+                <span className="material-symbols-outlined text-sm">sync</span>
                 <span>تغيير</span>
               </button>
             )}
@@ -402,8 +402,8 @@ export default function BarcodeUploader({
           }}
           style={{
             cursor: disabled ? 'not-allowed' : 'pointer',
-            padding: '10px 14px',
-            borderRadius: '10px',
+            padding: '12px 16px',
+            borderRadius: 'var(--r-sm)',
             background: isDragging
               ? 'color-mix(in srgb, var(--text-3) 12%, transparent)'
               : 'var(--surface)',
@@ -413,17 +413,17 @@ export default function BarcodeUploader({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            gap: '10px',
+            gap: '12px',
             transition: 'all 0.2s ease',
           }}
           className="hover:border-[var(--accent)] transition-all group"
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <div
               style={{
                 width: '32px',
                 height: '32px',
-                borderRadius: '8px',
+                borderRadius: 'var(--r-sm)',
                 background: isDragging ? 'var(--accent)' : 'var(--accent-soft)',
                 color: isDragging ? 'var(--on-fill)' : 'var(--accent)',
                 display: 'grid',
@@ -431,14 +431,14 @@ export default function BarcodeUploader({
                 flexShrink: 0,
               }}
             >
-              <span className="material-symbols-outlined text-[18px]">cloud_upload</span>
+              <span className="material-symbols-outlined text-xl">cloud_upload</span>
             </div>
 
             <div style={{ textAlign: 'right' }}>
-              <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text)' }}>
+              <div style={{ fontSize: 'var(--fs-1)', fontWeight: 500, color: 'var(--text)' }}>
                 {isDragging ? 'أفلت الملف هنا' : 'رفع الباركود أو مستند الوديعة (صورة أو PDF)'}
               </div>
-              <div style={{ fontSize: '12px', color: 'var(--text-3)' }}>
+              <div style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>
                 المحطة 4 · يدعم PDF, PNG, JPG
               </div>
             </div>
@@ -446,12 +446,12 @@ export default function BarcodeUploader({
 
           <span
             style={{
-              fontSize: '12px',
-              fontWeight: 700,
+              fontSize: 'var(--fs-1)',
+              fontWeight: 500,
               color: 'var(--accent)',
               background: 'var(--surface-2)',
-              padding: '4px 10px',
-              borderRadius: '6px',
+              padding: '4px 12px',
+              borderRadius: 'var(--r-xs)',
               border: '1px solid var(--line-soft)',
               whiteSpace: 'nowrap',
             }}
@@ -480,28 +480,28 @@ export default function BarcodeUploader({
               position: 'relative',
               zIndex: 10,
               background: 'var(--surface)',
-              padding: '20px',
-              borderRadius: '18px',
+              padding: '24px',
+              borderRadius: 'var(--r-lg)',
               maxWidth: isPdf ? '880px' : '620px',
               width: '92vw',
               maxHeight: '92vh',
               display: 'flex',
               flexDirection: 'column',
-              gap: '14px',
-              boxShadow: '0 25px 60px rgb(var(--shade) / .4)',
+              gap: '16px',
+              boxShadow: 'var(--sh-modal)',
               border: '1px solid var(--line)',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '12px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span className="material-symbols-outlined text-[var(--ok)] text-[22px]">
+                <span className="material-symbols-outlined text-[var(--ok)] text-xl">
                   {isPdf ? 'picture_as_pdf' : 'qr_code_2'}
                 </span>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '15px', fontWeight: 800, color: 'var(--text)' }}>
+                  <h3 style={{ margin: 0, fontSize: 'var(--fs-4)', fontWeight: 700, color: 'var(--text)' }}>
                     {isPdf ? 'معاينة مستند PDF الوديعة' : 'معاينة باركود / QR الشركة الرسمي'}
                   </h3>
-                  <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>
+                  <span style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>
                     المحطة الرابعة لإطلاق الوديعة المصرفية
                   </span>
                 </div>
@@ -520,7 +520,7 @@ export default function BarcodeUploader({
               style={{
                 background: isPdf ? 'var(--surface-2)' : 'var(--surface)',
                 padding: isPdf ? 0 : '16px',
-                borderRadius: '12px',
+                borderRadius: 'var(--r-sm)',
                 display: 'grid',
                 placeItems: 'center',
                 overflow: 'auto',
@@ -531,7 +531,7 @@ export default function BarcodeUploader({
               {isPdf ? (
                 <iframe
                   src={fileUrl}
-                  style={{ width: '100%', height: '520px', borderRadius: '8px', border: 'none' }}
+                  style={{ width: '100%', height: '520px', borderRadius: 'var(--r-sm)', border: 'none' }}
                   title="PDF Viewer"
                 />
               ) : (
@@ -544,15 +544,15 @@ export default function BarcodeUploader({
               )}
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', paddingTop: '6px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', paddingTop: '8px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <button
                   type="button"
                   onClick={handleDownloadFile}
                   className="btn btn-primary"
-                  style={{ fontSize: '12px', padding: '6px 14px', display: 'flex', alignItems: 'center', gap: '5px' }}
+                  style={{ fontSize: 'var(--fs-1)', padding: '8px 16px', display: 'flex', alignItems: 'center', gap: '4px' }}
                 >
-                  <span className="material-symbols-outlined text-[16px]">download</span>
+                  <span className="material-symbols-outlined text-base">download</span>
                   <span>تحميل الملف</span>
                 </button>
 
@@ -560,9 +560,9 @@ export default function BarcodeUploader({
                   type="button"
                   onClick={handleOpenInNewTab}
                   className="btn btn-ghost"
-                  style={{ fontSize: '12px', padding: '6px 14px', display: 'flex', alignItems: 'center', gap: '5px' }}
+                  style={{ fontSize: 'var(--fs-1)', padding: '8px 16px', display: 'flex', alignItems: 'center', gap: '4px' }}
                 >
-                  <span className="material-symbols-outlined text-[16px]">open_in_new</span>
+                  <span className="material-symbols-outlined text-base">open_in_new</span>
                   <span>فتح في نافذة جديدة</span>
                 </button>
               </div>

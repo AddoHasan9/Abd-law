@@ -210,24 +210,24 @@ export default function DepositsClient({ deposits = [], companyId, clearances = 
       {notification && (
         <div
           style={{
-            padding: '14px 18px',
-            borderRadius: 'var(--r-md)',
+            padding: '16px 16px',
+            borderRadius: 'var(--r-sm)',
             background: 'var(--ok-soft)',
             border: '1px solid var(--ok)',
             color: 'var(--ok)',
-            fontWeight: 800,
-            fontSize: '15px',
+            fontWeight: 700,
+            fontSize: 'var(--fs-4)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            boxShadow: '0 4px 12px rgb(var(--shade) / .05)',
+            boxShadow: 'var(--sh-card)',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <Icon name="check" />
             <span>{notification}</span>
           </div>
-          <button type="button" onClick={() => setNotification(null)} style={{ border: 'none', background: 'none', color: 'var(--ok)', cursor: 'pointer', fontWeight: 800 }}>
+          <button type="button" onClick={() => setNotification(null)} style={{ border: 'none', background: 'none', color: 'var(--ok)', cursor: 'pointer', fontWeight: 700 }}>
             ✕
           </button>
         </div>
@@ -237,16 +237,16 @@ export default function DepositsClient({ deposits = [], companyId, clearances = 
       {selectedCompanyFocus && (
         <div
           style={{
-            padding: '10px 16px',
-            borderRadius: 'var(--r-md)',
+            padding: '12px 16px',
+            borderRadius: 'var(--r-sm)',
             background: 'var(--accent-soft)',
             border: '1px solid var(--accent)',
             color: 'var(--accent)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            fontSize: '13px',
-            fontWeight: 700,
+            fontSize: 'var(--fs-2)',
+            fontWeight: 500,
           }}
         >
           <span><Mi n="my_location" />تم تحديد الشركة المطلوبة وتصديرها للأعلى لمتابعة مسار الوديعة</span>
@@ -257,7 +257,7 @@ export default function DepositsClient({ deposits = [], companyId, clearances = 
               router.replace('/commercial/deposits')
             }}
             className="btn btn-ghost"
-            style={{ fontSize: '12px', padding: '2px 8px' }}
+            style={{ fontSize: 'var(--fs-1)', padding: '2px 8px' }}
           >
             إلغاء التحديد
           </button>
@@ -276,10 +276,10 @@ export default function DepositsClient({ deposits = [], companyId, clearances = 
             onClick={() => setFilterTab('all')}
             aria-pressed={filterTab === 'all'}
             className={`btn btn-ghost${filterTab === 'all' ? ' is-on' : ''}`}
-            style={{ fontSize: '13px', padding: '7px 16px', fontWeight: 700 }}
+            style={{ fontSize: 'var(--fs-2)', padding: '8px 16px', fontWeight: 500 }}
           >
             <span>الكل</span>
-            <span className="nav-num" style={{ marginRight: '6px' }}>{depositsList.length}</span>
+            <span className="nav-num" style={{ marginRight: '8px' }}>{depositsList.length}</span>
           </button>
 
           <button
@@ -287,10 +287,10 @@ export default function DepositsClient({ deposits = [], companyId, clearances = 
             onClick={() => setFilterTab('completed')}
             aria-pressed={filterTab === 'completed'}
             className={`btn btn-ghost${filterTab === 'completed' ? ' is-on' : ''}`}
-            style={{ fontSize: '13px', padding: '7px 16px', fontWeight: 700 }}
+            style={{ fontSize: 'var(--fs-2)', padding: '8px 16px', fontWeight: 500 }}
           >
             <span>المكتملة والمطلقة</span>
-            <span className="nav-num" style={{ marginRight: '6px' }}>{completedDeposits.length}</span>
+            <span className="nav-num" style={{ marginRight: '8px' }}>{completedDeposits.length}</span>
           </button>
         </div>
       </div>

@@ -136,15 +136,15 @@ export default function RemindersWidget({ companies = [], hideIfEmpty = false }:
         </button>
       }
     >
-      <div className="p-3 sm:p-4 flex flex-col gap-2.5 flex-1">
+      <div className="p-3 sm:p-4 flex flex-col gap-3 flex-1">
       {/* Tabs */}
       <div
         style={{
           display: 'flex',
           gap: '4px',
           background: 'var(--surface-2)',
-          padding: '2.5px',
-          borderRadius: 'var(--r-md)',
+          padding: '2px',
+          borderRadius: 'var(--r-sm)',
           border: '1px solid var(--line-soft)',
         }}
       >
@@ -153,14 +153,14 @@ export default function RemindersWidget({ companies = [], hideIfEmpty = false }:
           onClick={() => setActiveTab('pending')}
           style={{
             flex: 1,
-            padding: '4px 6px',
+            padding: '4px 8px',
             minHeight: '34px',
             border: 'none',
             borderRadius: 'var(--r-sm)',
             background: activeTab === 'pending' ? 'var(--surface)' : 'transparent',
             color: activeTab === 'pending' ? 'var(--accent)' : 'var(--text-2)',
             fontWeight: activeTab === 'pending' ? 700 : 500,
-            fontSize: '12px',
+            fontSize: 'var(--fs-1)',
             cursor: 'pointer',
           }}
         >
@@ -171,14 +171,14 @@ export default function RemindersWidget({ companies = [], hideIfEmpty = false }:
           onClick={() => setActiveTab('completed')}
           style={{
             flex: 1,
-            padding: '4px 6px',
+            padding: '4px 8px',
             minHeight: '34px',
             border: 'none',
             borderRadius: 'var(--r-sm)',
             background: activeTab === 'completed' ? 'var(--surface)' : 'transparent',
             color: activeTab === 'completed' ? 'var(--accent)' : 'var(--text-2)',
             fontWeight: activeTab === 'completed' ? 700 : 500,
-            fontSize: '12px',
+            fontSize: 'var(--fs-1)',
             cursor: 'pointer',
           }}
         >
@@ -189,14 +189,14 @@ export default function RemindersWidget({ companies = [], hideIfEmpty = false }:
           onClick={() => setActiveTab('archived')}
           style={{
             flex: 1,
-            padding: '4px 6px',
+            padding: '4px 8px',
             minHeight: '34px',
             border: 'none',
             borderRadius: 'var(--r-sm)',
             background: activeTab === 'archived' ? 'var(--surface)' : 'transparent',
             color: activeTab === 'archived' ? 'var(--accent)' : 'var(--text-2)',
             fontWeight: activeTab === 'archived' ? 700 : 500,
-            fontSize: '12px',
+            fontSize: 'var(--fs-1)',
             cursor: 'pointer',
           }}
         >
@@ -206,15 +206,15 @@ export default function RemindersWidget({ companies = [], hideIfEmpty = false }:
 
       {/* Content Groups */}
       {loading ? (
-        <div style={{ padding: '24px', textAlign: 'center', color: 'var(--text-3)', fontSize: '13px' }}>
+        <div style={{ padding: '24px', textAlign: 'center', color: 'var(--text-3)', fontSize: 'var(--fs-2)' }}>
           جاري تحميل التذكيرات...
         </div>
       ) : activeTab === 'pending' ? (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           {/* Overdue (Red) */}
           {overdueList.length > 0 && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--bad)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <div style={{ fontSize: 'var(--fs-1)', fontWeight: 500, color: 'var(--bad)', display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--bad-fill)' }} />
                 <span>متأخرة عن الموعد ({overdueList.length})</span>
               </div>
@@ -240,7 +240,7 @@ export default function RemindersWidget({ companies = [], hideIfEmpty = false }:
           {/* Today (Orange) */}
           {todayList.length > 0 && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--warn)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <div style={{ fontSize: 'var(--fs-1)', fontWeight: 500, color: 'var(--warn)', display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--warn)' }} />
                 <span>مستحقة اليوم ({todayList.length})</span>
               </div>
@@ -266,7 +266,7 @@ export default function RemindersWidget({ companies = [], hideIfEmpty = false }:
           {/* Upcoming (Blue) */}
           {upcomingList.length > 0 && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <div style={{ fontSize: 'var(--fs-1)', fontWeight: 500, color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--accent-fill)' }} />
                 <span>قادمة قريباً ({upcomingList.length})</span>
               </div>
@@ -292,7 +292,7 @@ export default function RemindersWidget({ companies = [], hideIfEmpty = false }:
           {/* Unscheduled (Gray) */}
           {unscheduledList.length > 0 && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-3)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <div style={{ fontSize: 'var(--fs-1)', fontWeight: 500, color: 'var(--text-3)', display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--text-3)' }} />
                 <span>تذكيرات وملاحظات قائمة ({unscheduledList.length})</span>
               </div>
@@ -324,13 +324,7 @@ export default function RemindersWidget({ companies = [], hideIfEmpty = false }:
                 {activeTab === 'pending' ? 'لا توجد تذكيرات مستحقة' : activeTab === 'completed' ? 'لا توجد تذكيرات مكتملة' : 'الأرشيف فارغ'}
               </p>
               {activeTab === 'pending' && (
-                <>
                   <p className="dash-empty-text">سجّل موعد جلسة أو مراجعة دائرة حتى ينبّهك النظام قبلها.</p>
-                  <button type="button" className="btn btn-sm btn-soft" onClick={() => { setEditingReminder(null); setIsModalOpen(true) }}>
-                    <span className="material-symbols-outlined" aria-hidden>add</span>
-                    تذكير جديد
-                  </button>
-                </>
               )}
             </div>
           )}
@@ -338,7 +332,7 @@ export default function RemindersWidget({ companies = [], hideIfEmpty = false }:
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
           {reminders.length === 0 ? (
-            <div style={{ padding: '24px', textAlign: 'center', color: 'var(--text-3)', fontSize: '13px' }}>
+            <div style={{ padding: '24px', textAlign: 'center', color: 'var(--text-3)', fontSize: 'var(--fs-2)' }}>
               لا توجد عناصر في هذا القسم
             </div>
           ) : (

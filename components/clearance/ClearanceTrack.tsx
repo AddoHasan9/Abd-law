@@ -89,7 +89,7 @@ export default function ClearanceTrack({ row, onChange, files = false }: { row: 
           <li key={s.key} className={s.date ? 'is-done' : i === current ? 'is-now' : ''}>
             <i aria-hidden>{s.date ? <Mi n="check" /> : i + 1}</i>
             <b>{s.label}</b>
-            <span className="num">{s.date ? formatDate(s.date) : i === current ? 'الآن' : ''}</span>
+            <span className="num">{s.date ? <><em>{formatDate(s.date).slice(0, 5)}</em>{formatDate(s.date).slice(5)}</> : i === current ? 'الآن' : ''}</span>
           </li>
         ))}
       </ol>

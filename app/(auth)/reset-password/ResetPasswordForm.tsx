@@ -83,8 +83,8 @@ export default function ResetPasswordForm() {
   if (done) {
     return (
       <div className="flex flex-col items-center text-center space-y-4 py-4">
-        <div className="w-16 h-16 rounded-2xl bg-ok/15 border border-ok/30 text-[var(--ok)] flex items-center justify-center shadow-lg shadow-ok/10">
-          <span className="material-symbols-outlined text-[32px]">check_circle</span>
+        <div className="w-16 h-16 rounded-lg bg-ok/15 border border-ok/30 text-[var(--ok)] flex items-center justify-center shadow-card/10">
+          <span className="material-symbols-outlined text-2xl">check_circle</span>
         </div>
         <h1 className="hz-lf-title">تم تغيير كلمة المرور بنجاح</h1>
         <p className="hz-lf-sub">
@@ -95,7 +95,7 @@ export default function ResetPasswordForm() {
           className="hz-lf-btn"
         >
           <span>الذهاب لتسجيل الدخول</span>
-          <span className="material-symbols-outlined text-[18px] rotate-180">arrow_right_alt</span>
+          <span className="material-symbols-outlined text-xl rotate-180">arrow_right_alt</span>
         </Link>
       </div>
     )
@@ -104,8 +104,8 @@ export default function ResetPasswordForm() {
   if (!ready) {
     return (
       <div className="flex flex-col items-center text-center space-y-4 py-4">
-        <div className="w-14 h-14 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center">
-          <span className="material-symbols-outlined text-[28px] animate-pulse">lock_reset</span>
+        <div className="w-14 h-14 rounded-lg bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center">
+          <span className="material-symbols-outlined text-2xl animate-pulse">lock_reset</span>
         </div>
         <h1 className="hz-lf-title">جارٍ التحقق من الرابط…</h1>
         <p className="hz-lf-sub">
@@ -126,14 +126,14 @@ export default function ResetPasswordForm() {
       </div>
 
       {error && (
-        <div className="flex items-center gap-2.5 p-3 rounded-xl bg-bad/10 border border-bad/25 text-[var(--bad)] text-xs font-semibold">
-          <span className="material-symbols-outlined text-[18px]">error</span>
+        <div className="flex items-center gap-3 p-3 rounded-lg bg-bad/10 border border-bad/25 text-[var(--bad)] text-xs font-medium">
+          <span className="material-symbols-outlined text-xl">error</span>
           <span>{error}</span>
         </div>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-4 text-right">
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           <label htmlFor="new-password" className="hz-lf-label">كلمة المرور الجديدة</label>
           <div className="relative group">
             <input
@@ -146,13 +146,13 @@ export default function ResetPasswordForm() {
               style={{ paddingRight: '48px', paddingLeft: '16px' }}
               className="auth-input hz-lf-input input-icon-right"
             />
-            <span className="hz-lf-ic material-symbols-outlined text-[18px]">
+            <span className="hz-lf-ic material-symbols-outlined text-xl">
               lock
             </span>
           </div>
         </div>
 
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           <label htmlFor="confirm-password" className="hz-lf-label">تأكيد كلمة المرور</label>
           <div className="relative group">
             <input
@@ -165,7 +165,7 @@ export default function ResetPasswordForm() {
               style={{ paddingRight: '48px', paddingLeft: '16px' }}
               className="auth-input hz-lf-input input-icon-right"
             />
-            <span className="hz-lf-ic material-symbols-outlined text-[18px]">
+            <span className="hz-lf-ic material-symbols-outlined text-xl">
               lock_reset
             </span>
           </div>

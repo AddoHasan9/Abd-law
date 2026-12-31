@@ -60,7 +60,7 @@ export default function CompaniesRegistryClient({ companies = [] }: Props) {
   })
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
       
       <PageHeader
         icon="domain"
@@ -69,12 +69,12 @@ export default function CompaniesRegistryClient({ companies = [] }: Props) {
         subtitle="المرجع الموحد للشركات المتأسسة والمسجلة بنظام المكتب — اضغط على أي شركة لفتح وتعديل أو حذف تفاصيلها"
         actions={
           <>
-<div style={{ display: 'flex', gap: '10px' }}>
+<div style={{ display: 'flex', gap: '12px' }}>
           <button
             type="button"
             className="btn btn-primary"
             onClick={() => setIsAddModalOpen(true)}
-            style={{ padding: '8px 18px', fontSize: '13.5px', fontWeight: 700 }}
+            style={{ padding: '8px 16px', fontSize: 'var(--fs-3)', fontWeight: 500 }}
           >
             <Icon name="plus" />
             <span>إضافة شركة</span>
@@ -103,7 +103,7 @@ export default function CompaniesRegistryClient({ companies = [] }: Props) {
             value={searchTerm}
             onChange={e => setSearchTerm(e.target.value)}
             placeholder="ابحث بالاسم، المدير المفوض، رقم الشهادة، مسجل الشركات، أو الضريبة..."
-            style={{ paddingRight: '44px', paddingLeft: '14px', fontSize: '13px' }}
+            style={{ paddingRight: '48px', paddingLeft: '16px', fontSize: 'var(--fs-2)' }}
           />
         </div>
 
@@ -114,7 +114,7 @@ export default function CompaniesRegistryClient({ companies = [] }: Props) {
             onClick={() => setFilterKind('all')}
             aria-pressed={filterKind === 'all'}
             className={`btn btn-ghost${filterKind === 'all' ? ' is-on' : ''}`}
-            style={{ fontSize: '12px', padding: '6px 12px' }}
+            style={{ fontSize: 'var(--fs-1)', padding: '8px 12px' }}
           >
             الكل ({companiesList.length})
           </button>
@@ -123,7 +123,7 @@ export default function CompaniesRegistryClient({ companies = [] }: Props) {
             onClick={() => setFilterKind('limited')}
             aria-pressed={filterKind === 'limited'}
             className={`btn btn-ghost${filterKind === 'limited' ? ' is-on' : ''}`}
-            style={{ fontSize: '12px', padding: '6px 12px' }}
+            style={{ fontSize: 'var(--fs-1)', padding: '8px 12px' }}
           >
             شركات محدودة
           </button>
@@ -132,7 +132,7 @@ export default function CompaniesRegistryClient({ companies = [] }: Props) {
             onClick={() => setFilterKind('sole')}
             aria-pressed={filterKind === 'sole'}
             className={`btn btn-ghost${filterKind === 'sole' ? ' is-on' : ''}`}
-            style={{ fontSize: '12px', padding: '6px 12px' }}
+            style={{ fontSize: 'var(--fs-1)', padding: '8px 12px' }}
           >
             مشاريع فردية
           </button>
@@ -141,7 +141,7 @@ export default function CompaniesRegistryClient({ companies = [] }: Props) {
             onClick={() => setFilterKind('has_fs')}
             aria-pressed={filterKind === 'has_fs'}
             className={`btn btn-ghost${filterKind === 'has_fs' ? ' is-on' : ''}`}
-            style={{ fontSize: '12px', padding: '6px 12px' }}
+            style={{ fontSize: 'var(--fs-1)', padding: '8px 12px' }}
           >
             لديها ميزانيات
           </button>
@@ -202,7 +202,7 @@ export default function CompaniesRegistryClient({ companies = [] }: Props) {
           <div className="w-full overflow-x-auto com-table">
             <table className="stackable w-full border-collapse text-right text-xs table-auto">
               <thead>
-                <tr className="border-b border-[var(--border-soft)] bg-[color:color-mix(in_srgb,var(--surface-2)_90%,transparent)] text-xs text-[var(--text-2)] font-bold">
+                <tr className="border-b border-[var(--border-soft)] bg-[color:color-mix(in_srgb,var(--surface-2)_90%,transparent)] text-xs text-[var(--text-2)] font-medium">
                   <th className="py-3 px-3 text-right">اسم الشركة</th>
                   <th className="py-3 px-2 text-center">النوع</th>
                   <th className="py-3 px-2 text-center">المدير المفوض</th>
@@ -226,74 +226,74 @@ export default function CompaniesRegistryClient({ companies = [] }: Props) {
                       title="اضغط لعرض وتعديل أو حذف تفاصيل الشركة"
                     >
                       {/* Company Name */}
-                      <td className="py-2.5 px-3">
-                        <div className="flex items-center gap-2.5">
-                          <div className="w-8 h-8 rounded-lg bg-surface-2 border border-line text-text-2 flex items-center justify-center shrink-0 shadow-xs">
-                            <span className="material-symbols-outlined text-[17px]">domain</span>
+                      <td className="py-3 px-3">
+                        <div className="flex items-center gap-3">
+                          <div className="w-8 h-8 rounded-lg bg-surface-2 border border-line text-text-2 flex items-center justify-center shrink-0 shadow-card">
+                            <span className="material-symbols-outlined text-base">domain</span>
                           </div>
-                          <Link href={`/commercial/companies/${co.id}`} className="id-co-link font-bold text-[13.5px] text-[var(--text)] leading-snug break-words whitespace-normal" title="فتح الملف الشامل للشركة">
+                          <Link href={`/commercial/companies/${co.id}`} className="id-co-link font-medium text-sm text-[var(--text)] leading-snug break-words whitespace-normal" title="فتح الملف الشامل للشركة">
                             {co.name}
                           </Link>
                         </div>
                       </td>
 
                       {/* Kind */}
-                      <td className="py-2.5 px-2 text-center align-middle whitespace-nowrap">
-                        <span className="text-[12px] font-bold text-[var(--text-2)] bg-[var(--surface-2)] px-2 py-0.5 rounded-full border border-[var(--border-soft)]">
+                      <td className="py-3 px-2 text-center align-middle whitespace-nowrap">
+                        <span className="text-xs font-medium text-[var(--text-2)] bg-[var(--surface-2)] px-2 py-0.5 rounded-full border border-[var(--border-soft)]">
                           {co.kind ?? 'محدودة'}
                         </span>
                       </td>
 
                       {/* Manager */}
-                      <td className="py-2.5 px-2 text-center align-middle font-bold text-[12px] text-[var(--text)] break-words whitespace-normal" title={activeManager}>
+                      <td className="py-3 px-2 text-center align-middle font-medium text-xs text-[var(--text)] break-words whitespace-normal" title={activeManager}>
                         {activeManager}
                       </td>
 
                       {/* Capital */}
-                      <td className="py-2.5 px-2 text-center align-middle font-black text-text num whitespace-nowrap text-xs">
+                      <td className="py-3 px-2 text-center align-middle font-medium text-text num whitespace-nowrap text-xs">
                         {co.capital ? formatMoney(co.capital) : '—'}
                       </td>
 
                       {/* Registrar No */}
-                      <td className="py-2.5 px-2 text-center align-middle font-bold num whitespace-nowrap text-xs">
+                      <td className="py-3 px-2 text-center align-middle font-medium num whitespace-nowrap text-xs">
                         {co.registrar_no ? (
-                          <span className="bg-[var(--surface-2)] text-[var(--text-2)] px-1.5 py-0.5 rounded border border-[var(--border-soft)] text-[12px]">
+                          <span className="bg-[var(--surface-2)] text-[var(--text-2)] px-2 py-0.5 rounded-md border border-[var(--border-soft)] text-xs">
                             {co.registrar_no}
                           </span>
                         ) : '—'}
                       </td>
 
                       {/* Tax No */}
-                      <td className="py-2.5 px-2 text-center align-middle font-bold num whitespace-nowrap text-xs">
+                      <td className="py-3 px-2 text-center align-middle font-medium num whitespace-nowrap text-xs">
                         {co.tax_no ? (
-                          <span className="bg-[var(--surface-2)] text-[var(--text-2)] px-1.5 py-0.5 rounded border border-[var(--border-soft)] text-[12px]">
+                          <span className="bg-[var(--surface-2)] text-[var(--text-2)] px-2 py-0.5 rounded-md border border-[var(--border-soft)] text-xs">
                             {co.tax_no}
                           </span>
                         ) : '—'}
                       </td>
 
                       {/* Cert No & Date */}
-                      <td className="py-2.5 px-2 text-center align-middle text-xs font-semibold num whitespace-nowrap">
+                      <td className="py-3 px-2 text-center align-middle text-xs font-medium num whitespace-nowrap">
                         {co.cert_no ? (
                           <span>
-                            {co.cert_no} <span className="text-[var(--text-3)] text-[12px]">({co.cert_date ? formatDate(co.cert_date) : ''})</span>
+                            {co.cert_no} <span className="text-[var(--text-3)] text-xs">({co.cert_date ? formatDate(co.cert_date) : ''})</span>
                           </span>
                         ) : '—'}
                       </td>
 
                       {/* Financial Statements */}
-                      <td className="py-2.5 px-2 text-center align-middle whitespace-nowrap">
+                      <td className="py-3 px-2 text-center align-middle whitespace-nowrap">
                         {co.last_completed_fs_year ? (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[12px] font-bold bg-[color:color-mix(in_srgb,var(--accent)_10%,transparent)] text-[var(--accent)] border border-[color:color-mix(in_srgb,var(--accent)_20%,transparent)]">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-[color:color-mix(in_srgb,var(--accent)_10%,transparent)] text-[var(--accent)] border border-[color:color-mix(in_srgb,var(--accent)_20%,transparent)]">
                             ميزانية {co.last_completed_fs_year}
                           </span>
                         ) : (
-                          <span className="text-[var(--text-3)] text-[12px]">غير مدرجة</span>
+                          <span className="text-[var(--text-3)] text-xs">غير مدرجة</span>
                         )}
                       </td>
 
                       {/* Actions */}
-                      <td className="py-2.5 px-3 text-left align-middle whitespace-nowrap">
+                      <td className="py-3 px-3 text-left align-middle whitespace-nowrap">
                         <div className="id-actions">
                           <button type="button" onClick={() => openDetails(co)} className="id-icon-btn" title="تعديل بيانات الشركة" aria-label="تعديل بيانات الشركة">
                             <span className="material-symbols-outlined" aria-hidden>edit</span>

@@ -93,7 +93,7 @@ export default function PermissionsClient() {
 
   if (loading || !perms) {
     return (
-      <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-3)' }}>
+      <div style={{ padding: '48px', textAlign: 'center', color: 'var(--text-3)' }}>
         {loading ? 'جاري تحميل مصفوفة الصلاحيات...' : message?.text || 'تعذر تحميل الصلاحيات'}
       </div>
     )
@@ -102,7 +102,7 @@ export default function PermissionsClient() {
   const currentRolePerms = perms[selectedRole]
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
       
       <PageHeader
         icon="key"
@@ -115,7 +115,7 @@ export default function PermissionsClient() {
           onClick={handleSave}
           disabled={saving}
           className="btn btn-primary"
-          style={{ padding: '8px 18px', fontSize: '13px' }}
+          style={{ padding: '8px 16px', fontSize: 'var(--fs-2)' }}
         >
           <Icon name="check" />
           <span>{saving ? 'جاري الحفظ...' : 'حفظ مصفوفة الصلاحيات'}</span>
@@ -127,12 +127,12 @@ export default function PermissionsClient() {
       {message && (
         <div
           style={{
-            padding: '10px 14px',
-            borderRadius: 'var(--r-md)',
+            padding: '12px 16px',
+            borderRadius: 'var(--r-sm)',
             background: message.type === 'ok' ? 'var(--ok-soft)' : 'var(--bad-soft)',
             color: message.type === 'ok' ? 'var(--ok)' : 'var(--bad)',
-            fontSize: '13px',
-            fontWeight: 600,
+            fontSize: 'var(--fs-2)',
+            fontWeight: 500,
           }}
         >
           {message.text}
@@ -140,7 +140,7 @@ export default function PermissionsClient() {
       )}
 
       {/* Role Selection Tabs */}
-      <div style={{ display: 'flex', gap: '8px', borderBottom: '1px solid var(--line)', paddingBottom: '10px', flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', gap: '8px', borderBottom: '1px solid var(--line)', paddingBottom: '12px', flexWrap: 'wrap' }}>
         {(['super_admin', 'admin', 'manager', 'lawyer', 'staff'] as UserRole[]).map(role => (
           <button
             key={role}
@@ -148,7 +148,7 @@ export default function PermissionsClient() {
             onClick={() => setSelectedRole(role)}
             aria-pressed={selectedRole === role}
             className={`btn btn-ghost${selectedRole === role ? ' is-on' : ''}`}
-            style={{ fontSize: '13px', padding: '8px 16px', fontWeight: 700 }}
+            style={{ fontSize: 'var(--fs-2)', padding: '8px 16px', fontWeight: 500 }}
           >
             {ROLE_NAMES[role]}
           </button>
@@ -159,10 +159,10 @@ export default function PermissionsClient() {
       <div
         style={{
           padding: '12px 16px',
-          borderRadius: '12px',
+          borderRadius: 'var(--r-sm)',
           background: 'var(--surface-2)',
           border: '1px solid var(--line)',
-          fontSize: '13px',
+          fontSize: 'var(--fs-2)',
           color: 'var(--text-2)',
         }}
       >
@@ -183,23 +183,23 @@ export default function PermissionsClient() {
               style={{
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '14px',
-                padding: '20px',
+                gap: '16px',
+                padding: '24px',
                 background: 'var(--surface)',
                 border: '1px solid var(--line)',
-                borderRadius: '18px',
+                borderRadius: 'var(--r-lg)',
               }}
             >
               <div>
-                <h3 style={{ fontSize: '15px', fontWeight: 800, margin: 0, color: 'var(--text)' }}>
+                <h3 style={{ fontSize: 'var(--fs-4)', fontWeight: 700, margin: 0, color: 'var(--text)' }}>
                   {info.title}
                 </h3>
-                <p style={{ fontSize: '12px', color: 'var(--text-3)', margin: '4px 0 0 0' }}>
+                <p style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)', margin: '4px 0 0 0' }}>
                   {info.desc}
                 </p>
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', paddingTop: '10px', borderTop: '1px solid var(--line-soft)' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', paddingTop: '12px', borderTop: '1px solid var(--line-soft)' }}>
                 {Object.keys(catPerms).map(permKey => {
                   const isChecked = catPerms[permKey]
 
@@ -211,11 +211,11 @@ export default function PermissionsClient() {
                         alignItems: 'center',
                         justifyContent: 'space-between',
                         cursor: selectedRole === 'super_admin' ? 'not-allowed' : 'pointer',
-                        padding: '6px 8px',
-                        borderRadius: '8px',
+                        padding: '8px 8px',
+                        borderRadius: 'var(--r-sm)',
                         background: 'var(--surface-2)',
-                        fontSize: '13px',
-                        fontWeight: 600,
+                        fontSize: 'var(--fs-2)',
+                        fontWeight: 500,
                         color: 'var(--text)',
                       }}
                     >

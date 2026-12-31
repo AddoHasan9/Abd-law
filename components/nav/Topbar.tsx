@@ -43,7 +43,7 @@ function getInitials(name?: string | null): string {
 function Avatar({ src, name, className = '' }: { src: string | null; name: string; className?: string }) {
   const [failed, setFailed] = useState(false)
   return (
-    <div className={`relative w-full h-full bg-[var(--surface-2)] rounded-full overflow-hidden flex items-center justify-center text-[var(--accent)] font-extrabold ${className}`}>
+    <div className={`relative w-full h-full bg-[var(--surface-2)] rounded-full overflow-hidden flex items-center justify-center text-[var(--accent)] font-bold ${className}`}>
       {getInitials(name)}
       {src && !failed && (
         // eslint-disable-next-line @next/next/no-img-element -- صورة خاصة بالجلسة، لا يمر عليها مُحسّن الصور
@@ -165,15 +165,15 @@ export default function Topbar({ profile, title, subtitle, notifCount = 0, onMen
 
       {/* Rounded Glass Search Trigger */}
       <button
-        className="search-trigger group hover:border-[color:color-mix(in_srgb,var(--accent)_40%,transparent)] hover:shadow-md transition duration-200"
+        className="search-trigger group hover:border-[color:color-mix(in_srgb,var(--accent)_40%,transparent)] hover:shadow-card transition duration-200"
         onClick={() => {
           setIsCommandOpen(true)
           if (onSearch) onSearch()
         }}
       >
-        <span className="material-symbols-outlined text-[18px] text-[var(--text-3)] group-hover:text-[var(--accent)] transition-colors">search</span>
+        <span className="material-symbols-outlined text-xl text-[var(--text-3)] group-hover:text-[var(--accent)] transition-colors">search</span>
         <span className="group-hover:text-[var(--text)] transition-colors">البحث في النظام…</span>
-        <span className="kbd border border-[var(--glass-border)] bg-[color:color-mix(in_srgb,var(--surface-3)_80%,transparent)] text-[12px]">Ctrl K</span>
+        <span className="kbd border border-[var(--glass-border)] bg-[color:color-mix(in_srgb,var(--surface-3)_80%,transparent)] text-xs">Ctrl K</span>
       </button>
 
       <ReminderCenter />
@@ -181,7 +181,7 @@ export default function Topbar({ profile, title, subtitle, notifCount = 0, onMen
 
       {/* Theme Switcher Button */}
       <button className="icon-btn help-top" onClick={() => window.dispatchEvent(new Event('open-help'))} aria-label="دليل الاستخدام" title="دليل الاستخدام">
-        <span className="material-symbols-outlined text-[20px]" aria-hidden>help</span>
+        <span className="material-symbols-outlined text-xl" aria-hidden>help</span>
       </button>
       <button className="icon-btn hover:scale-105 active:scale-95 transition-transform" onClick={toggleTheme} aria-label="تبديل المظهر">
         <Icon name={dark ? 'sun' : 'moon'} />
@@ -192,21 +192,21 @@ export default function Topbar({ profile, title, subtitle, notifCount = 0, onMen
         <button
           type="button"
           onClick={() => setIsUserMenuOpen(prev => !prev)}
-          className="tb-user flex items-center gap-2 px-2.5 py-1 border-s border-[var(--border-soft)] hover:bg-[color:color-mix(in_srgb,var(--surface-2)_80%,transparent)] rounded-xl transition duration-200 cursor-pointer select-none text-right outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+          className="tb-user flex items-center gap-2 px-3 py-1 border-s border-[var(--border-soft)] hover:bg-[color:color-mix(in_srgb,var(--surface-2)_80%,transparent)] rounded-md transition duration-200 cursor-pointer select-none text-right outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           aria-expanded={isUserMenuOpen}
           aria-haspopup="true"
           title="قائمة المستخدم"
         >
           <div className="hidden sm:flex flex-col items-start leading-tight">
-            <span className="text-xs font-bold text-[var(--text)] max-w-[130px] truncate" title={displayName}>
+            <span className="text-xs font-medium text-[var(--text)] max-w-[130px] truncate" title={displayName}>
               {displayName}
             </span>
-            <span className="text-[12px] text-[var(--text-3)] font-medium mt-0.5" title={roleLabel}>
+            <span className="text-xs text-[var(--text-3)] font-medium mt-0.5" title={roleLabel}>
               {roleLabel}
             </span>
           </div>
 
-          <div className="w-8 h-8 rounded-full bg-accent-fill flex items-center justify-center p-0.5 shadow-xs flex-shrink-0 relative hover:scale-105 transition-transform duration-200">
+          <div className="w-8 h-8 rounded-full bg-accent-fill flex items-center justify-center p-0.5 shadow-card flex-shrink-0 relative hover:scale-105 transition-transform duration-200">
             <Avatar src={avatarUrl} name={displayName} className="text-xs" />
           </div>
 
@@ -221,23 +221,23 @@ export default function Topbar({ profile, title, subtitle, notifCount = 0, onMen
         {/* User Menu Dropdown (Apple / Atheros Luxury Design - Solid 100% Opaque) */}
         {isUserMenuOpen && (
           <div
-            className="absolute top-[calc(100%+8px)] left-0 w-[290px] bg-[var(--surface)] border border-[var(--line-soft)] rounded-2xl shadow-[0_20px_50px_rgb(var(--shade)_/_.18),0_0_1px_1px_rgb(var(--shade)_/_.06)] dark:shadow-[0_25px_60px_rgb(var(--shade)_/_.6),0_0_1px_1px_rgba(255,255,255,0.08)] z-[99999] overflow-hidden text-right animate-scale-in"
+            className="absolute top-[calc(100%+8px)] left-0 w-[290px] bg-[var(--surface)] border border-[var(--line-soft)] rounded-lg shadow-modal z-[99999] overflow-hidden text-right animate-scale-in"
           >
             {/* 1. User Header Profile Card */}
-            <div className="p-3.5 border-b border-[var(--line-soft)] bg-[var(--surface-2)]">
+            <div className="p-4 border-b border-[var(--line-soft)] bg-[var(--surface-2)]">
               <div className="flex items-center gap-3">
                 {/* Avatar with Green Online Status Dot */}
                 <div className="relative shrink-0">
-                  <div className="w-11 h-11 rounded-full bg-accent-fill flex items-center justify-center p-0.5 shadow-sm">
+                  <div className="w-11 h-11 rounded-full bg-accent-fill flex items-center justify-center p-0.5 shadow-card">
                     <Avatar src={avatarUrl} name={displayName} className="text-sm" />
                   </div>
                   {/* Online Green Badge */}
-                  <span className="absolute bottom-0 right-0 w-3 h-3 bg-ok-fill rounded-full border-2 border-[var(--surface)] shadow-xs" title="متصل الآن" />
+                  <span className="absolute bottom-0 right-0 w-3 h-3 bg-ok-fill rounded-full border-2 border-[var(--surface)] shadow-card" title="متصل الآن" />
                 </div>
 
                 {/* Name, Email, & Role Badge */}
                 <div className="min-w-0 flex-1">
-                  <div className="text-sm font-extrabold text-text truncate" title={displayName}>
+                  <div className="text-sm font-bold text-text truncate" title={displayName}>
                     {displayName}
                   </div>
                   {userProfile?.email && (
@@ -245,7 +245,7 @@ export default function Topbar({ profile, title, subtitle, notifCount = 0, onMen
                       {userProfile.email}
                     </div>
                   )}
-                  <span className="inline-flex items-center mt-1 px-2 py-0.5 text-[12px] font-bold rounded-full bg-[var(--accent-soft)] text-[var(--accent)] border border-[color:color-mix(in_srgb,var(--accent)_60%,transparent)] dark:border-[color:color-mix(in_srgb,var(--accent)_50%,transparent)]">
+                  <span className="inline-flex items-center mt-1 px-2 py-0.5 text-xs font-medium rounded-full bg-[var(--accent-soft)] text-[var(--accent)] border border-[color:color-mix(in_srgb,var(--accent)_60%,transparent)] dark:border-[color:color-mix(in_srgb,var(--accent)_50%,transparent)]">
                     {roleLabel}
                   </span>
                 </div>
@@ -253,7 +253,7 @@ export default function Topbar({ profile, title, subtitle, notifCount = 0, onMen
             </div>
 
             {/* 2. Primary Navigation Actions */}
-            <div className="p-1.5 space-y-0.5">
+            <div className="p-2 space-y-0.5">
               {/* My Profile */}
               <button
                 type="button"
@@ -261,13 +261,13 @@ export default function Topbar({ profile, title, subtitle, notifCount = 0, onMen
                   setIsUserMenuOpen(false)
                   setIsProfileModalOpen(true)
                 }}
-                className="w-full flex items-center justify-between px-3 py-2 text-xs font-semibold text-text hover:bg-surface-2 rounded-xl transition-colors cursor-pointer group text-right"
+                className="w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-text hover:bg-surface-2 rounded-md transition-colors cursor-pointer group text-right"
               >
-                <div className="flex items-center gap-2.5">
-                  <span className="material-symbols-outlined text-[18px] text-text3 group-hover:text-[var(--accent)] transition-colors">account_circle</span>
+                <div className="flex items-center gap-3">
+                  <span className="material-symbols-outlined text-xl text-text3 group-hover:text-[var(--accent)] transition-colors">account_circle</span>
                   <span>الملف الشخصي</span>
                 </div>
-                <span className="kbd text-[12px] font-mono text-[var(--text-3)] px-1.5 py-0.5 rounded border border-[var(--line-soft)] bg-[var(--surface-2)]">
+                <span className="kbd text-xs font-mono text-[var(--text-3)] px-2 py-0.5 rounded-md border border-[var(--line-soft)] bg-[var(--surface-2)]">
                   ⌘ P
                 </span>
               </button>
@@ -277,13 +277,13 @@ export default function Topbar({ profile, title, subtitle, notifCount = 0, onMen
                 <Link
                   href="/settings/users"
                   onClick={() => setIsUserMenuOpen(false)}
-                  className="flex items-center justify-between px-3 py-2 text-xs font-semibold text-text hover:bg-surface-2 rounded-xl transition-colors group text-right"
+                  className="flex items-center justify-between px-3 py-2 text-xs font-medium text-text hover:bg-surface-2 rounded-md transition-colors group text-right"
                 >
-                  <div className="flex items-center gap-2.5">
-                    <span className="material-symbols-outlined text-[18px] text-[var(--ok)] group-hover:scale-105 transition-transform">verified_user</span>
+                  <div className="flex items-center gap-3">
+                    <span className="material-symbols-outlined text-xl text-[var(--ok)] group-hover:scale-105 transition-transform">verified_user</span>
                     <span>إدارة المستخدمين</span>
                   </div>
-                  <span className="text-[12px] font-bold text-[var(--ok)] bg-ok/10 border border-ok/60 px-1.5 py-0.5 rounded-full">
+                  <span className="text-xs font-medium text-[var(--ok)] bg-ok/10 border border-ok/60 px-2 py-0.5 rounded-full">
                     مسؤول
                   </span>
                 </Link>
@@ -293,13 +293,13 @@ export default function Topbar({ profile, title, subtitle, notifCount = 0, onMen
               <Link
                 href="/settings"
                 onClick={() => setIsUserMenuOpen(false)}
-                className="flex items-center justify-between px-3 py-2 text-xs font-semibold text-text hover:bg-surface-2 rounded-xl transition-colors group text-right"
+                className="flex items-center justify-between px-3 py-2 text-xs font-medium text-text hover:bg-surface-2 rounded-md transition-colors group text-right"
               >
-                <div className="flex items-center gap-2.5">
-                  <span className="material-symbols-outlined text-[18px] text-text3 group-hover:text-[var(--accent)] transition-colors">settings</span>
+                <div className="flex items-center gap-3">
+                  <span className="material-symbols-outlined text-xl text-text3 group-hover:text-[var(--accent)] transition-colors">settings</span>
                   <span>إعدادات الحساب</span>
                 </div>
-                <span className="kbd text-[12px] font-mono text-[var(--text-3)] px-1.5 py-0.5 rounded border border-[var(--line-soft)] bg-[var(--surface-2)]">
+                <span className="kbd text-xs font-mono text-[var(--text-3)] px-2 py-0.5 rounded-md border border-[var(--line-soft)] bg-[var(--surface-2)]">
                   ⌘ ,
                 </span>
               </Link>
@@ -308,10 +308,10 @@ export default function Topbar({ profile, title, subtitle, notifCount = 0, onMen
               <Link
                 href="/settings?tab=push"
                 onClick={() => setIsUserMenuOpen(false)}
-                className="flex items-center justify-between px-3 py-2 text-xs font-semibold text-text hover:bg-surface-2 rounded-xl transition-colors group text-right"
+                className="flex items-center justify-between px-3 py-2 text-xs font-medium text-text hover:bg-surface-2 rounded-md transition-colors group text-right"
               >
-                <div className="flex items-center gap-2.5">
-                  <span className="material-symbols-outlined text-[18px] text-text3 group-hover:text-[var(--accent)] transition-colors">notifications_active</span>
+                <div className="flex items-center gap-3">
+                  <span className="material-symbols-outlined text-xl text-text3 group-hover:text-[var(--accent)] transition-colors">notifications_active</span>
                   <span>تنبيهات الهاتف</span>
                 </div>
               </Link>
@@ -320,10 +320,10 @@ export default function Topbar({ profile, title, subtitle, notifCount = 0, onMen
               <Link
                 href="/reminders"
                 onClick={() => setIsUserMenuOpen(false)}
-                className="flex items-center justify-between px-3 py-2 text-xs font-semibold text-text hover:bg-surface-2 rounded-xl transition-colors group text-right"
+                className="flex items-center justify-between px-3 py-2 text-xs font-medium text-text hover:bg-surface-2 rounded-md transition-colors group text-right"
               >
-                <div className="flex items-center gap-2.5">
-                  <span className="material-symbols-outlined text-[18px] text-text3 group-hover:text-accent transition-colors">notifications</span>
+                <div className="flex items-center gap-3">
+                  <span className="material-symbols-outlined text-xl text-text3 group-hover:text-accent transition-colors">notifications</span>
                   <span>مركز الإشعارات والتذكيرات</span>
                 </div>
                 {liveNotifCount > 0 && (
@@ -335,16 +335,16 @@ export default function Topbar({ profile, title, subtitle, notifCount = 0, onMen
             </div>
 
             {/* 3. Dark Mode Row with Apple iOS Toggle Switch */}
-            <div className="p-1.5 border-t border-[var(--line-soft)]">
+            <div className="p-2 border-t border-[var(--line-soft)]">
               <button
                 type="button"
                 role="switch"
                 aria-checked={dark}
                 onClick={() => toggleTheme()}
-                className="w-full flex items-center justify-between px-3 py-2 text-xs font-semibold text-text hover:bg-surface-2 rounded-xl transition-colors cursor-pointer select-none"
+                className="w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-text hover:bg-surface-2 rounded-md transition-colors cursor-pointer select-none"
               >
-                <div className="flex items-center gap-2.5">
-                  <span className="material-symbols-outlined text-[18px] text-text3">
+                <div className="flex items-center gap-3">
+                  <span className="material-symbols-outlined text-xl text-text3">
                     {dark ? 'dark_mode' : 'light_mode'}
                   </span>
                   <span>الوضع الداكن</span>
@@ -352,24 +352,24 @@ export default function Topbar({ profile, title, subtitle, notifCount = 0, onMen
 
                 {/* Apple Style Interactive Toggle Switch */}
                 <div
-                  className={`w-10 h-5.5 rounded-full p-0.5 transition-colors duration-300 ease-in-out flex items-center ${
+                  className={`w-10 h-6 rounded-full p-0.5 transition-colors duration-300 ease-in-out flex items-center ${
                     dark ? 'bg-accent-fill justify-end' : 'bg-surface-3 justify-start'
                   }`}
                 >
-                  <div className="w-4.5 h-4.5 bg-white rounded-full shadow-sm transition-transform" />
+                  <div className="w-4 h-4 bg-white rounded-full shadow-card transition-transform" />
                 </div>
               </button>
             </div>
 
             {/* 4. Sign Out Row */}
-            <div className="p-1.5 border-t border-[var(--line-soft)]">
+            <div className="p-2 border-t border-[var(--line-soft)]">
               <button
                 type="button"
                 disabled={loggingOut}
                 onClick={handleSignout}
-                className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold text-[var(--bad)] hover:bg-bad/10 rounded-xl transition-colors disabled:opacity-50 text-right cursor-pointer group"
+                className="w-full flex items-center gap-3 px-3 py-2 text-xs font-medium text-[var(--bad)] hover:bg-bad/10 rounded-md transition-colors disabled:opacity-50 text-right cursor-pointer group"
               >
-                <span className="material-symbols-outlined text-[18px] text-[var(--bad)] group-hover:-translate-x-0.5 transition-transform">logout</span>
+                <span className="material-symbols-outlined text-xl text-[var(--bad)] group-hover:-translate-x-0.5 transition-transform">logout</span>
                 <span>{loggingOut ? 'جارٍ تسجيل الخروج…' : 'تسجيل الخروج'}</span>
               </button>
             </div>

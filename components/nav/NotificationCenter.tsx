@@ -139,7 +139,7 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
             background: 'var(--surface)',
             color: 'var(--text)',
             border: '1px solid var(--border)',
-            borderRadius: 'var(--r-xl, 18px)',
+            borderRadius: 'var(--r-lg)',
             boxShadow: '0 20px 50px rgb(var(--shade) / .25), 0 2px 10px rgb(var(--shade) / .1)',
             zIndex: 99999,
             display: 'flex',
@@ -150,7 +150,7 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
           {/* Header */}
           <div
             style={{
-              padding: '14px 18px',
+              padding: '16px 16px',
               borderBottom: '1px solid var(--line-soft)',
               background: 'var(--surface-2)',
               display: 'flex',
@@ -160,7 +160,7 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <Icon name="bell" style={{ color: 'var(--accent)' }} />
-              <span style={{ fontSize: '14.5px', fontWeight: 700 }}>مركز الإشعارات والتنبيهات</span>
+              <span style={{ fontSize: 'var(--fs-3)', fontWeight: 500 }}>مركز الإشعارات والتنبيهات</span>
             </div>
             {unreadCount > 0 && (
               <button
@@ -170,8 +170,8 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
                   border: 'none',
                   background: 'none',
                   color: 'var(--accent)',
-                  fontSize: '12px',
-                  fontWeight: 600,
+                  fontSize: 'var(--fs-1)',
+                  fontWeight: 500,
                   cursor: 'pointer',
                 }}
               >
@@ -184,10 +184,10 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
           <div
             style={{
               display: 'flex',
-              padding: '6px 12px',
+              padding: '8px 12px',
               background: 'var(--surface-2)',
               borderBottom: '1px solid var(--line-soft)',
-              gap: '6px',
+              gap: '8px',
             }}
           >
             <button
@@ -195,12 +195,12 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
               onClick={() => setFilter('all')}
               style={{
                 flex: 1,
-                padding: '6px',
+                padding: '8px',
                 border: 'none',
-                borderRadius: '8px',
+                borderRadius: 'var(--r-sm)',
                 background: filter === 'all' ? 'var(--surface)' : 'transparent',
                 color: filter === 'all' ? 'var(--accent)' : 'var(--text-3)',
-                fontSize: '12px',
+                fontSize: 'var(--fs-1)',
                 fontWeight: filter === 'all' ? 700 : 500,
                 cursor: 'pointer',
               }}
@@ -212,12 +212,12 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
               onClick={() => setFilter('unread')}
               style={{
                 flex: 1,
-                padding: '6px',
+                padding: '8px',
                 border: 'none',
-                borderRadius: '8px',
+                borderRadius: 'var(--r-sm)',
                 background: filter === 'unread' ? 'var(--surface)' : 'transparent',
                 color: filter === 'unread' ? 'var(--accent)' : 'var(--text-3)',
-                fontSize: '12px',
+                fontSize: 'var(--fs-1)',
                 fontWeight: filter === 'unread' ? 700 : 500,
                 cursor: 'pointer',
               }}
@@ -229,11 +229,11 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
           {/* Notification List */}
           <div className="nf-list" style={{ flex: 1, overflowY: 'auto' }}>
             {loading && notifications.length === 0 ? (
-              <div style={{ padding: '24px', textAlign: 'center', color: 'var(--text-3)', fontSize: '13px' }}>
+              <div style={{ padding: '24px', textAlign: 'center', color: 'var(--text-3)', fontSize: 'var(--fs-2)' }}>
                 جاري جلب الإشعارات...
               </div>
             ) : filteredNotifications.length === 0 ? (
-              <div style={{ padding: '32px 16px', textAlign: 'center', color: 'var(--text-3)', fontSize: '12.5px' }}>
+              <div style={{ padding: '32px 16px', textAlign: 'center', color: 'var(--text-3)', fontSize: 'var(--fs-2)' }}>
                 {filter === 'unread' ? 'لا توجد إشعارات غير مقروءة حالياً' : 'لا توجد إشعارات مسجلة'}
               </div>
             ) : (
@@ -265,7 +265,7 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '2px' }}>
-                        <span style={{ fontSize: '13px', fontWeight: item.is_read ? 600 : 700, color: 'var(--text)' }}>
+                        <span style={{ fontSize: 'var(--fs-2)', fontWeight: item.is_read ? 600 : 700, color: 'var(--text)' }}>
                           {item.title}
                         </span>
                         {!item.is_read && (
@@ -281,11 +281,11 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
                         )}
                       </div>
                       {item.description && (
-                        <div style={{ fontSize: '12px', color: 'var(--text-2)', lineHeight: 1.4, marginBottom: '4px' }}>
+                        <div style={{ fontSize: 'var(--fs-1)', color: 'var(--text-2)', lineHeight: 1.4, marginBottom: '4px' }}>
                           {item.description}
                         </div>
                       )}
-                      <div style={{ fontSize: '12px', color: 'var(--text-3)', display: 'flex', gap: '8px' }}>
+                      <div style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)', display: 'flex', gap: '8px' }}>
                         <span>{formatDate(item.created_at)}</span>
                         <span>•</span>
                         <span>{formatTime(item.created_at)}</span>

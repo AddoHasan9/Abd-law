@@ -166,8 +166,8 @@ export default function PdfEditor() {
         <>
           <div className="tool-bar">
             <div className="min-w-0">
-              <p className="font-extrabold text-[13.5px] truncate">{name}</p>
-              <p className="text-[12px] text-[var(--text-3)] num">{pages.length} صفحة{sel.length ? ` — محدد ${sel.length}` : ''}</p>
+              <p className="font-bold text-sm truncate">{name}</p>
+              <p className="text-xs text-[var(--text-3)] num">{pages.length} صفحة{sel.length ? ` — محدد ${sel.length}` : ''}</p>
             </div>
             <div className="tool-bar-actions">
               {sel.length > 0 ? (
@@ -212,7 +212,7 @@ export default function PdfEditor() {
                     <span className="tool-page-check material-symbols-outlined" aria-hidden>{isSel ? 'check_circle' : 'radio_button_unchecked'}</span>
                   </button>
                   <div className="tool-page-foot">
-                    <span className="num font-bold">{i + 1}</span>
+                    <span className="num font-medium">{i + 1}</span>
                     <div className="flex items-center">
                       <button type="button" className="tool-mini" aria-label="تحريك للأمام" onClick={() => move(p.id, -1)} disabled={i === 0}>
                         <span className="material-symbols-outlined" aria-hidden>chevron_right</span>

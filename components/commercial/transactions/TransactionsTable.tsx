@@ -18,7 +18,7 @@ export default function TransactionsTable({ filteredRows, companyMap, getPersonI
   return (
     <table className="stackable w-full border-collapse text-right text-xs table-auto">
       <thead>
-        <tr className="border-b border-[var(--border-soft)] bg-[color:color-mix(in_srgb,var(--surface-2)_80%,transparent)] text-xs text-[var(--text-2)] font-bold">
+        <tr className="border-b border-[var(--border-soft)] bg-[color:color-mix(in_srgb,var(--surface-2)_80%,transparent)] text-xs text-[var(--text-2)] font-medium">
           <th className="py-3 px-3 text-right">اسم الشركة</th>
           <th className="py-3 px-2 text-center">نوع الخدمة</th>
           <th className="py-3 px-2 text-center">المحامي المكلف</th>
@@ -47,17 +47,17 @@ export default function TransactionsTable({ filteredRows, companyMap, getPersonI
               }`}
             >
               {/* 1. Company Name */}
-              <td className="py-3.5 px-3">
+              <td className="py-4 px-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-surface-2 border border-line text-text-2 flex items-center justify-center shrink-0 shadow-xs">
-                    <span className="material-symbols-outlined text-[19px]">domain</span>
+                  <div className="w-9 h-9 rounded-md bg-surface-2 border border-line text-text-2 flex items-center justify-center shrink-0 shadow-card">
+                    <span className="material-symbols-outlined text-xl">domain</span>
                   </div>
                   <div className="flex flex-col min-w-0">
-                    <span className="font-bold text-[13.5px] text-[var(--text)] leading-snug">
+                    <span className="font-medium text-sm text-[var(--text)] leading-snug">
                       {companyName || 'سجل غير مكتمل'}
                     </span>
                     {t.description && (
-                      <span className="text-[12px] text-[var(--text-3)] font-medium mt-0.5 line-clamp-1 max-w-[320px]">
+                      <span className="text-xs text-[var(--text-3)] font-medium mt-0.5 line-clamp-1 max-w-[320px]">
                         {t.description}
                       </span>
                     )}
@@ -66,29 +66,29 @@ export default function TransactionsTable({ filteredRows, companyMap, getPersonI
               </td>
 
               {/* 2. Service Type */}
-              <td className="py-3.5 px-2 text-center align-middle">
+              <td className="py-4 px-2 text-center align-middle">
                 {renderService(t, companyObj)}
               </td>
 
               {/* 3. Assigned Lawyer */}
-              <td className="py-3.5 px-2 text-center align-middle text-xs font-bold text-[var(--text)]">
+              <td className="py-4 px-2 text-center align-middle text-xs font-medium text-[var(--text)]">
                 {lawyerName ? (
                   <span className="text-[var(--text)]">{lawyerName}</span>
                 ) : (
-                  <span className="text-[12px] font-semibold text-[var(--text-3)] bg-[var(--surface-3)] px-2.5 py-0.5 rounded-full">
+                  <span className="text-xs font-medium text-[var(--text-3)] bg-[var(--surface-3)] px-3 py-0.5 rounded-full">
                     غير معيّن
                   </span>
                 )}
               </td>
 
               {/* 4. Person In Charge */}
-              <td className="py-3.5 px-2 text-center align-middle">
+              <td className="py-4 px-2 text-center align-middle">
                 <div className="flex flex-col items-center gap-1">
-                  <span className="font-bold text-xs text-[var(--text)]">
+                  <span className="font-medium text-xs text-[var(--text)]">
                     {pic.name === 'سجل غير مكتمل' ? <span className="text-[var(--text-3)] italic">سجل غير مكتمل</span> : pic.name}
                   </span>
                   {pic.roleLabel && (
-                    <span className="text-[12px] text-[var(--text-3)] whitespace-nowrap">
+                    <span className="text-xs text-[var(--text-3)] whitespace-nowrap">
                       {pic.roleLabel}
                     </span>
                   )}
@@ -96,8 +96,8 @@ export default function TransactionsTable({ filteredRows, companyMap, getPersonI
               </td>
 
               {/* 5. Priority */}
-              <td className="py-3.5 px-2 text-center align-middle">
-                <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold ${
+              <td className="py-4 px-2 text-center align-middle">
+                <span className={`inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium ${
                   t.priority === 'high'
                     ? 'bg-bad/15 text-bad border border-bad/20'
                     : 'bg-surface-2 text-text-2 border border-line'
@@ -107,7 +107,7 @@ export default function TransactionsTable({ filteredRows, companyMap, getPersonI
               </td>
 
               {/* 6. Reusable Workflow Status Badge Component */}
-              <td className="py-3.5 px-2 text-center align-middle">
+              <td className="py-4 px-2 text-center align-middle">
                 <div className="flex justify-center">
                   <WorkflowStatus
                     status={t.status}
@@ -119,16 +119,16 @@ export default function TransactionsTable({ filteredRows, companyMap, getPersonI
               </td>
 
               {/* 7. Transaction Date */}
-              <td className="py-3.5 px-2 text-center align-middle text-xs font-bold text-[var(--text-2)] num">
+              <td className="py-4 px-2 text-center align-middle text-xs font-medium text-[var(--text-2)] num">
                 {formatDate(t.tx_date)}
               </td>
 
               {/* 8. Actions Menu (⋮) on Every Row */}
-              <td className="py-3.5 px-2 text-center align-middle">
+              <td className="py-4 px-2 text-center align-middle">
                 <button
                   type="button"
                   onClick={e => { e.stopPropagation(); openTxMenu(e.currentTarget, t) }}
-                  className={`w-8 h-8 rounded-full border transition inline-flex items-center justify-center text-sm font-bold shadow-xs cursor-pointer ${
+                  className={`w-8 h-8 rounded-full border transition inline-flex items-center justify-center text-sm font-medium shadow-card cursor-pointer ${
                     activeMenuTx?.id === t.id
                       ? 'bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-inset ring-[color:color-mix(in_srgb,var(--accent)_22%,transparent)]'
                       : 'bg-[var(--surface-2)] border-[var(--border)] text-[var(--text-2)] hover:bg-accent-fill hover:text-[var(--on-fill)] hover:border-[var(--accent)]'

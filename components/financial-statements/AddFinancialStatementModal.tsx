@@ -320,7 +320,7 @@ export default function AddFinancialStatementModal({
             style={{
               width: '38px',
               height: '38px',
-              borderRadius: '12px',
+              borderRadius: 'var(--r-sm)',
               background: 'var(--accent-soft)',
               color: 'var(--accent)',
               display: 'grid',
@@ -330,8 +330,8 @@ export default function AddFinancialStatementModal({
             <Icon name="doc" />
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800 }}>{editingStatement ? 'تعديل الحسابات الختامية' : 'إضافة حسابات ختامية'}</h3>
-            <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>
+            <h3 style={{ margin: 0, fontSize: 'var(--fs-4)', fontWeight: 700 }}>{editingStatement ? 'تعديل الحسابات الختامية' : 'إضافة حسابات ختامية'}</h3>
+            <span style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>
               {editingStatement ? `تعديل سجّل الميزانية لسنة ${editingStatement.year}` : 'تسجيل تسليم الميزانيات للضرائب (31/7) ومسجل الشركات (7/10)'}
             </span>
           </div>
@@ -342,7 +342,7 @@ export default function AddFinancialStatementModal({
 
         {/* Scrollable Form Body */}
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
-          <div className="modal-body" style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '18px', padding: '20px' }}>
+          <div className="modal-body" style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '16px', padding: '24px' }}>
             {error && (
               <div className="login-err" style={{ marginBottom: 0 }}>
                 {error}
@@ -350,7 +350,7 @@ export default function AddFinancialStatementModal({
             )}
 
             {successMsg && (
-              <div style={{ padding: '10px 14px', background: 'var(--ok-soft)', border: '1px solid var(--ok)', borderRadius: 'var(--r-md)', color: 'var(--ok)', fontSize: '13px', fontWeight: 700 }}>
+              <div style={{ padding: '12px 16px', background: 'var(--ok-soft)', border: '1px solid var(--ok)', borderRadius: 'var(--r-sm)', color: 'var(--ok)', fontSize: 'var(--fs-2)', fontWeight: 500 }}>
                 ✓ {successMsg}
               </div>
             )}
@@ -359,27 +359,27 @@ export default function AddFinancialStatementModal({
             <div style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-              gap: '10px',
-              padding: '12px 14px',
+              gap: '12px',
+              padding: '12px 16px',
               background: 'color-mix(in srgb, var(--accent-fill) 8%, transparent)',
               border: '1px solid color-mix(in srgb, var(--accent-fill) 25%, transparent)',
-              borderRadius: 'var(--r-md)',
-              fontSize: '12px',
+              borderRadius: 'var(--r-sm)',
+              fontSize: 'var(--fs-1)',
               color: 'var(--text)',
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span style={{ color: 'var(--warn)', fontSize: '16px' }}><Mi n="account_balance" /></span>
+                <span style={{ color: 'var(--warn)', fontSize: 'var(--fs-4)' }}><Mi n="account_balance" /></span>
                 <span>مهلة الضرائب القانونية: <strong>31 تموز (31/7)</strong></span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span style={{ color: 'var(--accent)', fontSize: '16px' }}><Mi n="domain" /></span>
+                <span style={{ color: 'var(--accent)', fontSize: 'var(--fs-4)' }}><Mi n="domain" /></span>
                 <span>مهلة مسجل الشركات: <strong>7 تشرين الأول (7/10)</strong></span>
               </div>
             </div>
 
             {/* 1. Full-Width Searchable Company Selector at the Top */}
             <div className="field" style={{ position: 'relative', width: '100%' }} ref={autocompleteRef}>
-              <label htmlFor="fs-company-search" style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text)', marginBottom: '6px', display: 'block' }}>
+              <label htmlFor="fs-company-search" style={{ fontSize: 'var(--fs-2)', fontWeight: 500, color: 'var(--text)', marginBottom: '8px', display: 'block' }}>
                 الشركة المعنية (مسجلة بالنظام أو خارجية) *
               </label>
               <div style={{ position: 'relative', width: '100%' }}>
@@ -397,7 +397,7 @@ export default function AddFinancialStatementModal({
                   placeholder="ابحث عن شركة مسجلة أو اكتب اسم شركة خارجية..."
                   disabled={Boolean(editingStatement || initialCompanyId)}
                   autoComplete="off"
-                  style={{ width: '100%', height: '42px', fontSize: '13.5px' }}
+                  style={{ width: '100%', height: '42px', fontSize: 'var(--fs-3)' }}
                   required
                 />
                 {selectedCompany && (
@@ -408,11 +408,11 @@ export default function AddFinancialStatementModal({
                       top: '50%',
                       transform: 'translateY(-50%)',
                       color: 'var(--ok)',
-                      fontSize: '12px',
-                      fontWeight: 700,
+                      fontSize: 'var(--fs-1)',
+                      fontWeight: 500,
                       background: 'var(--ok-soft)',
                       padding: '2px 8px',
-                      borderRadius: '4px',
+                      borderRadius: 'var(--r-xs)',
                     }}
                   >
                     ✓ مسجلة بالنظام
@@ -426,11 +426,11 @@ export default function AddFinancialStatementModal({
                       top: '50%',
                       transform: 'translateY(-50%)',
                       color: 'var(--accent)',
-                      fontSize: '12px',
-                      fontWeight: 700,
+                      fontSize: 'var(--fs-1)',
+                      fontWeight: 500,
                       background: 'var(--accent-soft)',
                       padding: '2px 8px',
-                      borderRadius: '4px',
+                      borderRadius: 'var(--r-xs)',
                     }}
                   >
                     شركة خارجية
@@ -450,8 +450,8 @@ export default function AddFinancialStatementModal({
                     overflowY: 'auto',
                     background: 'var(--surface)',
                     border: '1px solid var(--line)',
-                    borderRadius: 'var(--r-md)',
-                    boxShadow: 'var(--shadow-3)',
+                    borderRadius: 'var(--r-sm)',
+                    boxShadow: 'var(--sh-modal)',
                     zIndex: 99999,
                   }}
                 >
@@ -462,7 +462,7 @@ export default function AddFinancialStatementModal({
                         setSelectedCompany(null)
                         setIsDropdownOpen(false)
                       }}
-                      style={{ padding: '12px 14px', fontSize: '12.5px', color: 'var(--accent)', cursor: 'pointer', textAlign: 'center', fontWeight: 700 }}
+                      style={{ padding: '12px 16px', fontSize: 'var(--fs-2)', color: 'var(--accent)', cursor: 'pointer', textAlign: 'center', fontWeight: 500 }}
                     >
                       + إضافة حسابات لشركة خارجية باسم: &quot;{companySearch.trim()}&quot;
                     </div>
@@ -477,8 +477,8 @@ export default function AddFinancialStatementModal({
                           setIsDropdownOpen(false)
                         }}
                         style={{
-                          padding: '10px 14px',
-                          fontSize: '13px',
+                          padding: '12px 16px',
+                          fontSize: 'var(--fs-2)',
                           cursor: 'pointer',
                           borderBottom: '1px solid var(--line-soft)',
                           background: selectedCompany?.id === c.id ? 'var(--accent-soft)' : 'transparent',
@@ -488,8 +488,8 @@ export default function AddFinancialStatementModal({
                           justifyContent: 'space-between',
                         }}
                       >
-                        <span style={{ fontWeight: 700 }}>{c.name}</span>
-                        <span style={{ fontSize: '12px', color: 'var(--text-3)', background: 'var(--surface-2)', padding: '2px 6px', borderRadius: '4px' }}>
+                        <span style={{ fontWeight: 500 }}>{c.name}</span>
+                        <span style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)', background: 'var(--surface-2)', padding: '2px 8px', borderRadius: 'var(--r-xs)' }}>
                           {c.kind}
                         </span>
                       </div>
@@ -507,19 +507,19 @@ export default function AddFinancialStatementModal({
                   background: 'var(--surface-2)',
                   border: '1px solid var(--line)',
                   borderRadius: 'var(--r-lg)',
-                  padding: '18px',
+                  padding: '16px',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '16px',
                 }}
               >
-                <div style={{ fontSize: '14px', fontWeight: 800, color: 'var(--accent)', borderBottom: '1px solid var(--line-soft)', paddingBottom: '8px' }}>
+                <div style={{ fontSize: 'var(--fs-3)', fontWeight: 700, color: 'var(--accent)', borderBottom: '1px solid var(--line-soft)', paddingBottom: '8px' }}>
                   تعديل الحسابات الختامية لسنة {editYear}
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '14px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px' }}>
                   <div className="field">
-                    <label htmlFor="edit-fs-year" style={{ fontSize: '12px', fontWeight: 700 }}>سنة الحسابات الختامية *</label>
+                    <label htmlFor="edit-fs-year" style={{ fontSize: 'var(--fs-1)', fontWeight: 500 }}>سنة الحسابات الختامية *</label>
                     <select
                       id="edit-fs-year"
                       className="input"
@@ -536,8 +536,8 @@ export default function AddFinancialStatementModal({
                   </div>
 
                   <div className="field">
-                    <label htmlFor="edit-fs-rec" style={{ fontSize: '12px', fontWeight: 700 }}>تاريخ استلام المستندات من العميل</label>
-                    <div style={{ display: 'flex', gap: '6px' }}>
+                    <label htmlFor="edit-fs-rec" style={{ fontSize: 'var(--fs-1)', fontWeight: 500 }}>تاريخ استلام المستندات من العميل</label>
+                    <div style={{ display: 'flex', gap: '8px' }}>
                       <input
                         id="edit-fs-rec"
                         type="date"
@@ -550,7 +550,7 @@ export default function AddFinancialStatementModal({
                         type="button"
                         onClick={() => setTodayDate(setEditDateReceived)}
                         className="btn btn-ghost"
-                        style={{ padding: '0 10px', fontSize: '12px', whiteSpace: 'nowrap' }}
+                        style={{ padding: '0 12px', fontSize: 'var(--fs-1)', whiteSpace: 'nowrap' }}
                       >
                         اليوم
                       </button>
@@ -559,19 +559,19 @@ export default function AddFinancialStatementModal({
                 </div>
 
                 {/* Delivery Controls: Taxes & Registrar */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '14px', marginTop: '6px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '16px', marginTop: '8px' }}>
                   
                   {/* Tax Commission Delivery */}
                   <div style={{
                     background: editTaxSubmitted ? 'color-mix(in srgb, var(--ok-fill) 6%, transparent)' : 'var(--surface)',
                     border: `1px solid ${editTaxSubmitted ? 'color-mix(in srgb, var(--ok-fill) 30%, transparent)' : 'var(--line-soft)'}`,
-                    borderRadius: 'var(--r-md)',
-                    padding: '14px',
+                    borderRadius: 'var(--r-sm)',
+                    padding: '16px',
                     display: 'flex',
                     flexDirection: 'column',
-                    gap: '10px',
+                    gap: '12px',
                   }}>
-                    <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', userSelect: 'none' }}>
+                    <label style={{ display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer', userSelect: 'none' }}>
                       <input
                         type="checkbox"
                         checked={editTaxSubmitted}
@@ -585,10 +585,10 @@ export default function AddFinancialStatementModal({
                         style={{ width: '18px', height: '18px', accentColor: 'var(--accent)', cursor: 'pointer' }}
                       />
                       <div>
-                        <div style={{ fontSize: '13px', fontWeight: 800, color: 'var(--text)' }}>
+                        <div style={{ fontSize: 'var(--fs-2)', fontWeight: 500, color: 'var(--text)' }}>
                           تم التسليم للهيئة العامة للضرائب <Mi n="account_balance" />
                         </div>
-                        <div style={{ fontSize: '12px', color: 'var(--text-3)' }}>
+                        <div style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>
                           المهلة القصوى: 31/07/{editYear + 1}
                         </div>
                       </div>
@@ -596,21 +596,21 @@ export default function AddFinancialStatementModal({
 
                     {editTaxSubmitted && (
                       <div className="field" style={{ margin: 0 }}>
-                        <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-2)' }}>تاريخ التسليم للضرائب</label>
-                        <div style={{ display: 'flex', gap: '6px' }}>
+                        <label style={{ fontSize: 'var(--fs-1)', fontWeight: 500, color: 'var(--text-2)' }}>تاريخ التسليم للضرائب</label>
+                        <div style={{ display: 'flex', gap: '8px' }}>
                           <input aria-label="تاريخ التسليم للضرائب"
                             type="date"
                             className="input"
                             value={editDateSubmittedTax}
                             onChange={e => setEditDateSubmittedTax(e.target.value)}
-                            style={{ flex: 1, height: '36px', fontSize: '13px' }}
+                            style={{ flex: 1, height: '36px', fontSize: 'var(--fs-2)' }}
                             required={editTaxSubmitted}
                           />
                           <button
                             type="button"
                             onClick={() => setTodayDate(setEditDateSubmittedTax)}
                             className="btn btn-ghost"
-                            style={{ padding: '0 10px', fontSize: '12px', whiteSpace: 'nowrap' }}
+                            style={{ padding: '0 12px', fontSize: 'var(--fs-1)', whiteSpace: 'nowrap' }}
                           >
                             اليوم
                           </button>
@@ -623,13 +623,13 @@ export default function AddFinancialStatementModal({
                   <div style={{
                     background: editRegistrarSubmitted ? 'var(--accent-soft)' : 'var(--surface)',
                     border: `1px solid ${editRegistrarSubmitted ? 'color-mix(in srgb, var(--accent) 30%, transparent)' : 'var(--line-soft)'}`,
-                    borderRadius: 'var(--r-md)',
-                    padding: '14px',
+                    borderRadius: 'var(--r-sm)',
+                    padding: '16px',
                     display: 'flex',
                     flexDirection: 'column',
-                    gap: '10px',
+                    gap: '12px',
                   }}>
-                    <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', userSelect: 'none' }}>
+                    <label style={{ display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer', userSelect: 'none' }}>
                       <input
                         type="checkbox"
                         checked={editRegistrarSubmitted}
@@ -643,10 +643,10 @@ export default function AddFinancialStatementModal({
                         style={{ width: '18px', height: '18px', accentColor: 'var(--accent)', cursor: 'pointer' }}
                       />
                       <div>
-                        <div style={{ fontSize: '13px', fontWeight: 800, color: 'var(--text)' }}>
+                        <div style={{ fontSize: 'var(--fs-2)', fontWeight: 500, color: 'var(--text)' }}>
                           تم التسليم لدائرة تسجيل الشركات <Mi n="domain" />
                         </div>
-                        <div style={{ fontSize: '12px', color: 'var(--text-3)' }}>
+                        <div style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>
                           المهلة القصوى: 07/10/{editYear + 1}
                         </div>
                       </div>
@@ -654,21 +654,21 @@ export default function AddFinancialStatementModal({
 
                     {editRegistrarSubmitted && (
                       <div className="field" style={{ margin: 0 }}>
-                        <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-2)' }}>تاريخ التسليم لمسجل الشركات</label>
-                        <div style={{ display: 'flex', gap: '6px' }}>
+                        <label style={{ fontSize: 'var(--fs-1)', fontWeight: 500, color: 'var(--text-2)' }}>تاريخ التسليم لمسجل الشركات</label>
+                        <div style={{ display: 'flex', gap: '8px' }}>
                           <input aria-label="تاريخ التسليم لمسجل الشركات"
                             type="date"
                             className="input"
                             value={editDateSubmittedRegistrar}
                             onChange={e => setEditDateSubmittedRegistrar(e.target.value)}
-                            style={{ flex: 1, height: '36px', fontSize: '13px' }}
+                            style={{ flex: 1, height: '36px', fontSize: 'var(--fs-2)' }}
                             required={editRegistrarSubmitted}
                           />
                           <button
                             type="button"
                             onClick={() => setTodayDate(setEditDateSubmittedRegistrar)}
                             className="btn btn-ghost"
-                            style={{ padding: '0 10px', fontSize: '12px', whiteSpace: 'nowrap' }}
+                            style={{ padding: '0 12px', fontSize: 'var(--fs-1)', whiteSpace: 'nowrap' }}
                           >
                             اليوم
                           </button>
@@ -680,7 +680,7 @@ export default function AddFinancialStatementModal({
                 </div>
 
                 <div className="field">
-                  <label htmlFor="edit-fs-notes" style={{ fontSize: '12px', fontWeight: 700 }}>ملاحظات إضافية (اختياري)</label>
+                  <label htmlFor="edit-fs-notes" style={{ fontSize: 'var(--fs-1)', fontWeight: 500 }}>ملاحظات إضافية (اختياري)</label>
                   <input
                     id="edit-fs-notes"
                     type="text"
@@ -704,15 +704,15 @@ export default function AddFinancialStatementModal({
                       padding: '16px',
                       display: 'flex',
                       flexDirection: 'column',
-                      gap: '14px',
-                      boxShadow: 'var(--shadow-1)',
+                      gap: '16px',
+                      boxShadow: 'var(--sh-card)',
                     }}
                   >
                     {/* Card Header */}
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '10px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '12px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                         <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: 'var(--accent-fill)' }} />
-                        <span style={{ fontSize: '14px', fontWeight: 800, color: 'var(--text)' }}>
+                        <span style={{ fontSize: 'var(--fs-3)', fontWeight: 700, color: 'var(--text)' }}>
                           الحسابات الختامية لسنة {row.year}
                         </span>
                       </div>
@@ -725,8 +725,8 @@ export default function AddFinancialStatementModal({
                             background: 'none',
                             color: 'var(--bad)',
                             cursor: 'pointer',
-                            fontSize: '12px',
-                            fontWeight: 700,
+                            fontSize: 'var(--fs-1)',
+                            fontWeight: 500,
                             display: 'flex',
                             alignItems: 'center',
                             gap: '4px',
@@ -738,9 +738,9 @@ export default function AddFinancialStatementModal({
                     </div>
 
                     {/* 2-Column Inputs Grid */}
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '14px' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px' }}>
                       <div className="field">
-                        <label style={{ fontSize: '12px', fontWeight: 700 }}>سنة الميزانية *</label>
+                        <label style={{ fontSize: 'var(--fs-1)', fontWeight: 500 }}>سنة الميزانية *</label>
                         <select aria-label="سنة الميزانية"
                           className="input"
                           value={row.year}
@@ -756,8 +756,8 @@ export default function AddFinancialStatementModal({
                       </div>
 
                       <div className="field">
-                        <label style={{ fontSize: '12px', fontWeight: 700 }}>تاريخ الاستلام من العميل</label>
-                        <div style={{ display: 'flex', gap: '6px' }}>
+                        <label style={{ fontSize: 'var(--fs-1)', fontWeight: 500 }}>تاريخ الاستلام من العميل</label>
+                        <div style={{ display: 'flex', gap: '8px' }}>
                           <input aria-label="تاريخ الاستلام من العميل"
                             type="date"
                             className="input"
@@ -769,7 +769,7 @@ export default function AddFinancialStatementModal({
                             type="button"
                             onClick={() => handleRowChange(row.rowId, 'date_received', baghdadDay())}
                             className="btn btn-ghost"
-                            style={{ padding: '0 10px', fontSize: '12px', whiteSpace: 'nowrap' }}
+                            style={{ padding: '0 12px', fontSize: 'var(--fs-1)', whiteSpace: 'nowrap' }}
                           >
                             اليوم
                           </button>
@@ -784,13 +784,13 @@ export default function AddFinancialStatementModal({
                       <div style={{
                         background: row.tax_submitted ? 'color-mix(in srgb, var(--ok-fill) 6%, transparent)' : 'var(--surface)',
                         border: `1px solid ${row.tax_submitted ? 'color-mix(in srgb, var(--ok-fill) 30%, transparent)' : 'var(--line-soft)'}`,
-                        borderRadius: 'var(--r-md)',
-                        padding: '12px 14px',
+                        borderRadius: 'var(--r-sm)',
+                        padding: '12px 16px',
                         display: 'flex',
                         flexDirection: 'column',
                         gap: '8px',
                       }}>
-                        <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', userSelect: 'none' }}>
+                        <label style={{ display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer', userSelect: 'none' }}>
                           <input
                             type="checkbox"
                             checked={row.tax_submitted}
@@ -798,10 +798,10 @@ export default function AddFinancialStatementModal({
                             style={{ width: '18px', height: '18px', accentColor: 'var(--accent)', cursor: 'pointer' }}
                           />
                           <div>
-                            <div style={{ fontSize: '13px', fontWeight: 800, color: 'var(--text)' }}>
+                            <div style={{ fontSize: 'var(--fs-2)', fontWeight: 500, color: 'var(--text)' }}>
                               تم التسليم للضرائب <Mi n="account_balance" />
                             </div>
-                            <div style={{ fontSize: '12px', color: 'var(--text-3)' }}>
+                            <div style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>
                               المهلة: 31/07/{row.year + 1}
                             </div>
                           </div>
@@ -809,21 +809,21 @@ export default function AddFinancialStatementModal({
 
                         {row.tax_submitted && (
                           <div className="field" style={{ margin: 0 }}>
-                            <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-2)' }}>تاريخ التسليم للضرائب</label>
-                            <div style={{ display: 'flex', gap: '6px' }}>
+                            <label style={{ fontSize: 'var(--fs-1)', fontWeight: 500, color: 'var(--text-2)' }}>تاريخ التسليم للضرائب</label>
+                            <div style={{ display: 'flex', gap: '8px' }}>
                               <input aria-label="تاريخ التسليم للضرائب"
                                 type="date"
                                 className="input"
                                 value={row.date_submitted_tax}
                                 onChange={e => handleRowChange(row.rowId, 'date_submitted_tax', e.target.value)}
-                                style={{ flex: 1, height: '36px', fontSize: '13px' }}
+                                style={{ flex: 1, height: '36px', fontSize: 'var(--fs-2)' }}
                                 required={row.tax_submitted}
                               />
                               <button
                                 type="button"
                                 onClick={() => handleRowChange(row.rowId, 'date_submitted_tax', baghdadDay())}
                                 className="btn btn-ghost"
-                                style={{ padding: '0 10px', fontSize: '12px', whiteSpace: 'nowrap' }}
+                                style={{ padding: '0 12px', fontSize: 'var(--fs-1)', whiteSpace: 'nowrap' }}
                               >
                                 اليوم
                               </button>
@@ -836,13 +836,13 @@ export default function AddFinancialStatementModal({
                       <div style={{
                         background: row.registrar_submitted ? 'var(--accent-soft)' : 'var(--surface)',
                         border: `1px solid ${row.registrar_submitted ? 'color-mix(in srgb, var(--accent) 30%, transparent)' : 'var(--line-soft)'}`,
-                        borderRadius: 'var(--r-md)',
-                        padding: '12px 14px',
+                        borderRadius: 'var(--r-sm)',
+                        padding: '12px 16px',
                         display: 'flex',
                         flexDirection: 'column',
                         gap: '8px',
                       }}>
-                        <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', userSelect: 'none' }}>
+                        <label style={{ display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer', userSelect: 'none' }}>
                           <input
                             type="checkbox"
                             checked={row.registrar_submitted}
@@ -850,10 +850,10 @@ export default function AddFinancialStatementModal({
                             style={{ width: '18px', height: '18px', accentColor: 'var(--accent)', cursor: 'pointer' }}
                           />
                           <div>
-                            <div style={{ fontSize: '13px', fontWeight: 800, color: 'var(--text)' }}>
+                            <div style={{ fontSize: 'var(--fs-2)', fontWeight: 500, color: 'var(--text)' }}>
                               تم التسليم لمسجل الشركات <Mi n="domain" />
                             </div>
-                            <div style={{ fontSize: '12px', color: 'var(--text-3)' }}>
+                            <div style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>
                               المهلة: 07/10/{row.year + 1}
                             </div>
                           </div>
@@ -861,21 +861,21 @@ export default function AddFinancialStatementModal({
 
                         {row.registrar_submitted && (
                           <div className="field" style={{ margin: 0 }}>
-                            <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-2)' }}>تاريخ التسليم لمسجل الشركات</label>
-                            <div style={{ display: 'flex', gap: '6px' }}>
+                            <label style={{ fontSize: 'var(--fs-1)', fontWeight: 500, color: 'var(--text-2)' }}>تاريخ التسليم لمسجل الشركات</label>
+                            <div style={{ display: 'flex', gap: '8px' }}>
                               <input aria-label="تاريخ التسليم لمسجل الشركات"
                                 type="date"
                                 className="input"
                                 value={row.date_submitted_registrar}
                                 onChange={e => handleRowChange(row.rowId, 'date_submitted_registrar', e.target.value)}
-                                style={{ flex: 1, height: '36px', fontSize: '13px' }}
+                                style={{ flex: 1, height: '36px', fontSize: 'var(--fs-2)' }}
                                 required={row.registrar_submitted}
                               />
                               <button
                                 type="button"
                                 onClick={() => handleRowChange(row.rowId, 'date_submitted_registrar', baghdadDay())}
                                 className="btn btn-ghost"
-                                style={{ padding: '0 10px', fontSize: '12px', whiteSpace: 'nowrap' }}
+                                style={{ padding: '0 12px', fontSize: 'var(--fs-1)', whiteSpace: 'nowrap' }}
                               >
                                 اليوم
                               </button>
@@ -887,7 +887,7 @@ export default function AddFinancialStatementModal({
                     </div>
 
                     <div className="field">
-                      <label style={{ fontSize: '12px', fontWeight: 700 }}>ملاحظات إضافية (اختياري)</label>
+                      <label style={{ fontSize: 'var(--fs-1)', fontWeight: 500 }}>ملاحظات إضافية (اختياري)</label>
                       <input aria-label="ملاحظات إضافية (اختياري)"
                         type="text"
                         className="input"
@@ -904,13 +904,13 @@ export default function AddFinancialStatementModal({
                   type="button"
                   onClick={handleAddRow}
                   style={{
-                    padding: '12px 18px',
-                    borderRadius: 'var(--r-md)',
+                    padding: '12px 16px',
+                    borderRadius: 'var(--r-sm)',
                     border: '1px dashed var(--accent)',
                     background: 'var(--accent-soft)',
                     color: 'var(--accent)',
-                    fontSize: '13.5px',
-                    fontWeight: 700,
+                    fontSize: 'var(--fs-3)',
+                    fontWeight: 500,
                     cursor: 'pointer',
                     display: 'flex',
                     alignItems: 'center',
@@ -927,7 +927,7 @@ export default function AddFinancialStatementModal({
           </div>
 
           {/* Sticky Fixed Footer */}
-          <div className="modal-foot" style={{ flex: 'none', borderTop: '1px solid var(--line-soft)', padding: '14px 20px', background: 'var(--surface-2)' }}>
+          <div className="modal-foot" style={{ flex: 'none', borderTop: '1px solid var(--line-soft)', padding: '16px 24px', background: 'var(--surface-2)' }}>
             <button type="submit" className="btn btn-primary" disabled={loading} style={{ padding: '8px 24px' }}>
               {loading ? 'جاري الحفظ...' : editingStatement ? 'حفظ التعديلات' : `حفظ الحسابات الختامية (${editingStatement ? 1 : rows.length} سنوات)`}
             </button>

@@ -72,33 +72,33 @@ export default function QuickHelpGuide() {
             subtitle: 'دلالات البطاقات والمؤشرات',
             icon: 'analytics',
             content: (
-              <div className="space-y-2.5 text-xs text-[var(--text-2)]">
-                <div className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-accent-fill text-[var(--on-fill)] flex items-center justify-center font-bold text-[12px] flex-none">1</span>
+              <div className="space-y-3 text-xs text-[var(--text-2)]">
+                <div className="flex items-start gap-3">
+                  <span className="w-5 h-5 rounded-full bg-accent-fill text-[var(--on-fill)] flex items-center justify-center font-medium text-xs flex-none">1</span>
                   <div>
                     <strong className="text-[var(--text)] text-xs">إجمالي الشركات:</strong> عدد الشركات المسجلة والموثقة في أرشيف وسجلات المكتب.
                   </div>
                 </div>
-                <div className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-accent-fill text-[var(--on-fill)] flex items-center justify-center font-bold text-[12px] flex-none">2</span>
+                <div className="flex items-start gap-3">
+                  <span className="w-5 h-5 rounded-full bg-accent-fill text-[var(--on-fill)] flex items-center justify-center font-medium text-xs flex-none">2</span>
                   <div>
                     <strong className="text-[var(--text)] text-xs">مسار التأسيس (8 خطوات):</strong> متابعة الشركات قيد التأسيس خطوة بخطوة حتى صدور الشهادة.
                   </div>
                 </div>
-                <div className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-accent-fill text-[var(--on-fill)] flex items-center justify-center font-bold text-[12px] flex-none">3</span>
+                <div className="flex items-start gap-3">
+                  <span className="w-5 h-5 rounded-full bg-accent-fill text-[var(--on-fill)] flex items-center justify-center font-medium text-xs flex-none">3</span>
                   <div>
                     <strong className="text-[var(--text)] text-xs">إطلاق الوديعة (30 يوماً):</strong> متابعة مهلة تحرير الوديعة المصرفية بعد صدور شهادة التأسيس لتفادي الغرامات.
                   </div>
                 </div>
-                <div className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-accent-fill text-[var(--on-fill)] flex items-center justify-center font-bold text-[12px] flex-none">4</span>
+                <div className="flex items-start gap-3">
+                  <span className="w-5 h-5 rounded-full bg-accent-fill text-[var(--on-fill)] flex items-center justify-center font-medium text-xs flex-none">4</span>
                   <div>
                     <strong className="text-[var(--text)] text-xs">توزيع المهام على الكادر:</strong> رسم توضيحي لحجم المعاملات المنجزة والمكلف بها كل محامي في المكتب.
                   </div>
                 </div>
-                <div className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-accent-fill text-[var(--on-fill)] flex items-center justify-center font-bold text-[12px] flex-none">5</span>
+                <div className="flex items-start gap-3">
+                  <span className="w-5 h-5 rounded-full bg-accent-fill text-[var(--on-fill)] flex items-center justify-center font-medium text-xs flex-none">5</span>
                   <div>
                     <strong className="text-[var(--text)] text-xs">المعاملات حسب النوع:</strong> تصنيف المعاملات (تأسيس، بيع أسهم، زيادة رأس مال، نقل مقر، تعيين مدير).
                   </div>
@@ -112,21 +112,21 @@ export default function QuickHelpGuide() {
             subtitle: 'كيفية استخدام القوائم والبحث والتنبيهات',
             icon: 'menu_open',
             content: (
-              <div className="space-y-2.5 text-xs text-[var(--text-2)]">
-                <div className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-ok-fill text-on-fill flex items-center justify-center font-bold text-[12px] flex-none">1</span>
+              <div className="space-y-3 text-xs text-[var(--text-2)]">
+                <div className="flex items-start gap-3">
+                  <span className="w-5 h-5 rounded-full bg-ok-fill text-on-fill flex items-center justify-center font-medium text-xs flex-none">1</span>
                   <div>
                     <strong className="text-[var(--text)] text-xs">القائمة الجانبية:</strong> للتنقل السريع بين الأقسام التجارية (الشركات، المحدودة، الودائع، الهويات، الحسابات الختامية).
                   </div>
                 </div>
-                <div className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-ok-fill text-on-fill flex items-center justify-center font-bold text-[12px] flex-none">2</span>
+                <div className="flex items-start gap-3">
+                  <span className="w-5 h-5 rounded-full bg-ok-fill text-on-fill flex items-center justify-center font-medium text-xs flex-none">2</span>
                   <div>
                     <strong className="text-[var(--text)] text-xs">البحث السريع (Ctrl + K):</strong> للبحث الفوري عن أي شركة أو معاملة أو مدير مفوض بالاسم أو رقم الشهادة.
                   </div>
                 </div>
-                <div className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-ok-fill text-on-fill flex items-center justify-center font-bold text-[12px] flex-none">3</span>
+                <div className="flex items-start gap-3">
+                  <span className="w-5 h-5 rounded-full bg-ok-fill text-on-fill flex items-center justify-center font-medium text-xs flex-none">3</span>
                   <div>
                     <strong className="text-[var(--text)] text-xs">جرس الإشعارات والتذكيرات:</strong> لعرض تنبيهات المهل القانونية، النواقص، والمواعيد المجدولة.
                   </div>
@@ -272,19 +272,19 @@ export default function QuickHelpGuide() {
           onClick={() => setIsOpen(false)}
         >
           <div
-            className="w-full max-w-xl bg-[var(--surface)] border border-[var(--text-2)]/30 rounded-3xl shadow-[0_20px_50px_rgb(var(--shade)_/_.6),0_0_30px_color-mix(in_srgb,_var(--text-3)_15%,_transparent)] overflow-hidden animate-scale-in flex flex-col max-h-[88vh]"
+            className="w-full max-w-xl bg-[var(--surface)] border border-[var(--text-2)]/30 rounded-lg shadow-modal overflow-hidden animate-scale-in flex flex-col max-h-[88vh]"
             onClick={e => e.stopPropagation()}
           >
             {/* Modal Header with Midnight Velvet Gradient */}
             <div className="relative p-6 bg-surface-2 border-b border-line text-text flex items-start justify-between gap-4">
-              <div className="flex items-center gap-3.5">
-                <div className="w-11 h-11 rounded-2xl bg-accent/10 border border-line flex items-center justify-center shadow-inner flex-none">
-                  <span className="material-symbols-outlined text-[24px] text-accent">menu_book</span>
+              <div className="flex items-center gap-4">
+                <div className="w-11 h-11 rounded-lg bg-accent/10 border border-line flex items-center justify-center flex-none">
+                  <span className="material-symbols-outlined text-2xl text-accent">menu_book</span>
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h2 className="text-lg font-black tracking-tight">{guideData.title}</h2>
-                    <span className="px-2 py-0.5 rounded-md bg-[var(--text-2)]/20 border border-[var(--text-2)]/40 text-[var(--text-2)] text-[12px] font-bold">
+                    <h2 className="text-base font-bold tracking-tight">{guideData.title}</h2>
+                    <span className="px-2 py-0.5 rounded-md bg-[var(--text-2)]/20 border border-[var(--text-2)]/40 text-[var(--text-2)] text-xs font-medium">
                       {guideData.badge}
                     </span>
                   </div>
@@ -300,20 +300,20 @@ export default function QuickHelpGuide() {
                 className="w-8 h-8 rounded-full bg-surface hover:bg-surface-3 text-text2 hover:text-text flex items-center justify-center transition-colors flex-none"
                 aria-label="إغلاق الدليل"
               >
-                <span className="material-symbols-outlined text-[18px]">close</span>
+                <span className="material-symbols-outlined text-xl">close</span>
               </button>
             </div>
 
             {/* Modal Body with Collapsible Accordion Items */}
-            <div className="p-5 overflow-y-auto space-y-3 flex-1 custom-scrollbar">
+            <div className="p-6 overflow-y-auto space-y-3 flex-1 custom-scrollbar">
               {guideData.items.map(item => {
                 const isExpanded = activeAccordion === item.id
                 return (
                   <div
                     key={item.id}
-                    className={`rounded-2xl border transition duration-200 overflow-hidden ${
+                    className={`rounded-lg border transition duration-200 overflow-hidden ${
                       isExpanded
-                        ? 'bg-[var(--surface-2)] border-[var(--text-2)]/40 shadow-md shadow-[color:color-mix(in_srgb,var(--accent)_5%,transparent)]'
+                        ? 'bg-[var(--surface-2)] border-[var(--text-2)]/40 shadow-card'
                         : 'bg-[color:color-mix(in_srgb,var(--surface-2)_50%,transparent)] border-[var(--glass-border)] hover:border-[var(--line)]'
                     }`}
                   >
@@ -325,18 +325,18 @@ export default function QuickHelpGuide() {
                     >
                       <div className="flex items-center gap-3">
                         <div
-                          className={`w-9 h-9 rounded-xl flex items-center justify-center flex-none transition-colors ${
+                          className={`w-9 h-9 rounded-md flex items-center justify-center flex-none transition-colors ${
                             isExpanded
                               ? 'bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-inset ring-[color:color-mix(in_srgb,var(--accent)_22%,transparent)]'
                               : 'bg-[var(--surface-3)] text-[var(--accent)]'
                           }`}
                         >
-                          <span className="material-symbols-outlined text-[19px]">{item.icon}</span>
+                          <span className="material-symbols-outlined text-xl">{item.icon}</span>
                         </div>
                         <div>
-                          <div className="text-sm font-bold text-[var(--text)]">{item.title}</div>
+                          <div className="text-sm font-medium text-[var(--text)]">{item.title}</div>
                           {item.subtitle && (
-                            <div className="text-[12px] text-[var(--text-3)] font-medium mt-0.5">
+                            <div className="text-xs text-[var(--text-3)] font-medium mt-0.5">
                               {item.subtitle}
                             </div>
                           )}
@@ -344,7 +344,7 @@ export default function QuickHelpGuide() {
                       </div>
 
                       <span
-                        className={`material-symbols-outlined text-[20px] text-[var(--text-3)] transition-transform duration-300 ${
+                        className={`material-symbols-outlined text-xl text-[var(--text-3)] transition-transform duration-300 ${
                           isExpanded ? 'rotate-180 text-[var(--text-2)]' : ''
                         }`}
                       >
@@ -362,8 +362,8 @@ export default function QuickHelpGuide() {
               })}
 
               {/* Helpful Tip Banner */}
-              <div className="p-3.5 rounded-2xl bg-[var(--text-2)]/10 border border-[var(--text-2)]/25 flex items-center gap-3 text-xs text-[var(--text-2)]">
-                <span className="material-symbols-outlined text-[20px] flex-none">visibility</span>
+              <div className="p-4 rounded-lg bg-[var(--text-2)]/10 border border-[var(--text-2)]/25 flex items-center gap-3 text-xs text-[var(--text-2)]">
+                <span className="material-symbols-outlined text-xl flex-none">visibility</span>
                 <span>
                   يمكنك الضغط على أيقونة المساعدة <strong>(?)</strong> في أي صفحة للحصول على دليل واستشارات تفصيلية خاصة بتلك الصفحة.
                 </span>
@@ -371,9 +371,9 @@ export default function QuickHelpGuide() {
             </div>
 
             {/* Modal Footer with Official Office Branding */}
-            <div className="p-3.5 bg-[var(--surface-2)] border-t border-[var(--line-soft)] flex items-center justify-center gap-2 text-center text-xs text-[var(--text-3)]">
-              <span className="material-symbols-outlined text-[16px] text-[var(--accent)]">gavel</span>
-              <span className="font-semibold text-[var(--text-2)]">
+            <div className="p-4 bg-[var(--surface-2)] border-t border-[var(--line-soft)] flex items-center justify-center gap-2 text-center text-xs text-[var(--text-3)]">
+              <span className="material-symbols-outlined text-base text-[var(--accent)]">gavel</span>
+              <span className="font-medium text-[var(--text-2)]">
                 نظام إدارة الشركات والمعاملات — مكتب المحامي عبدالحسن الخزرجي
               </span>
             </div>

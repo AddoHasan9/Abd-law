@@ -115,7 +115,7 @@ export function Progress({ done, total, label }: { done: number; total: number; 
   const pct = total ? Math.round((done / total) * 100) : 0
   return (
     <div className="tool-progress" role="status" aria-live="polite">
-      <div className="flex items-center justify-between text-[12.5px] font-bold">
+      <div className="flex items-center justify-between text-ui font-medium">
         <span>{label}</span>
         <span className="num text-[var(--text-3)]">{done} / {total}</span>
       </div>
@@ -179,7 +179,7 @@ export function ResultPanel({
               <span className="truncate">{o.name}</span>
               <span className="num text-[var(--text-3)] shrink-0">{formatBytes(o.blob.size)}</span>
               <button type="button" className="icon-btn" aria-label={`تنزيل ${o.name}`} onClick={() => downloadBlob(o.blob, o.name)}>
-                <span className="material-symbols-outlined text-[18px]" aria-hidden>download</span>
+                <span className="material-symbols-outlined text-xl" aria-hidden>download</span>
               </button>
             </li>
           ))}
@@ -242,12 +242,12 @@ export function Choice<T extends string | number>({
 export function FileChip({ name, size, onRemove }: { name: string; size: number; onRemove?: () => void }) {
   return (
     <div className="tool-file">
-      <span className="material-symbols-outlined text-[20px] text-[var(--accent)]" aria-hidden>description</span>
-      <span className="truncate font-bold text-[13px]">{name}</span>
-      <span className="num text-[12px] text-[var(--text-3)] shrink-0">{formatBytes(size)}</span>
+      <span className="material-symbols-outlined text-xl text-[var(--accent)]" aria-hidden>description</span>
+      <span className="truncate font-medium text-ui">{name}</span>
+      <span className="num text-xs text-[var(--text-3)] shrink-0">{formatBytes(size)}</span>
       {onRemove && (
         <button type="button" className="icon-btn" aria-label="إزالة الملف" onClick={onRemove}>
-          <span className="material-symbols-outlined text-[18px]" aria-hidden>close</span>
+          <span className="material-symbols-outlined text-xl" aria-hidden>close</span>
         </button>
       )}
     </div>

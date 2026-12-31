@@ -86,7 +86,7 @@ export default function LLCClient({ transactions = [], companies = [], lawyers =
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
       
       <PageHeader
         icon="history_edu"
@@ -95,12 +95,12 @@ export default function LLCClient({ transactions = [], companies = [], lawyers =
         subtitle="إدارة ومتابعة كافة معاملات المحدودة: زيادة رأس المال، بيع الأسهم، تصديق الأوراق، استمرار التعيين، النشاط، نقل المقر، والحسابات الختامية"
         actions={
           <>
-<div style={{ display: 'flex', gap: '10px' }}>
+<div style={{ display: 'flex', gap: '12px' }}>
           <button
             type="button"
             className="btn btn-primary"
             onClick={() => openAddModal()}
-            style={{ padding: '8px 16px', fontSize: '13.5px', fontWeight: 700 }}
+            style={{ padding: '8px 16px', fontSize: 'var(--fs-3)', fontWeight: 500 }}
           >
             <Icon name="plus" />
             <span>معاملة جديدة</span>
@@ -122,7 +122,7 @@ export default function LLCClient({ transactions = [], companies = [], lawyers =
             value={searchTerm}
             onChange={e => setSearchTerm(e.target.value)}
             placeholder="ابحث باسم الشركة، الوصف، أو النواقص..."
-            style={{ paddingRight: '44px', paddingLeft: '14px', fontSize: '13px' }}
+            style={{ paddingRight: '48px', paddingLeft: '16px', fontSize: 'var(--fs-2)' }}
           />
         </div>
       </div>
@@ -141,7 +141,7 @@ export default function LLCClient({ transactions = [], companies = [], lawyers =
           <div className="overflow-x-auto w-full">
             <table className="stackable w-full border-collapse text-right text-xs table-auto">
               <thead>
-                <tr className="border-b border-[var(--border-soft)] bg-[color:color-mix(in_srgb,var(--surface-2)_80%,transparent)] text-xs text-[var(--text-2)] font-bold">
+                <tr className="border-b border-[var(--border-soft)] bg-[color:color-mix(in_srgb,var(--surface-2)_80%,transparent)] text-xs text-[var(--text-2)] font-medium">
                   <th className="py-3 px-3 text-right">الشركة</th>
                   <th className="py-3 px-2 text-center">نوع المعاملة</th>
                   <th className="py-3 px-2 text-center">المدير المفوض</th>
@@ -175,47 +175,47 @@ export default function LLCClient({ transactions = [], companies = [], lawyers =
                       title="فتح المعاملة"
                     >
                       {/* Company Name (Clickable to open Details Modal) */}
-                      <td className="py-3.5 px-4">
+                      <td className="py-4 px-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-xl bg-surface-2 border border-line text-text-2 flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform">
-                            <span className="material-symbols-outlined text-[19px]">domain</span>
+                          <div className="w-9 h-9 rounded-md bg-surface-2 border border-line text-text-2 flex items-center justify-center shrink-0 shadow-card group-hover:scale-105 transition-transform">
+                            <span className="material-symbols-outlined text-xl">domain</span>
                           </div>
                           {tx.company_id ? (
-                            <Link href={`/commercial/companies/${tx.company_id}`} className="id-co-link font-bold text-[13.5px] text-[var(--text)] leading-snug" title="فتح الملف الشامل للشركة">
+                            <Link href={`/commercial/companies/${tx.company_id}`} className="id-co-link font-medium text-sm text-[var(--text)] leading-snug" title="فتح الملف الشامل للشركة">
                               {tx.companies?.name || 'شركة محدودة'}
                             </Link>
                           ) : (
-                            <span className="font-bold text-[13.5px] text-[var(--text)] leading-snug">{tx.companies?.name || 'شركة محدودة'}</span>
+                            <span className="font-medium text-sm text-[var(--text)] leading-snug">{tx.companies?.name || 'شركة محدودة'}</span>
                           )}
                         </div>
                       </td>
 
                       {/* Tx Type */}
-                      <td className="py-3.5 px-3 text-center align-middle">
+                      <td className="py-4 px-3 text-center align-middle">
                         <span className="svc-pill">{typeMeta.label}</span>
                       </td>
 
                       {/* Manager Name */}
-                      <td className="py-3.5 px-3 text-center align-middle text-xs font-bold text-[var(--text-2)]">
+                      <td className="py-4 px-3 text-center align-middle text-xs font-medium text-[var(--text-2)]">
                         {activeMgr}
                       </td>
 
                       {/* Start Date */}
-                      <td className="py-3.5 px-3 text-center align-middle text-xs font-bold text-[var(--text-2)] num">
+                      <td className="py-4 px-3 text-center align-middle text-xs font-medium text-[var(--text-2)] num">
                         {tx.tx_date ? formatDate(tx.tx_date) : '—'}
                       </td>
 
                       {/* Details & Lacks */}
-                      <td className="py-3.5 px-3 text-right align-middle max-w-[260px]">
+                      <td className="py-4 px-3 text-right align-middle max-w-[260px]">
                         <div className="flex flex-col gap-1">
                           {customDetail && (
-                            <span className="text-xs font-bold text-[var(--text)]">
+                            <span className="text-xs font-medium text-[var(--text)]">
                               {customDetail}
                             </span>
                           )}
                           {tx.lacks ? (
-                            <div className="flex items-center gap-1.5 text-[var(--bad)] text-xs font-bold">
-                              <span className="material-symbols-outlined text-[15px] shrink-0">warning</span>
+                            <div className="flex items-center gap-2 text-[var(--bad)] text-xs font-medium">
+                              <span className="material-symbols-outlined text-base shrink-0">warning</span>
                               <span className="line-clamp-1" title={tx.lacks}>{tx.lacks}</span>
                             </div>
                           ) : !customDetail ? (
@@ -225,7 +225,7 @@ export default function LLCClient({ transactions = [], companies = [], lawyers =
                       </td>
 
                       {/* Status */}
-                      <td className="py-3.5 px-3 text-center align-middle">
+                      <td className="py-4 px-3 text-center align-middle">
                         <WorkflowStatus
                           status={tx.status}
                           entityId={tx.id}
@@ -235,12 +235,12 @@ export default function LLCClient({ transactions = [], companies = [], lawyers =
                       </td>
 
                       {/* Fee */}
-                      <td className="py-3.5 px-3 text-center align-middle font-bold text-xs num text-[var(--text)]">
+                      <td className="py-4 px-3 text-center align-middle font-medium text-xs num text-[var(--text)]">
                         {tx.fee ? formatMoney(tx.fee) : '—'}
                       </td>
 
                       {/* الإجراءات: فتح المعاملة + حذف */}
-                      <td className="py-3.5 px-3 text-left align-middle whitespace-nowrap">
+                      <td className="py-4 px-3 text-left align-middle whitespace-nowrap">
                         <div className="id-actions">
                           <button type="button" onClick={() => openEditModal(tx)} className="id-icon-btn" title="فتح المعاملة" aria-label="فتح المعاملة">
                             <span className="material-symbols-outlined" aria-hidden>edit</span>

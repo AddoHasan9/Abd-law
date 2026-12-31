@@ -50,7 +50,7 @@
     overflow: hidden;
     position: sticky;
     top: 0;
-    box-shadow: -4px 0 28px -4px rgb(var(--shade) / .05);
+    box-shadow: var(--sh-card);
     overscroll-behavior: none;
     box-sizing: border-box;
   }
@@ -64,10 +64,10 @@
     height: var(--topbar-h);
     min-height: var(--topbar-h);
     max-height: var(--topbar-h);
-    padding: 0 14px;
+    padding: 0 16px;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     flex: none;
     border-bottom: 1px solid var(--line-soft);
     box-sizing: border-box;
@@ -75,16 +75,16 @@
 
   .side-name {
     font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 13.5px;
+    font-weight: 500;
+    font-size: var(--fs-3);
     line-height: 1.3;
     color: var(--text);
   }
 
   .side-role {
-    font-size: 12px;
+    font-size: var(--fs-1);
     color: var(--text-3);
-    font-weight: 600;
+    font-weight: 500;
     margin-top: 1px;
   }
 
@@ -93,7 +93,7 @@
     overflow-y: auto;
     overflow-x: hidden;
     min-height: 0;
-    padding: 6px 8px 60px 8px; /* مسافة أمان سفلية لضمان ظهور كامل عناصر القائمة الأخيرة دائماً */
+    padding: 8px 8px 48px; /* مسافة أمان سفلية لضمان ظهور كامل عناصر القائمة الأخيرة دائماً */
     scrollbar-width: thin;
     scrollbar-color: color-mix(in srgb, var(--text-3) 35%, transparent) transparent;
     display: flex;
@@ -109,11 +109,11 @@
 
   .side-nav::-webkit-scrollbar-thumb {
     background: color-mix(in srgb, var(--text-3) 30%, transparent);
-    border-radius: 999px;
+    border-radius: var(--r-full);
   }
 
   .nav-group {
-    margin-top: 5px;
+    margin-top: 4px;
   }
 
   .nav-group:first-child {
@@ -159,7 +159,7 @@
   .nav-toggle {
     width: 22px;
     height: 24px;
-    border-radius: 6px;
+    border-radius: var(--r-xs);
     flex: none;
     display: grid;
     place-items: center;
@@ -179,7 +179,7 @@
     margin-top: 2px;
     display: flex;
     flex-direction: column;
-    gap: 1.5px;
+    gap: 2px;
   }
 
   /* The continuous vertical tree trunk line */
@@ -200,13 +200,13 @@
     position: relative;
     display: flex;
     align-items: center;
-    gap: 7px;
-    padding: 5.5px 10px;
-    padding-inline-start: 22px;
-    font-size: 12.5px;
+    gap: 8px;
+    padding: 4px 12px;
+    padding-inline-start: 24px;
+    font-size: var(--fs-2);
     font-weight: 500;
     color: var(--text-2);
-    border-radius: 8px;
+    border-radius: var(--r-sm);
     transition: color var(--t-fast), background var(--t-fast);
   }
 
@@ -217,7 +217,7 @@
 
   .nav-item.sub[aria-current="page"] {
     color: var(--accent);
-    font-weight: 700;
+    font-weight: 500;
     background: var(--accent-soft);
   }
 
@@ -238,7 +238,7 @@
   .nav-tree-dot {
     width: 4.5px;
     height: 4.5px;
-    border-radius: 9999px;
+    border-radius: var(--r-full);
     background: var(--surface);
     border: 1.5px solid var(--line);
     transform-origin: center center;
@@ -261,7 +261,7 @@
   .nav-num {
     margin-inline-start: auto;
     font-family: var(--font-display);
-    font-size: 12px;
+    font-size: var(--fs-1);
     color: var(--text-3);
     font-variant-numeric: tabular-nums;
   }
@@ -274,12 +274,12 @@
     width: 100%;
     display: flex;
     align-items: center;
-    gap: 9px;
-    padding: 7px 11px;
-    border-radius: 11px;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: var(--r-sm);
     color: var(--text-2);
-    font-size: 13px;
-    font-weight: 600;
+    font-size: var(--fs-2);
+    font-weight: 500;
     position: relative;
     border: 1px solid transparent;
     transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
@@ -311,9 +311,9 @@
   .nav-item[aria-current="page"] {
     background: var(--accent-soft) !important;
     color: var(--accent) !important;
-    font-weight: 700;
+    font-weight: 500;
     border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent) !important;
-    box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.4), 0 2px 8px color-mix(in srgb, var(--accent) 12%, transparent);
+    box-shadow: var(--edge);
   }
 
   .nav-item[aria-current="page"] .icon {
@@ -324,12 +324,12 @@
     margin-inline-start: auto;
     min-width: 18px;
     height: 18px;
-    padding: 0 5px;
+    padding: 0 4px;
     border-radius: var(--r-full);
     background: var(--bad);
     color: var(--on-fill);
-    font-size: 12px;
-    font-weight: 700;
+    font-size: var(--fs-1);
+    font-weight: 500;
     display: grid;
     place-items: center;
   }
@@ -341,8 +341,8 @@
     flex: none;
     display: grid;
     place-items: center;
-    font-weight: 700;
-    font-size: 13px;
+    font-weight: 500;
+    font-size: var(--fs-2);
     background: var(--accent-soft);
     color: var(--accent);
     font-family: var(--font-display);
@@ -373,13 +373,13 @@
     align-items: center;
     flex-wrap: nowrap;
     gap: 12px;
-    padding: 0 18px;
+    padding: 0 16px;
     background: var(--side-bg);
     -webkit-backdrop-filter: blur(32px) saturate(190%);
     backdrop-filter: blur(32px) saturate(190%);
     border-bottom: 1px solid var(--border-soft, var(--border));
     z-index: 40;
-    box-shadow: 0 1px 12px rgb(var(--shade) / .03);
+    box-shadow: var(--sh-card);
     position: sticky;
     top: 0;
     box-sizing: border-box;
@@ -387,8 +387,8 @@
   }
 
   #page-title {
-    font-size: 15.5px;
-    font-weight: 800;
+    font-size: var(--fs-4);
+    font-weight: 700;
     white-space: nowrap;
     font-family: var(--font-display);
     color: var(--text);
@@ -398,7 +398,7 @@
   }
 
   #page-sub {
-    font-size: 12px;
+    font-size: var(--fs-1);
     color: var(--text-3);
     margin-top: 1px;
     font-weight: 500;
@@ -417,9 +417,9 @@
     padding: 0 12px;
     background: var(--surface-2);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: var(--r-sm);
     color: var(--text-3);
-    font-size: 12.5px;
+    font-size: var(--fs-2);
     transition: border-color var(--t-fast), background var(--t-fast);
   }
 
@@ -435,10 +435,10 @@
 
   .kbd {
     margin-inline-start: auto;
-    font-size: 12px;
-    padding: 1.5px 5px;
+    font-size: var(--fs-1);
+    padding: 2px 4px;
     border: 1px solid var(--border);
-    border-radius: 5px;
+    border-radius: var(--r-xs);
     background: var(--surface);
     color: var(--text-3);
     font-family: var(--font-display);
@@ -447,7 +447,7 @@
   .icon-btn {
     width: 34px;
     height: 34px;
-    border-radius: 9px;
+    border-radius: var(--r-sm);
     display: grid;
     place-items: center;
     color: var(--text-2);
@@ -472,7 +472,7 @@
     min-height: 0; /* يترك الـ flex يحسب الارتفاع الفعلي تحت الشريط العلوي مهما كان طوله */
     overflow-y: auto;
     overflow-x: hidden;
-    padding: 14px 18px calc(96px + env(safe-area-inset-bottom)); /* مسافة تكفي زر المساعدة العائم */
+    padding: 16px 16px calc(96px + env(safe-area-inset-bottom)); /* مسافة تكفي زر المساعدة العائم */
     background: transparent;
     color: var(--text);
     overscroll-behavior: contain;
@@ -497,9 +497,9 @@
     -webkit-backdrop-filter: blur(36px) saturate(180%);
     backdrop-filter: blur(36px) saturate(180%);
     border: 1px solid var(--border);
-    border-radius: var(--r-xl);
+    border-radius: var(--r-lg);
     color: var(--text);
-    box-shadow: var(--glass-shadow);
+    box-shadow: var(--sh-card);
     transition: background var(--t-fast), border-color var(--t-fast), box-shadow var(--t-fast), transform var(--t-fast);
     box-sizing: border-box;
   }
@@ -563,7 +563,7 @@
     body.side-open #sidebar {
       transform: translateX(0) !important;
       visibility: visible !important;
-      box-shadow: -10px 0 45px rgb(var(--shade) / .4) !important;
+      box-shadow: var(--sh-modal) !important;
     }
 
     #side-veil {

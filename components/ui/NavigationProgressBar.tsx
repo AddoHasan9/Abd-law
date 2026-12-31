@@ -90,7 +90,7 @@ export function NavigationProgressBar() {
       style={{ top: 'env(safe-area-inset-top, 0px)' }}
     >
       <div
-        className="h-full bg-gradient-to-l from-[color:var(--accent)] via-[color:var(--accent)] to-ok-fill shadow-[0_0_8px_color-mix(in_srgb,_var(--text-3)_60%,_transparent)]"
+        className="h-full bg-gradient-to-l from-[color:var(--accent)] via-[color:var(--accent)] to-ok-fill "
         style={{
           width: `${progress}%`,
           opacity: progress === 100 ? 0 : 1,

@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import confetti from 'canvas-confetti'
 import { BRAND_CONFETTI } from '@/lib/confetti'
-import { Check, CheckCheck, ArrowLeft, Lock, Sparkles, CheckCircle2, ShieldCheck, User } from 'lucide-react'
+import { Icon } from '@/components/ui/Icon'
 
 export interface WorkflowStepItem {
   id: string
@@ -82,31 +82,31 @@ export default function WorkflowTimelineMotion({
   return (
     <div className="flex flex-col gap-4 w-full">
       {/* 1. Header with Dynamic Progress Track (Light & Dark Adaptive) */}
-      <div className="p-4 sm:p-5 rounded-2xl bg-[var(--surface)] border border-[var(--line-soft)] shadow-sm flex flex-col gap-3 relative overflow-hidden">
+      <div className="p-4 sm:p-6 rounded-lg bg-[var(--surface)] border border-[var(--line-soft)] shadow-card flex flex-col gap-3 relative overflow-hidden">
         
         {/* Header Title & Live Counter Capsule */}
         <div className="flex items-center justify-between flex-wrap gap-3 relative z-10">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center font-black shrink-0">
-              <Sparkles className="w-5 h-5 animate-pulse" />
+            <div className="w-10 h-10 rounded-md bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center font-bold shrink-0">
+              <Icon name="spark" className="w-5 h-5 animate-pulse" />
             </div>
             <div>
-              <div className="text-xs font-bold text-[var(--text-3)]">مسار تأسيس الشركة المعتمد</div>
-              <h3 className="text-base sm:text-lg font-black text-[var(--text)] font-display m-0 leading-tight">
+              <div className="text-xs font-medium text-[var(--text-3)]">مسار تأسيس الشركة المعتمد</div>
+              <h3 className="text-base sm:text-base font-bold text-[var(--text)] font-display m-0 leading-tight">
                 مخطط المراحل الإجرائية المتتابعة
               </h3>
             </div>
           </div>
 
           {/* Progress Capsule */}
-          <div className="flex items-center gap-2.5 bg-[var(--surface-2)] px-3.5 py-1.5 rounded-full border border-[var(--line-soft)] shadow-xs">
+          <div className="flex items-center gap-3 bg-[var(--surface-2)] px-4 py-2 rounded-full border border-[var(--line-soft)] shadow-card">
             <span className="relative flex h-2.5 w-2.5">
                             <span className={`relative inline-flex rounded-full h-2.5 w-2.5 ${isAllDone ? 'bg-ok-fill' : 'bg-[var(--accent-fill)]'}`}></span>
             </span>
-            <span className="text-xs font-extrabold text-[var(--text)] num">
+            <span className="text-xs font-medium text-[var(--text)] num">
               {pct}% مكتمل
             </span>
-            <span className="text-xs text-[var(--text-3)] font-semibold num border-s border-[var(--line-soft)] ps-2">
+            <span className="text-xs text-[var(--text-3)] whitespace-nowrap num border-s border-[var(--line-soft)] ps-2">
               ({doneCount} من {totalSteps} مراحل)
             </span>
           </div>
@@ -143,7 +143,7 @@ export default function WorkflowTimelineMotion({
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.28, delay: idx * 0.03 }}
-              className={`rounded-2xl transition-all duration-300 flex items-center justify-between flex-wrap sm:flex-nowrap gap-4 p-4 sm:p-5 relative ${
+              className={`rounded-lg transition-all duration-300 flex items-center justify-between flex-wrap sm:flex-nowrap gap-4 p-4 sm:p-6 relative ${
                 isDoing
                   ? 'bg-[color:color-mix(in_srgb,var(--accent-fill)_7%,var(--surface))] border-2 border-[color:var(--accent-fill)] ring-4 ring-[color:color-mix(in_srgb,var(--accent-fill)_18%,transparent)]'
                   : isDone
@@ -152,7 +152,7 @@ export default function WorkflowTimelineMotion({
               }`}
             >
               {/* 1. RIGHT SIDE (اليمين): Step Number / Spinner + Title + Badges + Subtitle */}
-              <div className="flex items-center gap-3.5 min-w-0 flex-1">
+              <div className="flex items-center gap-4 min-w-0 flex-1">
                 {/* Circular Number / Spinner Medallion */}
                 <div className="relative w-11 h-11 flex items-center justify-center shrink-0">
                   {isDoing ? (
@@ -182,16 +182,16 @@ export default function WorkflowTimelineMotion({
                         />
                       </svg>
                       {/* Center Static Upright Number */}
-                      <span className="relative z-10 font-black text-sm text-[var(--accent)] num">
+                      <span className="relative z-10 font-bold text-sm text-[var(--accent)] num">
                         {step.step_order}
                       </span>
                     </>
                   ) : isDone ? (
                     <div className="w-10 h-10 rounded-full bg-ok-fill text-on-fill flex items-center justify-center">
-                      <Check className="w-5 h-5 stroke-[3]" />
+                      <Icon name="tick" className="w-5 h-5 stroke-[3]" />
                     </div>
                   ) : (
-                    <div className="w-9 h-9 rounded-full bg-[var(--surface-2)] border border-[var(--line-soft)] text-[var(--text-3)] flex items-center justify-center font-black text-xs num shadow-xs">
+                    <div className="w-9 h-9 rounded-full bg-[var(--surface-2)] border border-[var(--line-soft)] text-[var(--text-3)] flex items-center justify-center font-medium text-xs num shadow-card">
                       {step.step_order}
                     </div>
                   )}
@@ -199,14 +199,14 @@ export default function WorkflowTimelineMotion({
 
                 {/* Details (Title, Status Badge, Owner) */}
                 <div className="flex flex-col items-start text-right min-w-0">
-                  <div className="flex items-center gap-2.5 flex-wrap mb-1">
+                  <div className="flex items-center gap-3 flex-wrap mb-1">
                     {/* Step Title */}
                     <h4
-                      className={`font-black text-base sm:text-lg leading-tight ${
+                      className={`font-bold text-base leading-tight ${
                         isDoing
                           ? 'text-[var(--accent)] font-display'
                           : isDone
-                          ? 'text-[var(--text)] font-extrabold'
+                          ? 'text-[var(--text)]'
                           : 'text-[var(--text-2)] font-bold'
                       }`}
                     >
@@ -215,28 +215,28 @@ export default function WorkflowTimelineMotion({
 
                     {/* Status Pill Badge */}
                     {isDoing && (
-                      <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-black bg-[color:color-mix(in_srgb,var(--accent-fill)_16%,var(--surface))] text-[var(--accent)]">
+                      <span className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full text-xs font-medium bg-[color:color-mix(in_srgb,var(--accent-fill)_16%,var(--surface))] text-[var(--accent)]">
                         <span className="w-1.5 h-1.5 rounded-full bg-accent-fill" />
                         <span>جاري التنفيذ</span>
                       </span>
                     )}
 
                     {isDone && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[12px] font-black bg-ok/10 text-ok">
-                        <CheckCircle2 className="w-3.5 h-3.5" />
+                      <span className="inline-flex items-center gap-1 px-3 py-0.5 rounded-full text-xs font-medium bg-ok/10 text-ok">
+                        <Icon name="check" className="w-3.5 h-3.5" />
                         <span>مكتملة</span>
                       </span>
                     )}
                   </div>
 
                   {/* Subtitle / Owner & Timestamp */}
-                  <div className="flex items-center gap-2 text-xs text-[var(--text-3)] font-medium">
-                    <span className="flex items-center gap-1 text-[12px]">
-                      <User className="w-3.5 h-3.5 text-[var(--text-3)]" />
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[var(--text-3)]">
+                    <span className="flex items-center gap-1 whitespace-nowrap">
+                      <Icon name="user" className="w-3.5 h-3.5 text-[var(--text-3)]" />
                       <span>المسؤول: {step.owner_kind || 'المدير المختص'}</span>
                     </span>
                     {isDone && step.done_at && (
-                      <span className="text-[12px] text-[var(--text-3)] font-semibold num border-s border-[var(--line-soft)] ps-2">
+                      <span className="whitespace-nowrap num border-s border-[var(--line-soft)] ps-2">
                         {formatArabicDate(step.done_at)}
                       </span>
                     )}
@@ -256,21 +256,21 @@ export default function WorkflowTimelineMotion({
                     className="btn btn-primary"
                   >
                     <span>إكمال الخطوة</span>
-                    <CheckCheck className="w-5 h-5 stroke-[2.5]" />
+                    <Icon name="ticks" className="w-5 h-5 stroke-[2.5]" />
                   </motion.button>
                 ) : isDone ? (
                   <button
                     type="button"
                     onClick={() => onRevertStep(step.id, step.step_order)}
-                    className="px-3.5 py-1.5 rounded-xl text-xs font-bold text-text2 hover:text-bad hover:bg-bad/10 border border-line hover:border-bad/30 transition cursor-pointer flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-md text-xs font-medium text-text2 hover:text-bad hover:bg-bad/10 border border-line hover:border-bad/30 transition cursor-pointer flex items-center gap-2"
                     title="إعادة هذه الخطوة للتنفيذ"
                   >
-                    <ArrowLeft className="w-3.5 h-3.5" />
+                    <Icon name="arrow" className="w-3.5 h-3.5" />
                     <span>تراجع</span>
                   </button>
                 ) : (
-                  <span className="text-[12px] font-bold text-text3 bg-surface-2 px-3 py-1.5 rounded-xl flex items-center gap-1.5 border border-line">
-                    <Lock className="w-3.5 h-3.5" />
+                  <span className="text-xs font-medium text-text3 bg-surface-2 px-3 py-2 rounded-md flex items-center gap-2 border border-line">
+                    <Icon name="lock" className="w-3.5 h-3.5" />
                     <span>مغلقة</span>
                   </span>
                 )}
@@ -293,7 +293,7 @@ export default function WorkflowTimelineMotion({
             onClick={onTransferToDeposit}
             className="btn btn-primary w-full"
           >
-            <ShieldCheck className="w-5 h-5" />
+            <Icon name="shield" className="w-5 h-5" />
             <span>اكتمل التأسيس — إدخال بيانات الشهادة والتحويل لمسار إطلاق الوديعة ←</span>
           </button>
         </motion.div>
