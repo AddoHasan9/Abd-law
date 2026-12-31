@@ -91,7 +91,7 @@ export function AnimatedTabs<T extends string = string>({
               gap: '6px',
             }}
             className={`animated-tab-btn relative z-10 ${
-              isSmall ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1.5 text-xs'
+              isSmall ? 'px-2.5 py-1 text-[12px]' : 'px-3 py-1.5 text-xs'
             } font-bold rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer shrink-0 ${
               isActive
                 ? (variant === 'primary' ? 'text-[var(--accent)]' : 'text-[var(--text)]')
@@ -125,7 +125,7 @@ export function AnimatedTabs<T extends string = string>({
 
             {tab.count !== undefined && tab.count !== null && (
               <span
-                className={`num text-[10.5px] px-1.5 py-0.5 rounded-full font-bold transition-colors ${
+                className={`num text-[12px] px-1.5 py-0.5 rounded-full font-bold transition-colors ${
                   isActive
                     ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
                     : 'bg-[var(--surface-3)] text-[var(--text-3)]'

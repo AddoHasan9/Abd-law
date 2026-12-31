@@ -3,11 +3,9 @@
  * ------------------------------------------------------------
  * تطابق البنية المعتمدة في نموذج المرحلة 1:
  *   • رأس «القسم التجاري» قابل للنقر (يعرض كل معاملات القسم)
- *   • الأنواع الثمانية عشر فروعاً مباشرة تحته
  *   • كل مجموعة قابلة للطيّ، وحالة الطيّ تُحفظ محلياً
  */
 import type { IconName } from '@/components/ui/Icon'
-import { TX_TYPES } from '@/lib/constants'
 
 export interface NavLeaf {
   /** مفتاح فريد لتمييز العنصر النشط */
@@ -17,8 +15,6 @@ export interface NavLeaf {
   icon?: IconName
   /** الصلاحية المطلوبة لإظهاره؛ '*' تعني الأدمن فقط */
   cap?: string
-  /** عدّاد يُحسب وقت التشغيل */
-  count?: number
 }
 
 export interface NavGroup {
@@ -29,8 +25,6 @@ export interface NavGroup {
   /** إن وُجد، صار رأس المجموعة نفسه رابطاً قابلاً للنقر */
   href?: string
   items: NavLeaf[]
-  /** يُلحِق أنواع المعاملات الثمانية عشر بعد العناصر الثابتة */
-  withTxTypes?: boolean
 }
 
 export const NAV: NavGroup[] = [
@@ -84,16 +78,6 @@ export const NAV: NavGroup[] = [
   },
 ]
 
-/** فروع أنواع المعاملات، مع عدّاد كل نوع */
-export function txTypeLeaves(counts: Record<string, number> = {}): NavLeaf[] {
-  return TX_TYPES.map(t => ({
-    key: `tx:${t.id}`,
-    label: t.label,
-    href: `/commercial?type=${t.id}`,
-    count: counts[t.id] ?? 0,
-  }))
-}
-
 /** يشتق عنوان الصفحة الحالية من شجرة التنقّل، لعرضه في الشريط العلوي */
 export function pageTitle(pathname: string, typeParam?: string | null): string {
   for (const g of NAV) {
@@ -109,22 +93,6 @@ export function pageTitle(pathname: string, typeParam?: string | null): string {
         return leaf.label
       }
     }
-
-    if (g.withTxTypes && typeParam) {
-      const match = txTypeLeaves().find(t => t.href === `${pathname}?type=${typeParam}`)
-      if (match) return match.label
-    }
   }
   return 'لوحة التحكم'
-}
-
-/** كل عناصر الشجرة مسطّحة — يستعملها البحث الشامل */
-export function flatNav(counts?: Record<string, number>): NavLeaf[] {
-  return NAV.flatMap(g => [
-    ...(g.href && g.label
-      ? [{ key: g.key, label: g.label, href: g.href, icon: g.icon }]
-      : []),
-    ...g.items,
-    ...(g.withTxTypes ? txTypeLeaves(counts) : []),
-  ])
 }

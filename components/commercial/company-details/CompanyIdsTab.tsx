@@ -116,18 +116,18 @@ export default function CompanyIdsTab({ canManageIDs, setEditingIDRecord, setIdM
                   </div>
 
                   {isDone ? (
-                    <span className="tag tag-ok" style={{ fontSize: '11px', fontWeight: 800 }}>✓ مكتملة ومُصدرة</span>
+                    <span className="tag tag-ok" style={{ fontSize: '12px', fontWeight: 800 }}>✓ مكتملة ومُصدرة</span>
                   ) : isLacks ? (
-                    <span className="tag tag-bad" style={{ fontSize: '11px', fontWeight: 800 }}><Mi n="warning" />بها نواقص</span>
+                    <span className="tag tag-bad" style={{ fontSize: '12px', fontWeight: 800 }}><Mi n="warning" />بها نواقص</span>
                   ) : isPaused ? (
-                    <span className="tag tag-gray" style={{ fontSize: '11px', fontWeight: 800 }}><Mi n="pause_circle" />متوقفة مؤقتاً</span>
+                    <span className="tag tag-gray" style={{ fontSize: '12px', fontWeight: 800 }}><Mi n="pause_circle" />متوقفة مؤقتاً</span>
                   ) : isInProgress ? (
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-accent/15 text-accent border border-accent/30 shadow-xs">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-accent/15 text-[var(--warn)] border border-accent/30 shadow-xs">
                       <span className="w-3.5 h-3.5 border-2 border-accent/40 border-t-amber-400 rounded-full animate-spin flex-none" />
                       <span>قيد الإصدار</span>
                     </span>
                   ) : (
-                    <span className="tag tag-gray" style={{ fontSize: '11px', fontWeight: 700 }}>● غير مُصدرة</span>
+                    <span className="tag tag-gray" style={{ fontSize: '12px', fontWeight: 700 }}>● غير مُصدرة</span>
                   )}
                 </div>
 

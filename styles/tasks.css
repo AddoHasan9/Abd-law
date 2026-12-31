@@ -16,7 +16,7 @@
 .tk-group { display: flex; flex-direction: column; gap: 8px; }
 .tk-group-h { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 800; color: var(--text-2); margin: 0; }
 .tk-group-h i { width: 8px; height: 8px; border-radius: 999px; background: var(--text-3); }
-.tk-group-h span { font-size: 11.5px; font-weight: 700; color: var(--text-3); background: var(--surface-2); border-radius: 999px; padding: 0 8px; }
+.tk-group-h span { font-size: 12px; font-weight: 700; color: var(--text-3); background: var(--surface-2); border-radius: 999px; padding: 0 8px; }
 .tk-group-h.tone-bad i { background: var(--bad-fill); } .tk-group-h.tone-warn i { background: var(--accent-fill); } .tk-group-h.tone-work i { background: var(--accent); } .tk-group-h.tone-ok i { background: var(--ok-fill); }
 .tk-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 
@@ -29,7 +29,7 @@
 .tk-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .tk-title-t { font-size: 15px; font-weight: 700; color: var(--text); line-height: 1.45; }
 .tk-card.is-done .tk-title-t { color: var(--text-3); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--text-3) 60%, transparent); }
-.tk-urgent { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 800; color: var(--bad); background: color-mix(in srgb, var(--bad-fill) 10%, transparent); border-radius: 999px; padding: 1px 8px; }
+.tk-urgent { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; color: var(--bad); background: color-mix(in srgb, var(--bad-fill) 10%, transparent); border-radius: 999px; padding: 1px 8px; }
 .tk-urgent i, .tk-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--bad-fill); box-shadow: 0 0 0 0 color-mix(in srgb, var(--bad-fill) 55%, transparent); animation: tk-pulse 1.6s ease-out infinite; display: inline-block; }
 @keyframes tk-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--bad-fill) 55%, transparent); } 70% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--bad-fill) 0%, transparent); } 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--bad-fill) 0%, transparent); } }
 .tk-meta { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -75,7 +75,7 @@ html[data-theme="dark"] .tk-when.is-today { color: var(--accent); } html[data-th
 .tk-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .tk-label { font-size: 13px; font-weight: 700; color: var(--text-2); display: block; margin-bottom: 6px; }
 .tk-req { color: var(--bad); }
-.tk-opt { font-size: 11.5px; font-weight: 500; color: var(--text-3); }
+.tk-opt { font-size: 12px; font-weight: 500; color: var(--text-3); }
 .tk-hint { margin: 6px 0 0; font-size: 12px; color: var(--text-3); }
 .tk-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .tk-chip { font: inherit; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text-2); cursor: pointer; transition: background-color .15s, color .15s, border-color .15s, transform .1s; }

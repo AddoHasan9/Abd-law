@@ -23,8 +23,8 @@ const ID_TYPE_LABELS: Record<string, string> = {
 let lastCheckTimestamp = 0
 const CHECK_COOLDOWN_MS = 10 * 60 * 1000 // 10 minutes cooldown
 
-/** ينشئ تنبيهاً واحداً فقط لكل (شركة + نوع) طالما لا يزال هناك تنبيه سابق غير مقروء من نفس النوع */
-async function notifyOnceIfUnread(
+/** ينشئ تنبيهاً واحداً فقط لكل (شركة + نوع) في الأسبوع */
+async function notifyOnceAWeek(
   supabase: ReturnType<typeof createAdminClient>,
   params: { related_company_id: string; type: string; title: string; description: string; link_url: string }
 ) {
@@ -33,7 +33,7 @@ async function notifyOnceIfUnread(
     .select('id')
     .eq('related_company_id', params.related_company_id)
     .eq('type', params.type)
-    .eq('is_read', false)
+    .gte('created_at', new Date(Date.now() - 7 * 864e5).toISOString())
     .limit(1)
 
   if (existing && existing.length > 0) return
@@ -71,7 +71,7 @@ export async function checkAndTriggerCompanyDeadlineNotificationsAction() {
       const companyName = (rec as unknown as { companies?: { name?: string } | null }).companies?.name || 'شركة'
       const idLabel = ID_TYPE_LABELS[rec.id_type] || rec.id_type
 
-      await notifyOnceIfUnread(supabase, {
+      await notifyOnceAWeek(supabase, {
         related_company_id: rec.company_id,
         type: 'id_expiry',
         title: `اقتراب انتهاء ${idLabel} — ${companyName}`,
@@ -92,7 +92,7 @@ export async function checkAndTriggerCompanyDeadlineNotificationsAction() {
 
       // تنبيه مهلة الضرائب (31/7)
       if ((state.taxDaysLeft && state.taxDaysLeft <= 30 && state.taxDaysLeft > 0) || (state.taxDaysLate && state.taxDaysLate > 0)) {
-        await notifyOnceIfUnread(supabase, {
+        await notifyOnceAWeek(supabase, {
           related_company_id: fs.company_id,
           type: 'fs_tax_deadline',
           title: `مهلة الضرائب (31/7) لحسابات ${fs.year} — ${companyName}`,
@@ -103,7 +103,7 @@ export async function checkAndTriggerCompanyDeadlineNotificationsAction() {
 
       // تنبيه مهلة مسجل الشركات (7/10)
       if (state.status === 'due_soon' || state.status === 'penalty_running' || state.status === 'penalty_max') {
-        await notifyOnceIfUnread(supabase, {
+        await notifyOnceAWeek(supabase, {
           related_company_id: fs.company_id,
           type: 'fs_deadline',
           title: `مهلة مسجل الشركات (7/10) لحسابات ${fs.year} — ${companyName}`,
@@ -124,7 +124,7 @@ export async function checkAndTriggerCompanyDeadlineNotificationsAction() {
       const pen = penaltyState(co, false)
       if (!pen || (pen.level !== 'soon' && pen.level !== 'late')) continue
 
-      await notifyOnceIfUnread(supabase, {
+      await notifyOnceAWeek(supabase, {
         related_company_id: co.id,
         type: 'deposit_deadline',
         title: `اقتراب موعد إرسال الوديعة — ${co.name}`,

@@ -1,5 +1,6 @@
 'use client'
 
+import { baghdadDay } from '@/lib/date'
 import { useState, useEffect, useCallback } from 'react'
 import { Portal } from '@/components/ui/Portal'
 import { useOpenOnNewParam } from '@/lib/hooks/useOpenOnNewParam'
@@ -270,7 +271,7 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `financial_statements_${new Date().toISOString().slice(0, 10)}.csv`
+    a.download = `financial_statements_${baghdadDay()}.csv`
     document.body.appendChild(a)
     a.click()
     a.remove()
@@ -291,7 +292,7 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
           <button
             type="button"
             onClick={handleExportExcel}
-            className="btn btn-excel cursor-pointer"
+            className="btn btn-ghost cursor-pointer"
             style={{ padding: '8px 16px', fontSize: '13px' }}
             title="تصدير سجل الحسابات الختامية إلى ملف بيانات إكسل"
           >
@@ -326,7 +327,7 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
         >
           search
         </span>
-        <input
+        <input aria-label="ابحث باسم الشركة أو السنة الماليّة"
           type="text"
           value={searchTerm}
           onChange={e => setSearchTerm(e.target.value)}
@@ -481,7 +482,7 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
             <span style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--text)' }}>
               قائمة الميزانيات المطلوبة والمستحقة حسب نظام التتبع التلقائي
             </span>
-            <span style={{ fontSize: '11.5px', color: 'var(--text-3)' }}>
+            <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>
               المهلة القانونية: 7 تشرين الأول (07/10) لكل سنة مالية
             </span>
           </div>
@@ -632,7 +633,7 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
                         setIsAddModalOpen(true)
                       }}
                       className="btn btn-go"
-                      style={{ padding: '4px 8px', fontSize: '11.5px' }}
+                      style={{ padding: '4px 8px', fontSize: '12px' }}
                     >
                       + ثبت الميزانية
                     </button>

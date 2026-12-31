@@ -1,5 +1,7 @@
 'use server'
 
+import { requireRecordAccess } from '@/lib/auth/record-access'
+import { baghdadDay } from '@/lib/date'
 import { revalidatePath } from 'next/cache'
 import { createAdminClient } from '@/lib/supabase/server'
 import { logTimelineEvent } from '@/lib/data/timeline'
@@ -7,6 +9,8 @@ import { getWorkflowStatusConfig, StatusUpdatePayload, AuditLogItem } from '@/li
 import { getCurrentUserProfile, requirePermission } from '@/lib/auth/require-permission'
 import { logUserAuditAction } from '@/lib/data/audit'
 
+/** سجل مولّد من قسم آخر (حالته تُدار من قسمه)، أو سجل خارج صلاحية المستخدم */
+const MANAGED_ELSEWHERE = 'لا يمكن تغيير الحالة من هنا: إما أن السجل خارج صلاحيتك، أو تُدار حالته من قسمه الخاص (الهويات أو التحاسب الضريبي أو تأسيس الشركات). افتحه من هناك.'
 const CLOSING_WORKFLOW_STATUSES = ['completed', 'closed', 'cancelled']
 
 /** Updates status in Supabase and disk store, logs to Timeline, records Audit Log, and prepares WhatsApp draft if needed. */
@@ -18,15 +22,19 @@ export async function updateWorkflowStatusAction(payload: StatusUpdatePayload) {
   const denied = await requirePermission(category, action)
   if (denied) return denied
 
+  const isCompany = payload.entityType === 'company'
+  const rowDenied = await requireRecordAccess(isCompany ? 'companies' : 'transactions', payload.entityId)
+  if (rowDenied) return isCompany ? rowDenied : { success: false, error: MANAGED_ELSEWHERE }
+
   try {
-    const { entityId, entityType = 'transaction', companyId, fromStatus, toStatus, notes, reasons } = payload
+    const { entityId, entityType = 'transaction', fromStatus, toStatus, notes, reasons } = payload
     // اسم المنفّذ من الحساب المسجل (لا يُؤخذ من المتصفح — كان ثابتاً «محمد أحمد»)
     const actorName = (await getCurrentUserProfile())?.name || 'مستخدم النظام'
     const fromConfig = getWorkflowStatusConfig(fromStatus)
     const toConfig = getWorkflowStatusConfig(toStatus)
     const now = new Date()
 
-    const targetCompanyId = companyId || (entityType === 'company' ? entityId : null)
+    let targetCompanyId: string | null = isCompany ? entityId : null
 
     // Build detail description for Timeline and Audit Log
     let reasonDetail = ''
@@ -52,12 +60,10 @@ export async function updateWorkflowStatusAction(payload: StatusUpdatePayload) {
       } else {
         // حالة المعاملة فقط — حالة الشركة تحددها محطات التأسيس والوديعة، لا حالة معاملة
         // (كانت تُنسخ لحالة الشركة فتصبح الشركة «ملغاة» أو «مكتملة» بسبب معاملة هوية مثلاً)
-        const { data: updated, error } = await supabase.from('transactions').update({ status: toStatus }).eq('id', entityId).select('id')
+        const { data: updated, error } = await supabase.from('transactions').update({ status: toStatus }).eq('id', entityId).select('id, company_id')
         if (error) throw error
-        if (!updated?.length) {
-          // سجل مولّد من قسم آخر (الهويات / التحاسب / التأسيس): حالته تُدار من قسمه
-          return { success: false, error: 'حالة هذا السجل تُدار من قسمه الخاص (الهويات أو التحاسب الضريبي أو تأسيس الشركات). افتحه من هناك.' }
-        }
+        if (!updated?.length) return { success: false, error: MANAGED_ELSEWHERE }
+        targetCompanyId = updated[0].company_id
       }
     } catch (e) {
       console.error('updateWorkflowStatusAction DB error:', e)
@@ -85,7 +91,7 @@ export async function updateWorkflowStatusAction(payload: StatusUpdatePayload) {
     const auditEntry: AuditLogItem = {
       id: auditId,
       user: actorName,
-      date: now.toISOString().slice(0, 10),
+      date: baghdadDay(now),
       time: now.toTimeString().slice(0, 8),
       previousStatus: fromConfig.label,
       newStatus: toConfig.label,

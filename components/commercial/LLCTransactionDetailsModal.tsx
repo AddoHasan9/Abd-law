@@ -1,5 +1,6 @@
 'use client'
 
+import { activeManagerName } from '@/lib/company-manager'
 import { useState, useEffect } from 'react'
 import { toast } from 'sonner'
 import { Mi } from '@/components/ui/Mi'
@@ -14,7 +15,7 @@ import { deleteTransactionAction } from '@/app/(app)/commercial/actions'
 import { getActiveLawyersAction } from '@/app/(app)/settings/users/actions'
 import { LLC_TX_TYPES } from './AddLLCTransactionModal'
 import { WORKFLOW_STATUS_LIST } from '@/lib/workflow-status'
-import type { TransactionFull, Company } from '@/types/database'
+import type { TransactionFull, Company, CompanyWithWorkflow } from '@/types/database'
 
 interface Props {
   isOpen: boolean
@@ -81,7 +82,7 @@ export default function LLCTransactionDetailsModal({
     if (!isOpen || !transaction) return
     setTxType(transaction.type || 'capital-up')
     setCompanyName(transaction.companies?.name || '')
-    setManagerName(transaction.companies?.manager || '')
+    setManagerName(activeManagerName(transaction.companies as CompanyWithWorkflow | null))
     setStatus(transaction.status || 'new')
     setTxStartDate(transaction.tx_date || '')
     setLacks(transaction.lacks || '')
@@ -384,7 +385,7 @@ export default function LLCTransactionDetailsModal({
             {/* Row 4: Lacks */}
             <div className="field">
               <label htmlFor="edit-lacks" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span className="material-symbols-outlined text-[16px] text-accent">warning</span>
+                <span className="material-symbols-outlined text-[16px] text-[var(--warn)]">warning</span>
                 <span>النواقص والمستندات المطلوبة</span>
               </label>
               <textarea
@@ -413,7 +414,7 @@ export default function LLCTransactionDetailsModal({
             {/* Row 6: Fee, Phone, Priority, Lawyer */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '12px', background: 'var(--surface-2)', padding: '12px', borderRadius: 'var(--r-sm)', border: '1px solid var(--line-soft)' }}>
               <div className="field" style={{ marginBottom: 0 }}>
-                <label htmlFor="edit-fee" style={{ fontSize: '11.5px' }}>المبلغ / الأتعاب (د.ع)</label>
+                <label htmlFor="edit-fee" style={{ fontSize: '12px' }}>المبلغ / الأتعاب (د.ع)</label>
                 <input
                   id="edit-fee"
                   type="text"
@@ -425,7 +426,7 @@ export default function LLCTransactionDetailsModal({
               </div>
 
               <div className="field" style={{ marginBottom: 0 }}>
-                <label htmlFor="edit-phone" style={{ fontSize: '11.5px' }}>هاتف المتابعة</label>
+                <label htmlFor="edit-phone" style={{ fontSize: '12px' }}>هاتف المتابعة</label>
                 <input
                   id="edit-phone"
                   type="text"
@@ -437,7 +438,7 @@ export default function LLCTransactionDetailsModal({
               </div>
 
               <div className="field" style={{ marginBottom: 0 }}>
-                <label htmlFor="edit-priority" style={{ fontSize: '11.5px' }}>الأولوية</label>
+                <label htmlFor="edit-priority" style={{ fontSize: '12px' }}>الأولوية</label>
                 <select
                   id="edit-priority"
                   className="input"
@@ -452,7 +453,7 @@ export default function LLCTransactionDetailsModal({
               </div>
 
               <div className="field" style={{ marginBottom: 0 }}>
-                <label htmlFor="edit-lawyer" style={{ fontSize: '11.5px', fontWeight: 700, color: 'var(--accent)' }}>
+                <label htmlFor="edit-lawyer" style={{ fontSize: '12px', fontWeight: 700, color: 'var(--accent)' }}>
                   المحامي المكلّف / المسؤول *
                 </label>
                 <select

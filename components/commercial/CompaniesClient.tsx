@@ -1,5 +1,7 @@
 'use client'
 
+import { isEstablishedCompany } from '@/lib/company-status'
+import { activeManagerName } from '@/lib/company-manager'
 import { useState, useEffect } from 'react'
 import { useOpenOnNewParam } from '@/lib/hooks/useOpenOnNewParam'
 import dynamic from 'next/dynamic'
@@ -124,9 +126,9 @@ export default function CompaniesClient({ initialCompanies, clearances = [] }: P
   const formationList = companiesList.filter(c => !c.external)
 
   // Categorize companies
-  const establishedCompanies = formationList.filter(c => c.status === 'established' || Boolean(c.deposit_released) || c.deposit_status === 'released')
-  const formingCompanies = formationList.filter(c => c.status !== 'established' && !c.deposit_released && c.deposit_status !== 'released' && !c.cert_date)
-  const depositPhaseCompanies = formationList.filter(c => c.status !== 'established' && !c.deposit_released && c.deposit_status !== 'released' && Boolean(c.cert_date))
+  const establishedCompanies = formationList.filter(isEstablishedCompany)
+  const formingCompanies = formationList.filter(c => !isEstablishedCompany(c) && !c.cert_date)
+  const depositPhaseCompanies = formationList.filter(c => !isEstablishedCompany(c) && Boolean(c.cert_date))
 
   // Timeframe stats for established companies
   const thisWeekEstablished = establishedCompanies.filter(c => {
@@ -146,7 +148,7 @@ export default function CompaniesClient({ initialCompanies, clearances = [] }: P
 
   // Filtered companies based on tabs, search, and time filter
   const filteredCompanies = formationList.filter(co => {
-    const activeMgr = co.managers?.find(m => m.active)?.name || co.managers?.[0]?.name || co.manager || ''
+    const activeMgr = activeManagerName(co)
     const matchSearch =
       co.name.toLowerCase().includes(searchTerm.trim().toLowerCase()) ||
       activeMgr.toLowerCase().includes(searchTerm.trim().toLowerCase()) ||
@@ -235,7 +237,7 @@ export default function CompaniesClient({ initialCompanies, clearances = [] }: P
       {/* المؤشرات — نفس بطاقة لوحة التحكم */}
       <div className="kpi-grid cols-4">
         <KpiCard featured
-          label="الشركات المؤسسة"
+          label="أُنجز تأسيسها"
           value={establishedCompanies.length}
           icon="verified"
           tone="emerald"
@@ -258,7 +260,7 @@ export default function CompaniesClient({ initialCompanies, clearances = [] }: P
         />
         <KpiCard label="قيد التأسيس" value={formingCompanies.length} icon="pending_actions" tone="amber" hint="مسار التأسيس (8 خطوات)" active={activeTab === 'forming'} onClick={() => setActiveTab('forming')} />
         <KpiCard label="إطلاق الوديعة" value={depositPhaseCompanies.length} icon="account_balance" tone="blue" hint="ودائع قيد الإطلاق" active={activeTab === 'deposit'} onClick={() => setActiveTab('deposit')} />
-        <KpiCard label="إجمالي الشركات" value={formationList.length} icon="corporate_fare" tone="indigo" hint="عرض كل الشركات" active={activeTab === 'all'} onClick={() => setActiveTab('all')} />
+        <KpiCard label="كل مسار التأسيس" value={formationList.length} icon="corporate_fare" tone="indigo" hint="بدون الشركات المضافة من السجل" active={activeTab === 'all'} onClick={() => setActiveTab('all')} />
       </div>
 
       {/* Filter Tabs & Search Bar */}
@@ -268,7 +270,7 @@ export default function CompaniesClient({ initialCompanies, clearances = [] }: P
           <span style={{ position: 'absolute', right: '14px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-3)', pointerEvents: 'none', display: 'flex', alignItems: 'center' }}>
             <Icon name="search" />
           </span>
-          <input
+          <input aria-label="ابحث باسم الشركة، المدير، رقم الشهادة، أو المهمة"
             type="text"
             className="input search-input"
             value={searchTerm}
@@ -291,7 +293,7 @@ export default function CompaniesClient({ initialCompanies, clearances = [] }: P
             { id: 'all', label: 'الكل', count: formationList.length },
             { id: 'forming', label: 'قيد التأسيس', count: formingCompanies.length },
             { id: 'deposit', label: 'إطلاق الوديعة', count: depositPhaseCompanies.length },
-            { id: 'established', label: 'المؤسسة', count: establishedCompanies.length },
+            { id: 'established', label: 'أُنجز تأسيسها', count: establishedCompanies.length },
           ]}
         />
       </div>

@@ -1,4 +1,5 @@
-import { formatMoney } from '@/lib/constants'
+import { baghdadDay } from '@/lib/date'
+import { daysBetween, formatMoney } from '@/lib/constants'
 import { FS_DAILY_PENALTY, FS_MAX_PENALTY, calculateFSState } from '@/lib/financial-statements/calc'
 import { isFSComplete } from '@/lib/financial-statements/completion'
 import type { Company, FinancialStatement, FSContactStatus, RequiredFSItem } from '@/types/database'
@@ -37,7 +38,7 @@ export function getSuggestedFirstMethod(company: Partial<Company>): 'standard' |
 /**
  * دالة فحص ما إذا كانت الشركة جديدة ولم تكمل عاماً كاملاً من تاريخ التأسيس (معفاة من المطالبة)
  */
-export function isCompanyNewAndExempt(company: Partial<Company>, today = new Date()): boolean {
+export function isCompanyNewAndExempt(company: Partial<Company>, today = baghdadDay()): boolean {
   if (company.last_completed_fs_year) return false
   const rawDate = company.establishment_date || company.cert_date
   if (!rawDate) {
@@ -47,12 +48,8 @@ export function isCompanyNewAndExempt(company: Partial<Company>, today = new Dat
     return false
   }
 
-  const estDate = new Date(rawDate.slice(0, 10))
-  if (isNaN(estDate.getTime())) return false
-
-  const oneYearAfterEst = new Date(estDate)
-  oneYearAfterEst.setFullYear(oneYearAfterEst.getFullYear() + 1)
-
+  // تواريخ YYYY-MM-DD تُقارن كنصوص
+  const oneYearAfterEst = `${Number(rawDate.slice(0, 4)) + 1}${rawDate.slice(4, 10)}`
   return today < oneYearAfterEst
 }
 
@@ -63,9 +60,9 @@ export function calculateRequiredFSForCompanies(
   companies: Company[],
   statements: FinancialStatement[],
   contactStatusMap: Record<string, FSContactStatus> = {},
-  today = new Date()
+  today = baghdadDay()
 ): RequiredFSItem[] {
-  const currentYear = today.getFullYear()
+  const currentYear = Number(today.slice(0, 4))
   const results: RequiredFSItem[] = []
 
   // الخريطة السريعة للميزانيات المسجلة فعلياً
@@ -135,9 +132,6 @@ export function calculateRequiredFSForCompanies(
 
       // حساب المواعيد والغرامات للسنة الماليّة y (الموعد النهائي هو 07/10 للسنة الحالية N = y + 1)
       const deadlineYear = y + 1
-      const deadlineObj = new Date(deadlineYear, 9, 7) // 7 October of submission year N
-      const penaltyStartObj = new Date(deadlineYear, 9, 8) // 8 October of submission year N
-
       const deadlineDate = `${deadlineYear}-10-07`
       const penaltyStartDate = `${deadlineYear}-10-08`
 
@@ -149,8 +143,9 @@ export function calculateRequiredFSForCompanies(
       let tagClass = 'tag-gray'
       let status: RequiredFSItem['status'] = 'pending'
 
-      if (today <= deadlineObj) {
-        daysLeft = Math.max(0, Math.ceil((deadlineObj.getTime() - today.getTime()) / 86_400_000))
+      const remaining = daysBetween(deadlineDate, today)
+      if (remaining >= 0) {
+        daysLeft = remaining
         if (daysLeft <= 30) {
           status = 'due_soon'
           statusLabel = `مستحقة قريباً (${daysLeft} يوم)`
@@ -161,7 +156,7 @@ export function calculateRequiredFSForCompanies(
           tagClass = 'tag-blue'
         }
       } else {
-        daysLate = Math.max(1, Math.floor((today.getTime() - penaltyStartObj.getTime()) / 86_400_000) + 1)
+        daysLate = -remaining
         penaltyAmount = Math.min(daysLate * FS_DAILY_PENALTY, FS_MAX_PENALTY)
         isCapped = penaltyAmount >= FS_MAX_PENALTY
 
@@ -179,7 +174,7 @@ export function calculateRequiredFSForCompanies(
       // سجل موجود لكنه غير مكتمل: نأخذ حالته الحقيقية (تأخر الضرائب، تسليم جزئي، الغرامة)
       const existing = rowByKey.get(key)
       if (existing) {
-        const real = calculateFSState(existing)
+        const real = calculateFSState(existing, today)
         daysLeft = real.daysLeft
         daysLate = real.daysLate
         penaltyAmount = real.penaltyAmount

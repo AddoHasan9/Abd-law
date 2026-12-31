@@ -47,7 +47,7 @@ export default function TransactionsTable({ filteredRows, companyMap, getPersonI
               }`}
             >
               {/* 1. Company Name */}
-              <td className="py-3.5 px-4">
+              <td className="py-3.5 px-3">
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded-xl bg-surface-2 border border-line text-text-2 flex items-center justify-center shrink-0 shadow-xs">
                     <span className="material-symbols-outlined text-[19px]">domain</span>
@@ -57,7 +57,7 @@ export default function TransactionsTable({ filteredRows, companyMap, getPersonI
                       {companyName || 'سجل غير مكتمل'}
                     </span>
                     {t.description && (
-                      <span className="text-[11.5px] text-[var(--text-3)] font-medium mt-0.5 truncate max-w-[320px]">
+                      <span className="text-[12px] text-[var(--text-3)] font-medium mt-0.5 line-clamp-1 max-w-[320px]">
                         {t.description}
                       </span>
                     )}
@@ -66,29 +66,29 @@ export default function TransactionsTable({ filteredRows, companyMap, getPersonI
               </td>
 
               {/* 2. Service Type */}
-              <td className="py-3.5 px-3 text-center align-middle">
+              <td className="py-3.5 px-2 text-center align-middle">
                 {renderService(t, companyObj)}
               </td>
 
               {/* 3. Assigned Lawyer */}
-              <td className="py-3.5 px-3 text-center align-middle text-xs font-bold text-[var(--text)]">
+              <td className="py-3.5 px-2 text-center align-middle text-xs font-bold text-[var(--text)]">
                 {lawyerName ? (
                   <span className="text-[var(--text)]">{lawyerName}</span>
                 ) : (
-                  <span className="text-[11px] font-semibold text-[var(--text-3)] bg-[var(--surface-3)] px-2.5 py-0.5 rounded-full">
+                  <span className="text-[12px] font-semibold text-[var(--text-3)] bg-[var(--surface-3)] px-2.5 py-0.5 rounded-full">
                     غير معيّن
                   </span>
                 )}
               </td>
 
               {/* 4. Person In Charge */}
-              <td className="py-3.5 px-3 text-center align-middle">
+              <td className="py-3.5 px-2 text-center align-middle">
                 <div className="flex flex-col items-center gap-1">
                   <span className="font-bold text-xs text-[var(--text)]">
                     {pic.name === 'سجل غير مكتمل' ? <span className="text-[var(--text-3)] italic">سجل غير مكتمل</span> : pic.name}
                   </span>
                   {pic.roleLabel && (
-                    <span className="text-[10px] font-bold text-text-2 bg-surface-2 border border-line px-2 py-0.5 rounded-full">
+                    <span className="text-[12px] text-[var(--text-3)] whitespace-nowrap">
                       {pic.roleLabel}
                     </span>
                   )}
@@ -96,7 +96,7 @@ export default function TransactionsTable({ filteredRows, companyMap, getPersonI
               </td>
 
               {/* 5. Priority */}
-              <td className="py-3.5 px-3 text-center align-middle">
+              <td className="py-3.5 px-2 text-center align-middle">
                 <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold ${
                   t.priority === 'high'
                     ? 'bg-bad/15 text-bad border border-bad/20'
@@ -107,32 +107,31 @@ export default function TransactionsTable({ filteredRows, companyMap, getPersonI
               </td>
 
               {/* 6. Reusable Workflow Status Badge Component */}
-              <td className="py-3.5 px-3 text-center align-middle">
+              <td className="py-3.5 px-2 text-center align-middle">
                 <div className="flex justify-center">
                   <WorkflowStatus
                     status={t.status}
                     entityId={t.id}
                     entityType="transaction"
-                    companyId={t.company_id}
                     size="sm"
                   />
                 </div>
               </td>
 
               {/* 7. Transaction Date */}
-              <td className="py-3.5 px-3 text-center align-middle text-xs font-bold text-[var(--text-2)] num">
+              <td className="py-3.5 px-2 text-center align-middle text-xs font-bold text-[var(--text-2)] num">
                 {formatDate(t.tx_date)}
               </td>
 
               {/* 8. Actions Menu (⋮) on Every Row */}
-              <td className="py-3.5 px-4 text-center align-middle">
+              <td className="py-3.5 px-2 text-center align-middle">
                 <button
                   type="button"
                   onClick={e => { e.stopPropagation(); openTxMenu(e.currentTarget, t) }}
                   className={`w-8 h-8 rounded-full border transition inline-flex items-center justify-center text-sm font-bold shadow-xs cursor-pointer ${
                     activeMenuTx?.id === t.id
                       ? 'bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-inset ring-[color:color-mix(in_srgb,var(--accent)_22%,transparent)]'
-                      : 'bg-[var(--surface-2)] border-[var(--border)] text-[var(--text-2)] hover:bg-accent-fill hover:text-on-fill hover:border-[var(--accent)]'
+                      : 'bg-[var(--surface-2)] border-[var(--border)] text-[var(--text-2)] hover:bg-accent-fill hover:text-[var(--on-fill)] hover:border-[var(--accent)]'
                   }`}
                   aria-label="خيارات المعاملة"
                 >

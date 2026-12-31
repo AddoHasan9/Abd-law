@@ -103,12 +103,12 @@ export default function DeadlineCard({ deadlines = [], item = null }: Props) {
           href="/commercial/financial-statements"
           className="flex items-center gap-2.5 rounded-2xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] p-3 border border-[var(--line-soft)] transition"
         >
-          <span className="w-8 h-8 rounded-full bg-ok/12 text-ok grid place-items-center shrink-0">
+          <span className="w-8 h-8 rounded-full bg-ok/12 text-[var(--ok)] grid place-items-center shrink-0">
             <span className="material-symbols-outlined text-[18px]" aria-hidden>event_available</span>
           </span>
           <span className="flex flex-col min-w-0 leading-tight">
             <span className="text-[12.5px] font-extrabold text-[var(--text)]">لا توجد مهل قريبة</span>
-            <span className="text-[11px] text-[var(--text-3)] mt-0.5">المهل القانونية كلها ضمن المدة</span>
+            <span className="text-[12px] text-[var(--text-3)] mt-0.5">المهل القانونية كلها ضمن المدة</span>
           </span>
         </Link>
       ) : (
@@ -136,11 +136,11 @@ export default function DeadlineCard({ deadlines = [], item = null }: Props) {
               {/* Top Sub-Header: Category Pill + Micro Controls */}
               <div className="flex items-center justify-between mb-1">
                 <span
-                  className={`text-[10.5px] font-bold px-1.5 py-0.5 rounded-md ${
+                  className={`text-[12px] font-bold px-1.5 py-0.5 rounded-md ${
                     late
-                      ? 'bg-bad/15 text-bad border border-bad/30'
+                      ? 'bg-bad/15 text-[var(--bad)] border border-bad/30'
                       : warn
-                      ? 'bg-accent/15 text-accent border border-accent/30'
+                      ? 'bg-accent/15 text-[var(--warn)] border border-accent/30'
                       : 'bg-[var(--surface-3)] text-[var(--text-2)] border border-[var(--line-soft)]'
                   }`}
                 >
@@ -159,18 +159,18 @@ export default function DeadlineCard({ deadlines = [], item = null }: Props) {
                     <button
                       type="button"
                       onClick={handlePrev}
-                      className="w-4 h-4 rounded-md bg-[var(--surface)] border border-[var(--line-soft)] text-[var(--text-2)] hover:text-[var(--text)] hover:bg-[var(--surface-3)] flex items-center justify-center text-[10px] font-bold cursor-pointer transition-colors"
+                      className="w-4 h-4 rounded-md bg-[var(--surface)] border border-[var(--line-soft)] text-[var(--text-2)] hover:text-[var(--text)] hover:bg-[var(--surface-3)] flex items-center justify-center text-[12px] font-bold cursor-pointer transition-colors"
                       title="السابق"
                     >
                       ›
                     </button>
-                    <span className="text-[10.5px] font-mono font-bold text-[var(--text-3)] px-0.5">
+                    <span className="text-[12px] font-mono font-bold text-[var(--text-3)] px-0.5">
                       {currentIndex + 1}/{items.length}
                     </span>
                     <button
                       type="button"
                       onClick={handleNext}
-                      className="w-4 h-4 rounded-md bg-[var(--surface)] border border-[var(--line-soft)] text-[var(--text-2)] hover:text-[var(--text)] hover:bg-[var(--surface-3)] flex items-center justify-center text-[10px] font-bold cursor-pointer transition-colors"
+                      className="w-4 h-4 rounded-md bg-[var(--surface)] border border-[var(--line-soft)] text-[var(--text-2)] hover:text-[var(--text)] hover:bg-[var(--surface-3)] flex items-center justify-center text-[12px] font-bold cursor-pointer transition-colors"
                       title="التالي"
                     >
                       ‹
@@ -194,15 +194,15 @@ export default function DeadlineCard({ deadlines = [], item = null }: Props) {
                   {companyDisplayName}
                 </div>
 
-                <div className="text-[10px] text-[var(--text-3)] font-medium mt-0.5 line-clamp-1">
+                <div className="text-[12px] text-[var(--text-3)] font-medium mt-0.5 line-clamp-1">
                   {serviceDetail}
                 </div>
 
                 {/* Timing & Penalty Status Row */}
                 <div className="flex items-center justify-between gap-1 pt-1.5 mt-1 border-t border-dashed border-[var(--line-soft)]">
                   <span
-                    className={`text-[10px] font-bold ${
-                      late ? 'text-bad' : warn ? 'text-accent' : 'text-[var(--text-2)]'
+                    className={`text-[12px] font-bold ${
+                      late ? 'text-[var(--bad)]' : warn ? 'text-[var(--warn)]' : 'text-[var(--text-2)]'
                     }`}
                   >
                     {late
@@ -211,7 +211,7 @@ export default function DeadlineCard({ deadlines = [], item = null }: Props) {
                   </span>
 
                   {late && current.amount && current.amount > 0 ? (
-                    <span className="text-[10px] font-mono font-extrabold text-bad">
+                    <span className="text-[12px] font-mono font-extrabold text-[var(--bad)]">
                       {formatMoney(current.amount)}
                     </span>
                   ) : null}

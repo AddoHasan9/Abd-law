@@ -1,3 +1,4 @@
+import { isEstablishedCompany } from '@/lib/company-status'
 import { listCompanies } from '@/lib/data/companies'
 import CompaniesRegistryClient from '@/components/commercial/CompaniesRegistryClient'
 
@@ -14,17 +15,7 @@ export default async function CompaniesRegistryPage() {
 
   // قسم الشركات يضم فقط الشركات المتأسسة والمنجزة بالكامل (التي تم إطلاق وديعتها أو تم إدراجها كشركة متأسسة مباشرة)
   // الشركات قيد التأسيس لا تظهر هنا إطلاقاً حتى يتم إطلاق وديعتها
-  const establishedCompanies = allCompanies.filter(c => {
-    return (
-      c.status === 'established' ||
-      c.status === 'done' ||
-      c.status === 'active' ||
-      c.status === 'registered' ||
-      c.deposit_released === true ||
-      c.deposit_status === 'released' ||
-      c.external === true
-    )
-  })
+  const establishedCompanies = allCompanies.filter(isEstablishedCompany)
 
   return <CompaniesRegistryClient companies={establishedCompanies} />
 }

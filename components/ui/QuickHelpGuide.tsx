@@ -74,31 +74,31 @@ export default function QuickHelpGuide() {
             content: (
               <div className="space-y-2.5 text-xs text-[var(--text-2)]">
                 <div className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-accent-fill text-on-fill flex items-center justify-center font-bold text-[11px] flex-none">1</span>
+                  <span className="w-5 h-5 rounded-full bg-accent-fill text-[var(--on-fill)] flex items-center justify-center font-bold text-[12px] flex-none">1</span>
                   <div>
                     <strong className="text-[var(--text)] text-xs">إجمالي الشركات:</strong> عدد الشركات المسجلة والموثقة في أرشيف وسجلات المكتب.
                   </div>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-accent-fill text-on-fill flex items-center justify-center font-bold text-[11px] flex-none">2</span>
+                  <span className="w-5 h-5 rounded-full bg-accent-fill text-[var(--on-fill)] flex items-center justify-center font-bold text-[12px] flex-none">2</span>
                   <div>
                     <strong className="text-[var(--text)] text-xs">مسار التأسيس (8 خطوات):</strong> متابعة الشركات قيد التأسيس خطوة بخطوة حتى صدور الشهادة.
                   </div>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-accent-fill text-on-fill flex items-center justify-center font-bold text-[11px] flex-none">3</span>
+                  <span className="w-5 h-5 rounded-full bg-accent-fill text-[var(--on-fill)] flex items-center justify-center font-bold text-[12px] flex-none">3</span>
                   <div>
                     <strong className="text-[var(--text)] text-xs">إطلاق الوديعة (30 يوماً):</strong> متابعة مهلة تحرير الوديعة المصرفية بعد صدور شهادة التأسيس لتفادي الغرامات.
                   </div>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-accent-fill text-on-fill flex items-center justify-center font-bold text-[11px] flex-none">4</span>
+                  <span className="w-5 h-5 rounded-full bg-accent-fill text-[var(--on-fill)] flex items-center justify-center font-bold text-[12px] flex-none">4</span>
                   <div>
                     <strong className="text-[var(--text)] text-xs">توزيع المهام على الكادر:</strong> رسم توضيحي لحجم المعاملات المنجزة والمكلف بها كل محامي في المكتب.
                   </div>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-accent-fill text-on-fill flex items-center justify-center font-bold text-[11px] flex-none">5</span>
+                  <span className="w-5 h-5 rounded-full bg-accent-fill text-[var(--on-fill)] flex items-center justify-center font-bold text-[12px] flex-none">5</span>
                   <div>
                     <strong className="text-[var(--text)] text-xs">المعاملات حسب النوع:</strong> تصنيف المعاملات (تأسيس، بيع أسهم، زيادة رأس مال، نقل مقر، تعيين مدير).
                   </div>
@@ -114,19 +114,19 @@ export default function QuickHelpGuide() {
             content: (
               <div className="space-y-2.5 text-xs text-[var(--text-2)]">
                 <div className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-ok-fill text-on-fill flex items-center justify-center font-bold text-[11px] flex-none">1</span>
+                  <span className="w-5 h-5 rounded-full bg-ok-fill text-on-fill flex items-center justify-center font-bold text-[12px] flex-none">1</span>
                   <div>
                     <strong className="text-[var(--text)] text-xs">القائمة الجانبية:</strong> للتنقل السريع بين الأقسام التجارية (الشركات، المحدودة، الودائع، الهويات، الحسابات الختامية).
                   </div>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-ok-fill text-on-fill flex items-center justify-center font-bold text-[11px] flex-none">2</span>
+                  <span className="w-5 h-5 rounded-full bg-ok-fill text-on-fill flex items-center justify-center font-bold text-[12px] flex-none">2</span>
                   <div>
                     <strong className="text-[var(--text)] text-xs">البحث السريع (Ctrl + K):</strong> للبحث الفوري عن أي شركة أو معاملة أو مدير مفوض بالاسم أو رقم الشهادة.
                   </div>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-ok-fill text-on-fill flex items-center justify-center font-bold text-[11px] flex-none">3</span>
+                  <span className="w-5 h-5 rounded-full bg-ok-fill text-on-fill flex items-center justify-center font-bold text-[12px] flex-none">3</span>
                   <div>
                     <strong className="text-[var(--text)] text-xs">جرس الإشعارات والتذكيرات:</strong> لعرض تنبيهات المهل القانونية، النواقص، والمواعيد المجدولة.
                   </div>
@@ -284,7 +284,7 @@ export default function QuickHelpGuide() {
                 <div>
                   <div className="flex items-center gap-2">
                     <h2 className="text-lg font-black tracking-tight">{guideData.title}</h2>
-                    <span className="px-2 py-0.5 rounded-md bg-[var(--text-2)]/20 border border-[var(--text-2)]/40 text-[var(--text-2)] text-[10.5px] font-bold">
+                    <span className="px-2 py-0.5 rounded-md bg-[var(--text-2)]/20 border border-[var(--text-2)]/40 text-[var(--text-2)] text-[12px] font-bold">
                       {guideData.badge}
                     </span>
                   </div>
@@ -336,7 +336,7 @@ export default function QuickHelpGuide() {
                         <div>
                           <div className="text-sm font-bold text-[var(--text)]">{item.title}</div>
                           {item.subtitle && (
-                            <div className="text-[11px] text-[var(--text-3)] font-medium mt-0.5">
+                            <div className="text-[12px] text-[var(--text-3)] font-medium mt-0.5">
                               {item.subtitle}
                             </div>
                           )}

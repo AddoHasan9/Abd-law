@@ -70,9 +70,9 @@ const subscribe = (l: () => void) => {
 }
 
 const TONE: Record<ConfirmTone, { icon: string; ring: string; btn: string }> = {
-  danger: { icon: 'delete', ring: 'bg-bad/12 text-bad', btn: 'bg-bad-fill hover:bg-bad-fill text-on-fill' },
-  warn: { icon: 'warning', ring: 'bg-accent/15 text-accent', btn: 'bg-accent-fill hover:bg-accent-fill text-on-fill' },
-  primary: { icon: 'help', ring: 'bg-[var(--accent-soft)] text-[var(--accent)]', btn: 'bg-accent-fill hover:brightness-110 text-on-fill' },
+  danger: { icon: 'delete', ring: 'bg-bad/12 text-[var(--bad)]', btn: 'bg-bad-fill hover:bg-bad-fill text-on-fill' },
+  warn: { icon: 'warning', ring: 'bg-accent/15 text-[var(--warn)]', btn: 'bg-accent-fill hover:opacity-90 text-[var(--on-fill)]' },
+  primary: { icon: 'help', ring: 'bg-[var(--accent-soft)] text-[var(--accent)]', btn: 'bg-accent-fill hover:opacity-90 text-[var(--on-fill)]' },
 }
 
 export function ConfirmHost() {
@@ -124,7 +124,6 @@ export function ConfirmHost() {
     }
     document.addEventListener('keydown', onKey)
     return () => { document.removeEventListener('keydown', onKey); prev?.focus?.() }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pending])
 
   if (!pending) return null
@@ -154,7 +153,7 @@ export function ConfirmHost() {
               <p id="confirm-msg" className="mt-1.5 text-[13px] leading-relaxed text-[var(--text-2)] whitespace-pre-line">{pending.message}</p>
             )}
             {pending.where && (
-              <p className="mt-2 inline-flex items-center gap-1 text-[11.5px] font-bold text-[var(--text-3)] bg-[var(--surface-2)] rounded-lg px-2 py-1">
+              <p className="mt-2 inline-flex items-center gap-1 text-[12px] font-bold text-[var(--text-3)] bg-[var(--surface-2)] rounded-lg px-2 py-1">
                 <span className="material-symbols-outlined text-[14px]" aria-hidden>location_on</span>
                 {pending.where}
               </p>

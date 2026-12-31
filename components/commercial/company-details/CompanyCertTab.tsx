@@ -34,7 +34,7 @@ export default function CompanyCertTab({ certNo, setCertNo, certDate, setCertDat
             <h4 style={{ fontSize: '14px', fontWeight: 800, margin: 0, color: 'var(--text)' }}>
               بيانات شهادة التأسيس وإطلاق مسار الوديعة
             </h4>
-            <span style={{ fontSize: '11.5px', color: 'var(--text-3)' }}>
+            <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>
               أدخل رقم وتاريخ شهادة التأسيس للتحويل المباشر إلى قسم إطلاق الوديعة ومتابعة المحطات
             </span>
           </div>
@@ -96,7 +96,7 @@ export default function CompanyCertTab({ certNo, setCertNo, certDate, setCertDat
             <div style={{ fontSize: '13.5px', fontWeight: 800, color: 'var(--ok)' }}>
               ✓ تم إطلاق الوديعة بنجاح وأصبحت الشركة ضمن الشركات المؤسسة المعتمدة
             </div>
-            <span className="tag tag-ok" style={{ fontSize: '11px', fontWeight: 700 }}>
+            <span className="tag tag-ok" style={{ fontSize: '12px', fontWeight: 700 }}>
               تاريخ إطلاق الوديعة: {depositReleasedAt ? depositReleasedAt.slice(0, 10) : (company.deposit_released_at ? company.deposit_released_at.slice(0, 10) : 'أُطلقت')}
             </span>
           </div>
@@ -122,7 +122,7 @@ export default function CompanyCertTab({ certNo, setCertNo, certDate, setCertDat
                   <div style={{ fontSize: '12.5px', color: 'var(--text)', fontWeight: 700 }}>
                     {isBarcodePdf ? 'مستند PDF الوديعة الرسمي' : 'باركود / QR الشركة المسجل'}
                   </div>
-                  <span style={{ fontSize: '11px', color: 'var(--text-3)' }}>المحطة الرابعة لإطلاق الوديعة</span>
+                  <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>المحطة الرابعة لإطلاق الوديعة</span>
                 </div>
               </div>
 
@@ -131,7 +131,7 @@ export default function CompanyCertTab({ certNo, setCertNo, certDate, setCertDat
                   type="button"
                   onClick={() => setBarcodePreviewOpen(true)}
                   className="btn btn-ghost"
-                  style={{ fontSize: '11px', padding: '4px 10px', color: 'var(--accent)' }}
+                  style={{ fontSize: '12px', padding: '4px 10px', color: 'var(--accent)' }}
                 >
                   <span className="material-symbols-outlined text-[14px]">visibility</span>
                   <span>معاينة</span>
@@ -140,7 +140,7 @@ export default function CompanyCertTab({ certNo, setCertNo, certDate, setCertDat
                   type="button"
                   onClick={handleDownloadBarcode}
                   className="btn btn-ghost"
-                  style={{ fontSize: '11px', padding: '4px 10px', color: 'var(--ok)' }}
+                  style={{ fontSize: '12px', padding: '4px 10px', color: 'var(--ok)' }}
                 >
                   <span className="material-symbols-outlined text-[14px]">download</span>
                   <span>تحميل</span>

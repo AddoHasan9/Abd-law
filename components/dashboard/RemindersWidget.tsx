@@ -160,7 +160,7 @@ export default function RemindersWidget({ companies = [], hideIfEmpty = false }:
             background: activeTab === 'pending' ? 'var(--surface)' : 'transparent',
             color: activeTab === 'pending' ? 'var(--accent)' : 'var(--text-2)',
             fontWeight: activeTab === 'pending' ? 700 : 500,
-            fontSize: '11px',
+            fontSize: '12px',
             cursor: 'pointer',
           }}
         >
@@ -178,7 +178,7 @@ export default function RemindersWidget({ companies = [], hideIfEmpty = false }:
             background: activeTab === 'completed' ? 'var(--surface)' : 'transparent',
             color: activeTab === 'completed' ? 'var(--accent)' : 'var(--text-2)',
             fontWeight: activeTab === 'completed' ? 700 : 500,
-            fontSize: '11px',
+            fontSize: '12px',
             cursor: 'pointer',
           }}
         >
@@ -196,7 +196,7 @@ export default function RemindersWidget({ companies = [], hideIfEmpty = false }:
             background: activeTab === 'archived' ? 'var(--surface)' : 'transparent',
             color: activeTab === 'archived' ? 'var(--accent)' : 'var(--text-2)',
             fontWeight: activeTab === 'archived' ? 700 : 500,
-            fontSize: '11px',
+            fontSize: '12px',
             cursor: 'pointer',
           }}
         >

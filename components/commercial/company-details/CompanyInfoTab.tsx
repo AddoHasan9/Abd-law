@@ -95,7 +95,7 @@ export default function CompanyInfoTab({ company, certNo, certDate, depositRelea
                   </span>
                 )}
                 <span>
-                  تاريخ إطلاق الوديعة: <strong className="num text-ok">{depositReleasedAt ? depositReleasedAt.slice(0, 10) : (company.deposit_released_at ? company.deposit_released_at.slice(0, 10) : 'أُطلقت')}</strong>
+                  تاريخ إطلاق الوديعة: <strong className="num text-[var(--ok)]">{depositReleasedAt ? depositReleasedAt.slice(0, 10) : (company.deposit_released_at ? company.deposit_released_at.slice(0, 10) : 'أُطلقت')}</strong>
                 </span>
               </div>
             </div>
@@ -134,7 +134,7 @@ export default function CompanyInfoTab({ company, certNo, certDate, depositRelea
                   type="button"
                   onClick={() => setBarcodePreviewOpen(true)}
                   className="btn btn-ghost"
-                  style={{ fontSize: '11px', padding: '3px 8px', color: 'var(--accent)' }}
+                  style={{ fontSize: '12px', padding: '3px 8px', color: 'var(--accent)' }}
                 >
                   <span className="material-symbols-outlined text-[14px]">visibility</span>
                   <span>معاينة</span>
@@ -143,7 +143,7 @@ export default function CompanyInfoTab({ company, certNo, certDate, depositRelea
                   type="button"
                   onClick={handleDownloadBarcode}
                   className="btn btn-ghost"
-                  style={{ fontSize: '11px', padding: '3px 8px', color: 'var(--ok)' }}
+                  style={{ fontSize: '12px', padding: '3px 8px', color: 'var(--ok)' }}
                 >
                   <span className="material-symbols-outlined text-[14px]">download</span>
                   <span>تحميل</span>

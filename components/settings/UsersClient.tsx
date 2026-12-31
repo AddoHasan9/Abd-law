@@ -349,7 +349,7 @@ export default function UsersClient({ initialProfiles }: Props) {
         <div
           className={`p-4 rounded-2xl text-sm font-bold flex items-center justify-between backdrop-blur-md shadow-md border ${
             message.type === 'ok'
-              ? 'bg-ok/10 text-ok border-ok/20'
+              ? 'bg-ok/10 text-[var(--ok)] border-ok/20'
               : 'bg-bad/10 text-bad border-bad/20'
           }`}
         >
@@ -367,7 +367,7 @@ export default function UsersClient({ initialProfiles }: Props) {
           <span className="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-[var(--text-3)] text-[20px] pointer-events-none">
             search
           </span>
-          <input
+          <input aria-label="بحث باسم المستخدم، البريد الإلكتروني، الهاتف، القسم"
             type="text"
             style={{ paddingRight: '46px', paddingLeft: '14px' }}
             className="w-full search-input pr-12 pl-4 py-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--glass-border)] text-[var(--text)] placeholder:text-[var(--text-3)] text-sm font-medium focus:outline-none focus:border-[var(--accent)] transition-all"
@@ -486,7 +486,7 @@ export default function UsersClient({ initialProfiles }: Props) {
               }}
               className="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-semibold text-[var(--text)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-right"
             >
-              <span className="material-symbols-outlined text-[16px] text-accent">edit</span>
+              <span className="material-symbols-outlined text-[16px] text-[var(--warn)]">edit</span>
               <span>تعديل البروفايل والدور</span>
             </button>
 
@@ -501,7 +501,7 @@ export default function UsersClient({ initialProfiles }: Props) {
                 handleToggleActive(cur)
               }}
               className={`flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-semibold hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-right ${
-                activeMenuUser.active ? 'text-accent' : 'text-ok'
+                activeMenuUser.active ? 'text-[var(--warn)]' : 'text-[var(--ok)]'
               }`}
             >
               <span className="material-symbols-outlined text-[16px]">
@@ -536,7 +536,7 @@ export default function UsersClient({ initialProfiles }: Props) {
                   setMenuCoords(null)
                   handleSoftDeleteUser(cur)
                 }}
-                className="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-semibold text-accent hover:bg-accent/10 transition-colors cursor-pointer text-right"
+                className="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-semibold text-[var(--warn)] hover:bg-accent/10 transition-colors cursor-pointer text-right"
               >
                 <span className="material-symbols-outlined text-[16px]">archive</span>
                 <span>أرشفة وتعطيل الحساب</span>
@@ -553,7 +553,7 @@ export default function UsersClient({ initialProfiles }: Props) {
                   setMenuCoords(null)
                   handlePermanentDeleteUser(cur)
                 }}
-                className="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-semibold text-bad hover:bg-bad/10 transition-colors cursor-pointer text-right"
+                className="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-semibold text-[var(--bad)] hover:bg-bad/10 transition-colors cursor-pointer text-right"
               >
                 <span className="material-symbols-outlined text-[16px]">delete_forever</span>
                 <span>حذف المستخدم نهائياً</span>

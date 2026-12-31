@@ -45,7 +45,6 @@ const LLC_TYPE_BADGES: Record<string, { label: string }> = {
 
 export default function LLCClient({ transactions = [], companies = [], lawyers = [] }: Props) {
   const router = useRouter()
-  const [activeTab, setActiveTab] = useState<string>('all')
   const [searchTerm, setSearchTerm] = useState('')
   const [isAddModalOpen, setIsAddModalOpen] = useState(false)
   const companyMap = useMemo(() => new Map((companies as CompanyWithWorkflow[]).map(c => [c.id, c])), [companies])
@@ -59,8 +58,6 @@ export default function LLCClient({ transactions = [], companies = [], lawyers =
   const llcTransactions = transactions.filter(t => LLC_TYPE_KEYS.has(t.type))
 
   const filteredTransactions = llcTransactions.filter(t => {
-    if (activeTab !== 'all' && t.type !== activeTab) return false
-
     const coName = t.companies?.name || ''
     const desc = t.description || ''
     const lacks = t.lacks || ''
@@ -119,7 +116,7 @@ export default function LLCClient({ transactions = [], companies = [], lawyers =
           <span style={{ position: 'absolute', right: '14px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-3)', pointerEvents: 'none', display: 'flex', alignItems: 'center' }}>
             <Icon name="search" />
           </span>
-          <input
+          <input aria-label="ابحث باسم الشركة، الوصف، أو النواقص"
             type="text"
             className="input search-input"
             value={searchTerm}
@@ -217,7 +214,7 @@ export default function LLCClient({ transactions = [], companies = [], lawyers =
                             </span>
                           )}
                           {tx.lacks ? (
-                            <div className="flex items-center gap-1.5 text-bad text-xs font-bold">
+                            <div className="flex items-center gap-1.5 text-[var(--bad)] text-xs font-bold">
                               <span className="material-symbols-outlined text-[15px] shrink-0">warning</span>
                               <span className="line-clamp-1" title={tx.lacks}>{tx.lacks}</span>
                             </div>

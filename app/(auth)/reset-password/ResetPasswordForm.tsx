@@ -83,7 +83,7 @@ export default function ResetPasswordForm() {
   if (done) {
     return (
       <div className="flex flex-col items-center text-center space-y-4 py-4">
-        <div className="w-16 h-16 rounded-2xl bg-ok/15 border border-ok/30 text-ok flex items-center justify-center shadow-lg shadow-ok/10">
+        <div className="w-16 h-16 rounded-2xl bg-ok/15 border border-ok/30 text-[var(--ok)] flex items-center justify-center shadow-lg shadow-ok/10">
           <span className="material-symbols-outlined text-[32px]">check_circle</span>
         </div>
         <h1 className="hz-lf-title">تم تغيير كلمة المرور بنجاح</h1>
@@ -126,7 +126,7 @@ export default function ResetPasswordForm() {
       </div>
 
       {error && (
-        <div className="flex items-center gap-2.5 p-3 rounded-xl bg-bad/10 border border-bad/25 text-bad text-xs font-semibold">
+        <div className="flex items-center gap-2.5 p-3 rounded-xl bg-bad/10 border border-bad/25 text-[var(--bad)] text-xs font-semibold">
           <span className="material-symbols-outlined text-[18px]">error</span>
           <span>{error}</span>
         </div>

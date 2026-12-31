@@ -10,7 +10,6 @@ import { emptyPermissionsMatrix } from '@/lib/permissions'
 import AppShell from '@/components/nav/AppShell'
 import { IconSprite } from '@/components/ui/Icon'
 import { getProfile, getSettings } from '@/lib/data/session'
-import { countsByType } from '@/lib/data/transactions'
 import { listCompaniesLite, submittedMap } from '@/lib/data/companies'
 import type { Company } from '@/types/database'
 import { penaltyState, DEFAULT_PENALTY } from '@/lib/constants'
@@ -28,10 +27,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   if (!verifiedProfile) redirect('/login?error=account_unavailable')
   const permissions = await readPermissions().then(s => s.matrix).catch(() => emptyPermissionsMatrix())
   // تُجلب على التوازي لتقليل زمن الاستجابة
-  const [profile, settings, txCounts, companies, submitted, expiryAlerts, fsRows] = await Promise.all([
+  const [profile, settings, companies, submitted, expiryAlerts, fsRows] = await Promise.all([
     Promise.resolve(verifiedProfile),
     getSettings(),
-    countsByType().catch(() => ({})),
     listCompaniesLite().catch(() => []),
     submittedMap().catch(() => ({})),
     getActiveExpiryAlerts().catch(() => []),
@@ -119,9 +117,6 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <AppShell
         profile={profile}
         permissions={permissions}
-        officeName={settings?.office_name ?? 'مكتب المحامي عبد الحسن الخزرجي'}
-        txCounts={txCounts}
-        badges={{}}
         deadline={nearest}
         deadlines={allDeadlines}
         notifCount={notifCount}

@@ -90,7 +90,7 @@ export default function CommandPalette({
               onSelect={() => runCommand(onToggleTheme)}
               className="flex items-center gap-2 cursor-pointer"
             >
-              <Sun className="h-4 w-4 text-accent dark:hidden" />
+              <Sun className="h-4 w-4 text-[var(--warn)] dark:hidden" />
               <Moon className="h-4 w-4 text-[var(--accent)] hidden dark:block" />
               <span>تبديل المظهر (فاتح / داكن)</span>
             </CommandItem>

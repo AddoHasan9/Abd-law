@@ -21,7 +21,7 @@ export default function DepositSection({ deposit, canCreateDeposit, handleReleas
   return (
     <div className="card card-pad" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '8px' }}>
-        <h3 style={{ margin: 0, fontSize: '15px', color: 'var(--accent)', fontWeight: 800 }}>4. مسار إطلاق الوديعة والمحطات الأربع الإلزامية</h3>
+        <h3 style={{ margin: 0, fontSize: '15px', color: 'var(--accent)', fontWeight: 800 }}>مسار إطلاق الوديعة والمحطات الأربع الإلزامية</h3>
         {!deposit && canCreateDeposit && (
           <button type="button" onClick={handleReleaseDeposit} className="btn btn-go" style={{ padding: '4px 12px', fontSize: '12px' }}>
             <Icon name="vault" />
@@ -39,7 +39,7 @@ export default function DepositSection({ deposit, canCreateDeposit, handleReleas
                 <span>تم إطلاق الوديعة بنجاح واستكمال رفع الباركود والمحطات الأربع</span>
               </div>
               {company.deposit_released_at && (
-                <span className="tag tag-ok" style={{ fontSize: '11px', fontWeight: 700 }}>
+                <span className="tag tag-ok" style={{ fontSize: '12px', fontWeight: 700 }}>
                   تاريخ إطلاق الوديعة: {company.deposit_released_at.slice(0, 10)}
                 </span>
               )}
@@ -72,7 +72,7 @@ export default function DepositSection({ deposit, canCreateDeposit, handleReleas
                   )}
 
                   {!isBarcode && canReleaseDeposit && (
-                    <button type="button" onClick={() => handleToggleDepositStage(st.id, isDone ? 'idle' : 'done')} className="btn btn-ghost" style={{ fontSize: '11px', padding: '2px 6px', alignSelf: 'flex-start' }}>
+                    <button type="button" onClick={() => handleToggleDepositStage(st.id, isDone ? 'idle' : 'done')} className="btn btn-ghost" style={{ fontSize: '12px', padding: '2px 6px', alignSelf: 'flex-start' }}>
                       {isDone ? 'تراجع' : 'تأكيد الإكتمال'}
                     </button>
                   )}

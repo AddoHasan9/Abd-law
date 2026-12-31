@@ -1,5 +1,6 @@
 'use server'
 
+import { baghdadDay } from '@/lib/date'
 import { dbWrite, rethrowDbError } from '@/lib/data/db-guard'
 import { requireRecordAccess } from '@/lib/auth/record-access'
 import { revalidatePath } from 'next/cache'
@@ -47,7 +48,7 @@ export async function getCompanyIDsAction(companyIdFilter?: string) {
     try {
       let query = supabase
         .from('company_ids')
-        .select('*, companies(name, manager)')
+        .select('*, companies(name, company_managers(name, active))')
         .order('created_at', { ascending: false })
 
       if (companyIdFilter) {
@@ -60,7 +61,7 @@ export async function getCompanyIDsAction(companyIdFilter?: string) {
         dbIDs = data.map((item: {
           id: string
           company_id: string
-          companies?: { name?: string; manager?: string } | null
+          companies?: { name?: string; company_managers?: { name: string; active: boolean }[] } | null
           company_name?: string | null
           id_type: 'importer_id' | 'tax_id' | 'planning_id' | 'chamber_id'
           id_number?: string | null
@@ -82,7 +83,7 @@ export async function getCompanyIDsAction(companyIdFilter?: string) {
             company_name: item.companies?.name || item.company_name || null,
             id_type: item.id_type,
             id_number: item.id_number,
-            manager_name: item.manager_name || item.companies?.manager || null,
+            manager_name: item.manager_name || item.companies?.company_managers?.find(m => m.active)?.name || null,
             issue_date: item.issue_date,
             expiry_date: item.expiry_date,
             tx_start_date: item.tx_start_date,
@@ -221,7 +222,7 @@ export async function createCompanyIDAction(payload: {
     const managerName = payload.manager_name?.trim() || null
     const issueDate = payload.issue_date || null
     const expiryDate = payload.expiry_date || null
-    const txStartDate = payload.tx_start_date || new Date().toISOString().slice(0, 10)
+    const txStartDate = payload.tx_start_date || baghdadDay()
     const grade = payload.id_type === 'chamber_id' ? payload.grade || null : null
     const createdAt = new Date().toISOString()
 

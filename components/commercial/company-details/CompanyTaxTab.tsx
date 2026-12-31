@@ -52,7 +52,7 @@ export default function CompanyTaxTab({ taxAssessments }: Props) {
               height: '48px',
               borderRadius: '14px',
               background: 'color-mix(in srgb, var(--accent-fill) 10%, transparent)',
-              color: 'var(--accent)',
+              color: 'var(--warn)',
               display: 'grid',
               placeItems: 'center',
             }}
@@ -98,9 +98,9 @@ export default function CompanyTaxTab({ taxAssessments }: Props) {
                     تحاسب سنة {t.year}
                   </strong>
                   {isCleared ? (
-                    <span className="tag tag-ok" style={{ fontSize: '11px', fontWeight: 800 }}>✓ براءة ذمة صادرة</span>
+                    <span className="tag tag-ok" style={{ fontSize: '12px', fontWeight: 800 }}>✓ براءة ذمة صادرة</span>
                   ) : (
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-accent/15 text-accent border border-accent/30 shadow-[0_0_12px_color-mix(in_srgb,_var(--accent-fill)_15%,_transparent)]">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-accent/15 text-[var(--warn)] border border-accent/30 shadow-[0_0_12px_color-mix(in_srgb,_var(--accent-fill)_15%,_transparent)]">
                       <span className="w-3 h-3 border-2 border-accent/30 border-t-amber-400 rounded-full animate-spin flex-none" />
                       <span>قيد الإجراء والمراجعة</span>
                     </span>
@@ -111,10 +111,10 @@ export default function CompanyTaxTab({ taxAssessments }: Props) {
                   <div>الفرع الضريبي: <strong>{t.tax_branch || 'الفرع المختص'}</strong></div>
                   {t.tax_file_number && <div>رقم الإضبارة: <strong className="num text-[var(--accent)]">{t.tax_file_number}</strong></div>}
                   {t.assigned_lawyer_name && <div>المحامي المكلف: <span>{t.assigned_lawyer_name}</span></div>}
-                  {t.contracts_info && <div>عقود: <span className="text-accent">{t.contracts_info}</span></div>}
+                  {t.contracts_info && <div>عقود: <span className="text-[var(--warn)]">{t.contracts_info}</span></div>}
                   {t.imports_info && <div>استيرادات: <span className="text-text3">{t.imports_info}</span></div>}
                   {t.clearance_letter_no && (
-                    <div style={{ marginTop: '4px', padding: '6px 8px', borderRadius: '6px', background: 'color-mix(in srgb, var(--ok-fill) 10%, transparent)', border: '1px solid color-mix(in srgb, var(--ok-fill) 20%, transparent)', fontSize: '11px', color: 'var(--ok)' }}>
+                    <div style={{ marginTop: '4px', padding: '6px 8px', borderRadius: '6px', background: 'color-mix(in srgb, var(--ok-fill) 10%, transparent)', border: '1px solid color-mix(in srgb, var(--ok-fill) 20%, transparent)', fontSize: '12px', color: 'var(--ok)' }}>
                       كتاب براءة الذمة: <strong className="num">{t.clearance_letter_no}</strong>
                     </div>
                   )}

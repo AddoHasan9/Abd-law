@@ -58,12 +58,12 @@
   padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface);
   font-size: 13px; font-weight: 700; color: var(--text-2); transition: border-color .15s ease, background-color .15s ease, color .15s ease;
 }
-.tool-choice-row button small { font-size: 11px; font-weight: 500; color: var(--text-3); text-align: center; line-height: 1.5; }
+.tool-choice-row button small { font-size: 12px; font-weight: 500; color: var(--text-3); text-align: center; line-height: 1.5; }
 .tool-choice-row button.is-on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 .tool-choice-row button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tool-field { display: flex; flex-direction: column; gap: 6px; }
 .tool-field > span { font-size: 12.5px; font-weight: 800; color: var(--text-2); }
-.tool-field small { font-size: 11.5px; color: var(--text-3); }
+.tool-field small { font-size: 12px; color: var(--text-3); }
 
 /* أقسام الختم */
 .tool-section { border: 1px solid var(--line-soft); border-radius: 16px; overflow: hidden; }
@@ -137,14 +137,14 @@
   border-radius: 6px; border: 2px dashed color-mix(in srgb, var(--accent) 35%, var(--line)); background: transparent;
   color: var(--accent); font-size: 13px; font-weight: 800;
 }
-.tool-page-add small { font-size: 11px; color: var(--text-3); font-weight: 500; }
+.tool-page-add small { font-size: 12px; color: var(--text-3); font-weight: 500; }
 .tool-page-add .material-symbols-outlined { font-size: 30px; }
 
 /* صور ← PDF */
 .tool-thumbs { list-style: none; margin: 0; padding: 14px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); background: var(--surface-2); border-radius: 16px; }
 .tool-thumbs li { position: relative; display: flex; flex-direction: column; gap: 4px; }
 .tool-thumbs img { width: 100%; aspect-ratio: 1 / 1.414; object-fit: cover; border-radius: 6px; background: var(--surface); box-shadow: 0 6px 14px -8px rgb(var(--shade) / .3); }
-.tool-thumb-n { position: absolute; top: 6px; inset-inline-start: 6px; min-width: 22px; height: 22px; padding: 0 6px; display: grid; place-items: center; border-radius: 99px; background: color-mix(in srgb, var(--text) 70%, transparent); color: var(--on-fill); font-size: 11.5px; font-weight: 800; }
+.tool-thumb-n { position: absolute; top: 6px; inset-inline-start: 6px; min-width: 22px; height: 22px; padding: 0 6px; display: grid; place-items: center; border-radius: 99px; background: color-mix(in srgb, var(--text) 70%, transparent); color: var(--on-fill); font-size: 12px; font-weight: 800; }
 .tool-thumb-actions { display: flex; justify-content: center; }
 
 /* قائمة الدمج */
@@ -171,9 +171,9 @@
   border-radius: 99px; border: 1px solid var(--line); background: var(--surface);
   font-size: 13px; font-weight: 700; color: var(--text-2); transition: background-color .15s ease, color .15s ease, border-color .15s ease;
 }
-.tools-filter button .num { font-size: 11px; min-width: 18px; height: 18px; padding: 0 5px; display: grid; place-items: center; border-radius: 99px; background: var(--surface-2); color: var(--text-3); }
-.tools-filter button.is-on { background: var(--accent); border-color: var(--accent); color: var(--on-fill); }
-.tools-filter button.is-on .num { background: rgba(255,255,255,.25); color: var(--on-fill); }
+.tools-filter button .num { font-size: 12px; min-width: 18px; height: 18px; padding: 0 5px; display: grid; place-items: center; border-radius: 99px; background: var(--surface-2); color: var(--text-3); }
+.tools-filter button.is-on { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--on-fill); }
+.tools-filter button.is-on .num { background: color-mix(in srgb, var(--on-fill) 22%, transparent); color: var(--on-fill); }
 
 .tools-cards { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
 .tool-card.is-wide { grid-column: 1 / -1; }

@@ -152,18 +152,18 @@ export default function AddTransactionModal({ isOpen, onClose, companies, lawyer
                   الشركة المرتبطة (اختيار مسجلة أو كتابة يدوية) <span style={{ color: 'var(--bad)' }}>*</span>
                 </label>
                 {selectedCompany ? (
-                  <span style={{ fontSize: '11.5px', color: 'var(--ok)', fontWeight: 700 }}>
+                  <span style={{ fontSize: '12px', color: 'var(--ok)', fontWeight: 700 }}>
                     ✓ شركة مسجلة
                   </span>
                 ) : companySearch.trim() ? (
-                  <span style={{ fontSize: '11.5px', color: 'var(--accent)', fontWeight: 700 }}>
+                  <span style={{ fontSize: '12px', color: 'var(--accent)', fontWeight: 700 }}>
                     ✎ كتابة يدوية
                   </span>
                 ) : null}
               </div>
 
               <div style={{ position: 'relative', width: '100%' }}>
-                <input
+                <input aria-label="ابحث عن شركة مسجلة أو اكتب اسم الشركة يدوياً"
                   id="tx-co-search"
                   type="text"
                   className="input"
@@ -247,7 +247,7 @@ export default function AddTransactionModal({ isOpen, onClose, companies, lawyer
                       }}
                     >
                       <span style={{ fontWeight: 700 }}>{c.name}</span>
-                      <span style={{ fontSize: '11px', color: 'var(--text-3)' }}>({c.kind || 'شركة'})</span>
+                      <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>({c.kind || 'شركة'})</span>
                     </div>
                   ))}
                 </div>

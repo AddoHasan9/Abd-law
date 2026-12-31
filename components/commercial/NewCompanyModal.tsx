@@ -1,3 +1,4 @@
+import { baghdadDay } from '@/lib/date'
 import { useState, useEffect } from 'react'
 import { toast } from 'sonner'
 import { Mi } from '@/components/ui/Mi'
@@ -118,7 +119,7 @@ export default function NewCompanyModal({ isOpen, onClose }: Props) {
     const feeRaw = formData.get('fee')?.toString() || '0'
     const feeVal = parseFloat(feeRaw.replace(/[^0-9.]/g, '')) || 0
     const currency = formData.get('currency')?.toString() || 'IQD'
-    const tx_date = formData.get('tx_date')?.toString() || new Date().toISOString().slice(0, 10)
+    const tx_date = formData.get('tx_date')?.toString() || baghdadDay()
     const due_date = formData.get('due_date')?.toString() || ''
     const notes = formData.get('notes')?.toString()?.trim() || ''
 
@@ -351,7 +352,7 @@ export default function NewCompanyModal({ isOpen, onClose }: Props) {
                     name="tx_date"
                     type="date"
                     className="input"
-                    defaultValue={new Date().toISOString().slice(0, 10)}
+                    defaultValue={baghdadDay()}
                   />
                 </div>
 

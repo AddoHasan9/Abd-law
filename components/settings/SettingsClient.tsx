@@ -339,7 +339,7 @@ export default function SettingsClient() {
                     onClick={() => setSelectedTxKey(key)}
                     className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-black transition flex-none cursor-pointer border ${
                       isSelected
-                        ? 'bg-accent-fill border-[var(--accent)] text-on-fill shadow-md shadow-[color:color-mix(in_srgb,var(--accent)_25%,transparent)]'
+                        ? 'bg-accent-fill border-[var(--accent-fill)] text-[var(--on-fill)]'
                         : 'bg-[var(--surface-2)] border-[var(--line-soft)] text-[var(--text-2)] hover:text-[var(--text)] hover:bg-[var(--surface-3)]'
                     }`}
                   >
@@ -359,8 +359,8 @@ export default function SettingsClient() {
                         : 'task_alt'}
                     </span>
                     <span>{item.txLabel}</span>
-                    <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] num ${
-                      isSelected ? 'bg-black/15 text-on-fill' : 'bg-[var(--surface-3)] text-[var(--text-3)]'
+                    <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[12px] num ${
+                      isSelected ? 'bg-[color:color-mix(in_srgb,var(--on-fill)_20%,transparent)] text-[var(--on-fill)]' : 'bg-[var(--surface-3)] text-[var(--text-3)]'
                     }`}>
                       {item.steps.length}
                     </span>
@@ -379,7 +379,7 @@ export default function SettingsClient() {
                 <div>
                   <div className="flex items-center gap-2.5">
                     <span className="text-base font-black text-[var(--text)]">{activeTemplate.txLabel}</span>
-                    <span className="px-2.5 py-0.5 rounded-md bg-[var(--accent-soft)] text-[var(--accent)] text-[10px] font-bold border border-[color:color-mix(in_srgb,var(--accent)_20%,transparent)]">
+                    <span className="px-2.5 py-0.5 rounded-md bg-[var(--accent-soft)] text-[var(--accent)] text-[12px] font-bold border border-[color:color-mix(in_srgb,var(--accent)_20%,transparent)]">
                       {activeTemplate.steps.length} محطات معتمدة
                     </span>
                   </div>
@@ -399,10 +399,10 @@ export default function SettingsClient() {
                     >
                       {editingStepId === step.id ? (
                         <div className="flex-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-                          <div className="w-8 h-8 rounded-xl bg-accent-fill text-on-fill flex items-center justify-center font-black text-xs flex-none">
+                          <div className="w-8 h-8 rounded-xl bg-accent-fill text-[var(--on-fill)] flex items-center justify-center font-black text-xs flex-none">
                             <span className="num">{idx + 1}</span>
                           </div>
-                          <input
+                          <input aria-label="اسم المحطة"
                             type="text"
                             className="input flex-1 h-10 text-xs px-3"
                             value={editingStepLabel}
@@ -410,7 +410,7 @@ export default function SettingsClient() {
                             placeholder="اسم المحطة"
                             autoFocus
                           />
-                          <input
+                          <input aria-label="الجهة المسؤولة"
                             type="text"
                             className="input w-full sm:w-48 h-10 text-xs px-3"
                             value={editingStepOwner}
@@ -442,12 +442,12 @@ export default function SettingsClient() {
                         <>
                           {/* Step Number & Details */}
                           <div className="flex items-center gap-3.5">
-                            <div className="w-9 h-9 rounded-xl bg-ok/15 border border-ok/25 text-ok flex items-center justify-center font-black text-sm flex-none shadow-xs">
+                            <div className="w-9 h-9 rounded-xl bg-ok/15 border border-ok/25 text-[var(--ok)] flex items-center justify-center font-black text-sm flex-none shadow-xs">
                               <span className="num">{idx + 1}</span>
                             </div>
                             <div>
                               <div className="text-sm font-extrabold text-[var(--text)]">{step.label}</div>
-                              <div className="text-[11px] text-[var(--text-3)] font-semibold mt-0.5 flex items-center gap-1.5">
+                              <div className="text-[12px] text-[var(--text-3)] font-semibold mt-0.5 flex items-center gap-1.5">
                                 <span className="material-symbols-outlined text-[13px]">person</span>
                                 <span>المسؤول: {step.owner}</span>
                               </div>
@@ -486,7 +486,7 @@ export default function SettingsClient() {
                               <button
                                 type="button"
                                 onClick={() => handleDeleteStep(step.id)}
-                                className="w-8 h-8 rounded-xl bg-bad/10 text-bad hover:bg-bad-fill hover:text-on-fill border border-bad/20 flex items-center justify-center transition-colors cursor-pointer mr-2"
+                                className="w-8 h-8 rounded-xl bg-bad/10 text-[var(--bad)] hover:bg-bad-fill hover:text-on-fill border border-bad/20 flex items-center justify-center transition-colors cursor-pointer mr-2"
                                 title="حذف هذه الخطوة"
                               >
                                 <span className="material-symbols-outlined text-[16px]">delete</span>
@@ -503,14 +503,14 @@ export default function SettingsClient() {
               {/* Add New Step Box */}
               {canEdit && (
                 <div className="p-4 sm:p-4.5 rounded-2xl bg-[var(--surface-2)] border border-dashed border-[var(--border)] flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shadow-xs">
-                  <input
+                  <input aria-label="اسم المحطة الجديدة"
                     type="text"
                     placeholder="اسم المحطة الجديدة (مثال: تدقيق المشاور القانوني، كتاب الضرائب...)"
                     value={newStepLabel}
                     onChange={e => setNewStepLabel(e.target.value)}
                     className="input grow bg-[var(--surface)] text-[var(--text)] placeholder:text-[var(--text-3)] border border-[var(--border)] focus:border-[var(--accent)] rounded-xl h-11 text-xs px-3.5"
                   />
-                  <input
+                  <input aria-label="الجهة المسؤولة"
                     type="text"
                     placeholder="الجهة المسؤولة (مثال: الموظف المختص، مدير القسم...)"
                     value={newStepOwner}
@@ -520,7 +520,7 @@ export default function SettingsClient() {
                   <button
                     type="button"
                     onClick={handleAddStep}
-                    className="px-5 py-2.5 rounded-xl bg-accent-fill hover:brightness-110 active:bg-accent-fill text-on-fill font-bold text-xs transition flex items-center justify-center gap-1.5 flex-none cursor-pointer shadow-md shadow-[color:color-mix(in_srgb,var(--accent)_20%,transparent)]"
+                    className="btn btn-primary"
                   >
                     <span className="material-symbols-outlined text-[18px]">add</span>
                     <span>إضافة محطة</span>
@@ -619,7 +619,7 @@ export default function SettingsClient() {
               <button
                 type="submit"
                 disabled={saving}
-                className="px-6 py-2.5 rounded-xl bg-accent-fill hover:brightness-110 text-on-fill font-black text-xs shadow-md shadow-[color:color-mix(in_srgb,var(--accent)_25%,transparent)] active:scale-95 transition flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                className="btn btn-primary"
               >
                 <span className="material-symbols-outlined text-[18px]">save</span>
                 <span>{saving ? 'جاري الحفظ...' : 'حفظ التغييرات'}</span>

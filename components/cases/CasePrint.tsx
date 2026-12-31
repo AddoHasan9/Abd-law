@@ -1,5 +1,6 @@
 'use client'
 /** ورقة الدعوى للطباعة أو الحفظ PDF — تظهر عند الطباعة فقط */
+import { baghdadDay } from '@/lib/date'
 import { createPortal } from 'react-dom'
 import { CASE_STATUS, CLIENT_ROLES, caseMoney, sortedPayments, sortedSessions, type LegalCase } from '@/lib/cases/model'
 import { caseFacts, fmtCurrency, fullDate, time12 } from './format'
@@ -40,7 +41,7 @@ export default function CasePrint({ c }: { c: LegalCase }) {
         </>
       )}
       {c.notes && <><h2>ملاحظات</h2><p>{c.notes}</p></>}
-      <footer>طُبعت بتاريخ {fullDate(new Date().toISOString().slice(0, 10))}</footer>
+      <footer>طُبعت بتاريخ {fullDate(baghdadDay())}</footer>
     </article>,
     document.body,
   )

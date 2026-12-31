@@ -175,7 +175,7 @@ export default function PdfEditor() {
                   <button type="button" className="btn btn-sm btn-ghost" onClick={() => rotate(sel, 90)}>
                     <span className="material-symbols-outlined" aria-hidden>rotate_right</span>تدوير
                   </button>
-                  <button type="button" className="btn btn-sm btn-ghost text-bad" onClick={() => remove(sel)}>
+                  <button type="button" className="btn btn-sm btn-ghost text-[var(--bad)]" onClick={() => remove(sel)}>
                     <span className="material-symbols-outlined" aria-hidden>delete</span>حذف
                   </button>
                   <button type="button" className="btn btn-sm btn-ghost" onClick={() => save(true)}>

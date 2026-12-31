@@ -157,7 +157,7 @@ export default function ReminderCenter() {
                 color: 'var(--on-fill)',
                 padding: '4px 10px',
                 borderRadius: 'var(--r-sm)',
-                fontSize: '11.5px',
+                fontSize: '12px',
                 fontWeight: 700,
                 cursor: 'pointer',
               }}
@@ -203,12 +203,12 @@ export default function ReminderCenter() {
                     </div>
 
                     {item.notes && (
-                      <div style={{ fontSize: '11.5px', color: 'var(--text-2)', lineHeight: 1.4 }}>
+                      <div style={{ fontSize: '12px', color: 'var(--text-2)', lineHeight: 1.4 }}>
                         {item.notes}
                       </div>
                     )}
 
-                    <div style={{ fontSize: '10.5px', color: 'var(--text-3)', marginTop: '2px', display: 'flex', gap: '8px' }}>
+                    <div style={{ fontSize: '12px', color: 'var(--text-3)', marginTop: '2px', display: 'flex', gap: '8px' }}>
                       {item.due_date && (
                         <span><Mi n="event" />{item.due_date}{item.due_time && <><Mi n="schedule" className="ms-2" />{item.due_time}</>}{repeatShort(item.repeat) && <span className="rem-repeat">🔁 {repeatShort(item.repeat)}</span>}</span>
                       )}

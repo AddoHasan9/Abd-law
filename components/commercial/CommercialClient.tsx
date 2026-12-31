@@ -1,5 +1,7 @@
 'use client'
 
+import { activeManagerName } from '@/lib/company-manager'
+import { baghdadDay } from '@/lib/date'
 import { useState, useMemo, useEffect, useRef } from 'react'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { confirmAction } from '@/components/ui/ConfirmDialog'
@@ -60,8 +62,7 @@ function getPersonInCharge(co?: CompanyWithWorkflow | Company | null): { name: s
   if (!co) return { name: 'سجل غير مكتمل', roleLabel: '' }
   const c = co as CompanyWithWorkflow
   const isEstablished = c.status === 'established' || c.status === 'done'
-  const managers = c.managers ?? []
-  const activeManager = managers.find(m => m.active)?.name || c.manager || null
+  const activeManager = activeManagerName(c) || null
   const shareholders = c.shareholders ?? []
   const primaryShareholder = shareholders[0]?.name || null
 
@@ -326,7 +327,7 @@ export default function CommercialClient({ heading = 'المعاملات الت�
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `transactions_${new Date().toISOString().slice(0, 10)}.csv`
+    a.download = `transactions_${baghdadDay()}.csv`
     a.click()
     URL.revokeObjectURL(url)
   }
@@ -360,11 +361,11 @@ export default function CommercialClient({ heading = 'المعاملات الت�
 
       {/* Incomplete Records Warning Banner */}
       {incompleteCount > 0 && (
-        <div className="p-4 rounded-2xl bg-accent/10 border border-accent/30 text-accent flex items-center justify-between flex-wrap gap-3 font-semibold text-xs shadow-xs">
+        <div className="p-4 rounded-2xl bg-accent/10 border border-accent/30 text-[var(--warn)] flex items-center justify-between flex-wrap gap-3 font-semibold text-xs shadow-xs">
           <div className="flex items-center gap-2.5">
-            <span className="material-symbols-outlined text-[20px] text-accent">warning</span>
+            <span className="material-symbols-outlined text-[20px] text-[var(--warn)]">warning</span>
             <span>
-              تنبيه سلامة البيانات: يرجى الملاحظة أنه يوجد <strong className="text-accent num">{incompleteCount}</strong> سجل غير مكتمل (ينقصه اسم الشركة أو نوع الخدمة).
+              تنبيه سلامة البيانات: يرجى الملاحظة أنه يوجد <strong className="text-[var(--warn)] num">{incompleteCount}</strong> سجل غير مكتمل (ينقصه اسم الشركة أو نوع الخدمة).
             </span>
           </div>
           <button
@@ -373,7 +374,7 @@ export default function CommercialClient({ heading = 'المعاملات الت�
             className={`px-3.5 py-1.5 rounded-xl border text-xs font-bold transition ${
               onlyIncompleteFilter
                 ? 'bg-accent-fill text-on-fill border-accent shadow-xs'
-                : 'bg-transparent text-accent border-accent/40 hover:bg-accent/15'
+                : 'bg-transparent text-[var(--warn)] border-accent/40 hover:bg-accent/15'
             }`}
           >
             {onlyIncompleteFilter ? 'عرض جميع السجلات' : 'تصفية السجلات غير المكتملة فقط'}
@@ -389,7 +390,7 @@ export default function CommercialClient({ heading = 'المعاملات الت�
             <span className="material-symbols-outlined absolute right-3.5 top-1/2 -translate-y-1/2 text-[18px] text-[var(--text-3)] pointer-events-none">
               search
             </span>
-            <input
+            <input aria-label="ابحث بالشركة، المحامي، أو الملاحظات"
               type="text"
               style={{ paddingRight: '44px', paddingLeft: '36px' }}
               className="w-full h-10 search-input rounded-xl bg-[var(--surface-2)] border border-[var(--line-soft)] focus:border-[var(--accent)] focus:bg-[var(--surface)] text-xs font-medium text-[var(--text)] placeholder:text-[var(--text-3)] transition-all outline-none"
@@ -401,7 +402,7 @@ export default function CommercialClient({ heading = 'المعاملات الت�
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute left-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[var(--surface-3)] text-[var(--text-3)] hover:text-[var(--text)] text-[10px] flex items-center justify-center cursor-pointer"
+                className="absolute left-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[var(--surface-3)] text-[var(--text-3)] hover:text-[var(--text)] text-[12px] flex items-center justify-center cursor-pointer"
                 title="مسح البحث"
               >
                 ✕
@@ -411,7 +412,7 @@ export default function CommercialClient({ heading = 'المعاملات الت�
 
           <button
             type="button"
-            className="btn btn-excel"
+            className="btn btn-ghost"
             onClick={handleExportExcel}
             title="تصدير جدول المعاملات إلى ملف بيانات إكسل"
           >
@@ -597,7 +598,7 @@ export default function CommercialClient({ heading = 'المعاملات الت�
               role="menuitem"
               className="menu-item flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-semibold hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-right"
             >
-              <span className="material-symbols-outlined text-[16px] text-accent">edit_note</span>
+              <span className="material-symbols-outlined text-[16px] text-[var(--warn)]">edit_note</span>
               <span>{(!activeMenuTx.company_id || !activeMenuTx.type) ? 'تصحيح وإكمال السجل' : 'تعديل المعاملة'}</span>
             </button>
 
@@ -645,9 +646,9 @@ export default function CommercialClient({ heading = 'المعاملات الت�
                 handleDelete(id)
               }}
               role="menuitem"
-              className="menu-item flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-semibold text-bad hover:bg-bad/10 transition-colors cursor-pointer text-right"
+              className="menu-item flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-semibold text-[var(--bad)] hover:bg-bad/10 transition-colors cursor-pointer text-right"
             >
-              <span className="material-symbols-outlined text-[16px] text-bad">delete</span>
+              <span className="material-symbols-outlined text-[16px] text-[var(--bad)]">delete</span>
               <span>حذف المعاملة</span>
             </button>
           </div>
@@ -683,7 +684,6 @@ export default function CommercialClient({ heading = 'المعاملات الت�
           triggerToast={triggerToast}
           router={router}
           companies={companies}
-          getPersonInCharge={getPersonInCharge}
           lawyerList={lawyerList}
           handleDelete={handleDelete}
         />

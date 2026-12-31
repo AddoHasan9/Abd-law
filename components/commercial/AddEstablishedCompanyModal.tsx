@@ -582,7 +582,7 @@ export default function AddEstablishedCompanyModal({ isOpen, onClose, onSuccess 
                         <span>{ID_LABELS[idItem.id_type]}</span>
                       </label>
                       {idItem.enabled && (
-                        <span style={{ fontSize: '11px', color: 'var(--accent)', fontWeight: 700 }}>
+                        <span style={{ fontSize: '12px', color: 'var(--accent)', fontWeight: 700 }}>
                           مفعلة
                         </span>
                       )}
@@ -591,7 +591,7 @@ export default function AddEstablishedCompanyModal({ isOpen, onClose, onSuccess 
                     {idItem.enabled && (
                       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '10px', paddingTop: '8px', borderTop: '1px solid var(--line-soft)' }}>
                         <div className="field" style={{ marginBottom: 0 }}>
-                          <label htmlFor={`est-id-num-${idItem.id_type}`} style={{ fontSize: '11px', color: 'var(--text-3)' }}>رقم الوثيقة / الهوية</label>
+                          <label htmlFor={`est-id-num-${idItem.id_type}`} style={{ fontSize: '12px', color: 'var(--text-3)' }}>رقم الوثيقة / الهوية</label>
                           <input
                             id={`est-id-num-${idItem.id_type}`}
                             name={`id_number_${idItem.id_type}`}
@@ -605,7 +605,7 @@ export default function AddEstablishedCompanyModal({ isOpen, onClose, onSuccess 
                         </div>
 
                         <div className="field" style={{ marginBottom: 0 }}>
-                          <label htmlFor={`est-id-issue-${idItem.id_type}`} style={{ fontSize: '11px', color: 'var(--text-3)' }}>تاريخ الإصدار</label>
+                          <label htmlFor={`est-id-issue-${idItem.id_type}`} style={{ fontSize: '12px', color: 'var(--text-3)' }}>تاريخ الإصدار</label>
                           <input
                             id={`est-id-issue-${idItem.id_type}`}
                             name={`id_issue_date_${idItem.id_type}`}
@@ -618,7 +618,7 @@ export default function AddEstablishedCompanyModal({ isOpen, onClose, onSuccess 
                         </div>
 
                         <div className="field" style={{ marginBottom: 0 }}>
-                          <label htmlFor={`est-id-expiry-${idItem.id_type}`} style={{ fontSize: '11px', color: 'var(--text-3)' }}>تاريخ الانتهاء</label>
+                          <label htmlFor={`est-id-expiry-${idItem.id_type}`} style={{ fontSize: '12px', color: 'var(--text-3)' }}>تاريخ الانتهاء</label>
                           <input
                             id={`est-id-expiry-${idItem.id_type}`}
                             name={`id_expiry_date_${idItem.id_type}`}
@@ -632,7 +632,7 @@ export default function AddEstablishedCompanyModal({ isOpen, onClose, onSuccess 
 
                         {idItem.id_type === 'chamber_id' && (
                           <div className="field" style={{ marginBottom: 0 }}>
-                            <label htmlFor="est-id-chamber-grade" style={{ fontSize: '11px', color: 'var(--text-3)' }}>الدرجة</label>
+                            <label htmlFor="est-id-chamber-grade" style={{ fontSize: '12px', color: 'var(--text-3)' }}>الدرجة</label>
                             <select
                               id="est-id-chamber-grade"
                               name="chamber_grade"

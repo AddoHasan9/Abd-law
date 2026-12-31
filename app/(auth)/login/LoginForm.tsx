@@ -101,7 +101,7 @@ export default function LoginForm() {
         <span className="w-9 h-9 mb-5 rounded-full border-[3px] border-[color:color-mix(in_srgb,var(--accent-fill)_25%,transparent)] border-t-[var(--accent-fill)] animate-spin" aria-hidden />
 
         <div className="flex flex-col gap-2 items-center">
-          <div className="flex items-center gap-2 text-ok font-extrabold text-sm sm:text-base">
+          <div className="flex items-center gap-2 text-[var(--ok)] font-extrabold text-sm sm:text-base">
             <span className="w-2 h-2 rounded-full bg-ok-fill" />
             <span>تم التحقق من الحساب بنجاح</span>
           </div>

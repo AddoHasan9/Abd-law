@@ -89,13 +89,13 @@ html:root :is(.btn, .icon-btn):focus-visible { outline: 2px solid var(--accent-f
 
 /* ---------- 6) الحقول ---------- */
 html:root :is(.input, select.input, textarea.input) {
-  background: var(--input-bg) !important; border: 1px solid var(--input-border) !important; border-radius: 14px !important;
+  background-color: var(--input-bg) !important; border: 1px solid var(--input-border) !important; border-radius: 14px !important;
   color: var(--text) !important; min-height: 42px; font-size: 14px;
 }
 html:root textarea.input { border-radius: 16px !important; }
 html:root .input:focus, html:root .input:focus-visible {
   border-color: color-mix(in srgb, var(--accent-fill) 70%, var(--input-border)) !important;
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-fill) 18%, transparent) !important; background: var(--surface) !important; outline: none !important;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-fill) 18%, transparent) !important; background-color: var(--surface) !important; outline: none !important;
 }
 html:root input[type="checkbox"], html:root input[type="radio"] { accent-color: var(--accent-fill); }
 
@@ -181,7 +181,7 @@ html:root #sidebar .nav-item[aria-current="page"], html[data-theme="dark"] #side
   border: 1px solid var(--line-soft) !important; box-shadow: 0 2px 12px rgb(var(--shade) / .06) !important;
 }
 html:root #sidebar .nav-item[aria-current="page"] .icon { color: var(--accent) !important; }
-html:root #sidebar .nav-item-head { color: var(--text-3) !important; font-size: 11.5px !important; letter-spacing: .04em; }
+html:root #sidebar .nav-item-head { color: var(--text-3) !important; font-size: 12px !important; letter-spacing: .04em; }
 html:root #sidebar .nav-item-head[aria-current="page"] { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
 html:root #sidebar :is(.nav-num, .nav-badge) { background: color-mix(in srgb, var(--surface) 70%, transparent) !important; color: var(--text-3) !important; border-radius: 999px !important; font-weight: 800; }
 html:root #sidebar .nav-item[aria-current="page"] :is(.nav-num, .nav-badge) { background: var(--accent-soft) !important; color: var(--accent) !important; }
@@ -220,7 +220,7 @@ html[data-theme="dark"] .bx-action .material-symbols-outlined { color: var(--acc
 /* ---------- 17) لوحة التحكم: التحية والإضافة السريعة ---------- */
 .hz-hero { text-align: center; max-width: 860px; margin: 18px auto 30px; position: relative; z-index: 1; }
 .hz-pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px 5px 5px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--text-2); background: var(--surface-glass); border: 1px solid var(--glass-line); box-shadow: var(--glass-shadow); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
-.hz-pill b { font-size: 11px; font-weight: 800; color: var(--on-fill); background: var(--accent-fill); border-radius: 999px; padding: 3px 10px; }
+.hz-pill b { font-size: 12px; font-weight: 800; color: var(--on-fill); background: var(--accent); border-radius: 999px; padding: 3px 10px; }
 .hz-greet { margin: 18px 0 0; font-size: clamp(34px, 5.4vw, 64px); font-weight: 800; line-height: 1.12; letter-spacing: -.035em; color: var(--text); text-wrap: balance; }
 .hz-sub { margin: 12px auto 26px; max-width: 54ch; font-size: 16.5px; color: var(--text-2); }
 .hz-box { max-width: 680px; margin: 0 auto; border-radius: 24px; padding: 8px; text-align: start; background: var(--surface-glass); border: 1px solid var(--glass-line); box-shadow: var(--glass-shadow); -webkit-backdrop-filter: blur(22px) saturate(1.2); backdrop-filter: blur(22px) saturate(1.2); transition: box-shadow .2s ease, border-color .2s ease; }
@@ -299,9 +299,9 @@ html:root .kpi-card.is-alert .kpi-value { color: var(--bad) !important; }
 /* النافذة تأخذ التركيز على اللمس حتى لا يفتح الكيبورد: بلا إطار برتقالي حولها */
 .modal:focus, .modal:focus-visible { outline: none !important; }
 /* عدّاد داخل زر التبويب */
-.btn > .nav-num { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: color-mix(in srgb, currentColor 16%, transparent) !important; color: inherit !important; font-size: 11.5px; font-weight: 800; }
+.btn > .nav-num { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: color-mix(in srgb, currentColor 16%, transparent) !important; color: inherit !important; font-size: 12px; font-weight: 800; }
 /* شارة العدد: شكل ولون واحد للإشعارات والتذكيرات أينما ظهرت */
-.tb-badge { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--accent-fill); color: var(--on-fill); font-size: 10.5px; font-weight: 800; line-height: 1; }
+.tb-badge { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--accent); color: var(--on-fill); font-size: 12px; font-weight: 800; line-height: 1; }
 .icon-btn > .tb-badge { position: absolute; top: -3px; right: -3px; box-shadow: 0 0 0 2.5px var(--bg); }
 
 /* ---------- 20) صفحات الدخول واسترجاع كلمة المرور ---------- */
@@ -476,7 +476,7 @@ html:root .dl-row.is-late .dl-dot { background: var(--bad-fill) !important; box-
 html:root .dl-dot { background: var(--warn) !important; box-shadow: 0 0 0 4px color-mix(in srgb, var(--warn) 15%, transparent) !important; }
 html:root .dl-row.is-late .dl-chip { color: var(--bad) !important; background: color-mix(in srgb, var(--bad-fill) 10%, transparent) !important; border: 1px solid color-mix(in srgb, var(--bad-fill) 25%, transparent); }
 html:root .dl-row.is-soon .dl-chip { color: var(--warn) !important; background: color-mix(in srgb, var(--warn) 10%, transparent) !important; border: 1px solid color-mix(in srgb, var(--warn) 25%, transparent); }
-.dl-urgent { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 99px; font-size: 11.5px; font-weight: 800; color: var(--bad); background: color-mix(in srgb, var(--bad-fill) 10%, transparent); border: 1px solid color-mix(in srgb, var(--bad-fill) 22%, transparent); }
+.dl-urgent { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 99px; font-size: 12px; font-weight: 800; color: var(--bad); background: color-mix(in srgb, var(--bad-fill) 10%, transparent); border: 1px solid color-mix(in srgb, var(--bad-fill) 22%, transparent); }
 
 /* ترتيب الصف السفلي مثل التصميم: مسار التأسيس (يمين) · المهل (وسط) · المعاملات (يسار) */
 @media (min-width: 1181px) {
@@ -547,7 +547,7 @@ html:root body .modal:not(#_) {
   animation: hzMaterialize .42s cubic-bezier(.2, .9, .25, 1.06) backwards !important;
 }
 html:root body .modal .modal-foot:not(#_) { background: transparent !important; }
-html:root body .modal :is(.input, input, select, textarea):not(#_) { background: color-mix(in srgb, var(--surface) 64%, transparent) !important; }
+html:root body .modal :is(.input, input, select, textarea):not(#_) { background-color: color-mix(in srgb, var(--surface) 64%, transparent) !important; }
 @keyframes hzMaterialize { from { opacity: 0; transform: translateY(10px) scale(.95); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
 
 /* القوائم المنبثقة (الإشعارات والتذكيرات): متوسطة، بدون تعتيم، تطلع من مكان الزر */
@@ -638,7 +638,7 @@ html:root body :is(.hz-chips button, .hz-chips a, .hz-chip, .hz-pill):not(#_) {
   background: color-mix(in srgb, var(--surface) 38%, transparent) !important; border: 1px solid var(--rim) !important; box-shadow: var(--edge) !important;
 }
 /* زر الإرسال وزر الإضافة: برتقالي بعمق ولمعة مثل النموذج */
-html:root body .hz-send:not(#_):not(:disabled) { background: var(--accent-fill) !important; box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--accent-fill) 70%, transparent), inset 0 1px 0 rgba(255, 255, 255, .45) !important; }
+html:root body .hz-send:not(#_):not(:disabled) { background: var(--accent) !important; color: var(--on-fill) !important; box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--accent-fill) 70%, transparent), inset 0 1px 0 rgba(255, 255, 255, .45) !important; }
 /* الساعة: بدون توهّج الذهبي القديم داخل البطاقة */
 html:root body .cr-card:not(#_) { background-image: linear-gradient(180deg, var(--sheen), transparent 42%) !important; }
 html:root body .cr-colon i:not(#_) { background: var(--accent-fill) !important; }
@@ -721,7 +721,7 @@ html:root body :is(.flyout-panel, [role="menu"]) :is([role="menuitem"], .menu-it
 }
 @media (hover: hover) {
   html:root body :is(.flyout-panel, [role="menu"]) :is([role="menuitem"], .menu-item):not(#_):hover {
-    background: var(--accent-fill) !important; color: var(--on-fill) !important;
+    background: var(--accent) !important; color: var(--on-fill) !important;
   }
   html:root body :is(.flyout-panel, [role="menu"]) :is([role="menuitem"], .menu-item):not(#_):hover :is(span, b, small, svg, .material-symbols-outlined) { color: var(--on-fill) !important; }
 }

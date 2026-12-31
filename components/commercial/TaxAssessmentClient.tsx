@@ -1,5 +1,6 @@
 'use client'
 
+import { baghdadDay } from '@/lib/date'
 import { useState, useEffect } from 'react'
 import { useOpenOnNewParam } from '@/lib/hooks/useOpenOnNewParam'
 import { AttachmentChip } from '@/components/ui/AttachmentField'
@@ -146,7 +147,7 @@ export default function TaxAssessmentClient({ assessments = [], companies = [], 
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `tax_assessments_${new Date().toISOString().slice(0, 10)}.csv`
+    a.download = `tax_assessments_${baghdadDay()}.csv`
     a.click()
     URL.revokeObjectURL(url)
   }
@@ -207,7 +208,7 @@ export default function TaxAssessmentClient({ assessments = [], companies = [], 
           <span className="material-symbols-outlined absolute right-3.5 top-1/2 -translate-y-1/2 text-[var(--text-3)] pointer-events-none">
             search
           </span>
-          <input
+          <input aria-label="ابحث بالاسم، المحامي، الفرع الضريبي، رقم الإضبارة، العقود، أو الاستيرادات"
             type="text"
             style={{ paddingRight: '44px', paddingLeft: '14px' }}
             className="input search-input"
@@ -233,7 +234,7 @@ export default function TaxAssessmentClient({ assessments = [], companies = [], 
         <button
           type="button"
           onClick={handleExportExcel}
-          className="btn btn-excel flex items-center gap-2 flex-none cursor-pointer"
+          className="btn btn-ghost flex items-center gap-2 flex-none cursor-pointer"
           title="تصدير جدول التحاسب الضريبي إلى ملف بيانات إكسل"
         >
           <span className="material-symbols-outlined text-[18px]">download</span>
@@ -256,15 +257,15 @@ export default function TaxAssessmentClient({ assessments = [], companies = [], 
             <table className="stackable w-full border-collapse text-xs">
               <thead>
                 <tr className="bg-[var(--surface-2)] border-b border-[var(--line)] text-[var(--text-3)] font-black text-xs">
-                  <th className="p-4 text-right min-w-[210px]">اسم الشركة</th>
-                  <th className="p-4 text-center">سنة التحاسب</th>
-                  <th className="p-4 text-center">العقود والاستيرادات</th>
-                  <th className="p-4 text-center">المحامي المكلف</th>
-                  <th className="p-4 text-center">بدء المهمة</th>
-                  <th className="p-4 text-center">الفرع الضريبي والإضبارة</th>
-                  <th className="p-4 text-center">الحالة</th>
-                  <th className="p-4 text-center">براءة الذمة والوصل</th>
-                  <th className="p-4 text-left">إجراءات</th>
+                  <th className="py-3 px-3 text-right">اسم الشركة</th>
+                  <th className="py-3 px-2 text-center">سنة التحاسب</th>
+                  <th className="py-3 px-2 text-center">العقود والاستيرادات</th>
+                  <th className="py-3 px-2 text-center">المحامي المكلف</th>
+                  <th className="py-3 px-2 text-center">بدء المهمة</th>
+                  <th className="py-3 px-2 text-center">الفرع الضريبي والإضبارة</th>
+                  <th className="py-3 px-2 text-center">الحالة</th>
+                  <th className="py-3 px-2 text-center">براءة الذمة والوصل</th>
+                  <th className="py-3 px-2 text-left">إجراءات</th>
                 </tr>
               </thead>
               <tbody>
@@ -281,7 +282,7 @@ export default function TaxAssessmentClient({ assessments = [], companies = [], 
                       title="فتح ملف التحاسب"
                     >
                       {/* Company Name (Opens Tax Assessment Details directly) */}
-                      <td className="p-3.5 font-bold">
+                      <td className="py-3.5 px-3 font-bold">
                         <div className="flex items-center gap-2.5">
                           <div className="w-8 h-8 rounded-lg bg-surface-2 border border-line text-text-2 flex items-center justify-center flex-none">
                             <span className="material-symbols-outlined text-[18px]">receipt_long</span>
@@ -295,22 +296,22 @@ export default function TaxAssessmentClient({ assessments = [], companies = [], 
                       </td>
 
                       {/* Assessment Year */}
-                      <td className="p-3.5 text-center font-black num">
+                      <td className="py-3.5 px-2 text-center font-black num">
                         <span className="px-3 py-1 rounded-xl bg-[color:color-mix(in_srgb,var(--accent)_10%,transparent)] text-[var(--accent)] border border-[color:color-mix(in_srgb,var(--accent)_20%,transparent)]">
                           {item.year}
                         </span>
                       </td>
 
                       {/* Contracts & Imports Details */}
-                      <td className="p-3.5 text-center">
+                      <td className="py-3.5 px-2 text-center">
                         <div className="flex flex-col gap-1 items-center">
                           {item.contracts_info && (
-                            <span className="text-[11px] text-accent" title={item.contracts_info}>
+                            <span className="text-[12px] text-[var(--warn)]" title={item.contracts_info}>
                               عقود: {item.contracts_amount ? `${formatMoney(item.contracts_amount)}` : 'مثبتة'}
                             </span>
                           )}
                           {item.imports_info && (
-                            <span className="text-[11px] text-text" title={item.imports_info}>
+                            <span className="text-[12px] text-text" title={item.imports_info}>
                               استيرادات: {item.imports_amount ? `${formatMoney(item.imports_amount)}` : 'مثبتة'}
                             </span>
                           )}
@@ -321,33 +322,33 @@ export default function TaxAssessmentClient({ assessments = [], companies = [], 
                       </td>
 
                       {/* Lawyer */}
-                      <td className="p-3.5 text-center font-bold text-[var(--text-2)]">
+                      <td className="py-3.5 px-2 text-center font-bold text-[var(--text-2)]">
                         {item.assigned_lawyer_name || 'غير معين'}
                       </td>
 
                       {/* Start Date */}
-                      <td className="p-3.5 text-center text-[var(--text-3)] num">
+                      <td className="py-3.5 px-2 text-center text-[var(--text-3)] num">
                         {item.tx_start_date ? formatDate(item.tx_start_date) : '—'}
                       </td>
 
                       {/* Tax Branch & File Number */}
-                      <td className="p-3.5 text-center">
+                      <td className="py-3.5 px-2 text-center">
                         <div className="flex flex-col gap-0.5 items-center">
                           <span className="font-bold text-[var(--text-2)]">{item.tax_branch || 'الفرع المختص'}</span>
                           {item.tax_file_number && (
-                            <span className="text-[10px] text-[var(--text-3)] num">إضبارة: {item.tax_file_number}</span>
+                            <span className="text-[12px] text-[var(--text-3)] num">إضبارة: {item.tax_file_number}</span>
                           )}
                         </div>
                       </td>
 
                       {/* Status */}
-                      <td className="p-3.5 text-center">
+                      <td className="py-3.5 px-2 text-center">
                         {isCleared ? (
                           <span className="badge-completed">
                             ✓ براءة ذمة
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-accent/15 text-accent whitespace-nowrap border border-accent/30 shadow-[0_0_12px_color-mix(in_srgb,_var(--accent-fill)_15%,_transparent)]">
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-accent/15 text-[var(--warn)] whitespace-nowrap border border-accent/30 shadow-[0_0_12px_color-mix(in_srgb,_var(--accent-fill)_15%,_transparent)]">
                             <span className="w-3.5 h-3.5 border-2 border-accent/30 border-t-amber-400 rounded-full animate-spin flex-none" />
                             <span>
                               {item.status === 'auditing' ? 'قيد التدقيق' : item.status === 'assessed' ? 'تم التخمين' : 'قيد المراجعة'}
@@ -357,22 +358,22 @@ export default function TaxAssessmentClient({ assessments = [], companies = [], 
                       </td>
 
                       {/* Clearance & Receipt Info */}
-                      <td className="p-3.5 text-center">
+                      <td className="py-3.5 px-2 text-center">
                         {attachments.has(item.id) && <AttachmentChip entity="tax_assessment" entityId={item.id} name={attachments.get(item.id)} />}
                         {isCleared ? (
-                          <div className="flex flex-col gap-0.5 items-center text-[11px]">
-                            {item.clearance_letter_no && <span>كتاب: <strong className="num text-ok">{item.clearance_letter_no}</strong></span>}
+                          <div className="flex flex-col gap-0.5 items-center text-[12px]">
+                            {item.clearance_letter_no && <span>كتاب: <strong className="num text-[var(--ok)]">{item.clearance_letter_no}</strong></span>}
                             {item.clearance_date && <span className="text-[var(--text-3)] num">{formatDate(item.clearance_date)}</span>}
                           </div>
                         ) : item.tax_amount_assessed ? (
-                          <span className="text-accent font-bold num">{formatMoney(item.tax_amount_assessed)}</span>
+                          <span className="text-[var(--warn)] font-bold num">{formatMoney(item.tax_amount_assessed)}</span>
                         ) : (
                           <span className="text-[var(--text-3)]">—</span>
                         )}
                       </td>
 
                       {/* الإجراءات: فتح الملف + حذف */}
-                      <td className="p-3.5 text-left whitespace-nowrap">
+                      <td className="py-3.5 px-2 text-left whitespace-nowrap">
                         <div className="id-actions">
                           <button type="button" onClick={() => openEditModal(item)} className="id-icon-btn" title="فتح ملف التحاسب" aria-label="فتح ملف التحاسب">
                             <span className="material-symbols-outlined" aria-hidden>edit</span>

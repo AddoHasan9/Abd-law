@@ -4,6 +4,7 @@
  * تحلّ محل App.data في نموذج HTML. كل دالة تعيد بيانات مصفّاة
  * بسياسات RLS تلقائياً حسب دور المستخدم.
  */
+import { cache } from 'react'
 import { requirePermission } from '@/lib/auth/require-permission'
 import { createClient } from '@/lib/supabase/server'
 import type { CompanyWithWorkflow, Company, CompanyManager, CompanyShareholder, WorkflowStep } from '@/types/database'
@@ -13,7 +14,7 @@ import { sanitizeFormationWorkflowSteps } from '@/lib/constants'
  * أعمدة قوائم الشركات بدون barcode_url: ملف الباركود مخزّن نصاً داخل القاعدة (قرابة 1 م.ب للشركة)
  * وكان يُجلب مع كل فتح لأي قائمة. يُطلب الآن عند فتح ملف الشركة فقط (getCompanyBarcodeAction).
  */
-export const COMPANY_LIST_COLUMNS = 'id, task_no, client_id, name, name_en, kind, capital, manager, cert_no, cert_date, activity, address, phone, lacks, external, status, created_at, notes, financial_statements_enabled, establishment_date, last_completed_fs_year, fs_first_method, accounting_notes, has_reservation_letter, reservation_letter_governorate, registrar_no, tax_no, deposit_released, deposit_released_at' as const
+export const COMPANY_LIST_COLUMNS = 'id, task_no, client_id, name, name_en, kind, capital, cert_no, cert_date, activity, address, phone, lacks, external, status, created_at, notes, financial_statements_enabled, establishment_date, last_completed_fs_year, fs_first_method, accounting_notes, has_reservation_letter, reservation_letter_governorate, registrar_no, tax_no, deposit_released, deposit_released_at' as const
 
 /** كل الشركات مع مخططاتها، مرتّبة بالأحدث */
 /**
@@ -46,7 +47,7 @@ export async function listCompaniesLite(): Promise<CompanyLite[]> {
   }
 }
 
-export async function listCompanies(): Promise<CompanyWithWorkflow[]> {
+export const listCompanies = cache(async (): Promise<CompanyWithWorkflow[]> => {
   const accessDenied = await requirePermission('companies', 'view')
   if (accessDenied) return []
 
@@ -62,7 +63,7 @@ export async function listCompanies(): Promise<CompanyWithWorkflow[]> {
     const companyIds = companiesData.map(c => c.id)
     const [stepsRes, managersRes, shareholdersRes] = await Promise.all([
       supabase.from('workflow_steps').select('*').in('company_id', companyIds),
-      supabase.from('company_managers').select('*').in('company_id', companyIds),
+      supabase.from('company_managers').select('*').in('company_id', companyIds).order('created_at', { ascending: false }),
       supabase.from('company_shareholders').select('*').in('company_id', companyIds),
     ])
     const group = <T extends { company_id: string }>(rows: T[] | null) => {
@@ -86,7 +87,6 @@ export async function listCompanies(): Promise<CompanyWithWorkflow[]> {
         ...c,
         status,
         deposit_released: isDepositReleased,
-        manager: managers.find(m => m.active)?.name || managers[0]?.name || c.manager || null,
         managers,
         shareholders: shareholdersMap.get(c.id) || [],
         workflow_steps: sanitizeFormationWorkflowSteps(rawSteps, c.id, status === 'established', c.created_at),
@@ -109,49 +109,7 @@ export async function listCompanies(): Promise<CompanyWithWorkflow[]> {
     console.error('Exception in listCompanies:', e)
     return []
   }
-}
-
-/** شركة واحدة بمخططها */
-export async function getCompany(id: string): Promise<CompanyWithWorkflow | null> {
-  const accessDenied = await requirePermission('companies', 'view')
-  if (accessDenied) return null
-
-  try {
-    const supabase = await createClient()
-    const [{ data: rawCompany }, { data: dbManagers }, { data: dbShareholders }] = await Promise.all([
-      supabase.from('companies').select('*, workflow_steps(*)').eq('id', id).single(),
-      supabase.from('company_managers').select('*').eq('company_id', id).order('start_date', { ascending: false }),
-      supabase.from('company_shareholders').select('*').eq('company_id', id),
-    ])
-    if (!rawCompany) return null
-
-    const isEst = rawCompany.status === 'established' || Boolean(rawCompany.deposit_released) || Boolean(rawCompany.cert_date)
-    const managers = (dbManagers ?? []) as CompanyManager[]
-    return {
-      ...rawCompany,
-      manager: managers.find(m => m.active)?.name || managers[0]?.name || rawCompany.manager || null,
-      managers,
-      shareholders: (dbShareholders ?? []) as CompanyShareholder[],
-      workflow_steps: sanitizeFormationWorkflowSteps(rawCompany.workflow_steps || [], id, isEst, rawCompany.created_at),
-    } as CompanyWithWorkflow
-  } catch {
-    return null
-  }
-}
-
-/**
- * هل أُرسلت وديعة الشركة على النظام؟
- * يستدعي الدالة المعرّفة في القاعدة، فالمنطق مصدره واحد.
- */
-export async function isSubmitted(companyId: string): Promise<boolean> {
-  try {
-    const supabase = await createClient()
-    const { data } = await supabase.rpc('company_submitted', { cid: companyId })
-    return data === true
-  } catch {
-    return false
-  }
-}
+})
 
 /** خريطة {company_id: submitted} لكل الشركات بطلب واحد */
 export async function submittedMap(): Promise<Record<string, boolean>> {
@@ -175,16 +133,4 @@ export async function submittedMap(): Promise<Record<string, boolean>> {
   } catch {
     return {}
   }
-}
-
-export async function createCompany(input: Partial<Company>) {
-  const supabase = await createClient()
-  const { data, error } = await supabase
-    .from('companies')
-    .insert(input)
-    .select()
-    .single()
-
-  if (error) throw error
-  return data as Company
 }

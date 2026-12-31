@@ -65,7 +65,7 @@
   border-bottom: 1px solid var(--line-soft);
 }
 .data-panel thead th {
-  font-size: 11.5px !important;
+  font-size: 12px !important;
   font-weight: 700 !important;
   color: var(--text-3) !important;
   padding-top: 10px !important;

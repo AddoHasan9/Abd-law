@@ -1,4 +1,3 @@
--- الدعاوي العمالية: بيانات الموظف، نوع الشكوى، وين وصلت، والمبالغ المدفوعة له. إضافة فقط.
 alter table public.cases
   add column if not exists client_kind text not null default 'company' check (client_kind in ('company','person')),
   add column if not exists complaints text[] not null default '{}',
@@ -9,7 +8,6 @@ alter table public.cases
   add column if not exists work_start date,
   add column if not exists work_end date,
   add column if not exists last_salary numeric check (last_salary is null or last_salary >= 0);
-
 create table if not exists public.case_payments (
   id uuid primary key default gen_random_uuid(),
   case_id uuid not null references public.cases(id) on delete cascade,

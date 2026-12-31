@@ -1,5 +1,6 @@
 'use client'
 
+import { activeManagerName } from '@/lib/company-manager'
 import { useState, useEffect, useCallback } from 'react'
 import dynamic from 'next/dynamic'
 import { toast } from 'sonner'
@@ -66,7 +67,7 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
   const [name, setName] = useState(company?.name || '')
   const [kind, setKind] = useState(company?.kind || 'محدودة')
   const [capital, setCapital] = useState(company?.capital ? formatNumberWithCommas(company.capital) : '')
-  const [manager, setManager] = useState(company?.manager || '')
+  const [manager, setManager] = useState(activeManagerName(company))
   const [phone, setPhone] = useState(company?.phone || '')
   const [activity, setActivity] = useState(company?.activity || '')
   const [address, setAddress] = useState(company?.address || '')
@@ -188,7 +189,7 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
       setName(company.name || '')
       setKind(company.kind || 'محدودة')
       setCapital(company.capital ? formatNumberWithCommas(company.capital) : '')
-      setManager(company.manager || '')
+      setManager(activeManagerName(company))
       setPhone(company.phone || '')
       setActivity(company.activity || '')
       setAddress(company.address || '')
@@ -676,7 +677,7 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
             <div style={{ display: 'flex', gap: '8px' }}>
               {activeTab === 'workflow' && (
                 <span className="hidden sm:inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--text-3)]">
-                  <span className="material-symbols-outlined text-[16px] text-ok" aria-hidden>cloud_done</span>
+                  <span className="material-symbols-outlined text-[16px] text-[var(--ok)]" aria-hidden>cloud_done</span>
                   خطوات سير العمل تُحفظ تلقائياً
                 </span>
               )}

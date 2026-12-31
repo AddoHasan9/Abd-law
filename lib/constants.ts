@@ -5,6 +5,7 @@
  * فيمكن اختبارها وحدها واستعمالها في الخادم والمتصفح معاً.
  */
 
+import { baghdadDay } from '@/lib/date'
 import type {
 TxPriority, WfState, StageState,
 LeadStage, CommChannel, Company, PenaltyState,
@@ -348,9 +349,9 @@ function parseLocalDate(d: string | Date): Date {
 }
 
 /** فرق الأيام بين تاريخين، متجاهلاً الوقت والمنطقة الزمنية */
-export function daysBetween(from: string | Date, to: string | Date = new Date()): number {
-  const a = parseLocalDate(from)
-  const b = parseLocalDate(to)
+export function daysBetween(from: string | Date, to: string | Date = baghdadDay()): number {
+  const a = new Date(parseLocalDate(from))
+  const b = new Date(parseLocalDate(to))
   a.setHours(0, 0, 0, 0)
   b.setHours(0, 0, 0, 0)
   return Math.round((a.getTime() - b.getTime()) / 86_400_000)

@@ -2,13 +2,14 @@ const { test } = require('node:test')
 const assert = require('node:assert/strict')
 const { load } = require('./load.cjs')
 const perms = load('lib/permissions.ts')
+const columns = load('lib/data/profile-columns.ts')
 const policy = load('lib/auth/account-policy.ts', { '@/lib/permissions': perms })
 const owner = { id: policy.PRIMARY_ADMIN_ID, name: 'Owner', role: 'super_admin', active: true }
 const other = { id: '11111111-1111-4111-8111-111111111111', name: 'Other', role: 'staff', active: true }
 
 function session(row, options = {}) {
   return load('lib/auth/session.ts', {
-    react: { cache: fn => fn }, '@/lib/permissions': perms,
+    react: { cache: fn => fn }, '@/lib/permissions': perms, '@/lib/data/profile-columns': columns,
     '@/lib/supabase/server': {
       createClient: async () => ({ auth: { getUser: async () => ({ data: { user: options.noUser ? null : { id: row?.id || 'missing', user_metadata: { role: 'super_admin' } } }, error: options.authError }) } }),
       createAdminClient: () => ({ from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: row, error: options.dbError }) }) }) }) }),
@@ -24,7 +25,7 @@ test('missing profile and failed lookups never create a role', async () => {
   assert.equal(await session(owner, { noUser: true }).getAuthenticatedProfile(), null)
 })
 test('existing active owner retains super_admin identity', async () => {
-  assert.deepEqual(await session(owner).getAuthenticatedProfile(), { ...owner, email: undefined })
+  assert.deepEqual(await session(owner).getAuthenticatedProfile(), { ...owner, email: undefined, avatar_url: columns.avatarPath(owner.id) })
 })
 test('unknown role is not trusted', async () => {
   assert.equal(await session({ ...other, role: 'unexpected' }).getAuthenticatedProfile(), null)
@@ -100,7 +101,7 @@ function service(options = {}) {
     '@/lib/supabase/server': { createAdminClient: () => client },
     '@/lib/auth/require-permission': { getCurrentUserProfile: async () => options.actor || owner, requirePermission: async () => options.denied ? { success: false, error: 'Denied' } : null },
     '@/lib/auth/permission-store': { readPermissions: async () => ({ matrix: perms.DEFAULT_ROLE_PERMISSIONS }) },
-    '@/lib/auth/account-policy': policy, '@/lib/permissions': perms,
+    '@/lib/auth/account-policy': policy, '@/lib/permissions': perms, '@/lib/data/profile-columns': columns,
   })
   return { api, calls }
 }

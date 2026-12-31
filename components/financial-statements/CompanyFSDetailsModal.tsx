@@ -160,7 +160,7 @@ export default function CompanyFSDetailsModal({
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
             <h3 style={{ margin: 0 }}>تفاصيل الحسابات الختامية: {company.name}</h3>
-            <span style={{ fontSize: '11.5px', color: 'var(--text-3)' }}>
+            <span style={{ fontSize: '12px', color: 'var(--text-3)' }}>
               سجل تسليم الميزانيات للضرائب ومسجل الشركات والغرامات
             </span>
           </div>
@@ -175,28 +175,28 @@ export default function CompanyFSDetailsModal({
           {/* Top Summary Statistics Cards */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '10px' }}>
             <div style={{ padding: '12px 14px', background: 'var(--surface-2)', border: '1px solid var(--line-soft)', borderRadius: 'var(--r-md)' }}>
-              <div style={{ fontSize: '11px', color: 'var(--text-3)', fontWeight: 600 }}>إجمالي السنوات المنجزة</div>
+              <div style={{ fontSize: '12px', color: 'var(--text-3)', fontWeight: 600 }}>إجمالي السنوات المنجزة</div>
               <div style={{ fontSize: '18px', fontWeight: 800, color: 'var(--ok)', marginTop: '2px' }}>
                 {completedYearsCount} سنة
               </div>
             </div>
 
             <div style={{ padding: '12px 14px', background: 'var(--surface-2)', border: '1px solid var(--line-soft)', borderRadius: 'var(--r-md)' }}>
-              <div style={{ fontSize: '11px', color: 'var(--text-3)', fontWeight: 600 }}>إجمالي السنوات المطلوبة</div>
+              <div style={{ fontSize: '12px', color: 'var(--text-3)', fontWeight: 600 }}>إجمالي السنوات المطلوبة</div>
               <div style={{ fontSize: '18px', fontWeight: 800, color: 'var(--accent)', marginTop: '2px' }}>
                 {totalRequiredCount} سنة
               </div>
             </div>
 
             <div style={{ padding: '12px 14px', background: pendingCount > 0 ? 'var(--warn-soft)' : 'var(--surface-2)', border: pendingCount > 0 ? '1px solid var(--warn)' : '1px solid var(--line-soft)', borderRadius: 'var(--r-md)' }}>
-              <div style={{ fontSize: '11px', color: pendingCount > 0 ? 'var(--warn)' : 'var(--text-3)', fontWeight: 600 }}>السنوات المستحقة</div>
+              <div style={{ fontSize: '12px', color: pendingCount > 0 ? 'var(--warn)' : 'var(--text-3)', fontWeight: 600 }}>السنوات المستحقة</div>
               <div style={{ fontSize: '18px', fontWeight: 800, color: pendingCount > 0 ? 'var(--warn)' : 'var(--text)', marginTop: '2px' }}>
                 {pendingCount} سنة
               </div>
             </div>
 
             <div style={{ padding: '12px 14px', background: totalPenaltyAmount > 0 ? 'var(--bad-soft)' : 'var(--surface-2)', border: totalPenaltyAmount > 0 ? '1px solid var(--bad)' : '1px solid var(--line-soft)', borderRadius: 'var(--r-md)' }}>
-              <div style={{ fontSize: '11px', color: totalPenaltyAmount > 0 ? 'var(--bad)' : 'var(--text-3)', fontWeight: 600 }}>إجمالي غرامات مسجل الشركات</div>
+              <div style={{ fontSize: '12px', color: totalPenaltyAmount > 0 ? 'var(--bad)' : 'var(--text-3)', fontWeight: 600 }}>إجمالي غرامات مسجل الشركات</div>
               <div style={{ fontSize: '17px', fontWeight: 800, color: totalPenaltyAmount > 0 ? 'var(--bad)' : 'var(--text-3)', marginTop: '2px' }}>
                 {formatMoney(totalPenaltyAmount)}
               </div>
@@ -274,13 +274,13 @@ export default function CompanyFSDetailsModal({
                         <td style={{ padding: '12px 14px', textAlign: 'center' }}>
                           {item.isTaxSubmitted ? (
                             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px' }}>
-                              <span className="tag tag-ok" style={{ fontSize: '11px' }}>
+                              <span className="tag tag-ok" style={{ fontSize: '12px' }}>
                                 ✓ مسلّمة ({item.dateSubmittedTax})
                               </span>
                             </div>
                           ) : (
                             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' }}>
-                              <span className={`tag ${item.taxTagClass}`} style={{ fontSize: '11px' }}>
+                              <span className={`tag ${item.taxTagClass}`} style={{ fontSize: '12px' }}>
                                 {item.taxStatusLabel}
                               </span>
                               {item.statementObj && canSubmit && onMarkTaxSubmitted && (
@@ -288,7 +288,7 @@ export default function CompanyFSDetailsModal({
                                   type="button"
                                   onClick={() => onMarkTaxSubmitted(item.statementObj!.id)}
                                   className="btn btn-ghost"
-                                  style={{ padding: '1px 6px', fontSize: '10.5px', color: 'var(--accent)' }}
+                                  style={{ padding: '1px 6px', fontSize: '12px', color: 'var(--warn)' }}
                                 >
                                   تسجيل تسليم الضرائب
                                 </button>
@@ -301,13 +301,13 @@ export default function CompanyFSDetailsModal({
                         <td style={{ padding: '12px 14px', textAlign: 'center' }}>
                           {item.isRegistrarSubmitted ? (
                             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px' }}>
-                              <span className="tag tag-ok" style={{ fontSize: '11px' }}>
+                              <span className="tag tag-ok" style={{ fontSize: '12px' }}>
                                 ✓ مسلّمة ({item.dateSubmittedRegistrar})
                               </span>
                             </div>
                           ) : (
                             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' }}>
-                              <span className={`tag ${item.registrarTagClass}`} style={{ fontSize: '11px' }}>
+                              <span className={`tag ${item.registrarTagClass}`} style={{ fontSize: '12px' }}>
                                 {item.registrarStatusLabel}
                               </span>
                               {item.statementObj && canSubmit && onMarkRegistrarSubmitted && (
@@ -315,7 +315,7 @@ export default function CompanyFSDetailsModal({
                                   type="button"
                                   onClick={() => onMarkRegistrarSubmitted(item.statementObj!.id)}
                                   className="btn btn-ghost"
-                                  style={{ padding: '1px 6px', fontSize: '10.5px', color: 'var(--accent)' }}
+                                  style={{ padding: '1px 6px', fontSize: '12px', color: 'var(--accent)' }}
                                 >
                                   تسجيل تسليم المسجل
                                 </button>
@@ -328,7 +328,7 @@ export default function CompanyFSDetailsModal({
                           {item.penaltyAmount > 0 ? formatMoney(item.penaltyAmount) : 'لا يوجد'}
                         </td>
 
-                        <td style={{ padding: '12px 14px', textAlign: 'center', fontSize: '11.5px', color: 'var(--text-3)' }}>
+                        <td style={{ padding: '12px 14px', textAlign: 'center', fontSize: '12px', color: 'var(--text-3)' }}>
                           {item.notes || '—'}
                         </td>
 
@@ -341,7 +341,7 @@ export default function CompanyFSDetailsModal({
                                     type="button"
                                     onClick={() => onMarkSubmitted(item.statementObj!.id)}
                                     className="btn btn-go"
-                                    style={{ padding: '2px 8px', fontSize: '11px' }}
+                                    style={{ padding: '2px 8px', fontSize: '12px' }}
                                     title="تسليم لكلا الدائرتين معاً اليوم"
                                   >
                                     تسليم كامل
@@ -351,7 +351,7 @@ export default function CompanyFSDetailsModal({
                                   type="button"
                                   onClick={() => onEditYear(item.statementObj!)}
                                   className="btn btn-ghost"
-                                  style={{ padding: '2px 6px', fontSize: '11px' }}
+                                  style={{ padding: '2px 6px', fontSize: '12px' }}
                                 >
                                   <Mi n="edit" />تعديل
                                 </button>
@@ -359,7 +359,7 @@ export default function CompanyFSDetailsModal({
                                   <button
                                     type="button"
                                     onClick={() => onDeleteYear(item.statementObj!.id)}
-                                    style={{ border: 'none', background: 'none', color: 'var(--bad)', cursor: 'pointer', fontSize: '11px' }}
+                                    style={{ border: 'none', background: 'none', color: 'var(--bad)', cursor: 'pointer', fontSize: '12px' }}
                                   >
                                     <Mi n="delete" />حذف
                                   </button>
@@ -370,7 +370,7 @@ export default function CompanyFSDetailsModal({
                                 type="button"
                                 onClick={onAddYear}
                                 className="btn btn-go"
-                                style={{ padding: '2px 8px', fontSize: '11px' }}
+                                style={{ padding: '2px 8px', fontSize: '12px' }}
                               >
                                 <Mi n="add" />إثبات الميزانية
                               </button>

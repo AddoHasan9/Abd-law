@@ -60,7 +60,7 @@ export async function POST(req: Request) {
     const target: string | null = r.assignee_id || r.owner_id || null
     await admin.from('notifications').insert({
       user_id: target, title: `تذكير: ${r.title}`, description: body, type: 'reminder_alert',
-      related_company_id: r.company_id, link_url: '/reminders', is_read: false, pushed_at: new Date().toISOString(),
+      related_company_id: r.company_id, link_url: '/reminders', pushed_at: new Date().toISOString(),
     })
     const res = await sendPush(target ? [target] : 'all', { title, body, url: r.clearance_id ? `/commercial/clearances?c=${r.clearance_id}` : r.case_id ? `/cases?c=${r.case_id}` : r.task_id ? `/tasks?t=${r.task_id}` : `/reminders?r=${r.id}`, tag: `reminder-${r.id}-${r.due_date}-${timeTxt}`, rid: r.id })
     devices += res.sent

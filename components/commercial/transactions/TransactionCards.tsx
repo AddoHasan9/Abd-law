@@ -58,7 +58,7 @@ export default function TransactionCards({ filteredRows, companyMap, getPersonIn
               </div>
               <div>
                 <dt>الحالة</dt>
-                <dd><WorkflowStatus status={t.status} entityId={t.id} entityType="transaction" companyId={t.company_id} size="sm" /></dd>
+                <dd><WorkflowStatus status={t.status} entityId={t.id} entityType="transaction" size="sm" /></dd>
               </div>
               <div>
                 <dt>التاريخ</dt>
