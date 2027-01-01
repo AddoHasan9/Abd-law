@@ -1,25 +1,22 @@
 'use client'
 
 /**
- * كارت إطلاق الوديعة (النموذج الرابع المطوّر):
- * عدّاد مهلة واضح يتلوّن حسب الإلحاح، خط دوائر حيّ للمحطات الأربع، مربعات للمحطات الثلاث، ومحطة الباركود.
- * المنطق (الصلاحيات، قاعدة الـ15 يوماً، قفل الباركود) كما هو؛ الشكل والحركة فقط تغيّرت.
+ * كارت إطلاق الوديعة: سطر المهلة، ثم المحطات الأربع كل واحدة بسطر وزرها، وموافقة الداخلية مطوية.
+ * الضغط على تاريخ محطة مكتملة يفتح تعديل التاريخ والتراجع.
  */
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { NudgeButton } from '@/components/notices/NudgeHost'
 import { Icon } from '@/components/ui/Icon'
-import { Mi } from '@/components/ui/Mi'
+import { DoneMark } from '@/components/ui/DoneMark'
 import { formatDate, formatMoney } from '@/lib/constants'
+import { baghdadNow } from '@/lib/push/time'
+import { describe, stageOf } from '@/lib/clearance/model'
 import ClearanceTrack from '@/components/clearance/ClearanceTrack'
 import type { ClearanceRow } from '@/lib/clearance/store'
 import BarcodeUploader from './BarcodeUploader'
 import type { DepositStage, Company, Deposit, PenaltyState } from '@/types/database'
 
 type DepositFull = Deposit & { companies: Company | null; deposit_stages: DepositStage[] }
-
-const SHORT: Record<string, string> = {
-  submit: 'النظام', advisor: 'المشاور', consultant: 'المشاور', accountant: 'المحاسب', barcode: 'الباركود',
-}
 
 interface Props {
   clearance?: ClearanceRow
@@ -63,6 +60,8 @@ export default function DepositCard(p: Props) {
   const company = dep.companies
   const flow = stages.filter(s => s.stage_key !== 'barcode')
   const barcode = stages.find(s => s.stage_key === 'barcode')
+  const today = baghdadNow().date
+  const stage = p.clearance ? stageOf(p.clearance.clearance, p.clearance.cert_date, today) : 'none'
   const submit = stages.find(s => s.stage_key === 'submit')
   const submitted = submit?.state === 'done'
   const priorDone = flow.length > 0 && flow.every(s => s.state === 'done')
@@ -70,22 +69,16 @@ export default function DepositCard(p: Props) {
   const doneCount = stages.filter(s => s.state === 'done').length
   const isDone = (s: DepositStage) => (s.stage_key === 'barcode' ? barcodeDone : s.state === 'done')
 
-  // الدائرة الحالية = أول محطة غير مكتملة بالترتيب
-  const firstOpen = stages.findIndex(s => !isDone(s))
-  const cur = isCompleted ? -1 : firstOpen
-  const nowName = cur === -1 ? 'اكتمل الإطلاق' : stages[cur]?.label ?? ''
-  const n = stages.length
-  const seg = n > 1 ? 1 / (n - 1) : 1
-  const fill = firstOpen === -1 ? 1 : Math.max(firstOpen - 1, 0) * seg
+  // المحطة الحالية = أول محطة غير مكتملة بالترتيب
+  const cur = isCompleted ? -1 : stages.findIndex(s => !isDone(s))
 
   const u = urgency(pen, submitted, isCompleted)
   const total = totalDays(company, pen)
   const left = pen ? Math.max(pen.daysLeft, 0) : 0
-  const R = 44, C = 2 * Math.PI * R
+  const R = 24, C = 2 * Math.PI * R
   const ratio = isCompleted || submitted || !pen ? 1 : Math.min(1, left / total)
 
   // قصاصات الاحتفال عند إطلاق الوديعة
-  const cardRef = useRef<HTMLDivElement>(null)
   const [bits, setBits] = useState<{ x: number; y: number; r: number; c: number; d: number }[]>([])
   useEffect(() => {
     if (!p.celebrate) return
@@ -98,175 +91,85 @@ export default function DepositCard(p: Props) {
     return () => clearTimeout(t)
   }, [p.celebrate])
 
-  const dateTools = (stage: DepositStage) =>
-    p.editingStageId === stage.id ? (
-      <div className="dpc-edit">
-        <input type="date" className="input num" value={p.editDate} onChange={e => p.setEditDate(e.target.value)} aria-label="تاريخ الإكمال" />
-        <div className="dpc-edit-row">
-          <button type="button" className="dpc-mini dpc-mini--go" disabled={loading} onClick={() => p.onToggle(stage, 'done', p.editDate)}>حفظ</button>
-          <button type="button" className="dpc-mini" onClick={() => p.onEdit(null)}>إلغاء</button>
-        </div>
-      </div>
-    ) : (
-      <div className="dpc-tools">
-        <button type="button" className="dpc-mini" disabled={loading} onClick={() => p.onToggle(stage, 'idle')}>تراجع</button>
-        <button type="button" className="dpc-mini" disabled={loading} onClick={() => p.onEdit(stage)}>التاريخ</button>
-      </div>
-    )
+  /** تعديل تاريخ محطة مكتملة، أو التراجع عنها */
+  const editRow = (stage: DepositStage) => (
+    <div className="dpc-edit">
+      <input type="date" className="input num" value={p.editDate} onChange={e => p.setEditDate(e.target.value)} aria-label="تاريخ الإكمال" />
+      <button type="button" className="dpc-btn is-main" disabled={loading} onClick={() => p.onToggle(stage, 'done', p.editDate)}>حفظ</button>
+      <button type="button" className="dpc-btn" disabled={loading} onClick={() => p.onToggle(stage, 'idle')}>تراجع</button>
+      <button type="button" className="dpc-btn" onClick={() => p.onEdit(null)}>إلغاء</button>
+    </div>
+  )
+
+  const action = (stage: DepositStage, done: boolean, isCur: boolean) => {
+    if (done) return canRelease
+      ? <button type="button" className="dpc-date num" disabled={loading} aria-label={`${stage.label}: تعديل التاريخ أو التراجع`} onClick={() => p.onEdit(p.editingStageId === stage.id ? null : stage)}>{formatDate(stage.at_date)}<Icon name="chev" /></button>
+      : <span className="dpc-note num">{formatDate(stage.at_date)}</span>
+    if (!canRelease) return <span className="dpc-note">{isCur ? 'قيد المتابعة' : ''}</span>
+    if (stage.stage_key === 'submit' && pen?.canSubmitYet === false) return <span className="dpc-note num"><Icon name="lock" />بعد {pen.daysUntilSubmitAllowed} يوم</span>
+    const saving = p.savingId === stage.id
+    return <button type="button" className={`dpc-btn${isCur ? ' is-main' : ''}`} disabled={loading} onClick={() => p.onToggle(stage, 'done')}>{saving ? 'حفظ…' : 'إكمال'}</button>
+  }
 
   return (
-    <div
-      ref={cardRef}
-      className={`card dpc dpc--${u.tone}${p.isFocused ? ' dpc--focus' : ''}${isCompleted ? ' dpc--released' : ''}`}
-    >
-      {/* الرأس */}
-      <div className="dpc-head">
-        <div className="dpc-ico"><Icon name={isCompleted ? 'check' : 'vault'} /></div>
-        <div className="dpc-title">
-          <b title={company?.name ?? '—'}>{company?.name ?? '—'}</b>
-          <small>بدأت المتابعة <span className="num">{formatDate(dep.started_at)}</span></small>
-        </div>
-        <span className={`dpc-count num${isCompleted ? ' is-ok' : ''}`}>{isCompleted ? 'مطلقة' : `${doneCount}/${n}`}</span>
-        {company && <NudgeButton iconOnly record={{ kind: 'deposit', id: company.id }} />}
-      </div>
-
-      {/* عدّاد المهلة */}
-      <div className="dpc-hero">
+    <div className={`card dpc dpc--${u.tone}${p.isFocused ? ' dpc--focus' : ''}`}>
+      <header className="dpc-head">
         <div className={`dpc-ring${u.tone === 'bad' && !submitted && !isCompleted ? ' is-hot' : ''}`}>
-          <svg viewBox="0 0 104 104" aria-hidden>
-            <circle className="bg" cx="52" cy="52" r={R} />
-            <circle className="fg" cx="52" cy="52" r={R} strokeDasharray={C} strokeDashoffset={C * (1 - ratio)} />
-          </svg>
-          <div>
-            {isCompleted || submitted || !pen ? (
-              <span className="dpc-ring-ok"><Icon name="check" /></span>
-            ) : pen.daysLeft > 0 ? (
-              <><b className="num">{pen.daysLeft}</b><small>يوم متبقٍ</small></>
-            ) : (
-              <><b className="num">{pen.daysLate}</b><small>يوم تأخير</small></>
-            )}
-          </div>
-        </div>
-        <div className="dpc-hinfo">
-          <span className="dpc-u"><i />{u.label}</span>
-          {isCompleted ? (
-            <b>تم إطلاق الوديعة بنجاح</b>
-          ) : submitted || !pen ? (
-            <b>بانتظار إكمال المحطات</b>
-          ) : (
+          {isCompleted || submitted || !pen ? <DoneMark /> : (
             <>
-              <b className="num">تنتهي المهلة {formatDate(pen.due)}</b>
-              {pen.amount > 0 && <small className="num dpc-fine">غرامة متراكمة {formatMoney(pen.amount)}{pen.capped ? ' (بلغت السقف)' : ''}</small>}
+              <svg viewBox="0 0 54 54" aria-hidden>
+                <circle className="bg" cx="27" cy="27" r={R} />
+                <circle className="fg" cx="27" cy="27" r={R} strokeDasharray={C} strokeDashoffset={C * (1 - ratio)} />
+              </svg>
+              <b className="num">{pen.daysLeft > 0 ? pen.daysLeft : pen.daysLate}</b>
             </>
           )}
-          {!isCompleted && pen && !pen.canSubmitYet && (
-            <small className="num">الإرسال متاح بعد {pen.daysUntilSubmitAllowed} يوم (شركة شركاء)</small>
-          )}
         </div>
-      </div>
-
-      {p.clearance && <ClearanceTrack row={p.clearance} onChange={p.onClearance} />}
-
-      {/* خط الدوائر الحيّ */}
-      <div className="dpc-prog">
-        <div className="dpc-ph">
-          <span>تقدّم الإطلاق</span>
-          <span key={nowName} className="dpc-now">الآن: <b>{nowName}</b></span>
+        <div className="dpc-title">
+          <b title={company?.name ?? '—'}>{company?.name ?? '—'}</b>
+          <small>
+            <span className="dpc-u">{isCompleted || submitted || !pen ? u.label : pen.daysLeft > 0 ? `باقي ${pen.daysLeft} يوم` : `متأخرة ${pen.daysLate} يوم`}</span>
+            {!isCompleted && !submitted && pen && <span className="num">المهلة {formatDate(pen.due)}</span>}
+            {!isCompleted && !submitted && pen && pen.amount > 0 && <span className="num dpc-u">الغرامة {formatMoney(pen.amount)}{pen.capped ? ' (السقف)' : ''}</span>}
+          </small>
         </div>
-        <div className="dl" style={{ ['--n' as string]: n }}>
-          <div className="dl-tr" />
-          {firstOpen > 0 && (
-            <div className="dl-flow" style={{
-              insetInlineStart: `calc(var(--d) / 2 + (100% - var(--d)) * ${(firstOpen - 1) * seg})`,
-              width: `calc((100% - var(--d)) * ${seg})`,
-            }} />
-          )}
-          <div className="dl-fl" style={{ width: `calc((100% - var(--d)) * ${firstOpen === 0 ? 0 : fill})` }} />
-          <div className="dl-sp">
-            {stages.map((s, i) => {
-              const st = isDone(s) ? 'done' : i === cur ? 'cur' : 'todo'
-              const tip = `${i + 1}. ${s.label}${st === 'done' ? ' · مكتملة' : st === 'cur' ? ' · الآن' : ''}`
-              return (
-                <div key={s.id} className={`dl-s is-${st}${p.justDoneId === s.id ? ' is-just' : ''}`} style={{ ['--k' as string]: i }}>
-                  <span className="dl-tip">{tip}</span>
-                  <div className="dl-o" role="img" tabIndex={0} aria-label={tip}>
-                    {st === 'done' ? <Mi n="check" /> : i + 1}
-                  </div>
-                  <span className="dl-l">{SHORT[s.stage_key] ?? s.label}</span>
-                </div>
-              )
-            })}
-          </div>
-        </div>
-      </div>
+        {company && <NudgeButton iconOnly record={{ kind: 'deposit', id: company.id }} />}
+      </header>
 
-      {/* المحطات */}
-      <div className="dpc-tiles">
-        {flow.map(stage => {
-          const done = stage.state === 'done'
-          const isCur = stages[cur]?.id === stage.id
-          const locked = stage.stage_key === 'submit' && pen?.canSubmitYet === false && !done
-          const saving = p.savingId === stage.id
-          const editing = p.editingStageId === stage.id
+      <ol className="dpc-steps" aria-label={`محطات الإطلاق: ${doneCount} من ${stages.length}`}>
+        {stages.map((stage, i) => {
+          const done = isDone(stage), isCur = i === cur, isBarcode = stage.stage_key === 'barcode'
           return (
-            <div
-              key={stage.id}
-              className={`dpc-tile${done ? ' is-done' : isCur ? ' is-cur' : ''}${p.justDoneId === stage.id ? ' is-just' : ''}${editing ? ' is-wide' : ''}`}
-            >
-              <span className="dpc-n">{done ? <Mi n="check" /> : stage.stage_order}</span>
+            <li key={stage.id} className={`${done ? 'is-done' : isCur ? 'is-cur' : ''}${p.justDoneId === stage.id ? ' is-just' : ''}`}>
+              <i className="dpc-mark" aria-hidden>{done ? <DoneMark delay={i * 70} /> : i + 1}</i>
               <b>{stage.label}</b>
-              {done ? (
-                <>
-                  <span className="dpc-dt num">{formatDate(stage.at_date)}</span>
-                  {canRelease ? dateTools(stage) : <span className="dpc-note">تم اعتمادها</span>}
-                </>
-              ) : !canRelease ? (
-                <span className="dpc-note">قيد المتابعة</span>
-              ) : locked ? (
-                <span className="dpc-lockline num"><Mi n="lock" />بعد {pen?.daysUntilSubmitAllowed} يوم</span>
-              ) : (
-                <button
-                  type="button"
-                  className={`dpc-go${isCur ? '' : ' is-soft'}`}
-                  disabled={loading}
-                  onClick={() => p.onToggle(stage, 'done')}
-                >
-                  {saving ? <span className="dpc-spin" aria-hidden /> : <Mi n="check" />}
-                  {saving ? 'حفظ…' : 'إكمال'}
-                </button>
+              {!isBarcode ? action(stage, done, isCur) : !done && !priorDone && <span className="dpc-note"><Icon name="lock" />آخر خطوة</span>}
+              {!isBarcode && done && p.editingStageId === stage.id && editRow(stage)}
+              {isBarcode && company && (done || priorDone) && (
+                <div className="dpc-file">
+                  <BarcodeUploader
+                    stageId={stage.id}
+                    companyId={company.id}
+                    stored={barcodeDone}
+                    initialBarcodeUrl={stage.notes || company.barcode_url || null}
+                    disabled={!canRelease || loading}
+                    onUpload={p.onUpload}
+                  />
+                </div>
               )}
-            </div>
+            </li>
           )
         })}
+      </ol>
 
-        {barcode && company && (
-          <div className={`dpc-tile is-wide${barcodeDone ? ' is-done' : priorDone ? ' is-cur' : ''}${p.justDoneId === barcode.id ? ' is-just' : ''}`}>
-            <div className="dpc-tile-row">
-              <span className="dpc-n">{barcodeDone ? <Mi n="check" /> : barcode.stage_order}</span>
-              <b>{barcode.label}</b>
-            </div>
-            {!priorDone && !barcodeDone && (
-              <div className="dpc-lock"><Mi n="lock" />أكمل المحطات الثلاث الأولى لرفع الباركود.</div>
-            )}
-            <BarcodeUploader
-              stageId={barcode.id}
-              companyId={company.id}
-              stored={barcodeDone}
-              initialBarcodeUrl={barcode.notes || company.barcode_url || null}
-              disabled={!canRelease || loading || (!priorDone && !barcodeDone)}
-              onUpload={p.onUpload}
-            />
-          </div>
-        )}
-      </div>
-
-      {isCompleted && (
-        <div className="dpc-released">
-          <Icon name="check" />
-          <div>أُطلقت الوديعة<small>تم إكمال جميع المحطات</small></div>
-          <a href="/commercial/companies-registry">سجل الشركات</a>
-        </div>
+      {p.clearance && stage !== 'none' && (
+        <details className="dpc-more">
+          <summary><Icon name="shield" /><span>{describe(p.clearance.clearance, stage, today).title}</span><Icon name="chev" /></summary>
+          <ClearanceTrack row={p.clearance} onChange={p.onClearance} />
+        </details>
       )}
+
+      {isCompleted && <a className="dpc-link" href="/commercial/companies-registry">فتح سجل الشركات</a>}
 
       {bits.length > 0 && (
         <div className="dpc-confetti" aria-hidden>

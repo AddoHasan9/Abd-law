@@ -1,6 +1,6 @@
 'use client'
 /** إضافة مهمة أو تذكير من لوحة التحكم، بنفس إجراءات صفحتيهما (نفس الصلاحيات والتنبيهات) */
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { baghdadNow } from '@/lib/push/time'
@@ -8,6 +8,7 @@ import { saveTaskAction } from '@/app/(app)/tasks/actions'
 import { createReminderAction } from '@/app/(app)/reminders/actions'
 
 const SUGGESTIONS = ['مراجعة دائرة', 'تجديد هوية', 'تأسيس شركة', 'إطلاق وديعة']
+const KINDS = [['task', 'مهمة'], ['reminder', 'تذكير']] as const
 type Result = { ok: true; text: string; href: string } | { ok: false; text: string }
 
 export default function QuickAdd() {
@@ -16,6 +17,15 @@ export default function QuickAdd() {
   const [title, setTitle] = useState('')
   const [date, setDate] = useState(() => baghdadNow().date)
   const [time, setTime] = useState('')
+  // الصفحة تبقى مفتوحة لليوم التالي: التاريخ يلحق اليوم ما دام المستخدم ما اختار غيره
+  const picked = useRef(false)
+  useEffect(() => {
+    const sync = () => { if (!document.hidden && !picked.current) setDate(baghdadNow().date) }
+    sync()
+    document.addEventListener('visibilitychange', sync)
+    const t = setInterval(sync, 60000)
+    return () => { document.removeEventListener('visibilitychange', sync); clearInterval(t) }
+  }, [])
   const [busy, setBusy] = useState(false)
   const [result, setResult] = useState<Result | null>(null)
 
@@ -33,6 +43,8 @@ export default function QuickAdd() {
       setResult(kind === 'task' ? { ok: true, text: 'حُفظت المهمة', href: '/tasks' } : { ok: true, text: 'حُفظ التذكير', href: '/reminders' })
       setTitle('')
       setTime('')
+      picked.current = false
+      setDate(baghdadNow().date)
       router.refresh()
     } catch {
       setResult({ ok: false, text: 'تعذّر الحفظ، تحقق من الاتصال وحاول مجدداً' })
@@ -49,17 +61,14 @@ export default function QuickAdd() {
           {result?.text}{result?.ok && <> <Link href={result.href} className="link">فتح</Link></>}
         </p>
       </div>
-      <input className="input" value={title} maxLength={300} onChange={e => setTitle(e.target.value)} list="quick-add-list" aria-label="العنوان" placeholder={kind === 'task' ? 'عنوان المهمة، مثل: تصديق وكالة بالخارجية' : 'عنوان التذكير، مثل: موعد مراجعة الضريبة'} autoComplete="off" />
-      <datalist id="quick-add-list">{SUGGESTIONS.map(s => <option key={s} value={s} />)}</datalist>
-      <div className="day-add-row">
-        <select className="input" aria-label="النوع" value={kind} onChange={e => setKind(e.target.value as typeof kind)}>
-          <option value="task">مهمة</option>
-          <option value="reminder">تذكير</option>
-        </select>
-        <input className="input" type="date" aria-label="التاريخ" value={date} onChange={e => setDate(e.target.value)} suppressHydrationWarning />
-        <input className="input" type="time" aria-label="الوقت (اختياري)" value={time} disabled={!date} onChange={e => setTime(e.target.value)} />
-        <button type="submit" className="btn btn-primary" disabled={busy || !title.trim()}>{busy ? 'جارٍ الحفظ' : 'إضافة'}</button>
+      <div className="day-kind" role="group" aria-label="النوع" data-kind={kind}>
+        {KINDS.map(([id, label]) => <button key={id} type="button" aria-pressed={kind === id} onClick={() => setKind(id)}>{label}</button>)}
       </div>
+      <input className="input day-title" value={title} maxLength={300} onChange={e => setTitle(e.target.value)} list="quick-add-list" aria-label="العنوان" placeholder={kind === 'task' ? 'مثل: تصديق وكالة بالخارجية' : 'مثل: موعد مراجعة الضريبة'} autoComplete="off" />
+      <datalist id="quick-add-list">{SUGGESTIONS.map(s => <option key={s} value={s} />)}</datalist>
+      <label className="day-field"><span>التاريخ</span><input type="date" value={date} onChange={e => { picked.current = true; setDate(e.target.value) }} suppressHydrationWarning /></label>
+      <label className="day-field"><span>الوقت</span><input type="time" value={time} disabled={!date} onChange={e => setTime(e.target.value)} /></label>
+      <button type="submit" className="btn btn-primary" disabled={busy || !title.trim()}>{busy ? 'جارٍ الحفظ' : 'إضافة'}</button>
     </form>
   )
 }

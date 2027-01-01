@@ -10,6 +10,7 @@ import { checkAndTriggerCompanyDeadlineNotificationsAction } from '@/lib/data/de
 import { listClearanceRows } from '@/lib/clearance/store'
 import { baghdadNow } from '@/lib/push/time'
 import ClearanceBanner from '@/components/clearance/ClearanceBanner'
+import Greeting from '@/components/dashboard/Greeting'
 import DashboardClient from '@/components/dashboard/DashboardClient'
 
 export const dynamic = 'force-dynamic'
@@ -30,6 +31,7 @@ export default async function DashboardPage() {
 
   return (
     <>
+      <Greeting />
       <ClearanceBanner rows={clearances} today={baghdadNow().date} />
       <DashboardClient stats={stats} profiles={profiles} companies={companies} />
     </>

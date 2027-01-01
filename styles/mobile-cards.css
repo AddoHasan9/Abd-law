@@ -77,7 +77,7 @@ html[data-theme="dark"] .flyout-veil { background: rgba(0, 0, 0, .28); }
 
 /* أهداف اللمس على الهاتف: لا زر أقل من 34 بكسل */
 @media (max-width: 768px) {
-  .animated-tabs-track button, .dpc-mini, .txm-assign, .kpi-chips > button, #view-root .seg button { min-height: 34px; }
+  .animated-tabs-track button, .txm-assign, .kpi-chips > button, #view-root .seg button { min-height: 34px; }
   table.stackable td button { min-height: 34px; }
   table.stackable td a { min-height: 34px; display: inline-flex; align-items: center; }
   table.stackable td .id-icon-btn { min-width: 34px; }

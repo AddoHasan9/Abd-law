@@ -7,6 +7,7 @@ import { createAdminClient } from '@/lib/supabase/server'
 import type { ReminderItem, ReminderPriority } from '@/types/database'
 import { getCurrentUserProfile } from '@/lib/auth/require-permission'
 import { REPEAT_OPTIONS, type ReminderRepeat } from '@/lib/push/time'
+import { plain } from '@/lib/text'
 
 /** يقبل فقط مستخدماً فعّالاً موجوداً */
 async function validAssignee(supabase: ReturnType<typeof createAdminClient>, id?: string | null): Promise<string | null> {
@@ -66,6 +67,8 @@ export async function getRemindersAction(filter?: 'active' | 'completed' | 'arch
     // Populate company_name for each item from compMap
     items = items.map(item => ({
       ...item,
+      title: plain(item.title),
+      notes: item.notes && plain(item.notes),
       company_name: item.company_id ? (compMap.get(item.company_id) || item.company_name || null) : null,
       // اسم المحامي المسؤول (يصله التنبيه)؛ بلا تعيين = صاحب التذكير
       assignee_name: profMap.get(item.assignee_id || item.owner_id || '') || null,

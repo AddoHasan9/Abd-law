@@ -15,16 +15,16 @@
   /* الأسطح: أبيض ورمادي بارد */
   --bg: #F4F6F9; --surface: #FFFFFF; --surface-2: #F1F5F9; --surface-3: #E2E8F0;
   --input-bg: #FFFFFF; --input-border: rgba(15, 23, 42, .34);
-  --line: rgba(15, 23, 42, .32); --line-soft: rgba(15, 23, 42, .15);
+  --line: rgba(15, 23, 42, .17); --line-soft: rgba(15, 23, 42, .1);
   --text: #0F172A; --text-2: #475569; --text-3: #56657A;
   --accent: #9A4A1F; --accent-fill: #D9834F; --on-accent: #0F172A; --accent-soft: rgba(217, 131, 79, .13);
-  --ok: #047857; --ok-fill: #059669; --ok-soft: rgba(16, 185, 129, .12);
+  --ok: #047857; --on-ok: #FFFFFF; --ok-fill: #059669; --ok-soft: rgba(16, 185, 129, .12);
   --bad: #BE123C; --bad-fill: #E11D48; --bad-soft: rgba(225, 29, 72, .09);
   --on-fill: #FFFFFF;
   /* الزر الأساسي والمختار: كحلي */
   --btn: #0F172A; --on-btn: #FFFFFF; --sel: #0F172A; --on-sel: #FFFFFF; --sel-line: #0F172A; --thumb: #FFFFFF;
   /* الظل والتعتيم */
-  --shade: 15 23 42; --rim: rgba(15, 23, 42, .32); --scrim: rgba(15, 23, 42, .22);
+  --shade: 15 23 42; --rim: rgba(15, 23, 42, .17); --scrim: rgba(15, 23, 42, .22);
   /* الزجاج */
   --m-thin: rgba(255, 255, 255, .54); --m-reg: rgba(255, 255, 255, .82); --m-thick: rgba(255, 255, 255, .82); --m-card: #FFFFFF;
   --page-glow: radial-gradient(60% 50% at 0% 0%, rgba(148, 163, 184, .16), transparent 70%), radial-gradient(50% 50% at 100% 100%, rgba(148, 163, 184, .10), transparent 70%);
@@ -37,7 +37,7 @@ html:root[data-theme="dark"] {
   --line: rgba(255, 255, 255, .15); --line-soft: rgba(255, 255, 255, .09);
   --text: #F5F5F7; --text-2: #C9C9CF; --text-3: #A0A0A8;
   --accent: #E3AE8C; --accent-fill: #D08F68; --on-accent: #14100B; --accent-soft: rgba(208, 143, 104, .14);
-  --ok: #4CD787; --ok-fill: #34C759; --ok-soft: rgba(52, 199, 89, .15);
+  --ok: #4CD787; --ok-fill: #34C759; --on-ok: #06210E; --ok-soft: rgba(52, 199, 89, .15);
   --bad: #FF8A75; --bad-fill: #F26A52; --bad-soft: rgba(242, 106, 82, .15);
   --on-fill: #140B09;
   /* الزر الأساسي أبيض، والمختار رمادي */
@@ -59,7 +59,7 @@ html:root {
   --blur-m: blur(28px) saturate(1.4); --blur-l: blur(44px) saturate(1.5); --glass-backdrop: var(--blur-m); --ap-blur: blur(30px) saturate(1.4);
   /* السطوح مسطّحة: خط رفيع واحد وظل خفيف للبطاقة، وظل أوضح للنافذة فقط. لا حواف مضيئة ولا ظل داخلي */
   --hairline: 0 0 0 1px var(--line);
-  --sh-card: 0 1px 2px rgb(var(--shade) / .04);
+  --sh-card: 0 1px 2px rgb(var(--shade) / .05), 0 6px 20px -8px rgb(var(--shade) / .1);
   --sh-modal: 0 16px 40px -12px rgb(var(--shade) / .28);
   --tile: var(--surface-2); --on-tile: var(--text-2);
   /* حجم الخط: ستة أحجام — شارة، نص ثانوي، نص، عنوان بطاقة، عنوان قسم، عنوان صفحة ورقم رئيسي. أرقام البطاقات (num) وساعة اللوحة أكبر.

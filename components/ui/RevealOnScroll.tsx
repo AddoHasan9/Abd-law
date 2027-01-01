@@ -24,13 +24,14 @@ export default function RevealOnScroll() {
     const io = new IntersectionObserver(entries => {
       let i = 0
       for (const e of entries) {
-        if (!e.isIntersecting) continue
+        // مرّ عليه التمرير السريع ولم يتوقف عنده؟ يظهر أيضاً، فلا يبقى فراغ عند الرجوع
+        if (!e.isIntersecting && e.boundingClientRect.top > (e.rootBounds?.bottom ?? 0)) continue
         const el = e.target as HTMLElement
         el.style.setProperty('--rv-delay', `${Math.min(i++, 5) * 60}ms`)
         el.classList.add('rv-in')
         io.unobserve(el)
       }
-    }, { root, rootMargin: '0px 0px -6% 0px', threshold: 0.08 })
+    }, { root, rootMargin: '0px 0px -6% 0px', threshold: 0 })
 
     const scan = () => {
       const fold = root.getBoundingClientRect().bottom
@@ -49,7 +50,11 @@ export default function RevealOnScroll() {
     let t: ReturnType<typeof setTimeout> | undefined
     const mo = new MutationObserver(() => { clearTimeout(t); t = setTimeout(scan, 120) })
     mo.observe(root, { childList: true, subtree: true })
-    return () => { io.disconnect(); mo.disconnect(); clearTimeout(t) }
+    return () => {
+      io.disconnect(); mo.disconnect(); clearTimeout(t)
+      // ما بقي أحد يراقبها: لا نترك بطاقة مخفية وراءنا
+      root.querySelectorAll<HTMLElement>('[data-rv]').forEach(el => { delete el.dataset.rv; el.classList.remove('rv', 'rv-in') })
+    }
   }, [pathname])
 
   return null

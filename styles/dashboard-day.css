@@ -1,45 +1,49 @@
-/* أعلى لوحة التحكم: الوقت والتاريخ والإضافة السريعة بلوحة واحدة، ثم أرقام الأقسام بشريط واحد تفصله خطوط */
-.day { display: grid; grid-template-columns: auto minmax(0, 1fr); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
-.day > * { padding: 24px; }
-.day > * + * { border-inline-start: 1px solid var(--line); }
-.day-now { display: flex; align-items: center; gap: 24px; }
+/* أعلى لوحة التحكم: التحية، ثم بطاقة الوقت وبطاقة الإضافة السريعة */
+html:root .day-hello { margin: 4px 4px 16px; font-size: var(--fs-5); font-weight: 500; color: var(--text-2); }
+.day-hello b { font-weight: 700; color: var(--text); }
+.day { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; }
+html:root .day > .bx-card { padding: 24px; justify-content: center; min-width: 0; }
+.day-now { display: flex; align-items: center; gap: 32px; }
 .day-time { direction: ltr; display: flex; align-items: baseline; gap: 8px; color: var(--text); font-variant-numeric: tabular-nums; line-height: 1; }
 .day-hm { font-size: var(--fs-clock); font-weight: 700; letter-spacing: -.05em; }
 .day-s { font-size: var(--fs-5); color: var(--text-3); min-width: 2ch; }
-.day-date { display: flex; flex-direction: column; gap: 2px; padding-inline-start: 24px; border-inline-start: 1px solid var(--line-soft); white-space: nowrap; }
+.day-date { display: flex; flex-direction: column; gap: 2px; white-space: nowrap; }
 .day-date b { font-size: var(--fs-5); font-weight: 700; color: var(--text); line-height: 1.4; }
 .day-date b span { font-size: var(--fs-2); font-weight: 500; color: var(--text-3); }
 .day-date > span { font-size: var(--fs-3); color: var(--text-2); line-height: 1.7; }
 .day-date small { font-size: var(--fs-1); color: var(--text-3); }
-.day-add { display: flex; flex-direction: column; justify-content: center; gap: 12px; min-width: 0; }
-.day-add-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+
+.day-add { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 12px; min-width: 0; }
+.day-add-head { grid-column: 1 / 3; display: flex; align-items: center; gap: 12px; }
 .day-add-head h2 { margin: 0; font-size: var(--fs-4); font-weight: 700; }
 .day-add-head p { margin: 0; font-size: var(--fs-2); }
 .day-add-head .is-ok { color: var(--ok); } .day-add-head .is-err { color: var(--bad); }
-.day-add-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 8px; }
+.day-title { grid-column: 1 / -1; }
+html:root .day-add .btn { min-height: 44px; padding-inline: 32px; justify-content: center; }
+/* مهمة / تذكير: مؤشر ينزلق بين الاثنين */
+.day-kind { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 2px; border-radius: var(--r-sm); background: var(--surface-2); }
+.day-kind::before { content: ''; position: absolute; inset-block: 2px; inset-inline-start: 2px; width: calc(50% - 2px); border-radius: var(--r-xs); background: var(--thumb); box-shadow: var(--sh-card); transition: transform .25s var(--ease-out); }
+.day-kind[data-kind="reminder"]::before { transform: translateX(-100%); }
+.day-kind button { position: relative; min-height: 32px; padding: 0 16px; border: 0; background: none; font: inherit; font-size: var(--fs-2); font-weight: 500; color: var(--text-3); cursor: pointer; transition: color .2s; }
+.day-kind button[aria-pressed="true"] { color: var(--text); }
+/* الحقل صندوق ثابت والإدخال داخله بلا إطار: حقول التاريخ والوقت على الآيفون لها عرض داخلي كانت تخرج به عن البطاقة */
+.day-field { display: flex; align-items: center; gap: 8px; min-width: 0; height: 44px; padding: 0 12px; overflow: hidden; border: 1px solid var(--input-border); border-radius: var(--r-sm); background: var(--input-bg); }
+.day-field:focus-within { border-color: var(--accent-fill); box-shadow: 0 0 0 3px var(--accent-soft); }
+.day-field > span { flex: none; font-size: var(--fs-2); color: var(--text-3); }
+html:root #view-root .day-field input:not(#_) { -webkit-appearance: none; appearance: none; flex: 1; width: 100%; min-width: 0; height: 42px !important; margin: 0; padding: 0 !important; border: 0 !important; outline: 0; box-shadow: none !important; background: none !important; font: inherit; color: var(--text); }
+@media (prefers-reduced-motion: reduce) { .day-kind::before { transition: none; } }
 
-.figures { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; background: var(--line) padding-box; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
-.figures a { display: flex; flex-direction: column; gap: 4px; padding: 16px; background: var(--surface); color: inherit; text-decoration: none; transition: background-color .15s; }
-.figures a:hover { background: var(--surface-2); }
-.figures a:focus-visible { outline: 2px solid var(--accent-fill); outline-offset: -2px; }
-.figures a > span { font-size: var(--fs-2); font-weight: 500; color: var(--text-2); }
-.figures b { font-size: var(--fs-num); font-weight: 700; line-height: 1.3; letter-spacing: -.03em; color: var(--text); font-variant-numeric: tabular-nums; }
-.figures small { font-size: var(--fs-1); color: var(--text-3); }
-.figures .is-late :is(b, small) { color: var(--bad); }
-
-@media (max-width: 1180px) {
-  .day { grid-template-columns: 1fr; }
-  .day > * + * { border-inline-start: 0; border-top: 1px solid var(--line); }
-  .figures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
+@media (max-width: 1180px) { .day { grid-template-columns: 1fr; } .day-now { justify-content: space-between; } }
 @media (max-width: 640px) {
-  .day > * { padding: 16px; }
-  .day-now { gap: 16px; justify-content: space-between; }
+  .day { gap: 12px; }
+  html:root .day > .bx-card { padding: 16px; }
+  .day-now { gap: 16px; }
   .day-hm { font-size: calc(var(--fs-clock) * .85); }
   .day-s { display: none; }
-  .day-date { padding-inline-start: 16px; }
-  .day-add-row { grid-template-columns: 1fr 1fr; }
-  .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .day-add { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .day-add-head { grid-column: 1; flex-wrap: wrap; gap: 0 8px; }
+  .day-field { gap: 4px; padding: 0 8px; }
+  .day-add .btn { grid-column: 1 / -1; }
 }
 
 /* خانات الرقم الدوّارة (RollNumber) */

@@ -21,6 +21,7 @@ import type { ClearanceRow } from '@/lib/clearance/store'
 import type { CompanyWithWorkflow } from '@/types/database'
 import { updateCompanyFSSettingsAction, createFinancialStatementAction } from '@/app/(app)/commercial/financial-statements/actions'
 import { AnimatedTabs } from '@/components/ui/AnimatedTabs'
+import { DoneMark } from '@/components/ui/DoneMark'
 // نافذة كبيرة: تُحمَّل عند الحاجة فقط (لا تثقل تحميل الصفحة)
 const NewCompanyModal = dynamic(() => import('./NewCompanyModal'), { ssr: false })
 // نافذة كبيرة: تُحمَّل عند الحاجة فقط (لا تثقل تحميل الصفحة)
@@ -356,12 +357,12 @@ export default function CompaniesClient({ initialCompanies, clearances = [] }: P
                 {!isEstablished && !pen && (
                   <div className="co-steps">
                     <ol className="co-dots" aria-label={`محطات التأسيس: ${pg.done} من ${pg.total}`}>
-                      {WORKFLOW.map(w => {
+                      {WORKFLOW.map((w, i) => {
                         const st = co.workflow_steps?.find(x => x.step_key === w.id)?.state
                         const isCur = pg.current?.id === w.id
                         return (
                           <li key={w.id} className={st === 'done' ? 'is-done' : isCur ? 'is-cur' : ''} title={w.label}>
-                            {st === 'done' && <span className="material-symbols-outlined" aria-hidden>check</span>}
+                            <i aria-hidden>{st === 'done' && <DoneMark delay={i * 60} />}</i>
                             <span className="sr-only">{w.label}: {st === 'done' ? 'منجزة' : isCur ? 'الحالية' : 'لم تبدأ'}</span>
                           </li>
                         )

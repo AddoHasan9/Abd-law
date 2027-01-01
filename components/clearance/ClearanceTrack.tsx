@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { Mi } from '@/components/ui/Mi'
+import { DoneMark } from '@/components/ui/DoneMark'
 import { AttachmentField } from '@/components/ui/AttachmentField'
 import { confirmAction, runAction } from '@/components/ui/ConfirmDialog'
 import { formatDate } from '@/lib/constants'
@@ -87,7 +88,7 @@ export default function ClearanceTrack({ row, onChange, files = false }: { row: 
       <ol className="cl-steps">
         {steps.map((s, i) => (
           <li key={s.key} className={s.date ? 'is-done' : i === current ? 'is-now' : ''}>
-            <i aria-hidden>{s.date ? <Mi n="check" /> : i + 1}</i>
+            <i aria-hidden>{s.date ? <DoneMark delay={i * 80} /> : i + 1}</i>
             <b>{s.label}</b>
             <span className="num">{s.date ? <><em>{formatDate(s.date).slice(0, 5)}</em>{formatDate(s.date).slice(5)}</> : i === current ? 'الآن' : ''}</span>
           </li>

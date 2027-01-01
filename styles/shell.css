@@ -82,13 +82,12 @@ html:root .co-card-facts dd.num { font-size: var(--fs-2); letter-spacing: -.04em
 /* المحطات الثمانية */
 .co-steps { display: flex; flex-direction: column; gap: 8px; }
 .co-dots { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; }
-.co-dots li { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; height: 22px; }
-.co-dots li::after { content: ''; width: 20px; height: 20px; border-radius: var(--r-full); background: var(--surface-2); border: 1.5px solid var(--line); position: relative; z-index: 1; box-sizing: border-box; }
-.co-dots li + li::before { content: ''; position: absolute; inset-inline-end: 50%; width: 100%; height: 2px; background: var(--line-soft); top: 10px; }
-.co-dots li.is-done::after { background: var(--ok-fill); border-color: var(--ok-fill); }
-.co-dots li.is-done + li::before, .co-dots li.is-done::before { background: var(--ok-fill); }
-.co-dots li.is-cur::after { background: var(--surface); border: 2.5px solid var(--accent-fill); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-fill) 22%, transparent); }
-.co-dots li .material-symbols-outlined { position: absolute; z-index: 2; font-size: var(--fs-3); color: var(--on-fill); font-weight: 500; }
+.co-dots li { position: relative; flex: 1; display: grid; place-items: center; height: 24px; }
+.co-dots i { position: relative; z-index: 1; width: 20px; height: 20px; border-radius: var(--r-full); background: var(--surface-2); border: 1.5px solid var(--line); }
+.co-dots li + li::before { content: ''; position: absolute; top: 11px; inset-inline-end: 50%; width: 100%; height: 2px; background: var(--line-soft); }
+.co-dots li.is-done i { border: 0; background: none; }
+.co-dots li.is-done::before { background: var(--ok-fill); }
+.co-dots li.is-cur i { background: var(--surface); border: 2.5px solid var(--accent-fill); box-shadow: 0 0 0 3px var(--accent-soft); }
 .co-steps-meta { font-size: var(--fs-2); color: var(--text-3); }
 .co-steps-meta b { color: var(--text); font-weight: 700; }
 
@@ -226,34 +225,10 @@ html:root { --sidebar-w: 240px; }
 /* ============================================================
    الهاتف: شريط سفلي عائم بأهم 4 أقسام + «القائمة»
    ============================================================ */
-.tabbar { display: none; }
 @media (max-width: 768px) {
-  .tabbar {
-    position: fixed; z-index: 60;
-    inset-inline: 10px; /* فوق خط الشاشة الرئيسية مباشرة (مثل تطبيقات آبل)، و10px في المتصفح */ bottom: max(10px, calc(env(safe-area-inset-bottom) - 10px));
-    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px;
-    padding: 8px; border-radius: var(--r-lg);
-    background: color-mix(in srgb, var(--surface) 88%, transparent);
-    -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%);
-    border: 1px solid var(--line);
-    box-shadow: var(--sh-card);
-  }
-  html[data-theme="dark"] .tabbar { box-shadow: var(--sh-card); }
-  .tabbar-item {
-    font: inherit; border: 0; background: none; cursor: pointer; text-decoration: none;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-    min-height: 52px; border-radius: var(--r-lg);
-    color: var(--text-3); font-size: var(--fs-1); font-weight: 500;
-    transition: background-color .18s ease, color .18s ease;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .tabbar-item .icon { width: 21px; height: 21px; }
-  .tabbar-item.is-on { background: var(--sel); color: var(--on-sel); font-weight: 700; }
-  .tabbar-item:active { transform: scale(.96); }
   /* مساحة أسفل المحتوى حتى لا يغطيه الشريط */
   html:root #view-root { padding-bottom: calc(env(safe-area-inset-bottom) + 86px) !important; }
   /* القائمة المنزلقة مفتوحة: الشريط السفلي يختفي */
-  body.side-open .tabbar { opacity: 0; pointer-events: none; }
 }
 
 /* ============================================================
@@ -451,3 +426,11 @@ html:root .rem-item.is-focus { border-color: var(--accent-fill) !important; box-
 
 /* الهاتف والشاشات الضيقة: الوقت والتاريخ جنباً، ويوم العمل تحتهما */
 .co-card .nudge-ic { flex: none; }
+
+/* علامة «تم» (DoneMark) */
+.done-mark { display: block; width: 100%; height: 100%; animation: dm-in .36s var(--ease-out) var(--dm) backwards; }
+.done-mark circle { fill: var(--ok-fill); }
+.done-mark path { fill: none; stroke: var(--on-ok); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: dm-draw .32s ease-out calc(var(--dm) + 180ms) backwards; }
+@keyframes dm-in { from { opacity: 0; transform: scale(.6); } }
+@keyframes dm-draw { from { stroke-dashoffset: 1; } }
+@media (prefers-reduced-motion: reduce) { .done-mark, .done-mark path { animation: none; } }

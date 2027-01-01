@@ -11,7 +11,7 @@ import type { Company } from '@/types/database'
 import RemindersWidget from './RemindersWidget'
 import Clock from './Clock'
 import QuickAdd from './QuickAdd'
-import { RollNumber } from '@/components/ui/RollNumber'
+import { KpiCard } from '@/components/ui/KpiCard'
 
 interface Props {
   stats: DashboardStats
@@ -31,13 +31,13 @@ export default function DashboardClient({ stats, profiles = [], companies = [] }
 
   // ── المؤشرات (البطاقة كلها رابط) ─────────────────────────────
   const urgentFS = stats.urgentDeadlines?.length || 0
-  const figures = [
-    { label: 'الشركات المؤسسة', value: stats.establishedCompaniesCount ?? stats.totalCompaniesCount ?? 0, hint: 'بسجل الشركات', href: '/commercial/companies-registry' },
-    { label: 'قيد التأسيس', value: stats.formingCompaniesCount ?? 0, hint: 'شركات جارية', href: '/commercial/companies' },
-    { label: 'إطلاق الوديعة', value: stats.activeDepositsCount ?? 0, hint: 'ودائع مفتوحة', href: '/commercial/deposits' },
-    { label: 'قسم المحدودة', value: stats.llcTransactionsCount ?? 0, hint: 'معاملات نشطة', href: '/commercial/llc' },
-    { label: 'الهويات', value: stats.totalIDsCount ?? 0, hint: 'هويات مسجلة', href: '/commercial/ids' },
-    { label: 'الحسابات الختامية', value: urgentFS, hint: urgentFS ? 'مهل تحتاج متابعة' : 'لا مهل قريبة', href: '/commercial/financial-statements', late: urgentFS > 0 },
+  const kpis = [
+    { label: 'الشركات المؤسسة', value: stats.establishedCompaniesCount ?? stats.totalCompaniesCount ?? 0, icon: 'domain', hint: 'بسجل الشركات', href: '/commercial/companies-registry' },
+    { label: 'قيد التأسيس', value: stats.formingCompaniesCount ?? 0, icon: 'pending_actions', hint: 'شركات جارية', href: '/commercial/companies' },
+    { label: 'إطلاق الوديعة', value: stats.activeDepositsCount ?? 0, icon: 'account_balance', hint: 'ودائع مفتوحة', href: '/commercial/deposits' },
+    { label: 'قسم المحدودة', value: stats.llcTransactionsCount ?? 0, icon: 'history_edu', hint: 'معاملات نشطة', href: '/commercial/llc' },
+    { label: 'الهويات', value: stats.totalIDsCount ?? 0, icon: 'badge', hint: 'هويات مسجلة', href: '/commercial/ids' },
+    { label: 'الحسابات الختامية', value: urgentFS, icon: 'receipt_long', hint: urgentFS ? 'تحتاج متابعة' : 'لا مهل قريبة', href: '/commercial/financial-statements', alert: urgentFS > 0 },
   ]
 
   // ── نشاط الأسبوع ─────────────────────────────────────────────
@@ -102,14 +102,12 @@ export default function DashboardClient({ stats, profiles = [], companies = [] }
 
   return (
     <div className="bx relative z-10">
-      <h1 className="sr-only">لوحة التحكم</h1>
-      <section className="day" aria-label="الوقت والإضافة السريعة"><Clock /><QuickAdd /></section>
+      <div className="day">
+        <section className="bx-card" aria-label="الوقت والتاريخ"><Clock /></section>
+        <section className="bx-card" aria-label="إضافة سريعة"><QuickAdd /></section>
+      </div>
 
-      <nav className="figures" aria-label="أرقام الأقسام">
-        {figures.map(f => (
-          <Link key={f.href} href={f.href} className={f.late ? 'is-late' : undefined}><span>{f.label}</span><b><RollNumber value={f.value} /></b><small>{f.hint}</small></Link>
-        ))}
-      </nav>
+      <nav className="kpi-grid" aria-label="أرقام الأقسام">{kpis.map(k => <KpiCard key={k.href} {...k} />)}</nav>
 
       <div className="bx-grid">
         {/* 2. المهل القريبة */}

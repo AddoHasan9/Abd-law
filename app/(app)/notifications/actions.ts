@@ -6,11 +6,9 @@ import { revalidatePath } from 'next/cache'
 import { createAdminClient } from '@/lib/supabase/server'
 import type { NotificationItem, NotificationType } from '@/types/database'
 import { getCurrentUserProfile } from '@/lib/auth/require-permission'
+import { plain } from '@/lib/text'
 
 /** آخر إشعارات الموظف (العامة والخاصة به) مع حالة قراءته هو */
-/** الإشعارات القديمة محفوظة برموز تعبيرية؛ تُزال عند العرض فقط */
-const plain = (t: string) => t.replace(/[\p{Extended_Pictographic}\u2713\u2714\uFE0F]+ ?/gu, '').trim()
-
 async function visibleNotifications(userId: string): Promise<NotificationItem[]> {
   const list = () => createAdminClient()
     .from('notifications')

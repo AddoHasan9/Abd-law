@@ -1,0 +1,37 @@
+/* الشريط السفلي للهاتف: كل قواعده هنا. يصغر وينخفض عند النزول (MobileTabBar) ويرجع كاملاً عند الصعود */
+.tabbar { display: none; }
+@media (max-width: 768px) {
+  .tabbar {
+    --ease-bar: cubic-bezier(.32, .72, 0, 1);
+    position: fixed; z-index: 60; inset-inline: 12px; bottom: max(12px, calc(env(safe-area-inset-bottom) - 8px));
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; padding: 4px;
+    border-radius: var(--r-lg); background: var(--m-thick);
+    -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
+    box-shadow: var(--hairline), var(--sh-modal);
+    transition: inset-inline .42s var(--ease-bar), bottom .42s var(--ease-bar), opacity .2s;
+  }
+  .tabbar-item {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; height: 54px; padding: 0;
+    border: 0; border-radius: var(--r-sm); background: none; color: var(--text-3); font: inherit; font-size: var(--fs-1); font-weight: 500;
+    text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: height .42s var(--ease-bar), background-color .2s, color .2s, transform .15s;
+  }
+  .tabbar-item .icon { flex: none; width: 22px; height: 22px; }
+  .tabbar-item span { max-width: 100%; max-height: 20px; margin-top: 4px; overflow: hidden; white-space: nowrap; line-height: 20px; transition: max-height .42s var(--ease-bar), margin .42s var(--ease-bar), opacity .22s; }
+  .tabbar-item.is-on { background: var(--sel); color: var(--on-sel); }
+  .tabbar-item:active { transform: scale(.95); }
+  .tabbar-item:focus-visible { outline: 2px solid var(--accent-fill); outline-offset: -2px; }
+
+  .tabbar.is-small { inset-inline: 56px; bottom: max(8px, calc(env(safe-area-inset-bottom) - 16px)); }
+  .tabbar.is-small .tabbar-item { height: 40px; }
+  .tabbar.is-small .tabbar-item span { max-height: 0; margin-top: 0; opacity: 0; }
+
+  /* نهاية الصفحة تبقى فوق الشريط. عنصر حقيقي لا padding: سفاري يهمل الحشو السفلي داخل منطقة التمرير المرنة، فكان آخر محتوى يختفي تحته */
+  html:root #view-root { padding-bottom: 0 !important; }
+  #view-root::after { content: ''; display: block; flex: none; height: calc(env(safe-area-inset-bottom) + 96px); }
+
+  /* القائمة الجانبية أو الكيبورد مفتوح */
+  .side-open .tabbar { opacity: 0; pointer-events: none; }
+  html.kb-open .tabbar { visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) { .tabbar, .tabbar-item, .tabbar-item span { transition: none; } }

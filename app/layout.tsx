@@ -15,6 +15,7 @@ import '@/styles/clearance.css'
 import '@/styles/notices.css'
 import '@/styles/horizon.css'
 import '@/styles/sidebar.css'
+import '@/styles/tabbar.css'
 import '@/styles/dashboard-day.css'
 
 // خط الموقع: IBM Plex Sans Arabic للعربي، و Inter للأرقام واللاتيني (أقرب خط لخط Apple).

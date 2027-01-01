@@ -989,4 +989,5 @@ input.auth-input {
 /* كيبورد الهاتف مفتوح: النافذة بأعلى الجزء الظاهر، بعيدة عن أزرار Safari العائمة فوق الكيبورد (KeyboardViewport) */
 html.kb-open #modal-root:not(#_) { top: var(--kb-top) !important; bottom: auto !important; height: var(--kb-h) !important; align-items: flex-start !important; padding: 8px !important; }
 html.kb-open .cl-alert { top: var(--kb-top); bottom: auto; height: var(--kb-h); place-items: start center; }
-html.kb-open .tabbar { visibility: hidden; }
+/* حقول التاريخ والوقت على الآيفون: الشكل الأصلي يهمل عرض الحاوية فيخرج الحقل عن البطاقة */
+html:root input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"]) { -webkit-appearance: none; appearance: none; min-width: 0; max-width: 100%; box-sizing: border-box; }

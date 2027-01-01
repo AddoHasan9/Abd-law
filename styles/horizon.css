@@ -25,7 +25,7 @@ html:root body::before {
 html:root #view-root, html[data-theme="dark"] #view-root { background: transparent !important; background-image: none !important; }
 
 /* الزجاج: على الحاسبة تمويه حقيقي؛ على الهاتف سطح أكثف بدون تمويه (أخف على الجهاز) */
-html:root :is(.card, .glass-card, .bx-card, .kpi-card, .data-panel, .tk-card, .tool-panel, .page-head, #topbar, #sidebar, .tabbar, .animated-tabs-track) {
+html:root :is(.card, .glass-card, .bx-card, .kpi-card, .data-panel, .tk-card, .tool-panel, .page-head, #topbar, #sidebar, .animated-tabs-track) {
   -webkit-backdrop-filter: blur(22px) saturate(1.25) !important; backdrop-filter: blur(22px) saturate(1.25) !important;
 }
 @media (max-width: 768px) {
@@ -158,10 +158,6 @@ html:root #topbar #page-title { font-weight: 700 !important; letter-spacing: -.0
 }
 
 /* ---------- 14) الشريط السفلي على الهاتف: حبة عائمة ---------- */
-html:root .tabbar { border-radius: var(--r-full) !important; background: var(--surface-glass) !important; border: 1px solid var(--glass-line) !important; box-shadow: var(--sh-card) !important; }
-html:root .tabbar-item { border-radius: var(--r-full) !important; color: var(--text-3) !important; }
-html:root .tabbar-item.is-on { background: var(--sel) !important; color: var(--on-sel) !important; }
-html:root .tabbar-item.is-on .icon { color: var(--on-sel) !important; }
 
 /* ---------- 15) الساعة ---------- */
 
@@ -282,15 +278,6 @@ html:root input.auth-input.hz-lf-input[aria-invalid="true"] { border-color: var(
 /* ---------- 23) الشريط السفلي زجاجي حقيقي (نفس قيم ملف التصميم: bg-white/40 + border-white/60 + backdrop-blur-xl) ---------- */
 /* :not(#_) يرفع الأولوية فوق قاعدة الزجاج العامة (التي تحوي #topbar)؛ التمويه يعمل على الهاتف أيضاً (عنصر واحد ثابت) */
 /* الليلي مثل النموذج: زجاج شبه شفاف (5-6% أبيض) والتمويه هو اللي يعطي الإحساس */
-html:root[data-theme="dark"] body .tabbar:not(#_) {
-  background: rgba(255, 255, 255, .06) !important;
-  border-color: rgba(255, 255, 255, .12) !important;
-  box-shadow: var(--sh-card) !important;
-}
-html:root[data-theme="dark"] body .tabbar:not(#_) .tabbar-item:not(.is-on) { color: var(--text-3) !important; }
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  html:root body .tabbar:not(#_) { background: var(--surface) !important; }
-}
 
 
 /* =====================================================================
@@ -379,11 +366,6 @@ html:root body #topbar :is(.icon-btn, .search-trigger, .tb-user):not(#_) {
 /* الشريط الجانبي: سميك */
 
 /* الشريط السفلي: رقيق */
-html:root body .tabbar:not(#_) {
-  background: var(--m-thin) !important; border: 1px solid var(--rim) !important;
-  -webkit-backdrop-filter: var(--blur-m) !important; backdrop-filter: var(--blur-m) !important;
-  box-shadow: var(--sh-card) !important;
-}
 
 /* النوافذ: سميكة + تعتيم بدون تضبيب (أسلوب أبل)، وتظهر كمادة تتشكّل */
 html:root body .modal-veil:not(#_) { background: var(--scrim) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
@@ -419,7 +401,7 @@ html:root body .nf-item.is-unread:not(#_) { box-shadow: none; }
 }
 @media (prefers-reduced-motion: reduce) { html:root body :is(.modal, .flyout-panel):not(#_) { animation: none !important; } }
 @media (prefers-reduced-transparency: reduce) {
-  html:root body :is(.card, .bx-card, .kpi-card, .data-panel, .modal, .flyout-panel, #topbar, #sidebar, .tabbar):not(#_) {
+  html:root body :is(.card, .bx-card, .kpi-card, .data-panel, .modal, .flyout-panel, #topbar, #sidebar):not(#_) {
     background: var(--surface) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
   }
 }
@@ -493,7 +475,7 @@ html:root body .kpi-card.is-alert:not(#_) {
 }
 
 /* الأشرطة: نفس المادة، أشف */
-html:root body :is(#topbar, .tabbar):not(#_) { border: 0 !important; box-shadow: var(--hairline), var(--sh-card) !important; }
+html:root body :is(#topbar):not(#_) { border: 0 !important; box-shadow: var(--hairline), var(--sh-card) !important; }
 
 /* النوافذ والقوائم المنبثقة: أعمق ظل (مثل Alert أبل) */
 html:root body :is(.modal, .flyout-panel):not(#_) {

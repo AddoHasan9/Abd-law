@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'مكتب المحامي عبدالحسن الخزرجي',
     short_name: 'مكتب الخزرجي',
     description: 'نظام إدارة معاملات ومهام المكتب القانوني',
-    start_url: '/me',
+    start_url: '/dashboard',
     display: 'standalone',
     dir: 'rtl',
     lang: 'ar',
