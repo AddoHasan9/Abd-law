@@ -691,8 +691,8 @@
     .modal {
       width: 100% !important;
       max-width: min(var(--modal-max-w, 800px), 96vw) !important;
-      max-height: 92dvh !important;
-      margin: 12px auto !important;
+      max-height: 100% !important;
+      margin: 0 auto !important;
     }
   }
 
@@ -714,7 +714,7 @@
     .modal {
       width: 100% !important;
       max-width: 100vw !important;
-      max-height: 92dvh !important;
+      max-height: 100% !important;
       border-radius: var(--r-lg) var(--r-lg) var(--r-sm) var(--r-sm) !important;
       margin: 0 !important;
       border: 1px solid var(--line) !important;
@@ -985,3 +985,8 @@ input.auth-input {
 /* رمز دخول جديد */
 .pw-row { display: flex; gap: 8px; } .pw-row .input { flex: 1; min-width: 0; }
 .pw-show { display: block; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-2); text-align: center; font-size: var(--fs-5); font-weight: 700; letter-spacing: .04em; user-select: all; }
+
+/* كيبورد الهاتف مفتوح: النافذة بأعلى الجزء الظاهر، بعيدة عن أزرار Safari العائمة فوق الكيبورد (KeyboardViewport) */
+html.kb-open #modal-root:not(#_) { top: var(--kb-top) !important; bottom: auto !important; height: var(--kb-h) !important; align-items: flex-start !important; padding: 8px !important; }
+html.kb-open .cl-alert { top: var(--kb-top); bottom: auto; height: var(--kb-h); place-items: start center; }
+html.kb-open .tabbar { visibility: hidden; }

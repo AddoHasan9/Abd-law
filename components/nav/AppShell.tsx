@@ -12,6 +12,7 @@ import Topbar from './Topbar'
 import type { PermissionsMatrix } from '@/lib/permissions'
 import { UserRoleProvider } from '@/lib/context/UserRoleContext'
 import QuickHelpGuide from '@/components/ui/QuickHelpGuide'
+import { KeyboardViewport } from '@/components/ui/KeyboardViewport'
 import { NavigationProgressBar } from '@/components/ui/NavigationProgressBar'
 import type { DeadlineItem } from './DeadlineCard'
 import { FSAlertBanner } from './FSAlertBanner'
@@ -84,21 +85,10 @@ export default function AppShell({
     return () => document.body.classList.remove('side-open')
   }, [open])
 
-  // قفل تمرير نافذة المتصفح الرئيسية (Window Scroll Lock) لمنع اختفاء الشريط العلوي أو انزياحه
-  useEffect(() => {
-    const lockWindowScroll = () => {
-      if (window.scrollY !== 0 || window.scrollX !== 0) {
-        window.scrollTo(0, 0)
-      }
-    }
-    window.addEventListener('scroll', lockWindowScroll, { passive: true })
-    lockWindowScroll()
-    return () => window.removeEventListener('scroll', lockWindowScroll)
-  }, [])
-
   return (
     <UserRoleProvider profile={clientProfile} permissions={permissions}>
       <NavigationProgressBar />
+      <KeyboardViewport />
       <div id="app">
         <div id="side-veil" onClick={() => setOpen(false)} />
 

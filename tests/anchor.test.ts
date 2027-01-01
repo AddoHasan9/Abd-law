@@ -18,3 +18,12 @@ describe('placeMenu', () => {
     assert.ok(placeMenu({ left: 700, right: 734, top: 700, bottom: 734 }, screen, 1, menu).top + menu.height < 700)
   })
 })
+
+describe('phone keyboard', () => {
+  it('the scroll lock never fights Safari while a field is focused (endless up/down loop)', async () => {
+    const { readFileSync } = await import('node:fs')
+    const lock = readFileSync('components/ui/KeyboardViewport.tsx', 'utf8')
+    assert.match(lock, /if \(\(touch\.matches && isTyping\(\)\)[^\n]*return/)
+    assert.doesNotMatch(readFileSync('components/nav/AppShell.tsx', 'utf8'), /scrollTo\(/)
+  })
+})
