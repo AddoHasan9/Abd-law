@@ -11,6 +11,7 @@ import type { Company } from '@/types/database'
 import RemindersWidget from './RemindersWidget'
 import Clock from './Clock'
 import QuickAdd from './QuickAdd'
+import { RollNumber } from '@/components/ui/RollNumber'
 
 interface Props {
   stats: DashboardStats
@@ -106,7 +107,7 @@ export default function DashboardClient({ stats, profiles = [], companies = [] }
 
       <nav className="figures" aria-label="أرقام الأقسام">
         {figures.map(f => (
-          <Link key={f.href} href={f.href} className={f.late ? 'is-late' : undefined}><span>{f.label}</span><b>{f.value}</b><small>{f.hint}</small></Link>
+          <Link key={f.href} href={f.href} className={f.late ? 'is-late' : undefined}><span>{f.label}</span><b><RollNumber value={f.value} /></b><small>{f.hint}</small></Link>
         ))}
       </nav>
 

@@ -1,10 +1,6 @@
 'use client'
 /** الوقت والتاريخ (ميلادي وهجري) بتوقيت بغداد. يُرسم بعد التحميل فقط حتى لا يختلف عن رسم الخادم */
 import { useEffect, useState } from 'react'
-import localFont from 'next/font/local'
-
-// أرقام الساعة فقط (Barlow، رخصة OFL): أرقام متساوية العرض فلا تهتز الساعة كل ثانية
-const digits = localFont({ src: '../../app/fonts/clock-digits.woff2', weight: '500', display: 'swap' })
 
 const TZ = 'Asia/Baghdad'
 const timeFmt = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })
@@ -28,7 +24,7 @@ export default function Clock() {
 
   return (
     <div className="day-now">
-      <div className={`day-time ${digits.className}`} role="timer" aria-live="off" aria-label={now ? `${h12}:${m} ${period}` : 'الوقت'}>
+      <div className="day-time" role="timer" aria-live="off" aria-label={now ? `${h12}:${m} ${period}` : 'الوقت'}>
         <span className="day-hm">{h12}:{m}</span><span className="day-s">{s}</span>
       </div>
       <div className="day-date">

@@ -54,17 +54,17 @@ html:root .kpi-card.is-featured .kpi-hint { color: var(--text-3) !important; }
 html:root .kpi-card .kpi-icon, html:root .kpi-card.is-featured .kpi-icon {
   width: 38px; height: 38px;
 }
-html:root .kpi-value { font-size: var(--fs-6) !important; font-weight: 700 !important; letter-spacing: -.04em; }
+html:root .kpi-value { font-size: var(--fs-num) !important; font-weight: 700 !important; letter-spacing: -.04em; }
 @media (hover: hover) {
   html:root .kpi-card:hover .kpi-hint { color: var(--text) !important; }
 }
 html:root .kpi-card.is-active { border-color: var(--sel-line) !important; box-shadow: 0 0 0 1px var(--sel-line) !important; }
 
 /* ---------- 5) الأزرار ---------- */
-html:root .btn { border-radius: var(--r-full) !important; font-weight: 500; letter-spacing: 0; transition: background-color .18s ease, color .18s ease, border-color .18s ease, box-shadow .2s ease, transform .12s ease !important; }
+html:root .btn { border-radius: var(--r-sm) !important; font-weight: 500; letter-spacing: 0; transition: background-color .18s ease, color .18s ease, border-color .18s ease, box-shadow .2s ease, transform .12s ease !important; }
 html:root .btn:not(.btn-sm) { min-height: 42px; padding-inline: 24px; }
-html:root .btn.btn-sm { border-radius: var(--r-full) !important; padding-inline: 16px; }
-/* الأساسي: كحلي بالنهاري وبرتقالي بالليلي (tokens.css: btn) */
+html:root .btn.btn-sm { border-radius: var(--r-sm) !important; padding-inline: 16px; }
+/* الأساسي: كحلي بالنهاري وأبيض بالليلي (tokens.css: btn) */
 html:root .btn-primary { background: var(--btn) !important; color: var(--on-btn) !important; border: 1px solid var(--btn) !important; box-shadow: var(--sh-card) !important; }
 html:root .btn-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--btn) 88%, var(--accent)) !important; box-shadow: var(--sh-card) !important; transform: translateY(-1px); }
 /* الإجراء المتكرر: برتقالي فاتح */
@@ -117,8 +117,8 @@ html:root .tag-work { --dot: var(--accent-fill); }
 /* ---------- 9) التبويبات: حبة مقسّمة ---------- */
 html:root .animated-tabs-track { border-radius: var(--r-full) !important; background: color-mix(in srgb, var(--surface) 55%, transparent) !important; border: 1px solid var(--glass-line) !important; padding: 4px !important; box-shadow: none !important; }
 html:root .animated-tabs-track .animated-tab-btn, html:root .animated-tabs-track .animated-tab-btn > span.absolute { border-radius: var(--r-full) !important; }
-html:root .animated-tabs-track .animated-tab-btn > span.absolute { background: var(--surface) !important; border: 1px solid var(--line) !important; box-shadow: var(--sh-card) !important; }
-html:root :is(.bx-pills, .seg) button.on, html:root .bx-pills [aria-pressed="true"] { background: var(--surface) !important; color: var(--text) !important; box-shadow: var(--sh-card); }
+html:root .animated-tabs-track .animated-tab-btn > span.absolute { background: var(--thumb) !important; border: 1px solid var(--line) !important; box-shadow: var(--sh-card) !important; }
+html:root :is(.bx-pills, .seg) button.on, html:root .bx-pills [aria-pressed="true"] { background: var(--thumb) !important; color: var(--text) !important; box-shadow: var(--sh-card); }
 
 /* ---------- 10) الجداول ---------- */
 html:root table thead th { color: var(--text-3) !important; font-weight: 500 !important; font-size: var(--fs-1); background: transparent !important; border-bottom: 1px solid var(--line-soft) !important; }
@@ -442,10 +442,10 @@ html[data-theme="dark"] body :is(.card, .glass-card, .bx-card, .kpi-card, .data-
 @media (hover: hover) { html:root body :is(.kpi-card, .bx-card):not(#_):hover { transform: translateY(-3px); } }
 html:root body .kpi-card.is-alert:not(#_) { background-color: color-mix(in srgb, var(--bad-fill) 6%, var(--m-card)) !important; }
 /* الأرقام والعناوين أثقل مثل النموذج */
-html:root .kpi-card .kpi-value { font-size: var(--fs-6) !important; font-weight: 700 !important; letter-spacing: -.02em; }
+html:root .kpi-card .kpi-value { font-size: var(--fs-num) !important; font-weight: 700 !important; letter-spacing: -.02em; }
 html:root .kpi-card .kpi-label { font-weight: 700 !important; color: var(--text) !important; }
 html:root :is(.bx-card-head h2, .data-panel-head h2) { font-weight: 700 !important; }
-@media (max-width: 640px) { html:root .kpi-card .kpi-value { font-size: var(--fs-6) !important; } }
+@media (max-width: 640px) { html:root .kpi-card .kpi-value { font-size: var(--fs-num) !important; } }
 
 /* الشريط الجانبي أوضح كسطح سميك */
 /* النوافذ والقوائم: نفس اللمعة */

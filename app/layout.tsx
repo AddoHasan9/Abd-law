@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Tajawal } from 'next/font/google'
+import { IBM_Plex_Sans_Arabic, Inter } from 'next/font/google'
 import { MATERIAL_ICONS_HREF } from '@/lib/icon-names'
 import { IconSprite } from '@/components/ui/Icon'
 import { Toaster } from '@/components/ui/Toaster'
@@ -17,13 +17,10 @@ import '@/styles/horizon.css'
 import '@/styles/sidebar.css'
 import '@/styles/dashboard-day.css'
 
-const plex = Tajawal({
-  // خط الموقع: Tajawal (اختيار المستخدم) — عربي + لاتيني
-  subsets: ['arabic', 'latin'],
-  weight: ['400', '500', '700'],
-  variable: '--font-plex',
-  display: 'swap',
-})
+// خط الموقع: IBM Plex Sans Arabic للعربي، و Inter للأرقام واللاتيني (أقرب خط لخط Apple).
+// بلا خط بديل تلقائي لـ Inter: البديل (Arial) يحوي العربي فيسبق Plex
+const arabic = IBM_Plex_Sans_Arabic({ subsets: ['arabic'], weight: ['400', '500', '700'], variable: '--font-arabic', display: 'swap' })
+const latin = Inter({ subsets: ['latin'], variable: '--font-latin', display: 'swap', adjustFontFallback: false })
 
 export const metadata: Metadata = {
   title: 'مكتب المحامي عبدالحسن الخزرجي | Legal ERP',
@@ -40,7 +37,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ar" dir="rtl" data-theme="light" data-scroll-behavior="smooth" className={plex.variable} suppressHydrationWarning>
+    <html lang="ar" dir="rtl" data-theme="light" data-scroll-behavior="smooth" className={`${arabic.variable} ${latin.variable}`} suppressHydrationWarning>
       <head>
         <meta id="theme-color-meta" name="theme-color" content="#F4F6F9" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -66,7 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               } else {
                 document.documentElement.classList.remove('dark');
               }
-              var color = t === 'dark' ? '#0B0F17' : '#F4F6F9';
+              var color = t === 'dark' ? '#0A0A0B' : '#F4F6F9';
               document.documentElement.style.colorScheme = t;
               var meta = document.getElementById('theme-color-meta');
               if (meta) { meta.setAttribute('content', color); }

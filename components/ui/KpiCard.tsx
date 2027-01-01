@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { RollingNumber } from '@/components/ui/RollingNumber'
+import { RollNumber } from '@/components/ui/RollNumber'
 
 function compactMoney(n: number) {
   const f = (v: number) => (Number.isInteger(v) ? v : Number(v.toFixed(1))).toLocaleString('en-US')
@@ -52,7 +52,7 @@ export function KpiCard({
       </span>
       {format === 'currency'
         ? <span className="kpi-value num" title={`${value.toLocaleString('en-US')} د.ع`}>{compactMoney(value)}<small className="kpi-unit"> {value >= 1e6 ? (value >= 1e9 ? 'مليار' : 'مليون') : ''} د.ع</small></span>
-        : <RollingNumber value={value} className="kpi-value" />}
+        : <RollNumber value={value} className="kpi-value" />}
       {footer ?? (hint && (
         <span className="kpi-hint">
           {hint}

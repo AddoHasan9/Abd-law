@@ -476,6 +476,8 @@
 .bx-action { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 12px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font-size: var(--fs-3); font-weight: 500; text-decoration: none; transition: background-color .18s ease, transform .12s ease, border-color .18s ease; }
 .bx-action:hover { border-color: var(--text-2); background: var(--surface); }
 .bx-action:active { transform: scale(.98); }
+:is(a, button).kpi-card, .co-card, .figures a { transition: transform .15s var(--ease-out), background-color .15s; }
+:is(a, button).kpi-card:active, .co-card:active, .figures a:active { transform: scale(.98); }
 .bx-action .material-symbols-outlined { width: 34px; height: 34px; border-radius: var(--r-sm); display: grid; place-items: center; background: var(--tile); color: var(--on-tile); font-size: var(--fs-5); flex: none; }
 :root[data-theme="dark"] .bx-action .material-symbols-outlined { color: var(--text-2); }
 @media (max-width: 420px) { .bx-actions { grid-template-columns: minmax(0, 1fr); } }

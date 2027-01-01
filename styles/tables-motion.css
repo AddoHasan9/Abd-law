@@ -93,7 +93,7 @@
 
 /* 1) دخول الصفحة عند كل تنقّل (app/(app)/template.tsx) */
 .page-enter {
-  animation: pageEnter .32s var(--ease-out) both;
+  animation: pageEnter .25s var(--ease-out) both;
 }
 @keyframes pageEnter {
   from { opacity: 0; transform: translateY(8px); }
@@ -157,11 +157,11 @@
 
 /* 5) النوافذ المنبثقة: خلفية تتلاشى + نافذة تظهر بتكبير خفيف */
 .modal {
-  animation: modalIn .26s var(--ease-out) both !important;
+  animation: modalIn .25s var(--ease-out) both !important;
 }
 @keyframes modalIn {
-  from { opacity: 0; transform: translateY(12px) scale(.97); }
-  to { opacity: 1; transform: none; }
+  from { opacity: 0; transform: translateY(12px) scale(.96); filter: blur(2px); }
+  to { opacity: 1; transform: none; filter: none; }
 }
 
 /* 6) أداء التمرير على الموبايل: التمويه (blur) داخل المحتوى مكلف ولا يضيف شيئاً فوق خلفية ثابتة */
@@ -195,7 +195,7 @@
   display: grid;
   place-items: center;
   padding: 16px;
-  background: color-mix(in srgb, var(--text) 45%, transparent);
+  background: var(--scrim);
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   animation: confirmVeilIn .16s ease-out both;
@@ -214,7 +214,7 @@
 .confirm-veil.is-closing .confirm-card { animation: confirmOut .14s ease-in both; }
 @keyframes confirmVeilIn { from { opacity: 0; } }
 @keyframes confirmVeilOut { to { opacity: 0; } }
-@keyframes confirmIn { from { opacity: 0; transform: translateY(10px) scale(.96); } }
+@keyframes confirmIn { from { opacity: 0; transform: translateY(8px) scale(.96); filter: blur(2px); } }
 @keyframes confirmOut { to { opacity: 0; transform: scale(.97); } }
 @media (max-width: 640px) {
   /* على الموبايل تظهر من الأسفل مثل أوراق iOS */

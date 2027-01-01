@@ -76,7 +76,8 @@ html:root .co-card-facts > div { padding-inline: 12px; border-inline-start: 1px 
 html:root .co-card-facts > div:first-child { padding-inline-start: 0; border-inline-start: 0; }
 html:root .co-card-facts dt { font-size: var(--fs-1); font-weight: 500; }
 html:root .co-card-facts dd { font-size: var(--fs-3); margin-top: 4px; }
-html:root .co-card-facts dd.num { letter-spacing: -.02em; }
+/* Inter أعرض: أصغر درجة حتى يظهر التاريخ كاملاً بثلث البطاقة */
+html:root .co-card-facts dd.num { font-size: var(--fs-2); letter-spacing: -.04em; }
 
 /* المحطات الثمانية */
 .co-steps { display: flex; flex-direction: column; gap: 8px; }
@@ -449,3 +450,4 @@ html:root .rem-item.is-focus { border-color: var(--accent-fill) !important; box-
 /* يوم العمل */
 
 /* الهاتف والشاشات الضيقة: الوقت والتاريخ جنباً، ويوم العمل تحتهما */
+.co-card .nudge-ic { flex: none; }

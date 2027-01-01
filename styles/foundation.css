@@ -44,8 +44,8 @@
     --t-base: .28s cubic-bezier(.16, 1, .3, 1);
     --t-spring: .4s cubic-bezier(.175, .885, .32, 1.275);
 
-    --font-ui: var(--font-plex), 'Tajawal', -apple-system, 'Segoe UI', system-ui, sans-serif;
-    --font-display: var(--font-plex), 'Tajawal', var(--font-ui);
+    --font-ui: var(--font-latin), var(--font-arabic), -apple-system, 'Segoe UI', system-ui, sans-serif;
+    --font-display: var(--font-ui);
   }
 
   /* ---- شارات ومربعات الحالة المرجعية (Apple HIG Status Badges & Pills) ---- */

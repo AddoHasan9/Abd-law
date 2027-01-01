@@ -8,7 +8,7 @@
 export type Theme = 'light' | 'dark'
 
 /** لون شريط الحالة = لون خلفية الصفحة في كل وضع */
-export const THEME_BAR_COLOR: Record<Theme, string> = { light: '#F4F6F9', dark: '#0B0F17' }
+export const THEME_BAR_COLOR: Record<Theme, string> = { light: '#F4F6F9', dark: '#0A0A0B' }
 
 export function currentTheme(): Theme {
   if (typeof document === 'undefined') return 'light'
@@ -16,6 +16,13 @@ export function currentTheme(): Theme {
 }
 
 export function applyTheme(theme: Theme) {
+  // انتقال ناعم بين الوضعين حيث يدعمه المتصفح؛ وإلا تبديل مباشر
+  const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown }
+  if (doc.startViewTransition && theme !== currentTheme() && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) doc.startViewTransition(() => setTheme(theme))
+  else setTheme(theme)
+}
+
+function setTheme(theme: Theme) {
   const html = document.documentElement
   html.dataset.theme = theme
   html.classList.toggle('dark', theme === 'dark')
