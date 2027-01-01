@@ -21,7 +21,7 @@ export default function DepositSection({ deposit, canCreateDeposit, handleReleas
   return (
     <div className="card card-pad" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '8px' }}>
-        <h3 style={{ margin: 0, fontSize: 'var(--fs-4)', color: 'var(--accent)', fontWeight: 700 }}>مسار إطلاق الوديعة والمحطات الأربع الإلزامية</h3>
+        <h3 style={{ margin: 0, fontSize: 'var(--fs-4)', color: 'var(--text)', fontWeight: 700 }}>مسار إطلاق الوديعة والمحطات الأربع الإلزامية</h3>
         {!deposit && canCreateDeposit && (
           <button type="button" onClick={handleReleaseDeposit} className="btn btn-go" style={{ padding: '4px 12px', fontSize: 'var(--fs-1)' }}>
             <Icon name="vault" />

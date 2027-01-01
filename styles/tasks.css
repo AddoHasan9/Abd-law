@@ -17,7 +17,7 @@
 .tk-group-h { display: flex; align-items: center; gap: 8px; font-size: var(--fs-3); font-weight: 500; color: var(--text-2); margin: 0; }
 .tk-group-h i { width: 8px; height: 8px; border-radius: var(--r-full); background: var(--text-3); }
 .tk-group-h span { font-size: var(--fs-1); font-weight: 500; color: var(--text-3); background: var(--surface-2); border-radius: var(--r-full); padding: 0 8px; }
-.tk-group-h.tone-bad i { background: var(--bad-fill); } .tk-group-h.tone-warn i { background: var(--accent-fill); } .tk-group-h.tone-work i { background: var(--accent); } .tk-group-h.tone-ok i { background: var(--ok-fill); }
+.tk-group-h.tone-bad i { background: var(--bad-fill); } .tk-group-h.tone-warn i { background: var(--accent-fill); } .tk-group-h.tone-work i { background: var(--accent-fill); } .tk-group-h.tone-ok i { background: var(--ok-fill); }
 .tk-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 
 .tk-card { background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--r-lg); overflow: hidden; transition: border-color .2s ease, box-shadow .2s ease; }
@@ -46,7 +46,7 @@ html[data-theme="dark"] .tk-when.is-today { color: var(--accent); } html[data-th
 .tk-check:hover { border-color: var(--ok); }
 .tk-check:active { transform: scale(.9); }
 .tk-check svg { width: 16px; height: 16px; fill: none; stroke: var(--on-fill); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset .35s ease .05s; }
-.tk-check.s-in_progress { border-color: var(--accent); background: conic-gradient(var(--accent) 0 50%, transparent 0); }
+.tk-check.s-in_progress { border-color: var(--accent-fill); background: conic-gradient(var(--accent-fill) 0 50%, transparent 0); }
 .tk-check.s-done { border-color: var(--ok); background: var(--ok-fill); animation: tk-pop .35s ease; }
 .tk-check.s-done svg { stroke-dashoffset: 0; }
 @keyframes tk-pop { 50% { transform: scale(1.18); } }
@@ -65,12 +65,12 @@ html[data-theme="dark"] .tk-when.is-today { color: var(--accent); } html[data-th
 
 .tk-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 48px 16px; background: var(--surface); border: 1px dashed var(--line); border-radius: var(--r-lg); color: var(--text-3); }
 .tk-empty b { color: var(--text); font-size: var(--fs-4); }
-.tk-empty-ic { width: 52px; height: 52px; border-radius: var(--r-lg); display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); margin-bottom: 8px; }
+.tk-empty-ic { width: 52px; height: 52px; border-radius: var(--r-lg); display: grid; place-items: center; background: var(--tile); color: var(--on-tile); margin-bottom: 8px; }
 .tk-empty-ic .icon { width: 26px; height: 26px; }
 .tk-empty .btn { margin-top: 12px; }
 
 /* النافذة */
-.tk-head-ic { width: 36px; height: 36px; border-radius: var(--r-sm); background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; }
+.tk-head-ic { width: 36px; height: 36px; border-radius: var(--r-sm); background: var(--tile); color: var(--on-tile); display: grid; place-items: center; }
 .tk-body { display: flex; flex-direction: column; gap: 16px; }
 .tk-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .tk-label { font-size: var(--fs-2); font-weight: 500; color: var(--text-2); display: block; margin-bottom: 8px; }
@@ -81,7 +81,7 @@ html[data-theme="dark"] .tk-when.is-today { color: var(--accent); } html[data-th
 .tk-chip { font: inherit; font-size: var(--fs-2); font-weight: 500; display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: var(--r-full); border: 1px solid var(--line); background: var(--surface); color: var(--text-2); cursor: pointer; transition: background-color .15s, color .15s, border-color .15s, transform .1s; }
 .tk-chip:active { transform: scale(.96); }
 .tk-chip:disabled { opacity: .45; cursor: not-allowed; }
-.tk-chip.on { background: var(--accent-soft); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
+.tk-chip.on { background: var(--sel); color: var(--on-sel); border-color: var(--sel-line); }
 .tk-chip.is-urgent.on { background: color-mix(in srgb, var(--bad-fill) 10%, transparent); color: var(--bad); border-color: color-mix(in srgb, var(--bad-fill) 30%, transparent); }
 .tk-combo { position: relative; margin-top: 8px; }
 .tk-picked { position: absolute; inset-inline-end: 10px; top: 50%; transform: translateY(-50%); font-size: var(--fs-1); font-weight: 500; color: var(--ok); }

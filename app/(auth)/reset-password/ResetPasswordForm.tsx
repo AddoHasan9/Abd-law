@@ -104,7 +104,7 @@ export default function ResetPasswordForm() {
   if (!ready) {
     return (
       <div className="flex flex-col items-center text-center space-y-4 py-4">
-        <div className="w-14 h-14 rounded-lg bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center">
+        <div className="w-14 h-14 rounded-lg bg-[var(--tile)] text-[var(--on-tile)] flex items-center justify-center">
           <span className="material-symbols-outlined text-2xl animate-pulse">lock_reset</span>
         </div>
         <h1 className="hz-lf-title">جارٍ التحقق من الرابط…</h1>

@@ -430,7 +430,7 @@ export default function Company360Client({
       <div className="card card-pad" style={{ background: 'var(--surface-2)', display: 'flex', flexDirection: 'column', gap: '16px' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <div style={{ flex: 'none', width: '56px', height: '56px', borderRadius: 'var(--r-lg)', background: 'var(--accent-soft)', color: 'var(--accent)', display: 'grid', placeItems: 'center' }}>
+            <div style={{ flex: 'none', width: '56px', height: '56px', borderRadius: 'var(--r-lg)', background: 'var(--tile)', color: 'var(--on-tile)', display: 'grid', placeItems: 'center' }}>
               <Icon name="build" style={{ width: '30px', height: '30px' }} />
             </div>
             <div>
@@ -601,7 +601,7 @@ export default function Company360Client({
       {(activeTab === 'all' || activeTab === 'info') && (
         <div className="card card-pad" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '8px' }}>
-            <h3 style={{ margin: 0, fontSize: 'var(--fs-4)', color: 'var(--accent)', fontWeight: 700 }}>المدير المفوض</h3>
+            <h3 style={{ margin: 0, fontSize: 'var(--fs-4)', color: 'var(--text)', fontWeight: 700 }}>المدير المفوض</h3>
             <span style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>بعد التأسيس وإطلاق الوديعة: يُعرض المدير المفوض</span>
           </div>
 
@@ -678,7 +678,7 @@ export default function Company360Client({
       {(activeTab === 'all' || activeTab === 'trademarks') && (
         <div className="card card-pad" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '8px' }}>
-            <h3 style={{ margin: 0, fontSize: 'var(--fs-4)', color: 'var(--accent)', fontWeight: 700 }}>العلامات التجارية المسجلة ({trademarks.length})</h3>
+            <h3 style={{ margin: 0, fontSize: 'var(--fs-4)', color: 'var(--text)', fontWeight: 700 }}>العلامات التجارية المسجلة ({trademarks.length})</h3>
             {canEdit && (
               <button type="button" onClick={() => setIsTrademarkFormOpen(v => !v)} className="btn btn-primary" style={{ padding: '4px 12px', fontSize: 'var(--fs-1)' }}>
                 تسجيل علامة تجارية
@@ -724,7 +724,7 @@ export default function Company360Client({
       {(activeTab === 'all' || activeTab === 'docs') && (
         <div className="card card-pad" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '8px' }}>
-            <h3 style={{ margin: 0, fontSize: 'var(--fs-4)', color: 'var(--accent)', fontWeight: 700 }}>المستندات والوثائق والأرشيف ({documents.length})</h3>
+            <h3 style={{ margin: 0, fontSize: 'var(--fs-4)', color: 'var(--text)', fontWeight: 700 }}>المستندات والوثائق والأرشيف ({documents.length})</h3>
             {canEdit && (
               <button type="button" onClick={() => setIsUploadModalOpen(true)} className="btn btn-primary" style={{ padding: '4px 12px', fontSize: 'var(--fs-1)' }}>
                 رفع مستند جديد
@@ -748,7 +748,7 @@ export default function Company360Client({
       {(activeTab === 'all' || activeTab === 'docs') && (
         <div className="card card-pad" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '8px' }}>
-            <h3 style={{ margin: 0, fontSize: 'var(--fs-4)', color: 'var(--accent)', fontWeight: 700 }}>الملاحظات ونواقص المستندات</h3>
+            <h3 style={{ margin: 0, fontSize: 'var(--fs-4)', color: 'var(--text)', fontWeight: 700 }}>الملاحظات ونواقص المستندات</h3>
           </div>
           {company.lacks ? (
             <div style={{ padding: '12px 16px', background: 'var(--warn-soft)', border: '1px solid var(--warn)', borderRadius: 'var(--r-sm)', color: 'var(--warn)', fontSize: 'var(--fs-2)', fontWeight: 500 }}>
@@ -766,7 +766,7 @@ export default function Company360Client({
       {(activeTab === 'all' || activeTab === 'timeline') && (
         <div className="card card-pad" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '8px' }}>
-            <h3 style={{ margin: 0, fontSize: 'var(--fs-4)', color: 'var(--accent)', fontWeight: 700 }}>السجل الزمني ({numberedTimelineEvents.length})</h3>
+            <h3 style={{ margin: 0, fontSize: 'var(--fs-4)', color: 'var(--text)', fontWeight: 700 }}>السجل الزمني ({numberedTimelineEvents.length})</h3>
             <span style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>أحداث ومحطات الشركة المتعاقبة</span>
           </div>
 

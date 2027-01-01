@@ -87,7 +87,7 @@ export default function WorkflowTimelineMotion({
         {/* Header Title & Live Counter Capsule */}
         <div className="flex items-center justify-between flex-wrap gap-3 relative z-10">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-md bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center font-bold shrink-0">
+            <div className="w-10 h-10 rounded-md bg-[var(--tile)] text-[var(--on-tile)] flex items-center justify-center font-bold shrink-0">
               <Icon name="spark" className="w-5 h-5 animate-pulse" />
             </div>
             <div>
@@ -204,7 +204,7 @@ export default function WorkflowTimelineMotion({
                     <h4
                       className={`font-bold text-base leading-tight ${
                         isDoing
-                          ? 'text-[var(--accent)] font-display'
+                          ? 'text-[var(--text)] font-display'
                           : isDone
                           ? 'text-[var(--text)]'
                           : 'text-[var(--text-2)] font-bold'

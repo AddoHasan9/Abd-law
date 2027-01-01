@@ -1,20 +1,19 @@
 /* =====================================================================
    كارت إطلاق الوديعة (dpc) — عدّاد مهلة + خط دوائر حيّ + مربعات المحطات
    ===================================================================== */
-.dpc { --c: var(--accent); --okc: var(--ok); --wc: var(--warn); --bc: var(--bad); --d: 28px;
+.dpc { --c: var(--accent); --cf: var(--accent-fill); --okc: var(--ok); --wc: var(--warn); --bc: var(--bad); --d: 28px;
   position: relative; overflow: hidden; padding: 16px 16px 16px; display: flex; flex-direction: column; gap: 12px; }
 .dpc.dpc--ok { --u: var(--okc); } .dpc.dpc--warn { --u: var(--wc); } .dpc.dpc--bad { --u: var(--bc); }
-.dpc.dpc--focus { outline: 2px solid var(--c); outline-offset: 2px; }
+.dpc.dpc--focus { outline: 2px solid var(--cf); outline-offset: 2px; }
 .dpc.dpc--released::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(170deg, color-mix(in srgb, var(--okc) 9%, transparent), transparent 55%); }
 .dpc > * { position: relative; }
 
 .dpc-head { display: flex; align-items: flex-start; gap: 12px; }
-.dpc-ico { width: 40px; height: 40px; flex: none; border-radius: var(--r-sm); display: grid; place-items: center; background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c); }
-.dpc--released .dpc-ico { background: color-mix(in srgb, var(--okc) 14%, transparent); color: var(--okc); }
+.dpc-ico { width: 40px; height: 40px; flex: none; border-radius: var(--r-sm); display: grid; place-items: center; background: var(--tile); color: var(--on-tile); }
 .dpc-title { flex: 1; min-width: 0; }
 .dpc-title b { display: block; font-size: var(--fs-3); font-weight: 700; line-height: 1.45; color: var(--text); word-break: break-word; }
 .dpc-title small { display: block; margin-top: 2px; font-size: var(--fs-1); color: var(--text-3); }
-.dpc-count { flex: none; height: 26px; padding: 0 12px; border-radius: var(--r-full); display: inline-flex; align-items: center; font-size: var(--fs-1); font-weight: 500; color: var(--c); background: color-mix(in srgb, var(--c) 13%, transparent); }
+.dpc-count { flex: none; height: 26px; padding: 0 12px; border-radius: var(--r-full); display: inline-flex; align-items: center; font-size: var(--fs-1); font-weight: 500; color: var(--text-2); background: var(--surface-2); }
 .dpc-count.is-ok { color: var(--okc); background: color-mix(in srgb, var(--okc) 13%, transparent); }
 
 /* العدّاد */
@@ -45,15 +44,15 @@
 .dpc :is(.dl-tr, .dl-fl, .dl-flow) { position: absolute; top: calc(var(--d) / 2 - 2px); height: 4px; border-radius: var(--r-xs); }
 .dpc .dl-tr { inset-inline: calc(var(--d) / 2); background: var(--line); }
 .dpc .dl-fl { inset-inline-start: calc(var(--d) / 2); background: var(--okc); transition: width .75s cubic-bezier(.3, .8, .3, 1); }
-.dpc .dl-flow { background: repeating-linear-gradient(90deg, var(--c) 0 6px, transparent 6px 12px); opacity: .85; animation: dpcFlow .9s linear infinite; }
+.dpc .dl-flow { background: repeating-linear-gradient(90deg, var(--cf) 0 6px, transparent 6px 12px); opacity: .85; animation: dpcFlow .9s linear infinite; }
 .dpc .dl-sp { position: absolute; inset: 0; display: flex; justify-content: space-between; }
 .dpc .dl-s { position: relative; width: var(--d); display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .dpc .dl-o { position: relative; width: var(--d); height: var(--d); border-radius: 50%; display: grid; place-items: center; font-size: var(--fs-1); font-weight: 500;
   background: var(--surface); border: 2px solid var(--line); color: var(--text-3); transition: background .35s, border-color .35s, color .35s; }
 .dpc .dl-o .mi { font-size: var(--fs-4); }
 .dpc .dl-s.is-done .dl-o { background: var(--okc); border-color: var(--okc); color: var(--on-fill); }
-.dpc .dl-s.is-cur .dl-o { background: var(--c); border-color: var(--c); color: var(--on-fill); animation: dpcBeat 2.4s ease-in-out infinite; }
-.dpc .dl-s.is-cur .dl-o::before, .dpc .dl-s.is-cur .dl-o::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--c); animation: dpcBreathe 2.4s ease-out infinite; pointer-events: none; }
+.dpc .dl-s.is-cur .dl-o { background: var(--cf); border-color: var(--cf); color: var(--on-accent); animation: dpcBeat 2.4s ease-in-out infinite; }
+.dpc .dl-s.is-cur .dl-o::before, .dpc .dl-s.is-cur .dl-o::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--cf); animation: dpcBreathe 2.4s ease-out infinite; pointer-events: none; }
 .dpc .dl-s.is-cur .dl-o::after { animation-delay: 1.2s; }
 .dpc .dl-s.is-todo .dl-o { animation: dpcIdle 3.2s ease-in-out infinite; animation-delay: calc(var(--k) * .18s); }
 .dpc .dl-s.is-just .dl-o { animation: dpcPop .45s cubic-bezier(.2, .9, .3, 1.4), dpcRipple .9s .2s; }
@@ -73,14 +72,14 @@
 .dpc-n { width: 24px; height: 24px; flex: none; border-radius: var(--r-sm); display: grid; place-items: center; font-size: var(--fs-1); font-weight: 500; background: var(--surface); color: var(--text-3); }
 .dpc-n .mi { font-size: var(--fs-4); }
 .dpc-tile.is-cur { border-color: color-mix(in srgb, var(--c) 50%, transparent); background: color-mix(in srgb, var(--c) 9%, var(--surface-2)); }
-.dpc-tile.is-cur .dpc-n { background: var(--c); color: var(--on-fill); }
+.dpc-tile.is-cur .dpc-n { background: var(--cf); color: var(--on-accent); }
 .dpc-tile.is-done { border-color: color-mix(in srgb, var(--okc) 30%, transparent); background: color-mix(in srgb, var(--okc) 9%, var(--surface-2)); }
 .dpc-tile.is-done .dpc-n { background: var(--okc); color: var(--on-fill); }
 .dpc-tile.is-just { animation: dpcFlip .6s cubic-bezier(.3, .8, .3, 1); }
 .dpc-dt { font-size: var(--fs-1); font-weight: 500; color: var(--okc); }
 .dpc-note { font-size: var(--fs-1); color: var(--text-3); }
 .dpc-go { height: 34px; border: 0; border-radius: var(--r-full); display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-size: var(--fs-2); font-weight: 500; cursor: pointer;
-  background: var(--accent-fill); color: var(--on-fill); transition: transform .15s, filter .2s; }
+  background: var(--accent-fill); color: var(--on-accent); transition: transform .15s, filter .2s; }
 .dpc-go:hover { filter: brightness(.95); } .dpc-go:active { transform: scale(.96); }
 .dpc-go.is-soft { background: var(--surface); color: var(--text-2); border: 1px solid var(--line); }
 .dpc-go:disabled { opacity: .6; cursor: wait; }

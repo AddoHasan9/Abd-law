@@ -422,7 +422,7 @@ export default function UsersClient({ initialProfiles }: Props) {
           </select>
 
           {/* Counter Badge */}
-          <div className="px-4 py-2 rounded-md bg-[var(--accent-soft)] border border-[color:color-mix(in_srgb,var(--accent)_20%,transparent)] text-[var(--accent)] text-xs font-medium whitespace-nowrap">
+          <div className="px-4 py-2 rounded-md bg-[var(--surface-2)] text-[var(--text-2)] text-xs font-medium whitespace-nowrap">
             {filteredProfiles.length} مستخدم
           </div>
         </div>

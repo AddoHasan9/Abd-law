@@ -439,7 +439,7 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
         
         {/* Head */}
         <div className="modal-head" style={{ padding: '16px 24px', flexShrink: 0, borderBottom: '1px solid var(--line-soft)' }}>
-          <div className="co-ico" style={{ width: '44px', height: '44px', borderRadius: 'var(--r-sm)', background: 'var(--accent-soft)', color: 'var(--accent)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+          <div className="co-ico" style={{ width: '44px', height: '44px', borderRadius: 'var(--r-sm)', background: 'var(--tile)', color: 'var(--on-tile)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
             <Icon name="build" style={{ width: '22px', height: '22px' }} />
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>

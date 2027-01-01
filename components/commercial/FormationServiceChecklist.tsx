@@ -45,7 +45,7 @@ export default function FormationServiceChecklist({ selected, onToggle }: Props)
               <div
                 className={`w-4 h-4 rounded-md flex-none flex items-center justify-center transition ${
                   isChecked
-                    ? 'bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-inset ring-[color:color-mix(in_srgb,var(--accent)_22%,transparent)]'
+                    ? 'bg-[var(--sel)] text-[var(--on-sel)]'
                     : 'border border-[var(--line)] bg-transparent'
                 }`}
               >

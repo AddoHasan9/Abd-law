@@ -109,7 +109,7 @@ export default function CompanyIdsTab({ canManageIDs, setEditingIDRecord, setIdM
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <div style={{ width: '28px', height: '28px', borderRadius: 'var(--r-sm)', background: 'var(--accent-soft)', display: 'grid', placeItems: 'center' }}>
+                    <div style={{ width: '28px', height: '28px', borderRadius: 'var(--r-sm)', background: 'var(--tile)', display: 'grid', placeItems: 'center' }}>
                       <Icon name={cat.icon as 'badge' | 'doc' | 'brief' | 'build'} style={{ width: '16px', height: '16px', color: 'var(--accent)' }} />
                     </div>
                     <strong style={{ fontSize: 'var(--fs-3)', color: 'var(--text)' }}>{cat.title}</strong>

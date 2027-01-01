@@ -252,7 +252,7 @@
   }
 
   .nav-item.sub[aria-current="page"] .nav-tree-dot {
-    background: var(--accent);
+    background: var(--accent-fill);
     border-color: var(--accent);
     box-shadow: 0 0 6px var(--accent), 0 0 2px var(--accent);
     transform: scale(1.3);
@@ -313,7 +313,7 @@
     color: var(--accent) !important;
     font-weight: 500;
     border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent) !important;
-    box-shadow: var(--edge);
+    box-shadow: none;
   }
 
   .nav-item[aria-current="page"] .icon {

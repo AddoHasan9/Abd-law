@@ -222,8 +222,8 @@ export default function AddEstablishedCompanyModal({ isOpen, onClose, onSuccess 
               width: '40px',
               height: '40px',
               borderRadius: 'var(--r-sm)',
-              background: 'var(--accent-soft)',
-              color: 'var(--accent)',
+              background: 'var(--tile)',
+              color: 'var(--on-tile)',
               display: 'grid',
               placeItems: 'center',
             }}
@@ -261,7 +261,7 @@ export default function AddEstablishedCompanyModal({ isOpen, onClose, onSuccess 
 
             {/* 1. بيانات الشركة الأساسية */}
             <div style={{ background: 'var(--surface-2)', padding: '16px', borderRadius: 'var(--r-sm)', border: '1px solid var(--line-soft)' }}>
-              <h4 style={{ fontSize: 'var(--fs-3)', fontWeight: 700, color: 'var(--accent)', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <h4 style={{ fontSize: 'var(--fs-3)', fontWeight: 700, color: 'var(--text)', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Icon name="build" />
                 <span>بيانات وهوية الشركة الرسمية</span>
               </h4>
@@ -424,7 +424,7 @@ export default function AddEstablishedCompanyModal({ isOpen, onClose, onSuccess 
 
             {/* 2. بيانات المدير المفوض */}
             <div style={{ background: 'var(--surface-2)', padding: '16px', borderRadius: 'var(--r-sm)', border: '1px solid var(--line-soft)' }}>
-              <h4 style={{ fontSize: 'var(--fs-3)', fontWeight: 700, color: 'var(--accent)', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <h4 style={{ fontSize: 'var(--fs-3)', fontWeight: 700, color: 'var(--text)', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Icon name="badge" />
                 <span>المدير المفوض للشركة *</span>
               </h4>
@@ -467,7 +467,7 @@ export default function AddEstablishedCompanyModal({ isOpen, onClose, onSuccess 
             {/* 4. الميزانيات الخاصة بالشركة (الحسابات الختامية) */}
             <div style={{ background: 'var(--surface-2)', padding: '16px', borderRadius: 'var(--r-sm)', border: '1px solid var(--line-soft)' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px', flexWrap: 'wrap', gap: '8px' }}>
-                <h4 style={{ fontSize: 'var(--fs-3)', fontWeight: 700, color: 'var(--accent)', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <h4 style={{ fontSize: 'var(--fs-3)', fontWeight: 700, color: 'var(--text)', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <Icon name="doc" />
                   <span>الحسابات الختامية والميزانيات</span>
                 </h4>
@@ -549,7 +549,7 @@ export default function AddEstablishedCompanyModal({ isOpen, onClose, onSuccess 
 
             {/* 5. الهويات الموجودة بالشركة */}
             <div style={{ background: 'var(--surface-2)', padding: '16px', borderRadius: 'var(--r-sm)', border: '1px solid var(--line-soft)' }}>
-              <h4 style={{ fontSize: 'var(--fs-3)', fontWeight: 700, color: 'var(--accent)', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <h4 style={{ fontSize: 'var(--fs-3)', fontWeight: 700, color: 'var(--text)', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Icon name="stamp" />
                 <span>الهويات والرقيمات الصادرة للشركة</span>
               </h4>

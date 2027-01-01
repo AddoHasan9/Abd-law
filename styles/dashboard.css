@@ -11,7 +11,7 @@
   transition: border-color .15s ease, box-shadow .2s ease, transform .15s ease;
 }
 .kpi-label { grid-area: label; font-size: var(--fs-2); font-weight: 500; color: var(--text-2); align-self: center; }
-.kpi-icon { grid-area: icon; width: 34px; height: 34px; display: grid; place-items: center; border-radius: var(--r-sm); background: var(--surface-2); color: var(--text-3); }
+.kpi-icon { grid-area: icon; width: 34px; height: 34px; display: grid; place-items: center; border-radius: var(--r-sm); background: var(--tile); color: var(--on-tile); }
 .kpi-icon .material-symbols-outlined { font-size: var(--fs-5); }
 .kpi-value { grid-area: value; font-size: var(--fs-6); font-weight: 700; line-height: 1.15; color: var(--text); margin-top: 8px; }
 .kpi-hint { grid-area: hint; display: flex; align-items: center; gap: 2px; font-size: var(--fs-1); font-weight: 500; color: var(--text-3); margin-top: 2px; }
@@ -69,22 +69,10 @@
 /* ============================================================
    بطاقة المؤشر الموحّدة: ألوان حسب القسم (الأيقونة والرقم)
    ============================================================ */
-.kpi-card { --tone: var(--accent); font: inherit; text-align: start; cursor: pointer; width: 100%; }
-.kpi-card.tone-emerald { --tone: var(--ok); }
-.kpi-card.tone-amber   { --tone: var(--accent); }
-.kpi-card.tone-blue    { --tone: var(--text-2); }
-.kpi-card.tone-indigo  { --tone: var(--text-2); }
-.kpi-card.tone-violet  { --tone: var(--text-2); }
-.kpi-card.tone-rose    { --tone: var(--bad); }
-.kpi-card .kpi-icon { background: color-mix(in srgb, var(--tone) 13%, transparent); color: var(--tone); }
-.kpi-card .kpi-value { color: var(--tone); }
+.kpi-card { font: inherit; text-align: start; cursor: pointer; width: 100%; }
 @media (hover: hover) {
-  .kpi-card:hover { border-color: color-mix(in srgb, var(--tone) 40%, transparent); box-shadow: none; }
-  .kpi-card:hover .kpi-icon { background: color-mix(in srgb, var(--tone) 20%, transparent); color: var(--tone); }
-  .kpi-card:hover .kpi-hint { color: var(--tone); }
 }
 /* البطاقة المحددة كفلتر */
-.kpi-card.is-active { border-color: var(--tone); box-shadow: 0 0 0 1px var(--tone) inset; background: color-mix(in srgb, var(--tone) 5%, var(--surface)); }
 .kpi-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 1023px) { .kpi-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* رقائق الفترة (الأسبوع/الشهر/السنة) بنفس ارتفاع سطر التلميح */
@@ -94,8 +82,8 @@
 .kpi-hit ~ .kpi-chips { position: relative; z-index: 1; pointer-events: auto; }
 .kpi-chips > button { font: inherit; border: 1px solid transparent; cursor: pointer; }
 .kpi-chips { grid-area: hint; display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
-.kpi-chips > button { font-size: var(--fs-1); font-weight: 500; padding: 2px 8px; border-radius: var(--r-full); background: color-mix(in srgb, var(--tone) 10%, transparent); color: color-mix(in srgb, var(--tone) 85%, var(--text)); }
-.kpi-chips > button.is-on { background: var(--tone); color: var(--on-fill); }
+.kpi-chips > button { font-size: var(--fs-1); font-weight: 500; padding: 2px 8px; border-radius: var(--r-full); background: var(--surface-2); color: var(--text-2); }
+.kpi-chips > button.is-on { background: var(--sel); color: var(--on-sel); }
 
 /* ============================================================
    بطاقة الشركة المختصرة
@@ -187,14 +175,9 @@
 /* ============================================================
    رأس الصفحة الموحّد
    ============================================================ */
-.page-head { --tone: var(--accent); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.page-head.tone-emerald { --tone: var(--ok); } .page-head.tone-amber { --tone: var(--accent); } .page-head.tone-blue { --tone: var(--text-2); }
-.page-head.tone-indigo { --tone: var(--text-2); } .page-head.tone-violet { --tone: var(--text-2); } .page-head.tone-rose { --tone: var(--bad); }
-html[data-theme="dark"] .page-head.tone-emerald { --tone: var(--ok); } html[data-theme="dark"] .page-head.tone-amber { --tone: var(--accent); }
-html[data-theme="dark"] .page-head.tone-blue { --tone: var(--text-2); } html[data-theme="dark"] .page-head.tone-indigo { --tone: var(--text-2); }
-html[data-theme="dark"] .page-head.tone-violet { --tone: var(--text-2); } html[data-theme="dark"] .page-head.tone-rose { --tone: var(--bad); }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .page-head-main { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 320px; }
-.page-head-icon { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: var(--r-sm); background: color-mix(in srgb, var(--tone) 13%, transparent); color: var(--tone); }
+.page-head-icon { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: var(--r-sm); background: var(--tile); color: var(--on-tile); }
 .page-head-icon .material-symbols-outlined { font-size: var(--fs-6); }
 .page-head h1 { margin: 0; font-size: var(--fs-5); font-weight: 700; line-height: 1.35; color: var(--text); }
 .page-head p { margin: 2px 0 0; font-size: var(--fs-2); line-height: 1.6; color: var(--text-3); }
@@ -288,7 +271,7 @@ html[data-theme="dark"] .page-head.tone-violet { --tone: var(--text-2); } html[d
   div:has(> table.stackable) { overflow-x: visible !important; }
 }
 .co-assign { border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); cursor: pointer; }
-.co-assign:hover { background: var(--accent); color: var(--on-fill); }
+.co-assign:hover { background: var(--accent-fill); color: var(--on-accent); }
 .co-assign:disabled { opacity: .6; cursor: wait; }
 @media (pointer: coarse) { .co-assign { min-height: 34px; } }
 
@@ -397,7 +380,7 @@ html[data-theme="dark"] .page-head.tone-violet { --tone: var(--text-2); } html[d
 .att-uploading { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--r-sm); border: 1px dashed color-mix(in srgb, var(--accent) 45%, var(--line-soft)); background: color-mix(in srgb, var(--accent) 5%, var(--surface)); }
 .att-up-icon { width: 56px; height: 56px; flex: none; border-radius: var(--r-sm); display: grid; place-items: center; font-size: var(--fs-6); color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); animation: att-rise 1.1s ease-in-out infinite; }
 .att-bar { position: relative; height: 6px; margin: 8px 0 4px; border-radius: var(--r-full); overflow: hidden; background: color-mix(in srgb, var(--accent) 14%, var(--surface-2)); }
-.att-bar > span { position: absolute; inset-block: 0; inset-inline-start: 0; width: 40%; border-radius: inherit; background: var(--accent); animation: att-slide 1.15s cubic-bezier(.45, 0, .55, 1) infinite; }
+.att-bar > span { position: absolute; inset-block: 0; inset-inline-start: 0; width: 40%; border-radius: inherit; background: var(--accent-fill); animation: att-slide 1.15s cubic-bezier(.45, 0, .55, 1) infinite; }
 .att-file { position: relative; }
 .att-file--done { animation: att-pop .45s cubic-bezier(.2, .9, .3, 1.25); border-color: color-mix(in srgb, var(--ok) 55%, var(--line-soft)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok-fill) 14%, transparent); transition: border-color .6s, box-shadow .6s; }
 .att-done-badge { position: absolute; top: -10px; inset-inline-end: 12px; display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px 2px 8px; border-radius: var(--r-full); font-size: var(--fs-1); font-weight: 500; color: var(--on-fill); background: var(--ok-fill); box-shadow: none; animation: att-badge 1.8s ease forwards; }
@@ -442,10 +425,9 @@ html[data-theme="dark"] .page-head.tone-violet { --tone: var(--text-2); } html[d
 .bx-empty { border-radius: var(--r-sm); background: var(--surface-2); color: var(--text-3); font-size: var(--fs-2); text-align: center; padding: 16px; }
 
 /* البطاقة الرئيسية الملوّنة (أول مؤشر) */
-.kpi-card.is-featured { background: var(--accent-fill) !important; border-color: var(--accent-fill) !important; color: var(--on-fill) !important; }
+.kpi-card.is-featured { background: var(--accent-fill) !important; border-color: var(--accent-fill) !important; color: var(--on-accent) !important; }
 .kpi-card.is-featured .kpi-label, .kpi-card.is-featured .kpi-value, .kpi-card.is-featured .kpi-hint { color: var(--on-fill) !important; }
 .kpi-card.is-featured .kpi-hint { opacity: .85; }
-.kpi-card.is-featured .kpi-icon { background: rgba(255, 255, 255, .14) !important; color: var(--accent) !important; }
 
 /* نشاط الأسبوع: أعمدة كبسولات */
 .bx-week { height: 200px; display: flex; align-items: flex-end; gap: 12px; padding-top: 32px; }
@@ -471,7 +453,7 @@ html[data-theme="dark"] .page-head.tone-violet { --tone: var(--text-2); } html[d
 .bx-pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .bx-pill { font: inherit; cursor: pointer; min-height: 34px; padding: 0 12px; border-radius: var(--r-full); font-size: var(--fs-2); font-weight: 500; border: 1px solid var(--line-soft); background: var(--surface); color: var(--text-2); display: inline-flex; align-items: center; gap: 8px; transition: background-color .18s ease, color .18s ease, border-color .18s ease; }
 .bx-pill:hover { background: var(--surface-2); }
-.bx-pill.is-on { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--on-fill); }
+.bx-pill.is-on { background: var(--sel); border-color: var(--sel-line); color: var(--on-sel); }
 .bx-pill i { font-style: normal; font-size: var(--fs-1); opacity: .75; }
 .bx-rows { display: flex; flex-direction: column; }
 .bx-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px; min-height: 54px; padding: 4px 12px; border-radius: var(--r-sm); text-decoration: none; color: var(--text); transition: background-color .15s ease; }
@@ -486,7 +468,7 @@ html[data-theme="dark"] .page-head.tone-violet { --tone: var(--text-2); } html[d
 
 /* الفريق */
 .bx-member { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; }
-.bx-avatar { width: 40px; height: 40px; border-radius: var(--r-full); display: grid; place-items: center; font-weight: 700; color: var(--on-fill); background: var(--accent-fill); flex: none; }
+.bx-avatar { width: 40px; height: 40px; border-radius: var(--r-full); display: grid; place-items: center; font-weight: 700; color: var(--on-accent); background: var(--accent-fill); flex: none; }
 .bx-member-text { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .bx-member-text b { font-size: var(--fs-3); font-weight: 500; color: var(--text); }
 .bx-member-text b small { font-size: var(--fs-2); font-weight: 500; color: var(--text-3); }
@@ -497,7 +479,7 @@ html[data-theme="dark"] .page-head.tone-violet { --tone: var(--text-2); } html[d
 .bx-action { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 12px; border-radius: var(--r-sm); border: 1px solid var(--line-soft); background: var(--surface-2); color: var(--text); font-size: var(--fs-3); font-weight: 500; text-decoration: none; transition: background-color .18s ease, transform .12s ease, border-color .18s ease; }
 .bx-action:hover { border-color: var(--accent); background: var(--surface); }
 .bx-action:active { transform: scale(.98); }
-.bx-action .material-symbols-outlined { width: 34px; height: 34px; border-radius: var(--r-sm); display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-size: var(--fs-5); flex: none; }
+.bx-action .material-symbols-outlined { width: 34px; height: 34px; border-radius: var(--r-sm); display: grid; place-items: center; background: var(--tile); color: var(--on-tile); font-size: var(--fs-5); flex: none; }
 :root[data-theme="dark"] .bx-action .material-symbols-outlined { color: var(--accent); }
 @media (max-width: 420px) { .bx-actions { grid-template-columns: minmax(0, 1fr); } }
 

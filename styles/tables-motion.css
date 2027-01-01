@@ -30,9 +30,8 @@
   flex: none;
   display: grid;
   place-items: center;
-  background: var(--accent);
-  color: var(--on-fill);
-  box-shadow: none;
+  background: var(--tile);
+  color: var(--on-tile);
 }
 .data-panel-icon .material-symbols-outlined { font-size: var(--fs-5); }
 .data-panel-head h2 {
@@ -53,9 +52,8 @@
   white-space: nowrap;
   font-size: var(--fs-1);
   font-weight: 500;
-  color: var(--accent);
-  background: var(--surface);
-  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  color: var(--text-2);
+  background: var(--surface-2);
   padding: 4px 12px;
   border-radius: var(--r-full);
 }

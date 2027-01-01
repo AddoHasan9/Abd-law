@@ -29,4 +29,7 @@ describe('scale', () => {
       !/env\(|calc\(/.test(m[0]) && [...m[0].matchAll(/(\d+(?:\.\d+)?)px/g)].some(([, n]) => +n < 64 && !SPACES.includes(+n)))
     assert.deepEqual(list, [])
   })
+  it('surfaces stay flat: no light edges or inner shadows, one orange for fills', () => {
+    assert.deepEqual(find(/inset 0 -?[1-9][^;]*|background(?:-color)?: *var\(--accent\)/g), [])
+  })
 })

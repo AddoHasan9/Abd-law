@@ -20,7 +20,7 @@ export default function FinancialsSection({ isFsEnabled, isDepositReleased, comp
   return (
     <div className="card card-pad" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '8px' }}>
-        <h3 style={{ margin: 0, fontSize: 'var(--fs-4)', color: 'var(--accent)', fontWeight: 700 }}>الحسابات الختامية والميزانيات السنوية</h3>
+        <h3 style={{ margin: 0, fontSize: 'var(--fs-4)', color: 'var(--text)', fontWeight: 700 }}>الحسابات الختامية والميزانيات السنوية</h3>
         <span className={`tag ${isFsEnabled ? 'tag-ok' : 'tag-gray'}`} style={{ fontWeight: 500 }}>
           {isFsEnabled ? 'الحالة: مكلّف بالميزانيات ✓' : 'الحالة: غير مكلّف'}
         </span>

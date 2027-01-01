@@ -246,7 +246,7 @@ export default function SettingsClient() {
           onClick={() => setActiveTab('workflows')}
           className={`flex items-center gap-2 px-6 py-3 rounded-md font-medium text-xs transition cursor-pointer ${
             activeTab === 'workflows'
-              ? 'bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-inset ring-[color:color-mix(in_srgb,var(--accent)_22%,transparent)]'
+              ? 'bg-[var(--sel)] text-[var(--on-sel)]'
               : 'text-[var(--text-3)] hover:text-[var(--text)]'
           }`}
         >
@@ -259,7 +259,7 @@ export default function SettingsClient() {
           onClick={() => setActiveTab('general')}
           className={`flex items-center gap-2 px-6 py-3 rounded-md font-medium text-xs transition cursor-pointer ${
             activeTab === 'general'
-              ? 'bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-inset ring-[color:color-mix(in_srgb,var(--accent)_22%,transparent)]'
+              ? 'bg-[var(--sel)] text-[var(--on-sel)]'
               : 'text-[var(--text-3)] hover:text-[var(--text)]'
           }`}
         >
@@ -272,7 +272,7 @@ export default function SettingsClient() {
           onClick={() => setActiveTab('push')}
           className={`flex items-center gap-2 px-6 py-3 rounded-md font-medium text-xs transition cursor-pointer ${
             activeTab === 'push'
-              ? 'bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-inset ring-[color:color-mix(in_srgb,var(--accent)_22%,transparent)]'
+              ? 'bg-[var(--sel)] text-[var(--on-sel)]'
               : 'text-[var(--text-3)] hover:text-[var(--text)]'
           }`}
         >
@@ -339,7 +339,7 @@ export default function SettingsClient() {
                     onClick={() => setSelectedTxKey(key)}
                     className={`flex items-center gap-2 px-4 py-3 rounded-lg text-xs font-medium transition flex-none cursor-pointer border ${
                       isSelected
-                        ? 'bg-accent-fill border-[var(--accent-fill)] text-[var(--on-fill)]'
+                        ? 'bg-accent-fill border-[var(--accent-fill)] text-[var(--on-accent)]'
                         : 'bg-[var(--surface-2)] border-[var(--line-soft)] text-[var(--text-2)] hover:text-[var(--text)] hover:bg-[var(--surface-3)]'
                     }`}
                   >
@@ -399,7 +399,7 @@ export default function SettingsClient() {
                     >
                       {editingStepId === step.id ? (
                         <div className="flex-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                          <div className="w-8 h-8 rounded-md bg-accent-fill text-[var(--on-fill)] flex items-center justify-center font-medium text-xs flex-none">
+                          <div className="w-8 h-8 rounded-md bg-accent-fill text-[var(--on-accent)] flex items-center justify-center font-medium text-xs flex-none">
                             <span className="num">{idx + 1}</span>
                           </div>
                           <input aria-label="اسم المحطة"

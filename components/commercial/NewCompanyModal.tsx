@@ -187,7 +187,7 @@ export default function NewCompanyModal({ isOpen, onClose }: Props) {
         
         {/* Head */}
         <div className="modal-head">
-          <div className="co-ico" style={{ width: '40px', height: '40px', borderRadius: 'var(--r-sm)', background: 'var(--accent-soft)', color: 'var(--accent)', display: 'grid', placeItems: 'center' }}>
+          <div className="co-ico" style={{ width: '40px', height: '40px', borderRadius: 'var(--r-sm)', background: 'var(--tile)', color: 'var(--on-tile)', display: 'grid', placeItems: 'center' }}>
             <Icon name="build" />
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
@@ -204,7 +204,7 @@ export default function NewCompanyModal({ isOpen, onClose }: Props) {
           <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
           {/* 1. بيانات الشركة الأساسية */}
           <div style={{ borderBottom: '1px solid var(--line-soft)', paddingBottom: '16px' }}>
-            <h4 style={{ fontSize: 'var(--fs-3)', fontWeight: 700, color: 'var(--accent)', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <h4 style={{ fontSize: 'var(--fs-3)', fontWeight: 700, color: 'var(--text)', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
               <Icon name="build" />
               <span>بيانات الشركة والتأسيس</span>
             </h4>
@@ -284,7 +284,7 @@ export default function NewCompanyModal({ isOpen, onClose }: Props) {
 
           {/* 3. الأتعاب والخدمات المشمولة */}
           <div style={{ borderBottom: '1px solid var(--line-soft)', paddingBottom: '16px' }}>
-            <h4 style={{ fontSize: 'var(--fs-3)', fontWeight: 700, color: 'var(--accent)', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <h4 style={{ fontSize: 'var(--fs-3)', fontWeight: 700, color: 'var(--text)', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
               <Icon name="wallet" />
               <span>تفاصيل المعاملة والأتعاب والخدمات</span>
             </h4>

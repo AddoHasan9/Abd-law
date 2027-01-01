@@ -271,7 +271,7 @@
   /* Glass Card System (Apple HIG Frosted Materials) */
 
   html[data-theme="dark"] .glass-card {
-    box-shadow: var(--edge), var(--sh-card);
+    box-shadow: var(--sh-card);
   }
 
   /* Mobile Touch Target 44px standard (Apple HIG) */
@@ -323,22 +323,22 @@
   }
 
   .btn-primary {
-    background: var(--accent) !important;
-    color: var(--on-fill) !important;
+    background: var(--accent-fill) !important;
+    color: var(--on-accent) !important;
     font-weight: 500;
     border-radius: var(--r-sm);
-    box-shadow: var(--edge);
+    box-shadow: none;
     border: 1px solid rgba(255, 255, 255, 0.15);
   }
 
   .btn-primary:hover {
-    background: color-mix(in srgb, var(--accent) 86%, #000) !important;
-    box-shadow: var(--edge);
+    background: color-mix(in srgb, var(--accent-fill) 86%, var(--surface)) !important;
+    box-shadow: none;
     transform: translateY(-1px);
   }
 
   .btn-primary:active {
-    background: color-mix(in srgb, var(--accent) 76%, #000) !important;
+    background: color-mix(in srgb, var(--accent-fill) 76%, var(--surface)) !important;
     transform: scale(0.965);
   }
 
@@ -347,13 +347,13 @@
     color: var(--on-fill) !important;
     font-weight: 500;
     border-radius: var(--r-sm);
-    box-shadow: var(--edge);
+    box-shadow: none;
     border: 1px solid rgba(255, 255, 255, 0.15);
   }
 
   .btn-go:hover {
     background: var(--ok-fill) !important;
-    box-shadow: var(--edge);
+    box-shadow: none;
     transform: translateY(-1px);
   }
 
@@ -425,8 +425,8 @@
   }
 
   .btn-soft:hover {
-    background: var(--accent);
-    color: var(--on-fill);
+    background: var(--accent-fill);
+    color: var(--on-accent);
   }
 
   .btn:disabled {

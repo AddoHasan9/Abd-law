@@ -43,7 +43,7 @@ function getInitials(name?: string | null): string {
 function Avatar({ src, name, className = '' }: { src: string | null; name: string; className?: string }) {
   const [failed, setFailed] = useState(false)
   return (
-    <div className={`relative w-full h-full bg-[var(--surface-2)] rounded-full overflow-hidden flex items-center justify-center text-[var(--accent)] font-bold ${className}`}>
+    <div className={`relative w-full h-full bg-[var(--surface-2)] rounded-full overflow-hidden flex items-center justify-center text-[var(--text-2)] font-bold ${className}`}>
       {getInitials(name)}
       {src && !failed && (
         // eslint-disable-next-line @next/next/no-img-element -- صورة خاصة بالجلسة، لا يمر عليها مُحسّن الصور
@@ -206,7 +206,7 @@ export default function Topbar({ profile, title, subtitle, notifCount = 0, onMen
             </span>
           </div>
 
-          <div className="w-8 h-8 rounded-full bg-accent-fill flex items-center justify-center p-0.5 shadow-card flex-shrink-0 relative hover:scale-105 transition-transform duration-200">
+          <div className="w-8 h-8 rounded-full bg-surface-3 flex items-center justify-center p-0.5 flex-shrink-0 relative hover:scale-105 transition-transform duration-200">
             <Avatar src={avatarUrl} name={displayName} className="text-xs" />
           </div>
 
@@ -228,7 +228,7 @@ export default function Topbar({ profile, title, subtitle, notifCount = 0, onMen
               <div className="flex items-center gap-3">
                 {/* Avatar with Green Online Status Dot */}
                 <div className="relative shrink-0">
-                  <div className="w-11 h-11 rounded-full bg-accent-fill flex items-center justify-center p-0.5 shadow-card">
+                  <div className="w-11 h-11 rounded-full bg-surface-3 flex items-center justify-center p-0.5">
                     <Avatar src={avatarUrl} name={displayName} className="text-sm" />
                   </div>
                   {/* Online Green Badge */}
@@ -353,7 +353,7 @@ export default function Topbar({ profile, title, subtitle, notifCount = 0, onMen
                 {/* Apple Style Interactive Toggle Switch */}
                 <div
                   className={`w-10 h-6 rounded-full p-0.5 transition-colors duration-300 ease-in-out flex items-center ${
-                    dark ? 'bg-accent-fill justify-end' : 'bg-surface-3 justify-start'
+                    dark ? 'bg-ok-fill justify-end' : 'bg-surface-3 justify-start'
                   }`}
                 >
                   <div className="w-4 h-4 bg-white rounded-full shadow-card transition-transform" />

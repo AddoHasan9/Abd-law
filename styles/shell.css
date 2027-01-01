@@ -4,7 +4,6 @@
 
 /* البطاقات والجداول: رأس هادئ (بدل الصبغة الزرقاء) وأيقونة بلون خفيف — مثل لوحة التحكم */
 html:root .data-panel { box-shadow: none; }
-html:root .data-panel-icon { box-shadow: none; }
 html:root .data-panel-head h2 { font-size: var(--fs-4); }
 
 /* الزر الأساسي: لون واحد، زوايا 12، بلا ظل أزرق ثابت */
@@ -37,7 +36,7 @@ html:root .btn-primary {
 .kb-title:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-xs); }
 .kb-card-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .kb-lawyer { display: flex; align-items: center; gap: 8px; font-size: var(--fs-1); color: var(--text-2); flex: 1 1 auto; white-space: nowrap; }
-.kb-avatar { width: 24px; height: 24px; border-radius: var(--r-full); background: var(--accent-fill); color: var(--on-fill); display: grid; place-items: center; font-size: var(--fs-1); font-weight: 500; flex: none; }
+.kb-avatar { width: 24px; height: 24px; border-radius: var(--r-full); background: var(--accent-fill); color: var(--on-accent); display: grid; place-items: center; font-size: var(--fs-1); font-weight: 500; flex: none; }
 .kb-move { margin-inline-start: auto; }
 .kb-move select { font: inherit; font-size: var(--fs-1); font-weight: 500; min-height: 32px; max-width: 150px; padding: 0 8px; border-radius: var(--r-sm); border: 1px solid var(--line-soft); background: var(--surface-2); color: var(--text-2); cursor: pointer; }
 .kb-empty { flex: 1; min-height: 90px; border: 1.5px dashed var(--line); border-radius: var(--r-sm); display: grid; place-items: center; color: var(--text-3); font-size: var(--fs-2); text-align: center; padding: 12px; }
@@ -45,7 +44,7 @@ html:root .btn-primary {
 .view-switch { display: inline-flex; gap: 4px; padding: 4px; border-radius: var(--r-sm); background: var(--surface-2); border: 1px solid var(--line-soft); }
 .view-switch button { font: inherit; cursor: pointer; min-height: 34px; padding: 0 12px; border-radius: var(--r-sm); border: 0; background: transparent; color: var(--text-2); font-size: var(--fs-2); font-weight: 500; display: inline-flex; align-items: center; gap: 8px; transition: background-color .18s ease, color .18s ease; }
 .view-switch button .material-symbols-outlined { font-size: var(--fs-4); }
-.view-switch button.is-on { background: var(--surface); color: var(--accent); box-shadow: var(--sh-card); }
+.view-switch button.is-on { background: var(--surface); color: var(--text); box-shadow: var(--sh-card); }
 @keyframes kb-pop { 0% { transform: scale(.95); opacity: .6; } 60% { transform: scale(1.02); } 100% { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .kb-card, .kb-card:hover { transition: none; transform: none; } .kb-card.is-moved { animation: none; } }
 @media (max-width: 640px) { .kb { padding: 12px; } .kb-board { grid-auto-columns: 82%; } }
@@ -91,9 +90,9 @@ html:root .co-card-facts dd.num { letter-spacing: -.02em; }
 .co-steps-meta b { color: var(--text); font-weight: 700; }
 
 /* «عرض التفاصيل» — البطاقة كلها تُفتح، وهذا الدليل البصري */
-.co-more { margin-inline-start: auto; display: inline-flex; align-items: center; gap: 2px; min-height: 36px; padding: 0 12px; border-radius: var(--r-sm); border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line-soft)); color: var(--accent); font-size: var(--fs-2); font-weight: 500; transition: background-color .18s ease; }
+.co-more { margin-inline-start: auto; display: inline-flex; align-items: center; gap: 2px; min-height: 36px; padding: 0 12px; border-radius: var(--r-sm); border: 1px solid var(--line); color: var(--text); font-size: var(--fs-2); font-weight: 500; transition: background-color .18s ease; }
 .co-more .material-symbols-outlined { font-size: var(--fs-5); transition: transform .18s ease; }
-@media (hover: hover) { html:root .co-card:hover .co-more { background: var(--accent-soft); } html:root .co-card:hover .co-more .material-symbols-outlined { transform: translateX(-3px); } }
+@media (hover: hover) { html:root .co-card:hover .co-more { background: var(--surface-2); } html:root .co-card:hover .co-more .material-symbols-outlined { transform: translateX(-3px); } }
 
 /* البطاقة المختارة في المؤشرات: لون الشعار بدل لون كل بطاقة */
 
@@ -105,18 +104,18 @@ html:root .btn-go {
 html:root .btn-go:hover:not(:disabled) {
   transform: none;
 }
-html:root .btn-go:active:not(:disabled) { background: color-mix(in srgb, var(--accent) 76%, #000) !important; }
+html:root .btn-go:active:not(:disabled) { background: color-mix(in srgb, var(--accent-fill) 76%, var(--surface)) !important; }
 
 /* أزرار إضافة الهويات: أربعة أنواع بنفس الوزن (كان كل زر بلون مختلف) */
 .id-add-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .id-add {
   font: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
   min-height: 40px; padding: 0 16px; border-radius: var(--r-full);
-  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line-soft));
-  background: var(--surface); color: var(--accent); font-size: var(--fs-2); font-weight: 500;
+  border: 1px solid var(--line);
+  background: var(--surface); color: var(--text); font-size: var(--fs-2); font-weight: 500;
   transition: background-color .18s ease, border-color .18s ease, transform .12s ease;
 }
-.id-add:hover { background: var(--accent-soft); border-color: var(--accent); }
+.id-add:hover { background: var(--surface-2); }
 .id-add:active { transform: scale(.97); }
 .id-add svg { width: 16px; height: 16px; }
 
@@ -131,7 +130,7 @@ html:root #topbar { max-width: none; align-self: center;
   backdrop-filter: blur(20px) saturate(170%);
   gap: 8px;
 }
-html[data-theme="dark"] #topbar { box-shadow: var(--sh-card), var(--edge); }
+html[data-theme="dark"] #topbar { box-shadow: var(--sh-card); }
 
 /* أزرار دائرية ناعمة */
 html:root #topbar .icon-btn {
@@ -232,7 +231,7 @@ html:root #sidebar .nav-item[aria-current="page"] {
   border-color: var(--line-soft) !important;
   box-shadow: var(--sh-card) !important;
 }
-html[data-theme="dark"] #sidebar .nav-item[aria-current="page"] { box-shadow: var(--edge), var(--sh-card) !important; }
+html[data-theme="dark"] #sidebar .nav-item[aria-current="page"] { box-shadow: var(--sh-card) !important; }
 
 /* رؤوس المجموعات: صغيرة ورمادية مثل «File / Apps» حتى لا تنافس العناصر */
 html:root #sidebar .nav-item-head { font-weight: 500 !important; min-height: 32px; margin-top: 8px; }
@@ -309,7 +308,7 @@ html:root #sidebar .side-head .min-w-0 > * { white-space: nowrap; overflow: hidd
     -webkit-tap-highlight-color: transparent;
   }
   .tabbar-item .icon { width: 21px; height: 21px; }
-  .tabbar-item.is-on { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+  .tabbar-item.is-on { background: var(--sel); color: var(--on-sel); font-weight: 700; }
   .tabbar-item:active { transform: scale(.96); }
   /* مساحة أسفل المحتوى حتى لا يغطيه الشريط */
   html:root #view-root { padding-bottom: calc(env(safe-area-inset-bottom) + 86px) !important; }
@@ -349,7 +348,7 @@ html:root #sidebar .side-head .min-w-0 > * { white-space: nowrap; overflow: hidd
 .pc-head h2 { margin: 0; font-size: var(--fs-4); font-weight: 700; color: var(--text); }
 .pc-icon { width: 42px; height: 42px; border-radius: var(--r-sm); display: grid; place-items: center; background: var(--surface-2); color: var(--text-3); flex: none; }
 .pc-icon .icon { width: 20px; height: 20px; }
-.pc-icon.is-on { background: var(--accent-soft); color: var(--accent); }
+.pc-icon.is-on { background: var(--ok-soft); color: var(--ok); }
 .pc-status { margin: 2px 0 0; font-size: var(--fs-2); color: var(--text-3); display: flex; align-items: center; gap: 8px; }
 .pc-dot { width: 7px; height: 7px; border-radius: var(--r-full); background: var(--ok-fill); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok-fill) 18%, transparent); }
 .pc-text { margin: 0; font-size: var(--fs-2); color: var(--text-2); line-height: 1.7; }
@@ -500,7 +499,6 @@ html:root #view-root {
    ============================================================ */
 html:root .kpi-card.is-featured .kpi-hint { opacity: 1 !important; }
 html:root .kpi-card.is-featured .kpi-value { color: var(--accent) !important; }
-html:root .kpi-card.is-featured .kpi-chips > button.is-on { background: var(--accent) !important; color: var(--on-fill) !important; }
 /* وضوح أرقام LED: نقاط أكبر وأقرب (الرقم يبين متصلاً)، المطفأة بالكاد تُرى، والثواني بخط عادي */
 /* زر «إيقاف» للتذكير المتكرر + إبراز التذكير المفتوح من إشعار الهاتف */
 html:root .rem-actions .rem-stop { width: auto !important; padding: 0 12px !important; border-radius: var(--r-full) !important; font-size: var(--fs-1); font-weight: 500; color: var(--bad) !important; background: color-mix(in srgb, var(--bad-fill) 10%, transparent) !important; border: 1px solid color-mix(in srgb, var(--bad-fill) 25%, transparent) !important; white-space: nowrap; }

@@ -127,7 +127,7 @@ export default function AddTransactionModal({ isOpen, onClose, companies, lawyer
         
         {/* Head */}
         <div className="modal-head">
-          <div className="co-ico" style={{ width: '36px', height: '36px', borderRadius: 'var(--r-sm)', background: 'var(--accent-soft)', color: 'var(--accent)', display: 'grid', placeItems: 'center' }}>
+          <div className="co-ico" style={{ width: '36px', height: '36px', borderRadius: 'var(--r-sm)', background: 'var(--tile)', color: 'var(--on-tile)', display: 'grid', placeItems: 'center' }}>
             <Icon name="brief" />
           </div>
           <h3>أضف معاملة تجارية جديدة</h3>

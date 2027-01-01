@@ -206,8 +206,8 @@ export default function AddTaxAssessmentModal({
               width: '38px',
               height: '38px',
               borderRadius: 'var(--r-sm)',
-              background: 'var(--accent-soft)',
-              color: 'var(--accent)',
+              background: 'var(--tile)',
+              color: 'var(--on-tile)',
               display: 'grid',
               placeItems: 'center',
               flexShrink: 0,
@@ -347,7 +347,7 @@ export default function AddTaxAssessmentModal({
             {/* 5. Contracts & Commitments Details Block */}
             <div style={{ padding: '16px 16px', borderRadius: 'var(--r-sm)', background: 'var(--surface-2)', border: '1px solid var(--line-soft)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <div style={{ width: '28px', height: '28px', borderRadius: 'var(--r-sm)', background: 'var(--accent-soft)', color: 'var(--accent)', display: 'grid', placeItems: 'center' }}>
+                <div style={{ width: '28px', height: '28px', borderRadius: 'var(--r-sm)', background: 'var(--tile)', color: 'var(--on-tile)', display: 'grid', placeItems: 'center' }}>
                   <Icon name="doc" style={{ width: '16px', height: '16px' }} />
                 </div>
                 <div>
@@ -385,7 +385,7 @@ export default function AddTaxAssessmentModal({
             {/* 6. Imports & Customs Manifest Block */}
             <div style={{ padding: '16px 16px', borderRadius: 'var(--r-sm)', background: 'var(--surface-2)', border: '1px solid var(--line-soft)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <div style={{ width: '28px', height: '28px', borderRadius: 'var(--r-sm)', background: 'var(--accent-soft)', color: 'var(--accent)', display: 'grid', placeItems: 'center' }}>
+                <div style={{ width: '28px', height: '28px', borderRadius: 'var(--r-sm)', background: 'var(--tile)', color: 'var(--on-tile)', display: 'grid', placeItems: 'center' }}>
                   <Icon name="brief" style={{ width: '16px', height: '16px' }} />
                 </div>
                 <div>

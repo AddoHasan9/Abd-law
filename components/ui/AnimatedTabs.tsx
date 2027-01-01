@@ -94,7 +94,7 @@ export function AnimatedTabs<T extends string = string>({
               isSmall ? 'px-3 py-1 text-xs' : 'px-3 py-2 text-xs'
             } font-medium rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer shrink-0 ${
               isActive
-                ? (variant === 'primary' ? 'text-[var(--accent)]' : 'text-[var(--text)]')
+                ? 'text-[var(--text)]'
                 : 'text-[var(--text-3)] hover:text-[var(--text)] hover:bg-[color:color-mix(in_srgb,var(--surface-3)_40%,transparent)]'
             }`}
           >
@@ -104,7 +104,7 @@ export function AnimatedTabs<T extends string = string>({
                 layoutId={`tab-pill-${layoutId}`}
                 className={`absolute inset-0 rounded-lg shadow-card z-[-1] ${
                   variant === 'primary'
-                    ? 'bg-[var(--surface)] border border-[color:color-mix(in_srgb,var(--accent)_22%,var(--line-soft))]'
+                    ? 'bg-[var(--surface)] border border-[color:var(--line-soft)]'
                     : 'bg-[var(--surface)] text-[var(--text)] border border-[var(--glass-border)]'
                 }`}
                 transition={{
@@ -127,7 +127,7 @@ export function AnimatedTabs<T extends string = string>({
               <span
                 className={`num text-xs px-2 py-0.5 rounded-full font-medium transition-colors ${
                   isActive
-                    ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+                    ? 'bg-[var(--sel)] text-[var(--on-sel)]'
                     : 'bg-[var(--surface-3)] text-[var(--text-3)]'
                 }`}
               >

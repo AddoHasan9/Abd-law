@@ -6,7 +6,8 @@
    وكل ما عداها محايد (نص، سطح، خط). لا تكتب لوناً مباشراً في أي ملف آخر.
 
    لكل لون ثلاث درجات: ‎--x‎ للنص والأيقونة، ‎--x-fill‎ للتعبئة، ‎--x-soft‎ للخلفية الخفيفة.
-   ‎--accent-solid‎ لتعبئة عليها نص صغير. ‎--btn‎ للزر الأساسي و‎--sel‎ للمختار (كحلي بالنهاري، برتقالي بالليلي).
+   ‎--btn‎ للزر الأساسي و‎--sel‎ للمختار أينما كان (كحلي بالنهاري، برتقالي بالليلي). ‎--tile‎ لمربعات الأيقونات: محايدة دائماً.
+   فوق البرتقالي يُكتب بـ ‎--on-accent‎ (داكن بالوضعين) حتى يبقى برتقالي واحد مقروء.
    النص فوق أي تعبئة يكون دائماً ‎--on-fill‎ (أبيض بالنهاري، داكن بالليلي).
    ================================================================== */
 :root, html:root, html:root[data-theme="light"] {
@@ -16,7 +17,7 @@
   --input-bg: #FFFFFF; --input-border: rgba(15, 23, 42, .12);
   --line: rgba(15, 23, 42, .09); --line-soft: rgba(15, 23, 42, .06);
   --text: #0F172A; --text-2: #475569; --text-3: #56657A;
-  --accent: #B53A09; --accent-fill: #F97316; --accent-solid: #B53A09; --accent-soft: rgba(249, 115, 22, .11);
+  --accent: #B83D0B; --accent-fill: #F97316; --on-accent: #0F172A; --accent-soft: rgba(249, 115, 22, .11);
   --ok: #047857; --ok-fill: #059669; --ok-soft: rgba(16, 185, 129, .12);
   --bad: #BE123C; --bad-fill: #E11D48; --bad-soft: rgba(225, 29, 72, .09);
   --on-fill: #FFFFFF;
@@ -26,17 +27,7 @@
   --shade: 15 23 42; --rim: rgba(15, 23, 42, .07); --scrim: rgba(15, 23, 42, .22);
   /* الزجاج */
   --m-thin: rgba(255, 255, 255, .54); --m-reg: rgba(255, 255, 255, .82); --m-thick: rgba(255, 255, 255, .82); --m-card: rgba(255, 255, 255, .74);
-  --sheen: rgba(255, 255, 255, .42);
-  --edge: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 0 0 1px rgba(255, 255, 255, .5);
-  --page-glow:
-    radial-gradient(55% 50% at 4% 4%, rgba(100, 116, 139, .30), transparent 72%),
-    radial-gradient(40% 38% at 30% 30%, rgba(148, 163, 184, .18), transparent 72%),
-    radial-gradient(50% 46% at 96% 46%, rgba(148, 163, 184, .22), transparent 72%),
-    radial-gradient(60% 40% at 40% 104%, rgba(100, 116, 139, .16), transparent 70%),
-    radial-gradient(30% 28% at 78% 8%, rgba(203, 213, 225, .30), transparent 70%);
-  --ap-fill: linear-gradient(rgba(255, 255, 255, .72), rgba(255, 255, 255, .40));
-  --ap-rim: -1.25px 0 0 -.75px rgba(219, 219, 219, 1), 1.25px 0 0 -.75px rgba(219, 219, 219, 1), 0 0 .3px .3px rgba(180, 186, 196, .5);
-  --ap-depth: inset 0 2px .25px -1.5px rgba(255, 255, 255, 1), inset 0 1px 1.5px -.5px rgba(39, 39, 39, .10), inset 0 -1px 1.5px -.5px rgba(39, 39, 39, .10), inset 0 4px 8px -4px rgba(39, 39, 39, .10), inset 0 -4px 8px -4px rgba(39, 39, 39, .10);
+  --page-glow: radial-gradient(60% 50% at 0% 0%, rgba(148, 163, 184, .16), transparent 70%), radial-gradient(50% 50% at 100% 100%, rgba(148, 163, 184, .10), transparent 70%);
 }
 html:root[data-theme="dark"] {
   color-scheme: dark;
@@ -44,24 +35,16 @@ html:root[data-theme="dark"] {
   --input-bg: rgba(255, 255, 255, .04); --input-border: rgba(148, 163, 184, .22);
   --line: rgba(148, 163, 184, .17); --line-soft: rgba(148, 163, 184, .11);
   --text: #F1F5F9; --text-2: #CBD5E1; --text-3: #9AA8BC;
-  --accent: #FB9A4B; --accent-fill: #F98B32; --accent-solid: #F98B32; --accent-soft: rgba(251, 146, 60, .15);
+  --accent: #FB9A4B; --accent-fill: #F98B32; --on-accent: #14100B; --accent-soft: rgba(251, 146, 60, .15);
   --ok: #3FCF9A; --ok-fill: #34C28E; --ok-soft: rgba(52, 194, 142, .15);
   --bad: #FB8493; --bad-fill: #F4697B; --bad-soft: rgba(244, 105, 123, .15);
   --on-fill: #14100B;
   /* الزر الأساسي برتقالي ممتلئ، والمختار برتقالي خفيف */
-  --btn: var(--accent-fill); --on-btn: var(--on-fill);
+  --btn: var(--accent-fill); --on-btn: var(--on-accent);
   --sel: color-mix(in srgb, var(--accent-fill) 14%, var(--surface)); --on-sel: var(--accent); --sel-line: color-mix(in srgb, var(--accent-fill) 45%, transparent);
   --shade: 0 0 0; --rim: rgba(148, 163, 184, .13); --scrim: rgba(0, 0, 0, .55);
   --m-thin: rgba(26, 32, 44, .62); --m-reg: rgba(24, 30, 42, .84); --m-thick: rgba(20, 26, 38, .88); --m-card: rgba(22, 29, 42, .82);
-  --sheen: rgba(255, 255, 255, .05);
-  --edge: inset 0 1px 0 rgba(255, 255, 255, .08);
-  --page-glow:
-    radial-gradient(55% 50% at 4% 4%, rgba(148, 163, 184, .11), transparent 72%),
-    radial-gradient(50% 46% at 96% 46%, rgba(100, 116, 139, .07), transparent 72%),
-    radial-gradient(60% 40% at 40% 104%, rgba(148, 163, 184, .11), transparent 70%);
-  --ap-fill: linear-gradient(rgba(120, 128, 146, .20), rgba(70, 76, 92, .18));
-  --ap-rim: inset 0 0 0 1px rgba(160, 166, 180, .18);
-  --ap-depth: inset 0 1px 0 rgba(255, 255, 255, .08);
+  --page-glow: radial-gradient(60% 50% at 0% 0%, rgba(148, 163, 184, .07), transparent 70%), radial-gradient(50% 50% at 100% 100%, rgba(148, 163, 184, .05), transparent 70%);
 }
 /* مشتقات مشتركة بين الوضعين */
 html:root {
@@ -73,9 +56,11 @@ html:root {
   /* «انتبه» = نفس البرتقالي؛ لا أصفر إضافي */
   --warn: var(--accent); --warn-soft: var(--accent-soft);
   --blur-m: blur(28px) saturate(1.4); --blur-l: blur(44px) saturate(1.5); --glass-backdrop: var(--blur-m); --ap-blur: blur(30px) saturate(1.4);
-  /* السطوح: ظلّان فقط — بطاقة على الصفحة، ونافذة فوق الصفحة. ما عداهما يُفصل بدرجة السطح والخط */
-  --sh-card: 0 1px 2px rgb(var(--shade) / .06), 0 6px 18px -10px rgb(var(--shade) / .18);
-  --sh-modal: 0 2px 4px rgb(var(--shade) / .10), 0 24px 60px -18px rgb(var(--shade) / .42);
+  /* السطوح مسطّحة: خط رفيع واحد وظل خفيف للبطاقة، وظل أوضح للنافذة فقط. لا حواف مضيئة ولا ظل داخلي */
+  --hairline: 0 0 0 1px var(--line);
+  --sh-card: 0 1px 2px rgb(var(--shade) / .04);
+  --sh-modal: 0 16px 40px -12px rgb(var(--shade) / .28);
+  --tile: var(--surface-2); --on-tile: var(--text-2);
   /* حجم الخط: ستة أحجام — شارة، نص ثانوي، نص، عنوان بطاقة، عنوان قسم، عنوان صفحة ورقم رئيسي. ساعة اللوحة وحدها أكبر.
      الوزن: 700 للعناوين والأرقام المهمة، 500 للأزرار والتسميات، 400 للباقي */
   --fs-1: 12px; --fs-2: 13px; --fs-3: 14px; --fs-4: 16px; --fs-5: 20px; --fs-6: 28px; --fs-clock: clamp(54px, 5vw, 80px);

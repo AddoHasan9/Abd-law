@@ -373,7 +373,7 @@ export default function CommercialClient({ heading = 'المعاملات الت�
             onClick={() => setOnlyIncompleteFilter(!onlyIncompleteFilter)}
             className={`px-4 py-2 rounded-md border text-xs font-medium transition ${
               onlyIncompleteFilter
-                ? 'bg-accent-fill text-on-fill border-accent shadow-card'
+                ? 'bg-accent-fill text-[var(--on-accent)] border-accent shadow-card'
                 : 'bg-transparent text-[var(--warn)] border-accent/40 hover:bg-accent/15'
             }`}
           >

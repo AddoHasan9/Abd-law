@@ -38,7 +38,7 @@ export default function TransactionEditModal({ setEditTx, editTx, setLocalRows, 
         
         {/* Modal Header */}
         <div className="modal-head">
-          <div className="co-ico" style={{ width: '40px', height: '40px', borderRadius: 'var(--r-sm)', background: 'var(--accent-soft)', color: 'var(--accent)', display: 'grid', placeItems: 'center' }}>
+          <div className="co-ico" style={{ width: '40px', height: '40px', borderRadius: 'var(--r-sm)', background: 'var(--tile)', color: 'var(--on-tile)', display: 'grid', placeItems: 'center' }}>
             <Icon name="doc" />
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>

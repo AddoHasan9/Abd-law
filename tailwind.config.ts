@@ -87,7 +87,7 @@ const config: Config = {
         warnSoft: v('--warn-soft'),
         bad: v('--bad'),
         badSoft: v('--bad-soft'),
-        'accent-fill': v('--accent-solid'),
+        'accent-fill': v('--accent-fill'),
         'ok-fill': v('--ok-fill'),
         'bad-fill': v('--bad-fill'),
         'on-fill': v('--on-fill'),

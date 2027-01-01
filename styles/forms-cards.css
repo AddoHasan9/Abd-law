@@ -299,11 +299,10 @@
     width: 36px;
     height: 36px;
     border-radius: var(--r-sm);
-    background: linear-gradient(135deg, var(--accent-soft), var(--surface-3));
-    border: 1px solid var(--line-soft);
+    background: var(--tile);
     display: grid;
     place-items: center;
-    color: var(--accent);
+    color: var(--on-tile);
     flex: none;
   }
 
@@ -946,13 +945,13 @@
     backdrop-filter: var(--glass-backdrop);
     -webkit-backdrop-filter: var(--glass-backdrop);
     border: 1px solid var(--glass-border);
-    box-shadow: var(--sh-card), var(--edge);
+    box-shadow: var(--sh-card);
     transition: transform var(--t-base), box-shadow var(--t-base), border-color var(--t-base);
   }
 
   .glass-card:hover {
     transform: translateY(-2.5px);
-    box-shadow: var(--sh-modal), var(--edge);
+    box-shadow: var(--sh-modal);
     border-color: var(--line);
   }
 

@@ -31,7 +31,7 @@ export default function GlobalError({
         <div className="flex items-center gap-3 w-full pt-2">
           <button
             onClick={() => reset()}
-            className="flex-1 py-3 px-4 rounded-md bg-accent-fill text-on-fill font-medium text-sm hover:brightness-110 active:scale-98 transition flex items-center justify-center gap-2 shadow-card"
+            className="flex-1 py-3 px-4 rounded-md bg-accent-fill text-[var(--on-accent)] font-medium text-sm hover:brightness-110 active:scale-98 transition flex items-center justify-center gap-2 shadow-card"
           >
             <span className="material-symbols-outlined text-xl">refresh</span>
             <span>إعادة المحاولة</span>

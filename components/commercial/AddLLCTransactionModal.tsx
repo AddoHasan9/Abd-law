@@ -199,8 +199,8 @@ export default function AddLLCTransactionModal({
               width: '38px',
               height: '38px',
               borderRadius: 'var(--r-sm)',
-              background: 'var(--accent-soft)',
-              color: 'var(--accent)',
+              background: 'var(--tile)',
+              color: 'var(--on-tile)',
               display: 'grid',
               placeItems: 'center',
             }}

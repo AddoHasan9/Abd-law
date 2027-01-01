@@ -147,8 +147,8 @@ export default function UserProfileModal({ isOpen, onClose, profile }: Props) {
                 width: '36px',
                 height: '36px',
                 borderRadius: 'var(--r-sm)',
-                background: 'var(--accent-soft)',
-                color: 'var(--accent)',
+                background: 'var(--tile)',
+                color: 'var(--on-tile)',
                 display: 'grid',
                 placeItems: 'center',
               }}

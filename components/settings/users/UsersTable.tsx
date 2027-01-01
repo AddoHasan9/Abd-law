@@ -9,27 +9,27 @@ import type { ProfileWithStats } from '@/lib/data/profiles'
 const ROLE_BADGES: Record<UserRole, { label: string; badgeClass: string; desc: string }> = {
   super_admin: {
     label: 'مدير النظام الأعلى',
-    badgeClass: 'bg-bad/15 text-bad border border-bad/30',
+    badgeClass: 'bg-[var(--surface-3)] text-[var(--text-2)] border border-[var(--line-soft)]',
     desc: 'تحكم مطلق بإدارة المستخدمين ومنح الأدوار والصلاحيات واستعادة الأرشيف',
   },
   admin: {
     label: 'مدير النظام',
-    badgeClass: 'bg-[var(--accent-soft)] text-[var(--accent)] border border-[color:color-mix(in_srgb,var(--accent-fill)_30%,transparent)]',
+    badgeClass: 'bg-[var(--surface-3)] text-[var(--text-2)] border border-[var(--line-soft)]',
     desc: 'إشراف شامل على كافة الأقسام والمستخدمين والعمليات',
   },
   manager: {
     label: 'مدير العمليات',
-    badgeClass: 'bg-ok/15 text-[var(--ok)] border border-ok/30',
+    badgeClass: 'bg-[var(--surface-3)] text-[var(--text-2)] border border-[var(--line-soft)]',
     desc: 'إدارة وتوجيه المعاملات وسير العمل وفرق المحامين والموظفين',
   },
   lawyer: {
     label: 'محامي ومستشار',
-    badgeClass: 'bg-accent/15 text-[var(--warn)] border border-accent/30',
+    badgeClass: 'bg-[var(--surface-3)] text-[var(--text-2)] border border-[var(--line-soft)]',
     desc: 'تولّي وتنفيذ المعاملات والمهام الموكلة إليه حصراً',
   },
   staff: {
     label: 'موظف إداري',
-    badgeClass: 'bg-[var(--surface-3)] text-[var(--text-3)] border border-[var(--line-soft)]',
+    badgeClass: 'bg-[var(--surface-3)] text-[var(--text-2)] border border-[var(--line-soft)]',
     desc: 'صلاحيات استعراض وإدخال بيانات بيئية مخصصة',
   },
 }
@@ -73,13 +73,7 @@ export default function UsersTable({ filteredProfiles, activeMenuUser, setActive
               <td className="py-4 px-4">
                 <div className="flex items-center gap-3">
                   <div
-                    className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-base flex-none ${
-                      u.role === 'super_admin'
-                        ? 'bg-bad/20 text-bad border border-bad/30'
-                        : u.active
-                        ? 'bg-[var(--accent-soft)] text-[var(--accent)] border border-[color:color-mix(in_srgb,var(--accent)_30%,transparent)]'
-                        : 'bg-[var(--surface-3)] text-[var(--text-3)]'
-                    }`}
+                    className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-base flex-none bg-[var(--surface-3)] ${u.active ? 'text-[var(--text)]' : 'text-[var(--text-3)]'}`}
                   >
                     {u.name.slice(0, 1)}
                   </div>

@@ -16,7 +16,7 @@ export default function TaxSection({ taxAssessments }: Props) {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '8px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <span className="material-symbols-outlined text-xl text-[var(--warn)]">receipt_long</span>
-          <h3 style={{ margin: 0, fontSize: 'var(--fs-4)', color: 'var(--accent)', fontWeight: 700 }}>التحاسب الضريبي وبراءة الذمة ({taxAssessments.length})</h3>
+          <h3 style={{ margin: 0, fontSize: 'var(--fs-4)', color: 'var(--text)', fontWeight: 700 }}>التحاسب الضريبي وبراءة الذمة ({taxAssessments.length})</h3>
         </div>
         <Link
           href="/commercial/tax-assessment"

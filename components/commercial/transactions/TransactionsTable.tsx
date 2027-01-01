@@ -130,8 +130,8 @@ export default function TransactionsTable({ filteredRows, companyMap, getPersonI
                   onClick={e => { e.stopPropagation(); openTxMenu(e.currentTarget, t) }}
                   className={`w-8 h-8 rounded-full border transition inline-flex items-center justify-center text-sm font-medium shadow-card cursor-pointer ${
                     activeMenuTx?.id === t.id
-                      ? 'bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-inset ring-[color:color-mix(in_srgb,var(--accent)_22%,transparent)]'
-                      : 'bg-[var(--surface-2)] border-[var(--border)] text-[var(--text-2)] hover:bg-accent-fill hover:text-[var(--on-fill)] hover:border-[var(--accent)]'
+                      ? 'bg-[var(--sel)] text-[var(--on-sel)]'
+                      : 'bg-[var(--surface-2)] border-[var(--border)] text-[var(--text-2)] hover:bg-[var(--surface-3)] hover:border-[var(--accent)]'
                   }`}
                   aria-label="خيارات المعاملة"
                 >
