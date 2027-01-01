@@ -12,7 +12,7 @@ import type { Deposit, DepositStage, Company } from '@/types/database'
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
 
-export const metadata = { title: 'إطلاق الوديعة — مكتب المحامي عبد الحسن الخزرجي' }
+export const metadata = { title: 'إطلاق الوديعة | مكتب المحامي عبد الحسن الخزرجي' }
 
 type DepositFull = Deposit & {
   companies: Company | null

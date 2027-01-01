@@ -1,0 +1,86 @@
+/* القائمة الجانبية: كل قواعدها هنا فقط. أقسام تفصلها خطوط، ومؤشر واحد ينزلق مع الفأرة، والصفحة الحالية كحلية */
+#sidebar { width: var(--sidebar-w); flex: none; display: flex; flex-direction: column; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+
+.side-head { flex: none; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.side-logo { flex: none; width: 40px; height: 40px; padding: 4px; border: 1px solid var(--line-soft); border-radius: var(--r-sm); }
+.side-logo img { width: 100%; height: 100%; object-fit: contain; }
+.side-id { flex: 1; min-width: 0; }
+.side-id > * { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.side-id b { font-size: var(--fs-3); font-weight: 700; color: var(--text); }
+.side-id span { font-size: var(--fs-1); color: var(--text-3); }
+.side-collapse { display: none; }
+
+.side-nav { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+/* الأقسام تتمرر، والمهل والدليل ثابتان أسفل القائمة */
+.side-links { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.nav-group { padding: 8px; }
+.nav-group + .nav-group { border-top: 1px solid var(--line); }
+
+/* المؤشر المنزلق تحت الفأرة */
+.nav-glide { position: absolute; z-index: 0; inset-inline: 8px; top: 0; border-radius: var(--r-sm); background: var(--surface-2); pointer-events: none; opacity: 0; transition: transform .22s cubic-bezier(.2, .8, .2, 1), height .22s cubic-bezier(.2, .8, .2, 1), opacity .15s; }
+.nav-glide.is-on { opacity: 1; }
+
+.nav-item { position: relative; z-index: 1; width: 100%; min-height: 36px; display: flex; align-items: center; gap: 12px; padding: 4px 12px; border: 0; border-radius: var(--r-sm); background: none; font: inherit; font-size: var(--fs-3); font-weight: 500; color: var(--text-2); text-align: start; text-decoration: none; cursor: pointer; transition: background-color .18s, color .18s, transform .12s; }
+.nav-item .icon { flex: none; color: var(--text-3); transition: color .18s; }
+.nav-item > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav-item:hover { color: var(--text); }
+.nav-item:active { transform: scale(.98); }
+.nav-item:focus-visible { outline: 2px solid var(--accent-fill); outline-offset: -2px; }
+.nav-item[aria-current="page"] { background: var(--sel); color: var(--on-sel); }
+.nav-item[aria-current="page"] .icon { color: inherit; }
+
+/* عنوان القسم */
+.nav-head { display: flex; align-items: center; }
+.nav-head .nav-item { min-height: 36px; font-size: var(--fs-2); font-weight: 700; color: var(--text); }
+.nav-head .nav-item[aria-current="page"] { color: var(--on-sel); }
+.nav-head .nav-item > .icon { display: none; }
+.nav-toggle { position: relative; z-index: 1; flex: none; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-3); cursor: pointer; }
+.nav-toggle:hover { color: var(--text); }
+.nav-toggle .icon { width: 16px; height: 16px; min-width: 0; min-height: 0; transition: transform .22s cubic-bezier(.2, .8, .2, 1); }
+.nav-toggle[aria-expanded="false"] .icon { transform: rotate(90deg); }
+.nav-body { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .24s cubic-bezier(.2, .8, .2, 1), visibility .24s; }
+.nav-body.open { grid-template-rows: 1fr; visibility: visible; }
+.nav-body > div { min-height: 0; overflow: hidden; }
+
+/* المهل */
+.side-foot { flex: none; }
+.side-due { border-top: 1px solid var(--line); padding: 12px 16px; }
+.side-due header { display: flex; align-items: center; gap: 8px; min-height: 28px; font-size: var(--fs-2); color: var(--text); }
+.side-due-late { font-size: var(--fs-1); font-weight: 500; color: var(--bad); }
+.side-due-nav { margin-inline-start: auto; display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-1); color: var(--text-3); }
+.side-due-nav button { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: var(--r-xs); background: var(--surface); color: var(--text-2); cursor: pointer; }
+.side-due-nav button:hover { background: var(--surface-2); }
+.side-due-nav .icon { width: 14px; height: 14px; min-width: 0; min-height: 0; transform: rotate(-90deg); }
+.side-due-nav button:last-child .icon { transform: rotate(90deg); }
+.side-due-none { margin: 0; font-size: var(--fs-2); color: var(--text-3); }
+.side-due-item { display: block; margin-top: 8px; color: inherit; text-decoration: none; animation: side-due-in .25s ease-out; }
+.side-due-item > * { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.side-due-item > b { font-size: var(--fs-3); font-weight: 500; color: var(--text); }
+.side-due-item > span { font-size: var(--fs-1); color: var(--text-3); }
+.side-due-item:hover > b { text-decoration: underline; text-underline-offset: 4px; }
+.side-due-item > p { display: flex; justify-content: space-between; gap: 8px; margin: 8px 0 0; font-size: var(--fs-2); color: var(--text-2); }
+.side-due-item em { font-style: normal; font-weight: 500; color: var(--text); }
+.side-due-item.is-late p > * { color: var(--bad); } .side-due-item.is-soon em { color: var(--warn); }
+@keyframes side-due-in { from { opacity: 0; transform: translateY(4px); } }
+.side-help { border-top: 1px solid var(--line); border-radius: 0; min-height: 48px; padding: 12px 16px; }
+.side-help:hover { background: var(--surface-2); }
+
+@media (min-width: 1025px) {
+  #sidebar { margin: 12px; margin-inline-end: 0; transition: width .22s ease; }
+  .side-collapse { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); color: var(--text-2); cursor: pointer; }
+  .side-collapse:hover { background: var(--surface-2); }
+  .side-collapse .icon { width: 16px; height: 16px; min-width: 0; min-height: 0; transform: rotate(-90deg); transition: transform .2s; }
+  /* مطوية: أيقونات فقط */
+  html:root.side-collapsed { --sidebar-w: 72px; }
+  .side-collapsed .side-collapse .icon { transform: rotate(90deg); }
+  .side-collapsed .side-head { flex-direction: column; padding: 12px 8px; }
+  .side-collapsed :is(.side-id, .side-due, .nav-head, .nav-item > span) { display: none; }
+  .side-collapsed .nav-body { grid-template-rows: 1fr; visibility: visible; }
+  .side-collapsed .nav-item { justify-content: center; padding: 8px; }
+}
+@media (max-width: 1024px) {
+  #sidebar { position: fixed; z-index: 1000; top: 8px; bottom: 8px; right: 8px; width: 288px; max-width: 86vw; transform: translateX(110%); visibility: hidden; transition: transform .28s cubic-bezier(.32, .72, 0, 1), visibility .28s; }
+  .side-open #sidebar { transform: none; visibility: visible; }
+  .nav-item { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { #sidebar, .nav-glide, .nav-item, .nav-body, .nav-toggle .icon, .side-collapse .icon { transition: none; } .side-due-item { animation: none; } }

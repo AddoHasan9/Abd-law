@@ -275,7 +275,7 @@ export default function CompanyFSDetailsModal({
                           {item.isTaxSubmitted ? (
                             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px' }}>
                               <span className="tag tag-ok" style={{ fontSize: 'var(--fs-1)' }}>
-                                ✓ مسلّمة ({item.dateSubmittedTax})
+                                مسلّمة ({item.dateSubmittedTax})
                               </span>
                             </div>
                           ) : (
@@ -302,7 +302,7 @@ export default function CompanyFSDetailsModal({
                           {item.isRegistrarSubmitted ? (
                             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px' }}>
                               <span className="tag tag-ok" style={{ fontSize: 'var(--fs-1)' }}>
-                                ✓ مسلّمة ({item.dateSubmittedRegistrar})
+                                مسلّمة ({item.dateSubmittedRegistrar})
                               </span>
                             </div>
                           ) : (

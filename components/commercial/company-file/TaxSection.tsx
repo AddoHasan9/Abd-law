@@ -23,7 +23,7 @@ export default function TaxSection({ taxAssessments }: Props) {
           className="btn btn-primary"
           style={{ fontSize: 'var(--fs-1)', padding: '4px 12px', fontWeight: 500 }}
         >
-          <span>فتح قسم التحاسب الضريبي ←</span>
+          <span>فتح قسم التحاسب الضريبي</span>
         </Link>
       </div>
 
@@ -63,7 +63,7 @@ export default function TaxSection({ taxAssessments }: Props) {
                     تحاسب سنة {t.year}
                   </span>
                   {isCleared ? (
-                    <span className="badge-completed">✓ براءة ذمة</span>
+                    <span className="badge-completed">براءة ذمة</span>
                   ) : (
                     <span className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full text-xs font-medium bg-accent/15 text-[var(--warn)] border border-accent/30">
                       <span className="w-2.5 h-2.5 border-1.5 border-accent/40 border-t-amber-400 rounded-full animate-spin" />

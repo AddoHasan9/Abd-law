@@ -83,7 +83,7 @@ export default function SettingsClient() {
     const res = await updateGeneralSettingsAction(settings)
     setSaving(false)
     if (res.success) {
-      triggerToast('✓ تم حفظ وتحديث الإعدادات العامة للمكتب بنجاح')
+      triggerToast('تم حفظ وتحديث الإعدادات العامة للمكتب بنجاح')
     } else {
       triggerToast(res.error || 'تعذر حفظ الإعدادات', 'err')
     }
@@ -179,7 +179,7 @@ export default function SettingsClient() {
     const res = await saveWorkflowTemplatesAction(templates)
     setSaving(false)
     if (res.success) {
-      triggerToast('✓ تم حفظ وتحديث قوالب مسارات سير العمل بنجاح')
+      triggerToast('تم حفظ وتحديث قوالب مسارات سير العمل بنجاح')
     } else {
       triggerToast(res.error || 'فشل حفظ المسارات', 'err')
     }
@@ -215,7 +215,7 @@ export default function SettingsClient() {
         icon="tune"
         tone="accent"
         title="الإعدادات العامة"
-        subtitle="تخصيص قواعد ومحطات سير العمل لقسم المحدودة، والشركات، وضبط هوية المكتب"
+        subtitle="بيانات المكتب ومراحل العمل"
         actions={
           <>
 {/* Quick Nav Links to Users & Permissions */}
@@ -288,14 +288,14 @@ export default function SettingsClient() {
           <section className="bx-card push-help" aria-labelledby="push-help-h">
             <h2 id="push-help-h">ما الذي يصلك؟</h2>
             <ul>
-              <li><b>تذكيراتك الشخصية</b> في موعدها بالضبط (بتوقيت بغداد) — لك وحدك.</li>
+              <li><b>تذكيراتك الشخصية</b> في موعدها بالضبط (بتوقيت بغداد)، لك وحدك.</li>
               <li><b>إشعارات المكتب الجديدة</b> (تكليف، تغيير حالة، مهلة).</li>
               <li>تصل <b>حتى والموقع مغلق</b>، والضغط عليها يفتح الصفحة المعنية.</li>
             </ul>
             <h2>كل جهاز يُفعَّل لوحده</h2>
-            <p>فعّل من الحاسبة ومن الهاتف كلٌّ على حدة. يطلب المتصفح إذنك مرة واحدة؛ إن لم تظهر نافذة الإذن فاضغط أيقونة الجرس أو القفل 🔒 في شريط العنوان.</p>
+            <p>فعّل من الحاسبة ومن الهاتف كلٌّ على حدة. يطلب المتصفح إذنك مرة واحدة؛ إن لم تظهر نافذة الإذن فاضغط أيقونة الجرس أو القفل في شريط العنوان.</p>
             <h2>على iPhone</h2>
-            <p>Apple تسمح بالإشعارات فقط للموقع المضاف للشاشة الرئيسية: Safari ← زر المشاركة ← «إضافة إلى الشاشة الرئيسية»، ثم افتح الموقع من أيقونته وفعّل من هنا.</p>
+            <p>Apple تسمح بالإشعارات فقط للموقع المضاف للشاشة الرئيسية: من Safari اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»، بعدها افتح الموقع من أيقونته وفعّل من هنا.</p>
           </section>
         </div>
       )}

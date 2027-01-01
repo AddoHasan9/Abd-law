@@ -19,7 +19,7 @@ export default function PushCard() {
     setError(null)
     const err = await test()
     if (err) setError(err)
-    else toast.success('أُرسل تنبيه تجريبي — سيظهر خلال ثوانٍ')
+    else toast.success('أُرسل تنبيه تجريبي، سيظهر خلال ثوانٍ')
   }
 
   return (
@@ -55,7 +55,7 @@ export default function PushCard() {
       )}
       {error && <p className="pc-error" role="alert">{error}</p>}
       {state === 'denied' && (
-        <p className="pc-text">افتح إعدادات المتصفح ← الإشعارات ← اسمح لهذا الموقع، ثم حدّث الصفحة.</p>
+        <p className="pc-text">افتح الإشعارات من إعدادات المتصفح واسمح لهذا الموقع، ثم حدّث الصفحة.</p>
       )}
       {state === 'ios-install' && (
         <ol className="pc-steps">

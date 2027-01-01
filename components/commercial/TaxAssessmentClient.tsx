@@ -176,7 +176,7 @@ export default function TaxAssessmentClient({ assessments = [], companies = [], 
         icon="request_quote"
         tone="blue"
         title="التحاسب الضريبي"
-        subtitle="متابعة التحاسب السنوي عن العقود والاستيرادات في الهيئة العامة للضرائب وإصدار براءات الذمة"
+        subtitle="العقود والاستيرادات وبراءات الذمة"
         actions={
           <>
 {canManage && (
@@ -348,7 +348,7 @@ export default function TaxAssessmentClient({ assessments = [], companies = [], 
                       <td className="py-4 px-2 text-center">
                         {isCleared ? (
                           <span className="badge-completed">
-                            ✓ براءة ذمة
+                            براءة ذمة
                           </span>
                         ) : (
                           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-accent/15 text-[var(--warn)] whitespace-nowrap border border-accent/30 ">

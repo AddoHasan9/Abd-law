@@ -35,7 +35,7 @@ export default function ClearancesClient({ initial, focusId }: { initial: Cleara
   const shown = staged.filter(x => TAB_OF(x.stage) === tab)
   return (
     <div className="view">
-      <PageHeader icon="shield" title="موافقات الداخلية" subtitle="الوصل، وكتاب الداخلية أو الأمن الوطني، ومراجعة المسجل" />
+      <PageHeader icon="shield" title="موافقات الداخلية" subtitle="الوصل وكتاب الجهة ومراجعة المسجل" />
       <div className="tk">
         <AnimatedTabs<Tab> layoutId="clearance-tabs" activeTab={tab} onChange={setTab} tabs={[
           { id: 'now', label: 'مطلوب الآن', count: count('now') },

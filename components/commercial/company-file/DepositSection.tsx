@@ -54,7 +54,7 @@ export default function DepositSection({ deposit, canCreateDeposit, handleReleas
                 <div key={st.id} style={{ padding: '12px', background: isDone ? 'var(--ok-soft)' : 'var(--surface-2)', border: '1px solid var(--line-soft)', borderRadius: 'var(--r-sm)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <span style={{ fontWeight: 500, fontSize: 'var(--fs-2)' }}>{st.label}</span>
-                    <span className={`tag ${isDone ? 'tag-ok' : 'tag-warn'}`}>{isDone ? 'مكتملة ✓' : 'انتظار'}</span>
+                    <span className={`tag ${isDone ? 'tag-ok' : 'tag-warn'}`}>{isDone ? 'مكتملة' : 'انتظار'}</span>
                   </div>
 
                   {isBarcode && (

@@ -5,6 +5,7 @@ import type { Dispatch, SetStateAction } from 'react'
 import { Icon } from '@/components/ui/Icon'
 import type { ProfileWithStats } from '@/lib/data/profiles'
 import type { UserRole } from '@/types/database'
+import { Portal } from '@/components/ui/Portal'
 
 interface Props {
   setIsAddModalOpen: Dispatch<SetStateAction<boolean>>
@@ -31,6 +32,7 @@ interface Props {
 
 export default function UserFormModal({ setIsAddModalOpen, editingUser, handleSaveUser, email, setEmail, initialPassword, setInitialPassword, name, setName, role, setRole, protectedUser, isSuperAdmin, dept, setDept, phone, setPhone, active, setActive, loading }: Props) {
   return (
+    <Portal>
     <div id="modal-root" className="on">
       <div className="modal-veil" onClick={() => setIsAddModalOpen(false)} role="presentation" aria-hidden="true" />
       <div className="modal" style={{ '--modal-max-w': 'var(--modal-md, 580px)' } as React.CSSProperties}>
@@ -51,11 +53,8 @@ export default function UserFormModal({ setIsAddModalOpen, editingUser, handleSa
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
             <h3 style={{ margin: 0, fontSize: 'var(--fs-4)', fontWeight: 700 }}>
-              {editingUser ? 'تعديل بيانات وصلاحيات المستخدم' : 'إضافة مستخدم جديد وتحديد الصلاحيات'}
+              {editingUser ? 'تعديل بيانات المستخدم' : 'مستخدم جديد'}
             </h3>
-            <span style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>
-              إدارة حسابات فريق العمل ورتب الأمان بالنظام
-            </span>
           </div>
           <button type="button" onClick={() => setIsAddModalOpen(false)} className="icon-btn" aria-label="إغلاق">
             <Icon name="x" />
@@ -64,19 +63,6 @@ export default function UserFormModal({ setIsAddModalOpen, editingUser, handleSa
 
         <form onSubmit={handleSaveUser} style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden' }}>
           <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '16px', padding: '24px' }}>
-            {/* User ID (Read-only if editing) */}
-            {editingUser && (
-              <div className="field">
-                <label>معرف المستخدم (User ID - قراءة فقط)</label>
-                <input
-                  type="text"
-                  disabled
-                  value={editingUser.id}
-                  className="input num font-mono opacity-70"
-                />
-              </div>
-            )}
-
             {/* Email (Read-only if editing) */}
             <div className="field">
               <label>البريد الإلكتروني (حساب الدخول) *</label>
@@ -113,18 +99,18 @@ export default function UserFormModal({ setIsAddModalOpen, editingUser, handleSa
             {/* Role & Dept Grid */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
               <div className="field">
-                <label>الدور الوظيفي والرتبة *</label>
+                <label>الدور *</label>
                 <select
                   value={role}
                   onChange={e => setRole(e.target.value as UserRole)}
                   disabled={!!editingUser && protectedUser(editingUser)}
                   className="input font-medium"
                 >
-                  {isSuperAdmin && <option value="super_admin">Super Admin (مدير النظام الأعلى)</option>}
-                  <option value="admin">Admin (مدير النظام)</option>
-                  <option value="manager">Manager (مدير)</option>
-                  <option value="lawyer">Lawyer (محامي)</option>
-                  <option value="staff">Staff (موظف)</option>
+                  {isSuperAdmin && <option value="super_admin">مدير النظام الأعلى</option>}
+                  <option value="admin">مدير النظام</option>
+                  <option value="manager">مدير</option>
+                  <option value="lawyer">محامي</option>
+                  <option value="staff">موظف</option>
                 </select>
               </div>
 
@@ -177,11 +163,12 @@ export default function UserFormModal({ setIsAddModalOpen, editingUser, handleSa
               disabled={loading}
               className="btn btn-primary"
             >
-              {loading ? 'جاري الحفظ...' : editingUser ? 'تحديث البروفايل' : 'إكمال وتفعيل الحساب'}
+              {loading ? 'جارٍ الحفظ' : editingUser ? 'حفظ' : 'إضافة المستخدم'}
             </button>
           </div>
         </form>
       </div>
     </div>
+    </Portal>
   )
 }

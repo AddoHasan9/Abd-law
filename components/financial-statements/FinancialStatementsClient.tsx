@@ -116,7 +116,7 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
         yearsCount: 0,
         latestYear: '—',
         totalPenalty: 0,
-        overallStatusLabel: 'منجزة ✓',
+        overallStatusLabel: 'منجزة',
         overallTagClass: 'tag-ok',
       })
     }
@@ -172,7 +172,7 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
       else if (r.status === 'overdue') hasLate = true
     })
 
-    let overallStatusLabel = 'منجزة ✓'
+    let overallStatusLabel = 'منجزة'
     let overallTagClass = 'tag-ok'
 
     if (hasPenalty) {
@@ -264,7 +264,7 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
         `"${(item.companyName || '—').replace(/"/g, '""')}"`,
         item.yearsCount,
         `"${item.latestYear}"`,
-        `"${item.overallStatusLabel.replace(/[✓⚠]/g, '').trim()}"`,
+        `"${item.overallStatusLabel.trim()}"`,
         item.totalPenalty || 0,
       ].join(',')),
     ]
@@ -286,7 +286,7 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
         icon="receipt_long"
         tone="rose"
         title="الحسابات الختامية"
-        subtitle="متابعة ميزانيات وسجلات الحسابات الختامية وضرائب الشركات"
+        subtitle="الميزانيات وضرائب الشركات"
         actions={
           <>
 <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
@@ -624,7 +624,7 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
                   </div>
 
                   <div style={{ fontSize: 'var(--fs-1)', color: 'var(--text-2)' }}>
-                    سنة الميزانية: <strong>{item.requiredYear}</strong> — الموعد: <strong>07/10/{item.requiredYear}</strong>
+                    سنة الميزانية: <strong>{item.requiredYear}</strong>، الموعد: <strong>07/10/{item.requiredYear}</strong>
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '8px', borderTop: '1px solid var(--line-soft)' }}>

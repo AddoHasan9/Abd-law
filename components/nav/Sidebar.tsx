@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, useCallback } from 'react'
+import { useEffect, useRef, useState, useCallback } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname, useSearchParams } from 'next/navigation'
@@ -105,136 +105,72 @@ export default function Sidebar({
     return pathname === base || (base !== '/' && pathname.startsWith(base + '/'))
   }
 
-  const renderLeaf = (leaf: NavLeaf, sub: boolean) => {
-    const active = isActive(leaf)
-    return (
-      <Link
-        key={leaf.key}
-        href={leaf.href}
-        onClick={onNavigate}
-        className={`nav-item${sub ? ' sub' : ' hover:-translate-x-0.5'} transition duration-150`}
-        aria-current={active ? 'page' : undefined}
-        title={leaf.label}
-      >
-        {sub && (
-          <span className="nav-tree-node">
-            <span className="nav-tree-dot" />
-          </span>
-        )}
-        {!sub && leaf.icon && <Icon name={leaf.icon} className="icon shrink-0" />}
-        <span className="truncate flex-1 text-right">{leaf.label}</span>
-      </Link>
-    )
+  // المؤشر المنزلق: يتبع العنصر تحت الفأرة أو المختار بلوحة المفاتيح
+  const links = useRef<HTMLDivElement>(null)
+  const glide = useRef<HTMLSpanElement>(null)
+  const moveGlide = (e: React.SyntheticEvent) => {
+    const item = (e.target as HTMLElement).closest<HTMLElement>('.nav-item'), box = links.current, g = glide.current
+    if (!item || !box || !g) return
+    let y = 0
+    for (let n: HTMLElement | null = item; n && n !== box; n = n.offsetParent as HTMLElement | null) y += n.offsetTop
+    g.style.height = `${item.offsetHeight}px`
+    g.style.transform = `translateY(${y}px)`
+    g.classList.add('is-on')
   }
+
+  const renderLeaf = (leaf: NavLeaf) => (
+    <Link key={leaf.key} href={leaf.href} onClick={onNavigate} className="nav-item" aria-current={isActive(leaf) ? 'page' : undefined} title={leaf.label}>
+      {leaf.icon && <Icon name={leaf.icon} />}
+      <span>{leaf.label}</span>
+    </Link>
+  )
 
   const renderGroup = (g: NavGroup) => {
     const items = g.items.filter(visible)
     if (!items.length) return null
+    const body = items.map(renderLeaf)
+    if (!g.label) return <div className="nav-group" key={g.key}>{body}</div>
 
-    const shut = ready && !!g.label && closed.has(g.key)
-    const body = items.map(i => renderLeaf(i, !!g.href))
-
-    if (!g.label) {
-      return <div className="nav-group" key={g.key}>{body}</div>
-    }
-
+    const shut = ready && closed.has(g.key)
     return (
       <div className="nav-group" key={g.key}>
-        {g.href ? (
-          <div className="nav-head-row group">
-            <Link
-              href={g.href}
-              onClick={onNavigate}
-              className="nav-item nav-item-head transition duration-150 hover:-translate-x-0.5"
-              title={g.label}
-              aria-current={
-                pathname === g.href && !typeParam ? 'page' : undefined
-              }
-            >
-              {g.icon && <Icon name={g.icon} className="icon shrink-0" />}
-              <span className="truncate flex-1 text-right">{g.label}</span>
-            </Link>
-            <button
-              type="button"
-              className="nav-toggle transition-transform duration-150 hover:scale-105 cursor-pointer"
-              onClick={() => toggle(g.key)}
-              aria-expanded={!shut}
-              aria-label={`طيّ ${g.label}`}
-            >
-              <Icon name="chev" className={`icon chev transition-transform duration-200 ${shut ? 'rotate-90' : 'rotate-0'}`} />
-            </button>
-          </div>
-        ) : (
-          // نفس شكل رأس «القسم التجاري» (أيقونة + اسم + سهم طي) — كان عنواناً رمادياً صغيراً بشكل مختلف
-          <button
-            type="button"
-            className="nav-item nav-item-head nav-head-btn transition duration-150 cursor-pointer"
-            title={g.label}
-            onClick={() => toggle(g.key)}
-            aria-expanded={!shut}
-          >
-            {g.icon && <Icon name={g.icon} className="icon shrink-0" />}
-            <span className="truncate flex-1 text-right">{g.label}</span>
-            <span className="nav-toggle" aria-hidden>
-              <Icon name="chev" className={`icon chev transition-transform duration-200 ${shut ? 'rotate-90' : 'rotate-0'}`} />
-            </span>
-          </button>
-        )}
-
-        <div className={`nav-body${shut ? '' : ' open'}`}>
-          <div className={g.href ? 'nav-sub' : undefined}>{body}</div>
+        <div className="nav-head">
+          {g.href
+            ? <Link href={g.href} onClick={onNavigate} className="nav-item" title={g.label} aria-current={pathname === g.href && !typeParam ? 'page' : undefined}><span>{g.label}</span></Link>
+            : <button type="button" className="nav-item" onClick={() => toggle(g.key)} tabIndex={-1}><span>{g.label}</span></button>}
+          <button type="button" className="nav-toggle" onClick={() => toggle(g.key)} aria-expanded={!shut} aria-label={`${shut ? 'فتح' : 'طي'} ${g.label}`}><Icon name="chev" /></button>
         </div>
+        <div className={`nav-body${shut ? '' : ' open'}`}><div>{body}</div></div>
       </div>
     )
   }
 
   return (
-    <aside id="sidebar" className="transition-all duration-300">
-      {/* Brand Header with Refined Luxury Styling */}
-      <div className="side-head group cursor-default">
-        <div className="w-[38px] h-[38px] rounded-lg bg-gradient-to-br from-white/10 to-white/[0.03] border border-white/15 p-1 flex items-center justify-center shadow-card group-hover:scale-105 group-hover:border-[color:color-mix(in_srgb,var(--accent)_50%,transparent)] transition-all duration-300 flex-none overflow-hidden">
-          <Image
-            src="/logo.png"
-            alt="شعار مكتب المحامي عبدالحسن الخزرجي"
-            width={34}
-            height={34}
-            className="w-full h-full object-contain"
-            priority
-          />
-        </div>
-        <div className="flex-1 min-w-0 pr-0.5">
-          <div className="side-name tracking-tight font-medium text-ui text-[var(--text)] leading-snug">
-            مكتب المحامي عبدالحسن الخزرجي
-          </div>
-          <div className="side-role text-xs text-[var(--text-3)] font-medium mt-0.5 tracking-wide">
-            للمحاماة والاستشارات القانونية
-          </div>
+    <aside id="sidebar">
+      <div className="side-head">
+        <span className="side-logo"><Image src="/logo.png" alt="" width={32} height={32} priority /></span>
+        <div className="side-id">
+          <b title="مكتب المحامي عبدالحسن الخزرجي">مكتب المحامي عبدالحسن الخزرجي</b>
+          <span>للمحاماة والاستشارات القانونية</span>
         </div>
         {onToggleCollapse && (
-          <button
-            type="button"
-            className="side-collapse"
-            onClick={onToggleCollapse}
-            aria-label={collapsed ? 'توسيع القائمة' : 'طي القائمة'}
-            title={collapsed ? 'توسيع القائمة' : 'طي القائمة'}
-            aria-expanded={!collapsed}
-          >
-            <Icon name="chev" className="icon" />
+          <button type="button" className="side-collapse" onClick={onToggleCollapse} aria-label={collapsed ? 'توسيع القائمة' : 'طي القائمة'} title={collapsed ? 'توسيع القائمة' : 'طي القائمة'} aria-expanded={!collapsed}>
+            <Icon name="chev" />
           </button>
         )}
       </div>
 
       <nav className="side-nav" aria-label="أقسام التطبيق">
-        {NAV.map(renderGroup)}
-        <DeadlineCard deadlines={deadlines} item={deadline} />
-        <button
-          type="button"
-          className="nav-item side-help hover:-translate-x-0.5 transition duration-150"
-          onClick={() => { window.dispatchEvent(new Event('open-help')); onNavigate?.() }}
-        >
-          <Icon name="info" className="icon shrink-0" />
-          <span className="truncate flex-1 text-right">دليل الاستخدام</span>
-        </button>
+        <div className="side-links" ref={links} onMouseOver={moveGlide} onFocus={moveGlide} onMouseLeave={() => glide.current?.classList.remove('is-on')}>
+          <span className="nav-glide" ref={glide} aria-hidden />
+          {NAV.map(renderGroup)}
+        </div>
+        <div className="side-foot">
+          <DeadlineCard deadlines={deadlines} item={deadline} />
+          <button type="button" className="nav-item side-help" title="دليل الاستخدام" onClick={() => { window.dispatchEvent(new Event('open-help')); onNavigate?.() }}>
+            <Icon name="info" /><span>دليل الاستخدام</span>
+          </button>
+        </div>
       </nav>
     </aside>
   )

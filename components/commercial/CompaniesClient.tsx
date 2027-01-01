@@ -206,9 +206,9 @@ export default function CompaniesClient({ initialCompanies, clearances = [] }: P
             justifyContent: 'space-between',
           }}
         >
-          <span>✓ {notification}</span>
+          <span>{notification}</span>
           <button type="button" onClick={() => setNotification(null)} style={{ border: 'none', background: 'none', color: 'var(--ok)', cursor: 'pointer', fontWeight: 700 }}>
-            ✕
+            <Icon name="x" />
           </button>
         </div>
       )}
@@ -217,7 +217,7 @@ export default function CompaniesClient({ initialCompanies, clearances = [] }: P
         icon="corporate_fare"
         tone="amber"
         title="تأسيس الشركات"
-        subtitle="متابعة شاملة لكافة مراحل تأسيس الشركات وسير العمل والودائع المصرفية"
+        subtitle="مراحل التأسيس والوديعة لكل شركة"
         actions={
           <>
 {canCreateCompany && (
@@ -319,15 +319,11 @@ export default function CompaniesClient({ initialCompanies, clearances = [] }: P
               <article
                 key={co.id}
                 className={`co-card ${isEstablished ? 'is-est' : co.lacks ? 'is-lack' : 'is-forming'}`}
-                role="button"
-                tabIndex={0}
-                aria-label={`فتح تفاصيل ${co.name}`}
                 onClick={() => handleCardClick(co)}
-                onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleCardClick(co) } }}
               >
                 <header className="co-card-head">
                   <div className="min-w-0">
-                    <h3 title={co.name}>{co.name}</h3>
+                    <h3 title={co.name}><button type="button" className="co-open" onClick={e => { e.stopPropagation(); handleCardClick(co) }}>{co.name}</button></h3>
                     <p className="co-card-meta">
                       <span className="num">{co.task_no ?? '—'}</span>
                       <span aria-hidden>·</span>

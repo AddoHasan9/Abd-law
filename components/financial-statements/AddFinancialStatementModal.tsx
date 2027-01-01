@@ -356,7 +356,7 @@ export default function AddFinancialStatementModal({
 
             {successMsg && (
               <div style={{ padding: '12px 16px', background: 'var(--ok-soft)', border: '1px solid var(--ok)', borderRadius: 'var(--r-sm)', color: 'var(--ok)', fontSize: 'var(--fs-2)', fontWeight: 500 }}>
-                ✓ {successMsg}
+                {successMsg}
               </div>
             )}
 
@@ -420,7 +420,7 @@ export default function AddFinancialStatementModal({
                       borderRadius: 'var(--r-xs)',
                     }}
                   >
-                    ✓ مسجلة بالنظام
+                    مسجلة بالنظام
                   </span>
                 )}
                 {!selectedCompany && companySearch.trim() && (
@@ -737,7 +737,7 @@ export default function AddFinancialStatementModal({
                             gap: '4px',
                           }}
                         >
-                          ✕ حذف هذه السنة
+                          حذف هذه السنة
                         </button>
                       )}
                     </div>

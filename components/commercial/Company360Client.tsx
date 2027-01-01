@@ -275,7 +275,7 @@ export default function Company360Client({
     const res = await launchDepositWorkflowAction(company.id)
     setLoading(false)
     if (res.success) {
-      setMsg({ type: 'ok', text: '✓ تم إطلاق مسار الوديعة بنجاح! جاري الانتقال لقسم إطلاق الوديعة...' })
+      setMsg({ type: 'ok', text: 'تم إطلاق مسار الوديعة بنجاح! جاري الانتقال لقسم إطلاق الوديعة...' })
       setTimeout(() => {
         router.push(`/commercial/deposits?company=${company.id}`)
         void checkClearance(company.id)
@@ -409,7 +409,7 @@ export default function Company360Client({
       {/* Top Navigation & RBAC Notice */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
         <Link href="/commercial/companies" style={{ color: 'var(--text-3)', fontSize: 'var(--fs-2)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <span>← العودة لقائمة الشركات</span>
+          <span>العودة لقائمة الشركات</span>
         </Link>
         <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
           {/* معاملة التأسيس الجارية فقط، لا الشركات المؤسسة */}
@@ -445,7 +445,7 @@ export default function Company360Client({
                 <span>رقم المهمة: <strong>{company.task_no || '—'}</strong></span>
                 <span>المسؤول عن الشركة: <strong>{personInCharge}</strong></span>
                 <span>رأس المال: <strong>{formatMoney(company.capital || 0)}</strong></span>
-                <span>تثبيت الحسابات: <strong>{isFsEnabled ? 'مكلّف ✓' : 'غير مكلّف'}</strong></span>
+                <span>تثبيت الحسابات: <strong>{isFsEnabled ? 'مكلّف' : 'غير مكلّف'}</strong></span>
               </div>
             </div>
           </div>
@@ -502,7 +502,7 @@ export default function Company360Client({
               const has = ids.some(x => x.id_type === cat.type)
               return (
                 <span key={cat.type} style={{ fontSize: 'var(--fs-1)', color: has ? 'var(--ok)' : 'var(--text-3)' }}>
-                  {has ? '✓' : '✗'} {cat.label}
+                  <Icon name={has ? 'tick' : 'x'} /> {cat.label}
                 </span>
               )
             })}
@@ -517,7 +517,7 @@ export default function Company360Client({
             <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
               {[...taxAssessments].sort((a, b) => b.year - a.year).map(t => (
                 <span key={t.id} style={{ fontSize: 'var(--fs-1)', color: t.status === 'tax_cleared' ? 'var(--ok)' : 'var(--accent)', fontWeight: 500 }}>
-                  {t.status === 'tax_cleared' ? '✓' : '⟳'} سنة {t.year} {t.status === 'tax_cleared' ? '(براءة ذمة)' : '(قيد الإجراء)'}
+                  سنة {t.year} {t.status === 'tax_cleared' ? '(براءة ذمة)' : '(قيد الإجراء)'}
                 </span>
               ))}
             </div>
@@ -612,7 +612,7 @@ export default function Company360Client({
             <div style={{ padding: '16px', background: 'var(--surface-2)', border: '1px solid var(--line-soft)', borderRadius: 'var(--r-sm)' }}>
               <div style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>المدير المفوض الحالي (النشط)</div>
               <div style={{ fontSize: 'var(--fs-4)', fontWeight: 700, color: 'var(--text)', marginTop: '4px' }}>{managerLabel}</div>
-              <div style={{ fontSize: 'var(--fs-1)', color: 'var(--ok)', marginTop: '4px' }}>✓ مسجّل</div>
+              <div style={{ fontSize: 'var(--fs-1)', color: 'var(--ok)', marginTop: '4px' }}>مسجّل</div>
             </div>
 
             {activeManagerObj && (

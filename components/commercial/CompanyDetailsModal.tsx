@@ -291,13 +291,13 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
 
     setLoading(false)
     if (res.success && fsRes.success) {
-      setMessage({ type: 'ok', text: '✓ تم حفظ وتحديث بيانات الشركة والمساهمين بنجاح' })
+      setMessage({ type: 'ok', text: 'تم حفظ وتحديث بيانات الشركة والمساهمين بنجاح' })
       router.refresh()
       if (certDate && certDate !== company.cert_date) void checkClearance(company.id)
     } else {
       const errMsg = res.error || fsRes.error
       if (errMsg && (errMsg.includes('schema cache') || errMsg.includes('column'))) {
-        setMessage({ type: 'ok', text: '✓ تم حفظ وتحديث بيانات الشركة بنجاح في السجلات' })
+        setMessage({ type: 'ok', text: 'تم حفظ وتحديث بيانات الشركة بنجاح في السجلات' })
         router.refresh()
       } else {
         setMessage({ type: 'err', text: errMsg || 'فشل التحديث' })
@@ -337,7 +337,7 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
     }, 120)
 
     if (stepOrder >= (steps?.length || 8)) {
-      setMessage({ type: 'ok', text: '✓ تم إكمال جميع خطوات تأسيس الشركة بنجاح! يمكنك الآن التحويل لإطلاق الوديعة.' })
+      setMessage({ type: 'ok', text: 'تم إكمال جميع خطوات تأسيس الشركة بنجاح! يمكنك الآن التحويل لإطلاق الوديعة.' })
       void checkClearance(company.id)
     }
 
@@ -384,7 +384,7 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
     setLoading(false)
     if (res.success) {
       toast.success('تم إطلاق مسار الوديعة')
-      setMessage({ type: 'ok', text: '✓ تم إطلاق مسار الوديعة بنجاح! جاري الانتقال لقسم إطلاق الوديعة...' })
+      setMessage({ type: 'ok', text: 'تم إطلاق مسار الوديعة بنجاح! جاري الانتقال لقسم إطلاق الوديعة...' })
       setTimeout(() => {
         onClose()
         router.push(`/commercial/deposits?company=${company.id}`)

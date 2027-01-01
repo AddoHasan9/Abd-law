@@ -225,7 +225,7 @@ export async function uploadCompanyBarcodeAction(stageId: string, companyId: str
       await logTimelineEvent({
         company_id: companyId,
         event_type: 'deposit_released',
-        title: 'تم إطلاق الوديعة بنجاح واستكمال رفع الباركود — أصبحت ضمن الشركات المؤسسة',
+        title: 'تم إطلاق الوديعة بنجاح واستكمال رفع الباركود، أصبحت ضمن الشركات المؤسسة',
         related_link: '/commercial/companies-registry',
       })
 

@@ -167,7 +167,7 @@ export default function PdfEditor() {
           <div className="tool-bar">
             <div className="min-w-0">
               <p className="font-bold text-sm truncate">{name}</p>
-              <p className="text-xs text-[var(--text-3)] num">{pages.length} صفحة{sel.length ? ` — محدد ${sel.length}` : ''}</p>
+              <p className="text-xs text-[var(--text-3)] num">{pages.length} صفحة{sel.length ? `، محدد ${sel.length}` : ''}</p>
             </div>
             <div className="tool-bar-actions">
               {sel.length > 0 ? (

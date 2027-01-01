@@ -52,9 +52,9 @@ export async function POST(req: Request) {
     const title = r.title
     // التفاصيل بأسطر واضحة: الموعد، ثم الملاحظات، ثم التكرار (تذكير المهمة: تفاصيله جاهزة)
     const body = r.task_id || r.case_id || r.clearance_id ? (r.notes || '') : [
-      `⏰ الموعد ${timeTxt}`,
-      r.notes?.trim() ? `📝 ${r.notes.trim()}` : '',
-      rep ? `🔁 ${rep}${rule === 'every5' ? ' — اضغط لإيقافه' : ''}` : '',
+      `الموعد ${timeTxt}`,
+      r.notes?.trim() ? `${r.notes.trim()}` : '',
+      rep ? `${rep}${rule === 'every5' ? '، اضغط لإيقافه' : ''}` : '',
     ].filter(Boolean).join('\n')
     // المستلم: المحامي المسؤول، وإلا صاحب التذكير، وإلا الجميع (تذكيرات قديمة بلا مالك)
     const target: string | null = r.assignee_id || r.owner_id || null

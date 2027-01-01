@@ -6,7 +6,7 @@
 .kpi-card {
   position: relative; display: grid; grid-template-columns: 1fr auto; grid-template-areas: "label icon" "value value" "hint hint";
   row-gap: 2px; padding: 16px 16px; min-width: 0;
-  background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--r-lg);
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg);
   color: inherit; text-decoration: none;
   transition: border-color .15s ease, box-shadow .2s ease, transform .15s ease;
 }
@@ -70,8 +70,6 @@
    بطاقة المؤشر الموحّدة: ألوان حسب القسم (الأيقونة والرقم)
    ============================================================ */
 .kpi-card { font: inherit; text-align: start; cursor: pointer; width: 100%; }
-@media (hover: hover) {
-}
 /* البطاقة المحددة كفلتر */
 .kpi-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 1023px) { .kpi-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -91,7 +89,7 @@
 .co-card {
   --tone: var(--text-2);
   position: relative; display: flex; flex-direction: column; gap: 12px; padding: 16px 16px; min-width: 0; height: 100%;
-  background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--r-lg); cursor: pointer;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); cursor: pointer;
   border-top: 3px solid var(--tone);
   transition: border-color .15s ease, box-shadow .2s ease, transform .15s ease;
 }
@@ -242,7 +240,7 @@
   table.stackable tr {
     display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px;
     padding: 12px 16px; border-radius: var(--r-lg);
-    background: var(--surface); border: 1px solid var(--line-soft) !important;
+    background: var(--surface); border: 1px solid var(--line) !important;
     box-shadow: var(--sh-card);
   }
   table.stackable td {
@@ -286,7 +284,7 @@
   --rem-tone: var(--line);
   display: flex; align-items: center; gap: 12px; min-width: 0;
   padding: 8px 12px 8px 8px;
-  background: var(--surface); border: 1px solid var(--line-soft);
+  background: var(--surface); border: 1px solid var(--line);
   border-inline-start: 3px solid var(--rem-tone);
   border-radius: var(--r-sm);
   transition: background-color .15s ease;
@@ -326,7 +324,7 @@
 .id-actions { display: inline-flex; align-items: center; gap: 4px; }
 .id-icon-btn {
   width: 32px; height: 32px; display: grid; place-items: center; border-radius: var(--r-sm);
-  border: 1px solid var(--line-soft); background: var(--surface); color: var(--text-2); cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface); color: var(--text-2); cursor: pointer;
   transition: background-color .15s ease, color .15s ease, border-color .15s ease;
 }
 .id-icon-btn .material-symbols-outlined { font-size: var(--fs-4); }
@@ -335,7 +333,6 @@
 @media (pointer: coarse) { .id-icon-btn { width: 38px; height: 38px; } }
 
 /* «دليل الاستخدام» في الشريط الجانبي (بدل الزر العائم) */
-.side-help { width: 100%; border: 0; background: none; font-family: inherit; cursor: pointer; margin-top: 8px; }
 /* اختصارات لوحة المفاتيح لا معنى لها على اللمس */
 @media (pointer: coarse) { .kbd { display: none !important; } }
 /* شرائح الأسبوع/الشهر/السنة: مسافة ثابتة بين الكلمة والرقم */
@@ -359,8 +356,8 @@
 .att-drop:hover { border-color: var(--text-2); background: color-mix(in srgb, var(--text-2) 5%, var(--surface)); }
 .att-drop small { font-size: var(--fs-1); font-weight: 500; color: var(--text-3); }
 .att-drop:disabled { opacity: .6; cursor: wait; }
-.att-file { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--r-sm); border: 1px solid var(--line-soft); background: var(--surface); }
-.att-thumb { width: 56px; height: 56px; flex: none; border-radius: var(--r-sm); overflow: hidden; border: 1px solid var(--line-soft); background: var(--surface-2); display: grid; place-items: center; cursor: zoom-in; padding: 0; }
+.att-file { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--surface); }
+.att-thumb { width: 56px; height: 56px; flex: none; border-radius: var(--r-sm); overflow: hidden; border: 1px solid var(--line); background: var(--surface-2); display: grid; place-items: center; cursor: zoom-in; padding: 0; }
 .att-thumb img { width: 100%; height: 100%; object-fit: cover; }
 .att-thumb .material-symbols-outlined { font-size: var(--fs-6); color: var(--bad); }
 .att-meta { flex: 1; min-width: 0; }
@@ -409,7 +406,7 @@
 @media (max-width: 760px) { .bx-s3, .bx-s6 { grid-column: span 12; } .bx, .bx-grid { gap: 16px; } }
 
 .bx-card {
-  background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--r-lg); padding: 16px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px;
   display: flex; flex-direction: column; gap: 16px; min-width: 0;
   animation: bx-rise .55s cubic-bezier(.2, .8, .2, 1) both;
   transition: transform .22s cubic-bezier(.2, .8, .2, 1), box-shadow .22s ease;
@@ -451,7 +448,7 @@
 
 /* أحدث المعاملات */
 .bx-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-.bx-pill { font: inherit; cursor: pointer; min-height: 34px; padding: 0 12px; border-radius: var(--r-full); font-size: var(--fs-2); font-weight: 500; border: 1px solid var(--line-soft); background: var(--surface); color: var(--text-2); display: inline-flex; align-items: center; gap: 8px; transition: background-color .18s ease, color .18s ease, border-color .18s ease; }
+.bx-pill { font: inherit; cursor: pointer; min-height: 34px; padding: 0 12px; border-radius: var(--r-full); font-size: var(--fs-2); font-weight: 500; border: 1px solid var(--line); background: var(--surface); color: var(--text-2); display: inline-flex; align-items: center; gap: 8px; transition: background-color .18s ease, color .18s ease, border-color .18s ease; }
 .bx-pill:hover { background: var(--surface-2); }
 .bx-pill.is-on { background: var(--sel); border-color: var(--sel-line); color: var(--on-sel); }
 .bx-pill i { font-style: normal; font-size: var(--fs-1); opacity: .75; }
@@ -476,7 +473,7 @@
 
 /* الإجراءات السريعة */
 .bx-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.bx-action { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 12px; border-radius: var(--r-sm); border: 1px solid var(--line-soft); background: var(--surface-2); color: var(--text); font-size: var(--fs-3); font-weight: 500; text-decoration: none; transition: background-color .18s ease, transform .12s ease, border-color .18s ease; }
+.bx-action { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 12px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font-size: var(--fs-3); font-weight: 500; text-decoration: none; transition: background-color .18s ease, transform .12s ease, border-color .18s ease; }
 .bx-action:hover { border-color: var(--text-2); background: var(--surface); }
 .bx-action:active { transform: scale(.98); }
 .bx-action .material-symbols-outlined { width: 34px; height: 34px; border-radius: var(--r-sm); display: grid; place-items: center; background: var(--tile); color: var(--on-tile); font-size: var(--fs-5); flex: none; }

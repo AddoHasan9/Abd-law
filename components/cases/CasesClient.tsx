@@ -85,7 +85,7 @@ export default function CasesClient({ initial, loadError }: { initial: LegalCase
 
   return (
     <div className="view">
-      <PageHeader icon="gavel" title="الدعاوي" subtitle="دعاوي الموظفين وغيرها: الجلسات والمبالغ والأحكام" actions={addButton} />
+      <PageHeader icon="gavel" title="الدعاوي" subtitle="الجلسات والمبالغ والأحكام" actions={addButton} />
 
       <div className="tk">
         <div className="tk-toolbar">

@@ -169,7 +169,7 @@ export default function IDsClient({ companies = [], initialCompanyId }: Props) {
         icon="badge"
         tone="violet"
         title="الهويات والتراخيص"
-        subtitle="متابعة دورة حياة إصدار وتجديد هويات الغرفة التجارية، الهوية الضريبية، هوية المستورد، والتخطيط للشركات"
+        subtitle="الغرفة التجارية، الضريبة، المستورد، والتخطيط"
         actions={
           <>
 {/* 4 Dedicated ID Action Buttons */}

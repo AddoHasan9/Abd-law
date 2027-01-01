@@ -5,7 +5,7 @@
  */
 export class DbWriteError extends Error {
   constructor(public table: string, detail: string) {
-    super(`تعذّر الحفظ في قاعدة البيانات (${table}). حاول مجدداً — وإذا تكرر أرسل هذه الرسالة للدعم.`)
+    super(`تعذّر الحفظ في قاعدة البيانات (${table}). حاول مجدداً، وإذا تكرر أرسل هذه الرسالة للدعم.`)
     this.name = 'DbWriteError'
     console.error(`[DbWriteError] ${table}: ${detail}`)
   }

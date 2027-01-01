@@ -11,7 +11,7 @@ import CompaniesClient from '@/components/commercial/CompaniesClient'
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
 
-export const metadata = { title: 'تأسيس الشركات — مكتب المحامي عبد الحسن الخزرجي' }
+export const metadata = { title: 'تأسيس الشركات | مكتب المحامي عبد الحسن الخزرجي' }
 
 export default async function CompaniesPage() {
   const clearances = listClearanceRows().catch(() => [])

@@ -25,6 +25,8 @@ import TransactionEditModal from './transactions/TransactionEditModal'
 import AssignLawyerModal from './transactions/AssignLawyerModal'
 import TransactionsTable from './transactions/TransactionsTable'
 import TransactionCards from './transactions/TransactionCards'
+import { anchorMenu } from '@/lib/anchor'
+import { Icon } from '@/components/ui/Icon'
 
 const AddTransactionModal = dynamic(() => import('./AddTransactionModal'), { ssr: false })
 
@@ -99,23 +101,6 @@ export default function CommercialClient({ heading = 'المعاملات الت�
     setLocalRows(rows)
   }, [rows])
 
-  useEffect(() => {
-    function handleScrollOrResize() {
-      if (activeMenuTx) {
-        setActiveMenuTx(null)
-        setMenuCoords(null)
-      }
-    }
-    if (activeMenuTx) {
-      window.addEventListener('scroll', handleScrollOrResize, true)
-      window.addEventListener('resize', handleScrollOrResize)
-    }
-    return () => {
-      window.removeEventListener('scroll', handleScrollOrResize, true)
-      window.removeEventListener('resize', handleScrollOrResize)
-    }
-  }, [activeMenuTx])
-
   const triggerToast = (msg: string) => {
     setToastMsg(msg)
     setTimeout(() => setToastMsg(null), 4000)
@@ -186,15 +171,7 @@ export default function CommercialClient({ heading = 'المعاملات الت�
       setMenuCoords(null)
       return
     }
-    const rect = el.getBoundingClientRect()
-    const menuHeight = 240
-    const menuWidth = 210
-    let top = rect.bottom + 6
-    if (top + menuHeight > window.innerHeight - 12) top = Math.max(12, rect.top - menuHeight - 6)
-    let left = rect.left
-    if (left + menuWidth > window.innerWidth - 12) left = window.innerWidth - menuWidth - 12
-    if (left < 12) left = 12
-    setMenuCoords({ top, left })
+    setMenuCoords(anchorMenu(el, { width: 210, height: 240 }))
     setActiveMenuTx(t)
   }
 
@@ -336,7 +313,7 @@ export default function CommercialClient({ heading = 'المعاملات الت�
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-      <PageHeader icon="work" tone="indigo" title={heading} subtitle="كل المعاملات التجارية وحالاتها والمحامين المكلفين بها" />
+      <PageHeader icon="work" tone="indigo" title={heading} subtitle="الحالة والمسؤول عن كل معاملة" />
 
       {/* Toast Notification */}
       {toastMsg && (
@@ -407,7 +384,7 @@ export default function CommercialClient({ heading = 'المعاملات الت�
                 className="absolute left-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[var(--surface-3)] text-[var(--text-3)] hover:text-[var(--text)] text-xs flex items-center justify-center cursor-pointer"
                 title="مسح البحث"
               >
-                ✕
+                <Icon name="x" />
               </button>
             )}
           </div>

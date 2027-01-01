@@ -52,7 +52,7 @@ export function calculateFSState(
     const late = daysBetween(registrarDateSubmitted, deadlineDate)
     if (late <= 0) {
       registrarStatus = 'submitted'
-      registrarStatusLabel = 'تم التسليم لمسجل الشركات في الموعد ✓'
+      registrarStatusLabel = 'تم التسليم لمسجل الشركات في الموعد'
       registrarTagClass = 'tag-ok'
       penaltyAmount = 0
       daysLeft = 0
@@ -118,7 +118,7 @@ export function calculateFSState(
       taxStatus = 'submitted'
       taxDaysLeft = 0
       taxDaysLate = 0
-      taxStatusLabel = 'تم التسليم للضرائب في الموعد (قبل 31/7) ✓'
+      taxStatusLabel = 'تم التسليم للضرائب في الموعد (قبل 31/7)'
       taxTagClass = 'tag-ok'
     } else {
       taxStatus = 'submitted_late'
@@ -133,7 +133,7 @@ export function calculateFSState(
       taxDaysLate = 0
       if (taxDaysLeft <= 30) {
         taxStatus = 'due_soon'
-        taxStatusLabel = `مهلة الضرائب (31/7): متبقي ${taxDaysLeft} يوم ⚠️`
+        taxStatusLabel = `مهلة الضرائب (31/7): متبقي ${taxDaysLeft} يوم `
         taxTagClass = 'tag-warn'
       } else {
         taxStatus = 'pending'
@@ -159,21 +159,21 @@ export function calculateFSState(
 
   if (isFullySubmitted) {
     status = 'submitted'
-    statusLabel = penaltyAmount > 0 ? `مكتملة ومسلّمة للدائرتين (غرامة: ${formatMoney(penaltyAmount)})` : 'مكتملة ومسلّمة للدائرتين بنجاح ✓'
+    statusLabel = penaltyAmount > 0 ? `مكتملة ومسلّمة للدائرتين (غرامة: ${formatMoney(penaltyAmount)})` : 'مكتملة ومسلّمة للدائرتين بنجاح'
     tagClass = penaltyAmount > 0 ? 'tag-warn' : 'tag-ok'
   } else if (isRegistrarSubmitted && !isTaxSubmitted) {
     status = taxStatus === 'overdue' ? 'overdue' : 'pending'
-    statusLabel = `مسلّمة للمسجل — بانتظار تسليم الضرائب (${taxDaysLate > 0 ? `${taxDaysLate} يوم تأخير` : 'مهلة 31/7'})`
+    statusLabel = `مسلّمة للمسجل، بانتظار تسليم الضرائب (${taxDaysLate > 0 ? `${taxDaysLate} يوم تأخير` : 'مهلة 31/7'})`
     tagClass = taxStatus === 'overdue' ? 'tag-bad' : 'tag-warn'
   } else if (!isRegistrarSubmitted && isTaxSubmitted) {
     status = registrarStatus
-    statusLabel = `مسلّمة للضرائب — بانتظار مسجل الشركات (${daysLate > 0 ? `غرامة: ${formatMoney(penaltyAmount)}` : 'مهلة 7/10'})`
+    statusLabel = `مسلّمة للضرائب، بانتظار مسجل الشركات (${daysLate > 0 ? `غرامة: ${formatMoney(penaltyAmount)}` : 'مهلة 7/10'})`
     tagClass = registrarTagClass
   }
   else if (!isRegistrarSubmitted && !isTaxSubmitted && taxStatus === 'overdue' && registrarStatus !== 'penalty_running' && registrarStatus !== 'penalty_max') {
     // لم تُسلَّم لأي دائرة: تأخر الضرائب يظهر حتى لو كانت مهلة المسجل ما زالت قائمة
     status = 'overdue'
-    statusLabel = `متأخرة عن الضرائب ${taxDaysLate} يوم${daysLeft > 0 ? ` — ومهلة المسجل بعد ${daysLeft} يوم` : ''}`
+    statusLabel = `متأخرة عن الضرائب ${taxDaysLate} يوم${daysLeft > 0 ? `، ومهلة المسجل بعد ${daysLeft} يوم` : ''}`
     tagClass = 'tag-bad'
   }
 

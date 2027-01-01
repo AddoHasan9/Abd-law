@@ -66,7 +66,7 @@ export default function CompaniesRegistryClient({ companies = [] }: Props) {
         icon="domain"
         tone="emerald"
         title="سجل الشركات"
-        subtitle="المرجع الموحد للشركات المتأسسة والمسجلة بنظام المكتب — اضغط على أي شركة لفتح وتعديل أو حذف تفاصيلها"
+        subtitle="الشركات المؤسسة والمسجلة بالمكتب"
         actions={
           <>
 <div style={{ display: 'flex', gap: '12px' }}>

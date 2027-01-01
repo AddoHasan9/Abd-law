@@ -120,7 +120,7 @@ export default function AppShell({
             subtitle={subtitle}
             notifCount={notifCount}
             onMenu={() => setOpen(v => !v)}
-            onSearch={() => { /* البحث الشامل — يُبنى في مرحلة لاحقة */ }}
+            onSearch={() => { /* البحث الشامل، يُبنى في مرحلة لاحقة */ }}
           />
           <main id="view-root">
             <FSAlertBanner deadlines={deadlines} />

@@ -1,7 +1,7 @@
 import { Suspense } from 'react'
 import ResetPasswordForm from './ResetPasswordForm'
 
-export const metadata = { title: 'تعيين كلمة مرور جديدة — مكتب المحامي عبد الحسن الخزرجي' }
+export const metadata = { title: 'تعيين كلمة مرور جديدة | مكتب المحامي عبد الحسن الخزرجي' }
 
 export default function ResetPasswordPage() {
   return (

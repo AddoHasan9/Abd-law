@@ -112,9 +112,6 @@
     left: 0 !important;
     right: 0 !important;
     bottom: 0 !important;
-    width: 100vw !important;
-    /* dvh يحسب شريط المتصفح على الهاتف — يمنع قصّ أسفل النافذة */
-    height: 100dvh !important;
     z-index: 999999 !important;
     display: flex !important;
     align-items: center !important;
@@ -130,8 +127,6 @@
     left: 0 !important;
     right: 0 !important;
     bottom: 0 !important;
-    width: 100vw !important;
-    height: 100dvh !important;
     background: var(--scrim) !important;
     -webkit-backdrop-filter: blur(8px) !important;
     backdrop-filter: blur(8px) !important;
@@ -144,7 +139,7 @@
     z-index: 2 !important;
     width: 100% !important;
     max-width: min(var(--modal-max-w, 800px), 94vw) !important;
-    max-height: 90dvh !important;
+    max-height: 100% !important; /* من مساحة النافذة الأم، فلا تخرج عن الشاشة مع التكبير */
     display: flex !important;
     flex-direction: column !important;
     background: var(--surface) !important;
@@ -233,7 +228,7 @@
      ============================================================ */
   .card {
     background: var(--surface);
-    border: 1px solid var(--line-soft);
+    border: 1px solid var(--line);
     border-radius: var(--r-lg);
     color: var(--text);
     box-shadow: var(--sh-card);
@@ -404,7 +399,7 @@
   .tag-blue {
     background: var(--surface-3);
     color: var(--text-2);
-    border: 1px solid var(--line-soft);
+    border: 1px solid var(--line);
   }
 
   .tag-orange {
@@ -673,26 +668,6 @@
     #menu-btn {
       place-items: center;
       flex: none;
-    }
-
-    #sidebar {
-      inset-inline-start: -320px;
-      display: flex;
-      flex-direction: column;
-      background: rgba(255, 255, 255, 0.94);
-      -webkit-backdrop-filter: blur(40px) saturate(200%);
-      backdrop-filter: blur(40px) saturate(200%);
-    }
-
-    html[data-theme="dark"] #sidebar {
-      background: var(--m-reg);
-      -webkit-backdrop-filter: blur(40px) saturate(200%);
-      backdrop-filter: blur(40px) saturate(200%);
-      border-inline-end: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    body.side-open #sidebar {
-      inset-inline-start: 0;
     }
 
     body.side-open #side-veil {
@@ -1006,3 +981,7 @@ input.auth-input {
   line-height: 46px !important;
   border-radius: var(--r-sm) !important;
 }
+
+/* رمز دخول جديد */
+.pw-row { display: flex; gap: 8px; } .pw-row .input { flex: 1; min-width: 0; }
+.pw-show { display: block; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-2); text-align: center; font-size: var(--fs-5); font-weight: 700; letter-spacing: .04em; user-select: all; }

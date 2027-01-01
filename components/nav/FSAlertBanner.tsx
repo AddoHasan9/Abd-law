@@ -44,7 +44,7 @@ export function FSAlertBanner({ deadlines }: { deadlines: DeadlineItem[] }) {
           <span>
             {overdue.length > 0 && <>ختامية متأخرة: <b className="num">{overdue.length}</b> {overdue.some(d => (d.amount ?? 0) > 0) && <span className="fs-alert-more">(غرامة جارية)</span>}</>}
             {overdue.length > 0 && soon.length > 0 && ' · '}
-            {soon.length > 0 && <>تقترب مهلتها: <b className="num">{soon.length}</b><span className="fs-alert-more"> — أقربها بعد <b className="num">{soon[0].daysLeft}</b> يوم</span></>}
+            {soon.length > 0 && <>تقترب مهلتها: <b className="num">{soon.length}</b><span className="fs-alert-more">، أقربها بعد <b className="num">{soon[0].daysLeft}</b> يوم</span></>}
           </span>
         </div>
         <div className="fs-alert-actions">

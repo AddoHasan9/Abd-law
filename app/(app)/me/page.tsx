@@ -7,7 +7,7 @@ import { getNotificationsAction } from '../notifications/actions'
 import { sentNoticesAction } from '../notifications/notice-actions'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'مساحتي — مكتب المحامي عبدالحسن الخزرجي' }
+export const metadata = { title: 'مساحتي | مكتب المحامي عبدالحسن الخزرجي' }
 
 export default async function MyPage() {
   const me = (await getProfile())! // التخطيط يحوّل غير المسجّل إلى صفحة الدخول
@@ -18,7 +18,7 @@ export default async function MyPage() {
   ])
   return (
     <div className="view">
-      <PageHeader icon="person" title="مساحتي" subtitle={`${me.name} — مهامك ودعاويك وتنبيهات زملائك`} actions={<NudgeButton className="btn btn-primary" />} />
+      <PageHeader icon="person" title="مساحتي" subtitle={me.name} actions={<NudgeButton className="btn btn-primary" />} />
       <MySpace space={space} received={received.data.filter(n => n.sender_id)} sent={sent} officeFirst={me.role === 'manager'} />
     </div>
   )

@@ -4,7 +4,7 @@ import { ThemeToggle } from '@/components/auth/ThemeToggle'
 import { Icon } from '@/components/ui/Icon'
 import { FadeInStagger } from '@/components/ui/FadeInStagger'
 
-export const metadata = { title: 'تسجيل الدخول — مكتب المحامي عبدالحسن الخزرجي' }
+export const metadata = { title: 'تسجيل الدخول | مكتب المحامي عبدالحسن الخزرجي' }
 
 export default function LoginPage() {
   return (
@@ -48,7 +48,7 @@ export default function LoginPage() {
           </FadeInStagger>
           <div className="hz-login-foot">
             <Icon name="shield" className="h-4 w-4" aria-hidden />
-            <span>بإشراف إدارة المكتب — اتصال مشفّر ومحمي</span>
+            <span>بإشراف إدارة المكتب، اتصال مشفّر ومحمي</span>
           </div>
         </aside>
 

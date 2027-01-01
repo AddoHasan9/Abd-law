@@ -3,6 +3,8 @@
 /** معاينة باركود الشركة أو مستند الوديعة */
 import type { Dispatch, SetStateAction } from 'react'
 import type { CompanyWithWorkflow } from '@/types/database'
+import { Portal } from '@/components/ui/Portal'
+import { Icon } from '@/components/ui/Icon'
 
 interface Props {
   setBarcodePreviewOpen: Dispatch<SetStateAction<boolean>>
@@ -15,6 +17,7 @@ interface Props {
 
 export default function BarcodePreview({ setBarcodePreviewOpen, isBarcodePdf, company, barcodeUrl, handleDownloadBarcode, handleOpenBarcodeTab }: Props) {
   return (
+    <Portal>
     <div
       id="modal-root"
       className="on"
@@ -54,7 +57,7 @@ export default function BarcodePreview({ setBarcodePreviewOpen, isBarcodePdf, co
                 {isBarcodePdf ? 'معاينة مستند PDF الوديعة الرسمي' : 'معاينة باركود / QR الشركة الرسمي'}
               </h3>
               <span style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>
-                {company.name} — المحطة الرابعة لإطلاق الوديعة
+                {company.name}، المحطة الرابعة لإطلاق الوديعة
               </span>
             </div>
           </div>
@@ -64,7 +67,7 @@ export default function BarcodePreview({ setBarcodePreviewOpen, isBarcodePdf, co
             className="icon-btn"
             aria-label="إغلاق"
           >
-            ✕
+            <Icon name="x" />
           </button>
         </div>
 
@@ -128,5 +131,6 @@ export default function BarcodePreview({ setBarcodePreviewOpen, isBarcodePdf, co
         </div>
       </div>
     </div>
+    </Portal>
   )
 }

@@ -49,14 +49,14 @@ async function syncReminders(admin: Admin, c: LegalCase) {
       kind: 'session',
       due: session ? reminderDueFor(session.session_date, session.session_time, session.remind_before) : null,
       title: `جلسة: ${caseTitle(c)}`,
-      notes: session ? [caseTitle(c) !== c.subject ? `📁 ${c.subject}` : '', `⚖️ ${c.court || 'المحكمة غير محددة'}`, `📅 ${session.session_date}${session.session_time ? ` · ${hhmm(session.session_time)}` : ''}`, session.purpose ? `📝 ${session.purpose}` : ''] : [],
+      notes: session ? [caseTitle(c) !== c.subject ? `${c.subject}` : '', `${c.court || 'المحكمة غير محددة'}`, `${session.session_date}${session.session_time ? ` · ${hhmm(session.session_time)}` : ''}`, session.purpose ? `${session.purpose}` : ''] : [],
     },
     {
       kind: 'appeal',
       // قبل انتهاء المدة بثلاثة أيام، الساعة 9 صباحاً
       due: c.status === 'decided' && c.appeal_deadline ? reminderDueFor(c.appeal_deadline, '09:00', 3 * 1440) : null,
       title: `مدة الطعن: ${caseTitle(c)}`,
-      notes: [`⏳ آخر يوم للطعن ${c.appeal_deadline}`, c.case_no ? `📁 ${c.case_no}` : ''],
+      notes: [`آخر يوم للطعن ${c.appeal_deadline}`, c.case_no ? `رقم الدعوى ${c.case_no}` : ''],
     },
   ]
   for (const w of wanted) {

@@ -20,7 +20,7 @@ export function NudgeButton({ record = null, className, iconOnly = false }: Butt
     <button type="button" className={className || (iconOnly ? 'id-icon-btn nudge-ic' : 'btn btn-ghost btn-sm')} title={iconOnly ? LABEL : undefined} aria-label={LABEL}
       onKeyDown={e => e.stopPropagation()}
       onClick={e => { e.preventDefault(); e.stopPropagation(); window.dispatchEvent(new CustomEvent(EVENT, { detail: record })) }}>
-      <Icon name="send" />{!iconOnly && ` ${LABEL}`}
+      <Icon name="send" />{!iconOnly && <span>{LABEL}</span>}
     </button>
   )
 }

@@ -8,6 +8,9 @@ import type { NotificationItem, NotificationType } from '@/types/database'
 import { getCurrentUserProfile } from '@/lib/auth/require-permission'
 
 /** آخر إشعارات الموظف (العامة والخاصة به) مع حالة قراءته هو */
+/** الإشعارات القديمة محفوظة برموز تعبيرية؛ تُزال عند العرض فقط */
+const plain = (t: string) => t.replace(/[\p{Extended_Pictographic}\u2713\u2714\uFE0F]+ ?/gu, '').trim()
+
 async function visibleNotifications(userId: string): Promise<NotificationItem[]> {
   const list = () => createAdminClient()
     .from('notifications')
@@ -24,7 +27,7 @@ async function visibleNotifications(userId: string): Promise<NotificationItem[]>
   const seen = new Set<string>()
   return [...(waiting.data || []), ...(recent.data || [])]
     .filter(n => !seen.has(n.id) && seen.add(n.id))
-    .map(({ notification_reads, sender, ...n }) => ({ ...n, sender_name: sender?.name || null, is_read: notification_reads.length > 0 }))
+    .map(({ notification_reads, sender, ...n }) => ({ ...n, title: plain(n.title), description: n.description && plain(n.description), sender_name: sender?.name || null, is_read: notification_reads.length > 0 }))
     .sort((a, b) => b.created_at.localeCompare(a.created_at))
 }
 
@@ -77,7 +80,7 @@ export async function createNotificationAction(payload: {
 
     if (error) {
       console.error('createNotificationAction insert error:', error.message)
-      return { success: false, error: 'تعذر إتمام العملية — حاول مرة أخرى' }
+      return { success: false, error: 'تعذر إتمام العملية، حاول مرة أخرى' }
     }
 
     try {
@@ -104,7 +107,7 @@ export async function markNotificationReadAction(id: string) {
     return { success: true }
   } catch (err) {
     console.error('markNotificationReadAction error:', err)
-    return { success: false, error: 'تعذر تحديث الإشعار — حاول مرة أخرى' }
+    return { success: false, error: 'تعذر تحديث الإشعار، حاول مرة أخرى' }
   }
 }
 
@@ -121,6 +124,6 @@ export async function markAllNotificationsReadAction() {
     return { success: true }
   } catch (err) {
     console.error('markAllNotificationsReadAction error:', err)
-    return { success: false, error: 'تعذر تحديث الإشعارات — حاول مرة أخرى' }
+    return { success: false, error: 'تعذر تحديث الإشعارات، حاول مرة أخرى' }
   }
 }

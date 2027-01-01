@@ -109,7 +109,7 @@ export default function UserProfileModal({ isOpen, onClose, profile }: Props) {
     setLoading(false)
 
     if (res.success) {
-      setSuccess('تم تحديث الملف الشخصي بنجاح ✓')
+      setSuccess('تم تحديث الملف الشخصي بنجاح')
       if (avatarChanged && profile?.avatar_url) await fetch(profile.avatar_url, { cache: 'reload' }).catch(() => null)
       setTimeout(() => {
         if (avatarChanged) { window.location.reload(); return }

@@ -268,7 +268,7 @@ export default function ReminderModal({ isOpen, onClose, companies = [], editing
 
             <span style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)', lineHeight: 1.8 }}>
               {dueDate
-                ? `🔔 ${assigneeId ? `يصل تنبيه بصوت لأجهزة ${assignees.find(a => a.id === assigneeId)?.name || 'المحامي المختار'}` : 'يصلك تنبيه بصوت على أجهزتك المفعّلة'} ${dueTime ? `الساعة ${dueTime}` : 'الساعة 9:00 صباحاً'} بتوقيت بغداد${repeat !== 'none' ? '، ويتكرر تلقائياً' : ''}. ${isPrivate ? 'التذكير ظاهر لك وحدك.' : 'التذكير نفسه ظاهر للجميع.'}`
+                ? `${assigneeId ? `يصل تنبيه بصوت لأجهزة ${assignees.find(a => a.id === assigneeId)?.name || 'المحامي المختار'}` : 'يصلك تنبيه بصوت على أجهزتك المفعّلة'} ${dueTime ? `الساعة ${dueTime}` : 'الساعة 9:00 صباحاً'} بتوقيت بغداد${repeat !== 'none' ? '، ويتكرر تلقائياً' : ''}. ${isPrivate ? 'التذكير ظاهر لك وحدك.' : 'التذكير نفسه ظاهر للجميع.'}`
                 : 'بدون تاريخ يُحفظ التذكير كملاحظة بلا تنبيه. اختر تاريخاً (ووقتاً) لتصلك التنبيهات والتكرار.'}
             </span>
           </div>

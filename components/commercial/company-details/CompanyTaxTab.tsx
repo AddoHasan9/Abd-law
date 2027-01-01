@@ -27,7 +27,7 @@ export default function CompanyTaxTab({ taxAssessments }: Props) {
             className="btn btn-primary"
             style={{ fontSize: 'var(--fs-2)', padding: '8px 16px', fontWeight: 500, textDecoration: 'none' }}
           >
-            <span>فتح قسم التحاسب الضريبي ←</span>
+            <span>فتح قسم التحاسب الضريبي</span>
           </a>
         </div>
       </div>
@@ -98,7 +98,7 @@ export default function CompanyTaxTab({ taxAssessments }: Props) {
                     تحاسب سنة {t.year}
                   </strong>
                   {isCleared ? (
-                    <span className="tag tag-ok" style={{ fontSize: 'var(--fs-1)', fontWeight: 500 }}>✓ براءة ذمة صادرة</span>
+                    <span className="tag tag-ok" style={{ fontSize: 'var(--fs-1)', fontWeight: 500 }}>براءة ذمة صادرة</span>
                   ) : (
                     <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-accent/15 text-[var(--warn)] border border-accent/30 ">
                       <span className="w-3 h-3 border-2 border-accent/30 border-t-amber-400 rounded-full animate-spin flex-none" />

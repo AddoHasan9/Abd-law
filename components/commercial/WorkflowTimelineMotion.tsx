@@ -294,7 +294,7 @@ export default function WorkflowTimelineMotion({
             className="btn btn-primary w-full"
           >
             <Icon name="shield" className="w-5 h-5" />
-            <span>اكتمل التأسيس — إدخال بيانات الشهادة والتحويل لمسار إطلاق الوديعة ←</span>
+            <span>اكتمل التأسيس، إدخال بيانات الشهادة والتحويل لمسار إطلاق الوديعة</span>
           </button>
         </motion.div>
       )}

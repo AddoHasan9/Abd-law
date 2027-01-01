@@ -106,7 +106,7 @@ export default function TaskModal({ open, task, onClose, onSaved }: Props) {
   if (!mounted || !open) return null
   const remindHint = date && remind != null
     ? `يصل تنبيه بصوت ${REMIND_OPTIONS.find(o => o.value === remind)?.label === 'عند الموعد' ? 'عند موعد المهمة' : (REMIND_OPTIONS.find(o => o.value === remind)?.label || '')} ${time ? `(${time})` : '(الموعد الافتراضي 9:00)'} بتوقيت بغداد.`
-    : date ? 'بلا تنبيه — ستظهر المهمة في القائمة فقط.' : 'حدّد تاريخاً لتفعيل التنبيه.'
+    : date ? 'بلا تنبيه، ستظهر المهمة في القائمة فقط.' : 'حدّد تاريخاً لتفعيل التنبيه.'
 
   return createPortal(
     <div id="modal-root" className="on">
@@ -183,7 +183,7 @@ export default function TaskModal({ open, task, onClose, onSaved }: Props) {
                 <div className="tk-combo">
                   <input className="input" value={companyQuery} placeholder="ابحث باسم الشركة…" aria-label="ابحث عن شركة"
                     onChange={e => { setCompanyQuery(e.target.value); setCompanyId('') }} />
-                  {companyId && <span className="tk-picked">✓ مرتبطة</span>}
+                  {companyId && <span className="tk-picked">مرتبطة</span>}
                   {companyMatches.length > 0 && (
                     <ul className="tk-combo-list" role="listbox">
                       {companyMatches.map(c => (

@@ -15,7 +15,7 @@
 .cs-form { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; }
 .cs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .cs-grid .field { min-width: 0; }
-.cs-fieldset { margin: 0; padding: 12px 16px 16px; border: 1px solid var(--line-soft); border-radius: var(--r-lg); background: var(--surface-2); min-width: 0; }
+.cs-fieldset { margin: 0; padding: 12px 16px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface-2); min-width: 0; }
 .cs-fieldset legend { padding: 0 8px; font-size: var(--fs-2); font-weight: 500; color: var(--text); }
 
 .cs-fieldset .field + .cs-grid, .cs-fieldset .cs-grid + .field { margin-top: 12px; }
@@ -41,7 +41,7 @@
 .cs-next-info { display: flex; flex-direction: column; gap: 2px; font-size: var(--fs-2); color: var(--text-2); }
 .cs-next-info small, .cs-decision small { font-size: var(--fs-1); font-weight: 500; color: var(--text-2); }
 .cs-next-info b { font-size: var(--fs-4); font-weight: 700; color: var(--text); }
-.cs-panel { display: flex; flex-direction: column; gap: 12px; padding: 16px 16px; border: 1px solid var(--line-soft); border-radius: var(--r-lg); background: var(--surface); }
+.cs-panel { display: flex; flex-direction: column; gap: 12px; padding: 16px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
 .cs-panel .tk-label { margin: 0; }
 .cs-panel-foot { display: flex; gap: 8px; }
 .cs-decision { display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; border-radius: var(--r-lg); background: var(--surface-2); font-size: var(--fs-2); color: var(--text-2); }

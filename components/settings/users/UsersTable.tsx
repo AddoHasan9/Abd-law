@@ -2,11 +2,10 @@
 
 /** جدول المستخدمين */
 import type { UserRole } from '@/types/database'
-import type { Dispatch, SetStateAction } from 'react'
 import { formatDate } from '@/lib/constants'
 import type { ProfileWithStats } from '@/lib/data/profiles'
 
-const ROLE_BADGES: Record<UserRole, { label: string; badgeClass: string; desc: string }> = {
+export const ROLE_BADGES: Record<UserRole, { label: string; badgeClass: string; desc: string }> = {
   super_admin: {
     label: 'مدير النظام الأعلى',
     badgeClass: 'bg-[var(--surface-3)] text-[var(--text-2)] border border-[var(--line-soft)]',
@@ -36,12 +35,10 @@ const ROLE_BADGES: Record<UserRole, { label: string; badgeClass: string; desc: s
 
 interface Props {
   filteredProfiles: ProfileWithStats[]
-  activeMenuUser: ProfileWithStats | null
-  setActiveMenuUser: Dispatch<SetStateAction<ProfileWithStats | null>>
-  setMenuCoords: Dispatch<SetStateAction<{ top?: number; bottom?: number; right: number; } | null>>
+  onMenu: (user: ProfileWithStats, button: HTMLElement) => void
 }
 
-export default function UsersTable({ filteredProfiles, activeMenuUser, setActiveMenuUser, setMenuCoords }: Props) {
+export default function UsersTable({ filteredProfiles, onMenu }: Props) {
   return (
     <table className="stackable w-full text-right text-sm border-collapse">
       <thead>
@@ -135,24 +132,7 @@ export default function UsersTable({ filteredProfiles, activeMenuUser, setActive
                 <button
                   type="button"
                   className="w-8 h-8 rounded-md bg-[var(--surface-2)] border border-[var(--glass-border)] text-[var(--text)] hover:bg-[var(--surface-3)] transition flex items-center justify-center mx-auto cursor-pointer"
-                  onClick={e => {
-                    e.stopPropagation()
-                    if (activeMenuUser?.id === u.id) {
-                      setActiveMenuUser(null)
-                      setMenuCoords(null)
-                      return
-                    }
-                    const rect = e.currentTarget.getBoundingClientRect()
-                    const menuHeight = 240
-                    const menuWidth = 205
-                    let top = rect.bottom + 4
-                    if (top + menuHeight > window.innerHeight - 10) {
-                      top = Math.max(10, rect.top - menuHeight - 4)
-                    }
-                    const right = Math.max(12, Math.min(window.innerWidth - menuWidth - 12, window.innerWidth - rect.right))
-                    setMenuCoords({ top, right })
-                    setActiveMenuUser(u)
-                  }}
+                  onClick={e => { e.stopPropagation(); onMenu(u, e.currentTarget) }}
                   aria-label="خيارات المستخدم"
                 >
                   <span className="material-symbols-outlined text-xl">more_vert</span>

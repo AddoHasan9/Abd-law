@@ -35,12 +35,12 @@ async function syncReminder(admin: Admin, task: Task, resetAlert: boolean) {
     return
   }
   const lines = [
-    task.agency ? `🏛 ${task.agency}` : '',
-    `⏰ موعد المهمة ${hhmm(task.task_time) || '09:00'}`,
-    task.company_display ? `🏢 ${task.company_display}` : '',
+    task.agency ? `${task.agency}` : '',
+    `موعد المهمة ${hhmm(task.task_time) || '09:00'}`,
+    task.company_display ? `${task.company_display}` : '',
   ].filter(Boolean)
   const row = {
-    title: task.priority === 'urgent' ? `🔴 ${task.title}` : task.title,
+    title: task.priority === 'urgent' ? `${task.title}` : task.title,
     notes: lines.join('\n'),
     due_date: due.date,
     due_time: due.time,

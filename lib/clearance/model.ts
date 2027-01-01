@@ -76,10 +76,10 @@ export function reminderFor(c: Clearance, certDate: string | null, company: stri
   const later = (d: string) => (d > today ? d : today)
   const stage = stageOf(c, certDate, today)
   if (stage === 'receipt') {
-    return { due: later(certDate!), title: `وصل الأدلة الجنائية: ${company}`, notes: `🛡️ هاي الشركة بيها داخلية.\nاعمل الوصل باسم الشخص والشركة، وخذه وياك إلى إطلاق الوديعة.` }
+    return { due: later(certDate!), title: `وصل الأدلة الجنائية: ${company}`, notes: `هاي الشركة بيها داخلية.\nاعمل الوصل باسم الشخص والشركة، وخذه وياك إلى إطلاق الوديعة.` }
   }
   if (stage === 'letter') {
-    return { due: later(addDays(c.receipt_date!, 1)), title: `كتاب ${authorityLabel(c)}: ${company}`, notes: '🛡️ الوصل جاهز.\nخلّي موظف إطلاق الوديعة يعمل الكتاب، وسجّل تاريخه بالنظام.' }
+    return { due: later(addDays(c.receipt_date!, 1)), title: `كتاب ${authorityLabel(c)}: ${company}`, notes: 'الوصل جاهز.\nخلّي موظف إطلاق الوديعة يعمل الكتاب، وسجّل تاريخه بالنظام.' }
   }
   if (c.letter_date && !c.approved_date && c.required) {
     const first = addDays(c.letter_date, WAIT_MIN)
@@ -87,7 +87,7 @@ export function reminderFor(c: Clearance, certDate: string | null, company: stri
     return {
       due: later(next > first ? next : first),
       title: `راجع المسجل عن موافقة: ${company}`,
-      notes: `🛡️ الكتاب إلى ${authorityLabel(c)} بتاريخ ${c.letter_date}.\nالمدة القصوى المعتادة تنتهي ${addDays(c.letter_date, WAIT_MAX)}.`,
+      notes: `الكتاب إلى ${authorityLabel(c)} بتاريخ ${c.letter_date}.\nالمدة القصوى المعتادة تنتهي ${addDays(c.letter_date, WAIT_MAX)}.`,
     }
   }
   return null

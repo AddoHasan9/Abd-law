@@ -5,6 +5,7 @@ import { useState, useRef, useEffect, DragEvent, ChangeEvent } from 'react'
 import { showError } from '@/components/ui/ConfirmDialog'
 import { createPortal } from 'react-dom'
 import { useModalBodyLock } from '@/lib/hooks/useModalBodyLock'
+import { Icon } from '@/components/ui/Icon'
 
 interface Props {
   stageId: string
@@ -340,7 +341,7 @@ export default function BarcodeUploader({
               <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                 <span className="material-symbols-outlined text-[var(--ok)] text-base">verified</span>
                 <span style={{ fontSize: 'var(--fs-1)', fontWeight: 500, color: 'var(--ok)' }}>
-                  {isPdf ? 'مستند PDF الوديعة معتمد ✓' : 'باركود / QR الشركة معتمد ✓'}
+                  {isPdf ? 'مستند PDF الوديعة معتمد' : 'باركود / QR الشركة معتمد'}
                 </span>
               </div>
               <span style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>
@@ -512,7 +513,7 @@ export default function BarcodeUploader({
                 className="icon-btn"
                 aria-label="إغلاق"
               >
-                ✕
+                <Icon name="x" />
               </button>
             </div>
 

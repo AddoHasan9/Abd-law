@@ -405,7 +405,7 @@ export function ReminderItemCard({
               {repeatShort(item.repeat) && <span className="rem-repeat"><Mi n="repeat" />{repeatShort(item.repeat)}</span>}
             </>
           )}
-          {item.assignee_name && <span className="rem-who" title="المحامي المسؤول — يصله التنبيه"><Mi n="person" />{item.assignee_name}</span>}
+          {item.assignee_name && <span className="rem-who" title="المحامي المسؤول، يصله التنبيه"><Mi n="person" />{item.assignee_name}</span>}
           {item.company_id ? (
             <Link href={`/commercial/companies/${item.company_id}`} className="rem-co truncate" title={item.company_name || undefined}>
               {item.company_name || 'ملف الشركة'}
@@ -419,7 +419,7 @@ export function ReminderItemCard({
       <div className="rem-actions">
         <button type="button" onClick={onEdit} title="تعديل" aria-label="تعديل"><span className="material-symbols-outlined" aria-hidden>edit</span></button>
         {onStop && item.repeat && item.repeat !== 'none' && !item.is_completed && (
-          <button type="button" className="rem-stop" onClick={onStop} title="إيقاف التكرار والتنبيهات" aria-label="إيقاف التكرار والتنبيهات">⏹ إيقاف</button>
+          <button type="button" className="rem-stop" onClick={onStop} title="إيقاف التكرار والتنبيهات" aria-label="إيقاف التكرار والتنبيهات">إيقاف</button>
         )}
         <button type="button" onClick={onArchive} title={item.is_archived ? 'إلغاء الأرشفة' : 'أرشفة'} aria-label={item.is_archived ? 'إلغاء الأرشفة' : 'أرشفة'}><span className="material-symbols-outlined" aria-hidden>{item.is_archived ? 'unarchive' : 'archive'}</span></button>
         <button type="button" onClick={onDelete} title="حذف" aria-label="حذف" className="is-danger"><span className="material-symbols-outlined" aria-hidden>delete</span></button>

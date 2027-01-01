@@ -6,7 +6,7 @@ import Company360Client from '@/components/commercial/Company360Client'
 export const dynamic = 'force-dynamic'
 
 export const metadata = {
-  title: 'ملف الشركة الشامل 360 — القسم التجاري',
+  title: 'ملف الشركة الشامل 360 | القسم التجاري',
   description: 'إدارة ملف الشركة الشامل وسير العمل والهويات والحسابات الختامية والأرشيف',
 }
 

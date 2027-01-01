@@ -1,22 +1,16 @@
 'use client'
 
-/**
- * لوحة التحكم — أسلوب Bento
- * الترتيب حسب الأهمية: المؤشرات ← نشاط الأسبوع + المهل + التأسيس ← أحدث المعاملات + التذكيرات ← الفريق + الإجراءات السريعة.
- * البطاقة الأولى ملوّنة بلون الشعار؛ الباقي هادئ. الحركات تنطفئ مع «تقليل الحركة».
- */
+/** لوحة التحكم: الوقت والإضافة، أرقام الأقسام، المهل، المعاملات، التأسيس، النشاط، التذكيرات، الفريق */
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
-import { KpiCard } from '@/components/ui/KpiCard'
-import { FadeInStagger } from '@/components/ui/FadeInStagger'
 import { formatDate } from '@/lib/constants'
 import { getWorkflowStatusConfig } from '@/lib/workflow-status'
 import type { DashboardStats } from '@/lib/data/dashboard'
 import type { ProfileWithStats } from '@/lib/data/profiles'
 import type { Company } from '@/types/database'
 import RemindersWidget from './RemindersWidget'
-import ClockCard from './ClockCard'
-import HorizonHero from './HorizonHero'
+import Clock from './Clock'
+import QuickAdd from './QuickAdd'
 
 interface Props {
   stats: DashboardStats
@@ -36,13 +30,13 @@ export default function DashboardClient({ stats, profiles = [], companies = [] }
 
   // ── المؤشرات (البطاقة كلها رابط) ─────────────────────────────
   const urgentFS = stats.urgentDeadlines?.length || 0
-  const kpis = [
-    { label: 'الشركات المؤسسة', value: stats.establishedCompaniesCount ?? stats.totalCompaniesCount ?? 0, hint: 'دليل الشركات', icon: 'verified', href: '/commercial/companies-registry', tone: 'emerald' as const, featured: true },
-    { label: 'قيد التأسيس', value: stats.formingCompaniesCount ?? 0, hint: 'مسار التأسيس', icon: 'pending_actions', href: '/commercial/companies', tone: 'amber' as const },
-    { label: 'إطلاق الوديعة', value: stats.activeDepositsCount ?? 0, hint: 'مسار الودائع', icon: 'account_balance', href: '/commercial/deposits', tone: 'blue' as const },
-    { label: 'قسم المحدودة', value: stats.llcTransactionsCount ?? 0, hint: 'المعاملات النشطة', icon: 'history_edu', href: '/commercial/llc', tone: 'indigo' as const },
-    { label: 'الهويات', value: stats.totalIDsCount ?? 0, hint: 'مستورد وضريبة وغرفة', icon: 'badge', href: '/commercial/ids', tone: 'violet' as const },
-    { label: 'الحسابات الختامية', value: urgentFS, hint: urgentFS ? 'مهل قريبة تحتاج متابعة' : 'مهلة 7/10 السنوية', icon: 'receipt_long', href: '/commercial/financial-statements', tone: 'rose' as const, alert: urgentFS > 0 },
+  const figures = [
+    { label: 'الشركات المؤسسة', value: stats.establishedCompaniesCount ?? stats.totalCompaniesCount ?? 0, hint: 'بسجل الشركات', href: '/commercial/companies-registry' },
+    { label: 'قيد التأسيس', value: stats.formingCompaniesCount ?? 0, hint: 'شركات جارية', href: '/commercial/companies' },
+    { label: 'إطلاق الوديعة', value: stats.activeDepositsCount ?? 0, hint: 'ودائع مفتوحة', href: '/commercial/deposits' },
+    { label: 'قسم المحدودة', value: stats.llcTransactionsCount ?? 0, hint: 'معاملات نشطة', href: '/commercial/llc' },
+    { label: 'الهويات', value: stats.totalIDsCount ?? 0, hint: 'هويات مسجلة', href: '/commercial/ids' },
+    { label: 'الحسابات الختامية', value: urgentFS, hint: urgentFS ? 'مهل تحتاج متابعة' : 'لا مهل قريبة', href: '/commercial/financial-statements', late: urgentFS > 0 },
   ]
 
   // ── نشاط الأسبوع ─────────────────────────────────────────────
@@ -107,20 +101,14 @@ export default function DashboardClient({ stats, profiles = [], companies = [] }
 
   return (
     <div className="bx relative z-10">
-      {/* التحية + الإضافة السريعة (أسلوب Horizon) */}
-      {/* الحاسبة: التحية والإضافة يميناً والساعة يساراً بصف واحد؛ الهاتف: تحت بعض */}
-      <div className="hz-top">
-        <HorizonHero deadlinesCount={deadlinesTotal} />
-        <div className="ck-wrap"><ClockCard /></div>
-      </div>
+      <h1 className="sr-only">لوحة التحكم</h1>
+      <section className="day" aria-label="الوقت والإضافة السريعة"><Clock /><QuickAdd /></section>
 
-
-      {/* 1. المؤشرات — الأولى ملوّنة بلون الشعار */}
-      <FadeInStagger className="kpi-grid">
-        {kpis.map(k => (
-          <KpiCard key={k.href} label={k.label} value={k.value} icon={k.icon} tone={k.tone} hint={k.hint} href={k.href} alert={k.alert} featured={k.featured} />
+      <nav className="figures" aria-label="أرقام الأقسام">
+        {figures.map(f => (
+          <Link key={f.href} href={f.href} className={f.late ? 'is-late' : undefined}><span>{f.label}</span><b>{f.value}</b><small>{f.hint}</small></Link>
         ))}
-      </FadeInStagger>
+      </nav>
 
       <div className="bx-grid">
         {/* 2. المهل القريبة */}
@@ -181,14 +169,14 @@ export default function DashboardClient({ stats, profiles = [], companies = [] }
           ) : (
             <div className="bx-empty">لا توجد معاملات بهذا التصنيف</div>
           )}
-          <Link href="/commercial" className="bx-link" style={{ alignSelf: 'flex-start' }}>كل المعاملات ({recentTxs.length}) ←</Link>
+          <Link href="/commercial" className="bx-link" style={{ alignSelf: 'flex-start' }}>كل المعاملات ({recentTxs.length})</Link>
         </section>
 
         {/* 4. مسار التأسيس */}
         <section className="bx-card bx-s3 hz-col-form" style={{ animationDelay: '.2s' }} aria-labelledby="bx-form-h">
           <div className="bx-card-head">
             <h2 id="bx-form-h">مسار التأسيس</h2>
-            <Link href="/commercial/companies" className="bx-link">فتح ←</Link>
+            <Link href="/commercial/companies" className="bx-link">فتح</Link>
           </div>
           <div className="bx-ring">
             <svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true">
@@ -223,7 +211,7 @@ export default function DashboardClient({ stats, profiles = [], companies = [] }
               <h2 id="bx-week-h">نشاط هذا الأسبوع</h2>
               <small>المعاملات المسجّلة كل يوم · المجموع <span className="num">{weekTotal}</span></small>
             </div>
-            <Link href="/commercial" className="bx-link">كل المعاملات ←</Link>
+            <Link href="/commercial" className="bx-link">كل المعاملات</Link>
           </div>
           {weekTotal === 0 ? <div className="bx-empty">ما تسجّلت معاملات هذا الأسبوع</div> : (
           <div className="bx-week" role="img" aria-label={`المعاملات المسجّلة هذا الأسبوع: ${week.map(d => `${d.label} ${d.isFuture ? '—' : d.count}`).join('، ')}`}>

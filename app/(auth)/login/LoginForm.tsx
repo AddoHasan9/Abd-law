@@ -55,7 +55,7 @@ export default function LoginForm() {
         if (msg.includes('invalid login credentials')) {
           arError = 'البريد الإلكتروني أو كلمة المرور غير صحيحة'
         } else if (msg.includes('email not confirmed')) {
-          arError = 'لم يتم تفعيل هذا الحساب بعد — يرجى مراجعة إدارة المكتب'
+          arError = 'لم يتم تفعيل هذا الحساب بعد، يرجى مراجعة إدارة المكتب'
         }
         void showError(arError, 'تسجيل الدخول')
         return
@@ -264,7 +264,7 @@ export default function LoginForm() {
         {/* Security Trust Badge */}
         <div className="hz-lf-mfoot">
           <Icon name="shield" className="h-4 w-4" aria-hidden />
-          <span>اتصال مشفّر ومحمي • إدارة المكتب</span>
+          <span>اتصال مشفّر</span>
         </div>
       </FadeInStagger>
     </div>

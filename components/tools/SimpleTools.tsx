@@ -119,7 +119,7 @@ export function ImagesToPdf() {
               ))}
             </ol>
           )}
-          <FileDrop accept="image/*" multiple compact={files.length > 0} onFiles={add} title={files.length ? 'إضافة صور أخرى' : 'اختر الصور'} hint="JPG أو PNG أو WEBP — يمكن اختيار عدة صور" />
+          <FileDrop accept="image/*" multiple compact={files.length > 0} onFiles={add} title={files.length ? 'إضافة صور أخرى' : 'اختر الصور'} hint="JPG أو PNG أو WEBP، يمكن اختيار عدة صور" />
           <div className="tool-options">
             <Choice label="حجم الورقة" value={size} onChange={setSize} options={[
               { value: 'a4', label: 'A4' }, { value: 'fit', label: 'بحجم الصورة' },
@@ -184,7 +184,7 @@ export function MergePdf() {
                   <span className="tool-list-n num">{i + 1}</span>
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-medium text-ui">{f.file.name}</p>
-                    <p className="text-xs text-[var(--text-3)] num">{f.pages} صفحة — {formatBytes(f.file.size)}</p>
+                    <p className="text-xs text-[var(--text-3)] num">{f.pages} صفحة، {formatBytes(f.file.size)}</p>
                   </div>
                   <button type="button" className="tool-mini" aria-label="تقديم" onClick={() => move(i, -1)} disabled={i === 0}><span className="material-symbols-outlined">keyboard_arrow_up</span></button>
                   <button type="button" className="tool-mini" aria-label="تأخير" onClick={() => move(i, 1)} disabled={i === files.length - 1}><span className="material-symbols-outlined">keyboard_arrow_down</span></button>
@@ -193,7 +193,7 @@ export function MergePdf() {
               ))}
             </ol>
           )}
-          <FileDrop accept={PDF_ACCEPT} multiple compact={files.length > 0} onFiles={add} title={files.length ? 'إضافة ملفات أخرى' : 'اختر ملفات PDF'} hint="ملفان أو أكثر — رتّبها بعد الإضافة" />
+          <FileDrop accept={PDF_ACCEPT} multiple compact={files.length > 0} onFiles={add} title={files.length ? 'إضافة ملفات أخرى' : 'اختر ملفات PDF'} hint="ملفان أو أكثر، رتّبها بعد الإضافة" />
           <button className="btn btn-primary tool-go" onClick={run} disabled={busy || files.length < 2}>
             <span className="material-symbols-outlined" aria-hidden>library_add</span>
             {busy ? 'جارٍ الدمج…' : files.length < 2 ? 'دمج الملفات' : `دمج ${files.length} ملفات (${totalPages} صفحة)`}

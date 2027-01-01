@@ -68,7 +68,7 @@ export default function IdsSection({ canManageIDs, openIDModal, ids, activeManag
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <span className={`tag ${cat.tagClass}`} style={{ fontWeight: 500 }}>{cat.label}</span>
                 <span className={`tag ${isExpired ? 'tag-bad' : 'tag-ok'}`} style={{ fontSize: 'var(--fs-1)' }}>
-                  {isExpired ? 'منتهية' : 'نشطة ✓'}
+                  {isExpired ? 'منتهية' : 'نشطة'}
                 </span>
               </div>
 
@@ -96,7 +96,7 @@ export default function IdsSection({ canManageIDs, openIDModal, ids, activeManag
                   onClick={() => openIDModal(cat.type, idRec)}
                   style={{ marginTop: '4px', border: 'none', background: 'none', color: 'var(--accent)', cursor: 'pointer', fontSize: 'var(--fs-1)', fontWeight: 500, textAlign: 'right', padding: 0 }}
                 >
-                  تعديل بيانات الهوية ←
+                  تعديل بيانات الهوية
                 </button>
               )}
             </div>

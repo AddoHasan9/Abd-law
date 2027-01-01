@@ -56,7 +56,7 @@ export default function CompanyIdsTab({ canManageIDs, setEditingIDRecord, setIdM
             className="btn btn-ghost"
             style={{ fontSize: 'var(--fs-2)', padding: '8px 16px', textDecoration: 'none', border: '1px solid var(--line-soft)', fontWeight: 500 }}
           >
-            <span>فتح مساحة عمل الهويات ←</span>
+            <span>فتح مساحة عمل الهويات</span>
           </a>
         </div>
       </div>
@@ -116,7 +116,7 @@ export default function CompanyIdsTab({ canManageIDs, setEditingIDRecord, setIdM
                   </div>
 
                   {isDone ? (
-                    <span className="tag tag-ok" style={{ fontSize: 'var(--fs-1)', fontWeight: 500 }}>✓ مكتملة ومُصدرة</span>
+                    <span className="tag tag-ok" style={{ fontSize: 'var(--fs-1)', fontWeight: 500 }}>مكتملة ومُصدرة</span>
                   ) : isLacks ? (
                     <span className="tag tag-bad" style={{ fontSize: 'var(--fs-1)', fontWeight: 500 }}><Mi n="warning" />بها نواقص</span>
                   ) : isPaused ? (
@@ -179,7 +179,7 @@ export default function CompanyIdsTab({ canManageIDs, setEditingIDRecord, setIdM
                           className={isInProgress ? 'btn btn-go' : 'btn btn-ghost'}
                           style={{ flex: 1, fontSize: 'var(--fs-1)', padding: '8px 12px', borderRadius: 'var(--r-sm)' }}
                         >
-                          {isInProgress ? 'إكمال وتثبيت الهوية ✓' : 'تعديل / تجديد ✎'}
+                          {isInProgress ? 'إكمال وتثبيت الهوية' : 'تعديل / تجديد'}
                         </button>
                       )}
                       {canDeleteIDs && (
@@ -195,7 +195,7 @@ export default function CompanyIdsTab({ canManageIDs, setEditingIDRecord, setIdM
                           style={{ fontSize: 'var(--fs-1)', padding: '8px 12px', color: 'var(--bad)', borderRadius: 'var(--r-sm)' }}
                           title="حذف الهوية"
                         >
-                          ✕
+                          <Icon name="x" />
                         </button>
                       )}
                     </>

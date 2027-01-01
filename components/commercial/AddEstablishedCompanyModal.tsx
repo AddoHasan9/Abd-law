@@ -515,7 +515,7 @@ export default function AddEstablishedCompanyModal({ isOpen, onClose, onSuccess 
             className={`btn btn-ghost${selected ? ' is-on' : ''}`}
                           style={{ fontSize: 'var(--fs-1)', padding: '8px 16px' }}
                         >
-                          {selected ? '✓ ' : '+ '} ميزانية {yr}
+                          {selected ? '' : '+ '} ميزانية {yr}
                         </button>
                       )
                     })}

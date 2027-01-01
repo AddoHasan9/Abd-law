@@ -50,7 +50,7 @@ export default function TransactionEditModal({ setEditTx, editTx, setLocalRows, 
             </span>
           </div>
           <button type="button" onClick={() => setEditTx(null)} className="icon-btn" aria-label="إغلاق">
-            ✕
+            <Icon name="x" />
           </button>
         </div>
 

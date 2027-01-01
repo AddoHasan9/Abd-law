@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic'
 export const revalidate = 0
 
 export const metadata = {
-  title: 'قسم التحاسب الضريبي — مكتب المحامي عبد الحسن الخزرجي',
+  title: 'قسم التحاسب الضريبي | مكتب المحامي عبد الحسن الخزرجي',
   description: 'متابعة التحاسب السنوي عن العقود والاستيرادات في الهيئة العامة للضرائب وإصدار براءات الذمة للشركات',
 }
 

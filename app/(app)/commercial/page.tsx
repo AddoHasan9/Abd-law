@@ -11,7 +11,7 @@ import { txType } from '@/lib/constants'
 import CommercialClient from '@/components/commercial/CommercialClient'
 import type { TransactionFull, Company } from '@/types/database'
 
-export const metadata = { title: 'مهام القسم التجاري — مكتب المحامي عبد الحسن الخزرجي' }
+export const metadata = { title: 'مهام القسم التجاري | مكتب المحامي عبد الحسن الخزرجي' }
 
 export default async function CommercialPage(
   { searchParams }: { searchParams: Promise<{ type?: string }> }

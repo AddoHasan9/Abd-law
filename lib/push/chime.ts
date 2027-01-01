@@ -20,5 +20,5 @@ export function playChime() {
       o.start(t0 + at)
       o.stop(t0 + at + 0.5)
     })
-  } catch { /* الصوت غير متاح — التنبيه المرئي يكفي */ }
+  } catch { /* الصوت غير متاح، التنبيه المرئي يكفي */ }
 }

@@ -56,7 +56,7 @@ export default function CompanyFinancialTab({ company, isCompanyEstablished, loa
           <div style={{ fontSize: 'var(--fs-2)', color: 'var(--text-2)' }}>
             الحالة الحالية:{' '}
             {company.financial_statements_enabled ? (
-              <span className="tag tag-ok" style={{ fontWeight: 500 }}>✓ مكلّفة بالحسابات الختامية</span>
+              <span className="tag tag-ok" style={{ fontWeight: 500 }}>مكلّفة بالحسابات الختامية</span>
             ) : (
               <span className="tag tag-gray" style={{ fontWeight: 500 }}>● غير مكلّف</span>
             )}
@@ -67,7 +67,7 @@ export default function CompanyFinancialTab({ company, isCompanyEstablished, loa
           {company.financial_statements_enabled
             ? 'تم تكليف المكتب بمتابعة الحسابات الختامية والميزانيات السنوية لهذه الشركة. يمكنك إدارة السنوات والغرامات والتذكيرات من مساحة العمل المستقلة.'
             : !isCompanyEstablished
-            ? 'هذه الشركة قيد التأسيس حالياً — التكليف بالحسابات الختامية ممنوع وغير متاح إلا بعد اكتمال التأسيس بالكامل وصدور الشهادة الرسمية.'
+            ? 'هذه الشركة قيد التأسيس حالياً، التكليف بالحسابات الختامية ممنوع وغير متاح إلا بعد اكتمال التأسيس بالكامل وصدور الشهادة الرسمية.'
             : 'إذا قام صاحب الشركة بتكليف المكتب بمتابعة الحسابات الختامية والميزانيات السنوية، اضغط زر التكليف أدناه لفتح وحدة الحسابات الختامية الخاصة بها.'}
         </p>
 
@@ -97,7 +97,7 @@ export default function CompanyFinancialTab({ company, isCompanyEstablished, loa
               className="btn btn-go"
               style={{ padding: '12px 24px', fontSize: 'var(--fs-3)', fontWeight: 500 }}
             >
-              ✓ تكليف المكتب بالحسابات الختامية
+              تكليف المكتب بالحسابات الختامية
             </button>
           )
         ) : (
@@ -107,7 +107,7 @@ export default function CompanyFinancialTab({ company, isCompanyEstablished, loa
               className="btn btn-primary"
               style={{ padding: '12px 24px', fontSize: 'var(--fs-3)', fontWeight: 500, textDecoration: 'none' }}
             >
-              فتح مساحة عمل الحسابات الختامية ←
+              فتح مساحة عمل الحسابات الختامية
             </a>
             <button
               type="button"

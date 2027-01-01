@@ -157,11 +157,11 @@ export default function AddTransactionModal({ isOpen, onClose, companies, lawyer
                 </label>
                 {selectedCompany ? (
                   <span style={{ fontSize: 'var(--fs-1)', color: 'var(--ok)', fontWeight: 500 }}>
-                    ✓ شركة مسجلة
+                    شركة مسجلة
                   </span>
                 ) : companySearch.trim() ? (
                   <span style={{ fontSize: 'var(--fs-1)', color: 'var(--accent)', fontWeight: 500 }}>
-                    ✎ كتابة يدوية
+                    كتابة يدوية
                   </span>
                 ) : null}
               </div>

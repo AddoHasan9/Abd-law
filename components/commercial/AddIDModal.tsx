@@ -478,7 +478,7 @@ export default function AddIDModal({
                       : 'border-border bg-surface-2 text-text-3 hover:text-text'
                   )}
                 >
-                  <span>✓</span>
+                  <Icon name="tick" />
                   <span>مكتملة ومُصدرة</span>
                 </button>
 
@@ -566,7 +566,7 @@ export default function AddIDModal({
               entity="company_id"
               entityId={record?.id}
               label="صورة الهوية أو الوثيقة الصادرة"
-              hint="JPG أو PNG أو PDF — تُصغَّر الصور تلقائياً"
+              hint="JPG أو PNG أو PDF، تُصغَّر الصور تلقائياً"
             />
 
             {/* Notes */}

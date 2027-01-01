@@ -36,7 +36,7 @@
 .dpc-hinfo .dpc-fine { color: var(--bc); font-weight: 500; }
 
 /* خط الدوائر الحيّ */
-.dpc-prog { padding: 12px 8px 4px; border: 1px solid var(--line-soft); border-radius: var(--r-lg); }
+.dpc-prog { padding: 12px 8px 4px; border: 1px solid var(--line); border-radius: var(--r-lg); }
 .dpc-ph { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 0 8px 12px; font-size: var(--fs-1); font-weight: 500; color: var(--text-2); }
 .dpc-ph b { color: var(--text); font-weight: 700; }
 .dpc-now { animation: dpcSwap .4s ease; }
@@ -65,7 +65,7 @@
 
 /* المربعات */
 .dpc-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; perspective: 900px; }
-.dpc-tile { position: relative; min-height: 118px; padding: 12px; border-radius: var(--r-lg); display: flex; flex-direction: column; gap: 8px; background: var(--surface-2); border: 1px solid var(--line-soft); }
+.dpc-tile { position: relative; min-height: 118px; padding: 12px; border-radius: var(--r-lg); display: flex; flex-direction: column; gap: 8px; background: var(--surface-2); border: 1px solid var(--line); }
 .dpc-tile > b, .dpc-tile-row > b { flex: 1; font-size: var(--fs-2); font-weight: 500; line-height: 1.4; color: var(--text); }
 .dpc-tile.is-wide { grid-column: 1 / -1; min-height: 0; }
 .dpc-tile-row { display: flex; align-items: center; gap: 8px; }

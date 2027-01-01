@@ -71,7 +71,7 @@ export default function CompanyCertTab({ certNo, setCertNo, certDate, setCertDat
           entity="company_certificate"
           entityId={company.id}
           label="صورة شهادة التأسيس"
-          hint="JPG أو PNG أو PDF — تُصغَّر الصور تلقائياً"
+          hint="JPG أو PNG أو PDF، تُصغَّر الصور تلقائياً"
         />
 
         {!company.deposit_released && (
@@ -94,7 +94,7 @@ export default function CompanyCertTab({ certNo, setCertNo, certDate, setCertDat
         <div style={{ background: 'var(--ok-soft)', border: '1px solid var(--ok)', padding: '16px', borderRadius: 'var(--r-sm)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
             <div style={{ fontSize: 'var(--fs-3)', fontWeight: 500, color: 'var(--ok)' }}>
-              ✓ تم إطلاق الوديعة بنجاح وأصبحت الشركة ضمن الشركات المؤسسة المعتمدة
+              تم إطلاق الوديعة بنجاح وأصبحت الشركة ضمن الشركات المؤسسة المعتمدة
             </div>
             <span className="tag tag-ok" style={{ fontSize: 'var(--fs-1)', fontWeight: 500 }}>
               تاريخ إطلاق الوديعة: {depositReleasedAt ? depositReleasedAt.slice(0, 10) : (company.deposit_released_at ? company.deposit_released_at.slice(0, 10) : 'أُطلقت')}
@@ -156,7 +156,7 @@ export default function CompanyCertTab({ certNo, setCertNo, certDate, setCertDat
         entity="deposit_letter"
         entityId={company.id}
         label="كتاب إطلاق الوديعة"
-        hint="صورة أو PDF لكتاب المصرف — تُصغَّر الصور تلقائياً"
+        hint="صورة أو PDF لكتاب المصرف، تُصغَّر الصور تلقائياً"
       />
     </div>
   )

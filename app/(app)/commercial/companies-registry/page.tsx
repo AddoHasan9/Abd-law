@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic'
 export const revalidate = 0
 
 export const metadata = {
-  title: 'قسم الشركات — دليل وسجل الشركات المتأسسة',
+  title: 'قسم الشركات | دليل وسجل الشركات المتأسسة',
   description: 'إدارة وإضافة بيانات الشركات المتأسسة والمسجلة بكافة تفاصيلها الرسمية والمساهمين والمديرين',
 }
 

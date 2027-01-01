@@ -22,7 +22,7 @@ export default function FinancialsSection({ isFsEnabled, isDepositReleased, comp
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--line-soft)', paddingBottom: '8px' }}>
         <h3 style={{ margin: 0, fontSize: 'var(--fs-4)', color: 'var(--text)', fontWeight: 700 }}>الحسابات الختامية والميزانيات السنوية</h3>
         <span className={`tag ${isFsEnabled ? 'tag-ok' : 'tag-gray'}`} style={{ fontWeight: 500 }}>
-          {isFsEnabled ? 'الحالة: مكلّف بالميزانيات ✓' : 'الحالة: غير مكلّف'}
+          {isFsEnabled ? 'الحالة: مكلّف بالميزانيات' : 'الحالة: غير مكلّف'}
         </span>
       </div>
 
@@ -63,7 +63,7 @@ export default function FinancialsSection({ isFsEnabled, isDepositReleased, comp
               className="btn btn-primary"
               style={{ fontSize: 'var(--fs-1)', padding: '4px 12px', fontWeight: 500 }}
             >
-              <span>فتح في الحسابات الختامية ←</span>
+              <span>فتح في الحسابات الختامية</span>
             </a>
           </div>
 
@@ -85,7 +85,7 @@ export default function FinancialsSection({ isFsEnabled, isDepositReleased, comp
                       <strong style={{ fontSize: 'var(--fs-3)' }}>السنة المالية {fs.year}</strong>
                     </div>
                     <span className={`tag ${isFull ? 'tag-ok' : hasTax || hasReg ? 'tag-warn' : 'tag-gray'}`} style={{ fontSize: 'var(--fs-1)' }}>
-                      {isFull ? 'مكتملة ومسلّمة للدائرتين ✓' : hasTax ? 'مسلّمة للضرائب فقط' : hasReg ? 'مسلّمة للمسجل فقط' : 'قيد الانتظار'}
+                      {isFull ? 'مكتملة ومسلّمة للدائرتين' : hasTax ? 'مسلّمة للضرائب فقط' : hasReg ? 'مسلّمة للمسجل فقط' : 'قيد الانتظار'}
                     </span>
                   </div>
 
@@ -93,13 +93,13 @@ export default function FinancialsSection({ isFsEnabled, isDepositReleased, comp
                     <div>
                       <span style={{ color: 'var(--text-3)' }}><Mi n="account_balance" />الهيئة العامة للضرائب: </span>
                       <strong style={{ color: hasTax ? 'var(--ok)' : 'var(--warn)' }}>
-                        {hasTax ? `✓ تم التسليم (${formatDate(fs.date_submitted_tax || fs.date_submitted || '')})` : 'لم تُسلّم بعد (مهلة 31/7)'}
+                        {hasTax ? `تم التسليم (${formatDate(fs.date_submitted_tax || fs.date_submitted || '')})` : 'لم تُسلّم بعد (مهلة 31/7)'}
                       </strong>
                     </div>
                     <div>
                       <span style={{ color: 'var(--text-3)' }}><Mi n="domain" />دائرة تسجيل الشركات: </span>
                       <strong style={{ color: hasReg ? 'var(--ok)' : 'var(--warn)' }}>
-                        {hasReg ? `✓ تم التسليم (${formatDate(fs.date_submitted_registrar || fs.date_submitted || '')})` : 'لم تُسلّم بعد (مهلة 7/10)'}
+                        {hasReg ? `تم التسليم (${formatDate(fs.date_submitted_registrar || fs.date_submitted || '')})` : 'لم تُسلّم بعد (مهلة 7/10)'}
                       </strong>
                     </div>
                   </div>

@@ -15,7 +15,7 @@ import DashboardClient from '@/components/dashboard/DashboardClient'
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
 
-export const metadata = { title: 'لوحة التحكم — مكتب المحامي عبد الحسن الخزرجي' }
+export const metadata = { title: 'لوحة التحكم | مكتب المحامي عبد الحسن الخزرجي' }
 
 export default async function DashboardPage() {
   const [stats, profiles, companies, clearances] = await Promise.all([

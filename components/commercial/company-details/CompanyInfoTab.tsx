@@ -81,7 +81,7 @@ export default function CompanyInfoTab({ company, certNo, certDate, depositRelea
             </div>
             <div>
               <div style={{ fontSize: 'var(--fs-3)', fontWeight: 500, color: 'var(--ok)' }}>
-                تم إطلاق الوديعة واكتمال تأسيس الشركة بنجاح ✓
+                تم إطلاق الوديعة واكتمال تأسيس الشركة بنجاح
               </div>
               <div className="flex items-center gap-3 text-xs text-[var(--text-2)] mt-0.5 flex-wrap">
                 {certNo && (
@@ -269,7 +269,7 @@ export default function CompanyInfoTab({ company, certNo, certDate, depositRelea
         entity="company_contract"
         entityId={company.id}
         label="عقد التأسيس"
-        hint="PDF أو صورة — الحد الأقصى 5 ميغابايت"
+        hint="PDF أو صورة، الحد الأقصى 5 ميغابايت"
       />
     </div>
   )

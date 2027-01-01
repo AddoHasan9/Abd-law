@@ -10,7 +10,7 @@ const PermissionsClient = nextDynamic(() => import('@/components/settings/Permis
   ),
 })
 
-export const metadata = { title: 'مصفوفة الصلاحيات والأذونات — مكتب المحامي عبد الحسن الخزرجي' }
+export const metadata = { title: 'مصفوفة الصلاحيات والأذونات | مكتب المحامي عبد الحسن الخزرجي' }
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
 

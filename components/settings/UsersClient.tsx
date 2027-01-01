@@ -25,6 +25,8 @@ import ResetPasswordModal from './users/ResetPasswordModal'
 import UserFormModal from './users/UserFormModal'
 import UserViewModal from './users/UserViewModal'
 import UsersTable from './users/UsersTable'
+import { anchorMenu, type MenuPosition } from '@/lib/anchor'
+import { Icon } from '@/components/ui/Icon'
 
 interface Props {
   initialProfiles: ProfileWithStats[]
@@ -50,15 +52,13 @@ export default function UsersClient({ initialProfiles }: Props) {
 
   // Modals & Floating Menu State
   const [activeMenuUser, setActiveMenuUser] = useState<ProfileWithStats | null>(null)
-  const [menuCoords, setMenuCoords] = useState<{ top?: number; bottom?: number; right: number } | null>(null)
+  const [menuCoords, setMenuCoords] = useState<MenuPosition | null>(null)
   const [viewingUser, setViewingUser] = useState<ProfileWithStats | null>(null)
   const [editingUser, setEditingUser] = useState<ProfileWithStats | null>(null)
   const [resetPassUser, setResetPassUser] = useState<ProfileWithStats | null>(null)
   const [isAddModalOpen, setIsAddModalOpen] = useState(false)
   const [loading, setLoading] = useState(false)
   const [message, setMessage] = useState<{ type: 'ok' | 'err'; text: string } | null>(null)
-
-  useModalBodyLock(Boolean(viewingUser || editingUser || resetPassUser || isAddModalOpen))
 
   useEffect(() => {
     function handleScrollOrResize() {
@@ -87,7 +87,6 @@ export default function UsersClient({ initialProfiles }: Props) {
   const [email, setEmail] = useState('')
   const [active, setActive] = useState(true)
   const [initialPassword, setInitialPassword] = useState('')
-  const [newPassword, setNewPassword] = useState('')
 
   const hasOpenModal = !!(viewingUser || isAddModalOpen || resetPassUser)
 
@@ -107,21 +106,6 @@ export default function UsersClient({ initialProfiles }: Props) {
     }
     loadAudit()
   }, [])
-
-  // Auto-close action menu on scroll or resize to prevent jumping
-  useEffect(() => {
-    if (!activeMenuUser) return
-    const handleScrollOrResize = () => {
-      setActiveMenuUser(null)
-      setMenuCoords(null)
-    }
-    window.addEventListener('scroll', handleScrollOrResize, true)
-    window.addEventListener('resize', handleScrollOrResize)
-    return () => {
-      window.removeEventListener('scroll', handleScrollOrResize, true)
-      window.removeEventListener('resize', handleScrollOrResize)
-    }
-  }, [activeMenuUser])
 
   // Unique departments list
   const departments = useMemo(() => {
@@ -153,6 +137,12 @@ export default function UsersClient({ initialProfiles }: Props) {
       return matchesSearch && matchesRole && matchesDept && matchesStatus
     })
   }, [profiles, searchQuery, roleFilter, deptFilter, statusFilter])
+
+  const openMenu = (user: ProfileWithStats, button: HTMLElement) => {
+    const rows = canDeleteUsers && !protectedUser(user) ? 6 : 4
+    setMenuCoords(anchorMenu(button, { width: 220, height: 16 + rows * 42 }))
+    setActiveMenuUser(user)
+  }
 
   const openAddModal = () => {
     setEditingUser(null)
@@ -290,22 +280,12 @@ export default function UsersClient({ initialProfiles }: Props) {
     }
   }
 
-  const handleResetPassword = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!resetPassUser) return
-    setLoading(true)
-    const res = await resetUserPasswordAction(resetPassUser.id, newPassword)
-    setLoading(false)
-    if (res.success) {
-      toast.success('تم تغيير كلمة المرور')
-      setMessage({ type: 'ok', text: res.message || 'تم تحديث كلمة المرور' })
-      setResetPassUser(null)
-      setNewPassword('')
-      const auditRes = await getUserAuditLogsAction()
-      if (auditRes.success && auditRes.data) setAuditLogs(auditRes.data)
-    } else {
-      setMessage({ type: 'err', text: res.error || 'فشلت العملية' })
-    }
+  const resetPassword = async (user: ProfileWithStats, password: string) => {
+    const res = await resetUserPasswordAction(user.id, password)
+    if (!res.success) return res.error || 'تعذر حفظ الرمز'
+    const audit = await getUserAuditLogsAction()
+    if (audit.success && audit.data) setAuditLogs(audit.data)
+    return null
   }
 
   return (
@@ -315,10 +295,9 @@ export default function UsersClient({ initialProfiles }: Props) {
         icon="group"
         tone="accent"
         title="المستخدمون والصلاحيات"
-        subtitle="مكتب المحامي عبدالحسن الخزرجي — التحكم بالأدوار الخماسية وتفعيل البروفايلات"
+        subtitle="حسابات فريق المكتب وأدوارهم"
         actions={
           <>
-<div className="flex items-center gap-3">
           {canManagePermissions && (
             <Link
               href="/settings/permissions"
@@ -339,7 +318,6 @@ export default function UsersClient({ initialProfiles }: Props) {
               <span>إضافة مستخدم جديد</span>
             </button>
           )}
-        </div>
           </>
         }
       />
@@ -355,7 +333,7 @@ export default function UsersClient({ initialProfiles }: Props) {
         >
           <span>{message.text}</span>
           <button type="button" onClick={() => setMessage(null)} className="opacity-70 hover:opacity-100">
-            ✕
+            <Icon name="x" />
           </button>
         </div>
       )}
@@ -433,9 +411,7 @@ export default function UsersClient({ initialProfiles }: Props) {
         <div className="overflow-x-auto">
           <UsersTable
             filteredProfiles={filteredProfiles}
-            activeMenuUser={activeMenuUser}
-            setActiveMenuUser={setActiveMenuUser}
-            setMenuCoords={setMenuCoords}
+            onMenu={openMenu}
           />
         </div>
       </div>
@@ -444,18 +420,16 @@ export default function UsersClient({ initialProfiles }: Props) {
       {activeMenuUser && menuCoords && typeof document !== 'undefined' && createPortal(
         <>
           <div
-            className="fixed inset-0 z-[999998] bg-black/10 sm:bg-transparent"
+            className="fixed inset-0 z-[999998]"
             onClick={() => {
               setActiveMenuUser(null)
               setMenuCoords(null)
             }}
           />
           <div
-            className="fixed z-[999999] min-w-[200px] max-w-[90vw] bg-[var(--surface)] border border-[var(--glass-border)] rounded-lg shadow-modal p-2 text-right flex flex-col gap-1 backdrop-blur-2xl animate-scale-in"
-            style={{
-              top: `${menuCoords.top}px`,
-              right: `${menuCoords.right}px`,
-            }}
+            role="menu"
+            className="fixed z-[999999] w-[220px] bg-[var(--surface)] rounded-lg shadow-modal p-2 text-right flex flex-col gap-1"
+            style={menuCoords}
             onClick={e => e.stopPropagation()}
             dir="rtl"
           >
@@ -471,7 +445,7 @@ export default function UsersClient({ initialProfiles }: Props) {
               className="flex items-center gap-3 w-full px-3 py-2 rounded-md text-xs font-medium text-[var(--text)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-right"
             >
               <span className="material-symbols-outlined text-base text-[var(--accent)]">visibility</span>
-              <span>عرض البيانات الكاملة</span>
+              <span>عرض البيانات</span>
             </button>
 
             {/* Edit */}
@@ -487,7 +461,7 @@ export default function UsersClient({ initialProfiles }: Props) {
               className="flex items-center gap-3 w-full px-3 py-2 rounded-md text-xs font-medium text-[var(--text)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-right"
             >
               <span className="material-symbols-outlined text-base text-[var(--warn)]">edit</span>
-              <span>تعديل البروفايل والدور</span>
+              <span>تعديل البيانات والدور</span>
             </button>
 
             {/* Activate / Deactivate */}
@@ -523,7 +497,7 @@ export default function UsersClient({ initialProfiles }: Props) {
               className="flex items-center gap-3 w-full px-3 py-2 rounded-md text-xs font-medium text-[var(--text-2)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-right"
             >
               <span className="material-symbols-outlined text-base text-text3">lock_reset</span>
-              <span>إعادة ضبط كلمة المرور</span>
+              <span>رمز دخول جديد</span>
             </button>
 
             {/* Soft Delete / Archive */}
@@ -539,7 +513,7 @@ export default function UsersClient({ initialProfiles }: Props) {
                 className="flex items-center gap-3 w-full px-3 py-2 rounded-md text-xs font-medium text-[var(--warn)] hover:bg-accent/10 transition-colors cursor-pointer text-right"
               >
                 <span className="material-symbols-outlined text-base">archive</span>
-                <span>أرشفة وتعطيل الحساب</span>
+                <span>أرشفة الحساب</span>
               </button>
             )}
 
@@ -597,14 +571,7 @@ export default function UsersClient({ initialProfiles }: Props) {
 
       {/* MODAL 3: Reset Password Modal */}
       {resetPassUser && (
-        <ResetPasswordModal
-          setResetPassUser={setResetPassUser}
-          resetPassUser={resetPassUser}
-          handleResetPassword={handleResetPassword}
-          newPassword={newPassword}
-          setNewPassword={setNewPassword}
-          loading={loading}
-        />
+        <ResetPasswordModal user={resetPassUser} onSave={resetPassword} onClose={() => setResetPassUser(null)} />
       )}
     </div>
   )

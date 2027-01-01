@@ -438,7 +438,7 @@ export default function AddTaxAssessmentModal({
                   <option value="in_progress">قيد الإجراء والمراجعة</option>
                   <option value="auditing">قيد التدقيق والتخمين</option>
                   <option value="assessed">تم التخمين وتحديد الضريبة</option>
-                  <option value="tax_cleared">تم التحاسب وإصدار براءة الذمة ✓</option>
+                  <option value="tax_cleared">تم التحاسب وإصدار براءة الذمة</option>
                 </select>
               </div>
 
@@ -490,7 +490,7 @@ export default function AddTaxAssessmentModal({
               entity="tax_assessment"
               entityId={editingAssessment?.id}
               label="باركود أو صورة التحاسب / براءة الذمة"
-              hint="JPG أو PNG أو PDF — تُصغَّر الصور تلقائياً"
+              hint="JPG أو PNG أو PDF، تُصغَّر الصور تلقائياً"
             />
 
             {/* Notes */}

@@ -5,7 +5,7 @@ export const dynamic = 'force-dynamic'
 export const revalidate = 0
 
 export const metadata = {
-  title: 'وحدة الهويات والرقيمات — القسم التجاري',
+  title: 'وحدة الهويات والرقيمات | القسم التجاري',
   description: 'إصدار ومتابعة هويات المستورد والضريبة والتخطيط والغرفة التجارية للشركات',
 }
 

@@ -14,6 +14,8 @@ import '@/styles/cases.css'
 import '@/styles/clearance.css'
 import '@/styles/notices.css'
 import '@/styles/horizon.css'
+import '@/styles/sidebar.css'
+import '@/styles/dashboard-day.css'
 
 const plex = Tajawal({
   // خط الموقع: Tajawal (اختيار المستخدم) — عربي + لاتيني
@@ -40,7 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ar" dir="rtl" data-theme="light" data-scroll-behavior="smooth" className={plex.variable} suppressHydrationWarning>
       <head>
-        <meta id="theme-color-meta" name="theme-color" content="#F8FAFC" />
+        <meta id="theme-color-meta" name="theme-color" content="#F4F6F9" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 
@@ -64,7 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               } else {
                 document.documentElement.classList.remove('dark');
               }
-              var color = t === 'dark' ? '#0B0F17' : '#F8FAFC';
+              var color = t === 'dark' ? '#0B0F17' : '#F4F6F9';
               document.documentElement.style.colorScheme = t;
               var meta = document.getElementById('theme-color-meta');
               if (meta) { meta.setAttribute('content', color); }

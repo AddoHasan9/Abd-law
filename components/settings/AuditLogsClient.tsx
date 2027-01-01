@@ -55,7 +55,7 @@ export default function AuditLogsClient({ initialLogs }: Props) {
         icon="history"
         tone="accent"
         title="سجل التدقيق"
-        subtitle="سجل غير قابل للتعديل يوثق كافة حركات الدخول والخروج والإنشاء والتعديل والحذف في النظام"
+        subtitle="الدخول والإضافة والتعديل والحذف"
         actions={
           <>
 <div className="flex items-center gap-2">

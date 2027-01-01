@@ -22,7 +22,7 @@ export async function savePushSubscription(sub: SubJSON, userAgent?: string) {
   }, { onConflict: 'endpoint' })
   if (error) {
     console.error('savePushSubscription:', error.message)
-    return { success: false, error: 'تعذر حفظ الاشتراك — حاول مرة أخرى' }
+    return { success: false, error: 'تعذر حفظ الاشتراك، حاول مرة أخرى' }
   }
   return { success: true }
 }
@@ -42,7 +42,7 @@ export async function sendTestPush() {
   if (!profile) return { success: false, error: 'سجّل الدخول أولاً' }
   try {
     const res = await sendPush([profile.id], {
-      title: 'تنبيه تجريبي ✓',
+      title: 'تنبيه تجريبي',
       body: 'الإشعارات تعمل على هذا الجهاز. ستصلك التذكيرات في موعدها.',
       url: '/reminders',
       tag: 'test',

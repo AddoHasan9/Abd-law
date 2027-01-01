@@ -107,7 +107,7 @@ export default function PermissionsClient() {
       <PageHeader
         icon="key"
         title="مصفوفة الصلاحيات"
-        subtitle="تحديد ما يستطيع كل دور رؤيته وتعديله في النظام"
+        subtitle="ما يراه ويعدّله كل دور"
         actions={
           <>
 <button

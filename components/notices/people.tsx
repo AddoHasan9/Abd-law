@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { nudgePeopleAction } from '@/app/(app)/notifications/notice-actions'
 import { firstName, type NudgePerson } from '@/lib/notices/model'
+import { Icon } from '@/components/ui/Icon'
 
 // القائمة لا تتغير أثناء العمل: طلب واحد لكل فتح للموقع، لا لكل نموذج
 let cached: Promise<NudgePerson[]> | null = null
@@ -25,11 +26,11 @@ export function PeoplePicker({ people, to, onChange }: { people: NudgePerson[]; 
         const on = to.includes(p.id)
         return (
           <button key={p.id} type="button" aria-pressed={on} className={`nz-person${on ? ' is-on' : ''}`} title={p.name} onClick={() => onChange(on ? to.filter(x => x !== p.id) : [...to, p.id])}>
-            <span className="nz-av" aria-hidden>{on ? '✓' : initial(p.name)}</span>{firstName(p.name)}
+            <span className="nz-av" aria-hidden>{on ? <Icon name="tick" /> : initial(p.name)}</span>{firstName(p.name)}
           </button>
         )
       })}
-      {people.length > 1 && <button type="button" aria-pressed={all} className={`nz-person${all ? ' is-on' : ''}`} onClick={() => onChange(all ? [] : people.map(p => p.id))}><span className="nz-av" aria-hidden>{all ? '✓' : people.length}</span>الكل</button>}
+      {people.length > 1 && <button type="button" aria-pressed={all} className={`nz-person${all ? ' is-on' : ''}`} onClick={() => onChange(all ? [] : people.map(p => p.id))}><span className="nz-av" aria-hidden>{all ? <Icon name="tick" /> : people.length}</span>الكل</button>}
     </div>
   )
 }

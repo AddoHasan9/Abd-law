@@ -21,9 +21,9 @@ html:root .btn-primary {
 .kb-col-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 4px 4px; }
 .kb-col-head h3 { margin: 0; font-size: var(--fs-3); font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 8px; }
 .kb-dot { width: 9px; height: 9px; border-radius: var(--r-full); }
-.kb-count { font-size: var(--fs-1); font-weight: 500; color: var(--text-2); background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--r-full); padding: 1px 8px; }
+.kb-count { font-size: var(--fs-1); font-weight: 500; color: var(--text-2); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-full); padding: 1px 8px; }
 .kb-list { display: flex; flex-direction: column; gap: 8px; flex: 1; }
-.kb-card { background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--r-sm); padding: 12px; display: flex; flex-direction: column; gap: 8px; cursor: grab; transition: transform .2s cubic-bezier(.2, .8, .2, 1), box-shadow .2s ease, opacity .2s ease; }
+.kb-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 12px; display: flex; flex-direction: column; gap: 8px; cursor: grab; transition: transform .2s cubic-bezier(.2, .8, .2, 1), box-shadow .2s ease, opacity .2s ease; }
 @media (hover: hover) { .kb-card:hover { transform: translateY(-2px); box-shadow: var(--sh-card); } }
 .kb-card:active { cursor: grabbing; }
 .kb-card.is-dragging { opacity: .45; transform: rotate(-1.5deg) scale(.98); }
@@ -38,10 +38,10 @@ html:root .btn-primary {
 .kb-lawyer { display: flex; align-items: center; gap: 8px; font-size: var(--fs-1); color: var(--text-2); flex: 1 1 auto; white-space: nowrap; }
 .kb-avatar { width: 24px; height: 24px; border-radius: var(--r-full); background: var(--text-2); color: var(--surface); display: grid; place-items: center; font-size: var(--fs-1); font-weight: 500; flex: none; }
 .kb-move { margin-inline-start: auto; }
-.kb-move select { font: inherit; font-size: var(--fs-1); font-weight: 500; min-height: 32px; max-width: 150px; padding: 0 8px; border-radius: var(--r-sm); border: 1px solid var(--line-soft); background: var(--surface-2); color: var(--text-2); cursor: pointer; }
+.kb-move select { font: inherit; font-size: var(--fs-1); font-weight: 500; min-height: 32px; max-width: 150px; padding: 0 8px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--surface-2); color: var(--text-2); cursor: pointer; }
 .kb-empty { flex: 1; min-height: 90px; border: 1.5px dashed var(--line); border-radius: var(--r-sm); display: grid; place-items: center; color: var(--text-3); font-size: var(--fs-2); text-align: center; padding: 12px; }
 .kb-note { margin: 0; font-size: var(--fs-2); color: var(--text-3); }
-.view-switch { display: inline-flex; gap: 4px; padding: 4px; border-radius: var(--r-sm); background: var(--surface-2); border: 1px solid var(--line-soft); }
+.view-switch { display: inline-flex; gap: 4px; padding: 4px; border-radius: var(--r-sm); background: var(--surface-2); border: 1px solid var(--line); }
 .view-switch button { font: inherit; cursor: pointer; min-height: 34px; padding: 0 12px; border-radius: var(--r-sm); border: 0; background: transparent; color: var(--text-2); font-size: var(--fs-2); font-weight: 500; display: inline-flex; align-items: center; gap: 8px; transition: background-color .18s ease, color .18s ease; }
 .view-switch button .material-symbols-outlined { font-size: var(--fs-4); }
 .view-switch button.is-on { background: var(--surface); color: var(--text); box-shadow: var(--sh-card); }
@@ -55,11 +55,12 @@ html:root .btn-primary {
    ============================================================ */
 html:root .co-card {
   --tone: var(--accent);
-  border: 1px solid var(--line-soft); border-top: 1px solid var(--line-soft); border-radius: var(--r-lg);
+  border: 1px solid var(--line); border-radius: var(--r-lg);
   padding: 16px; gap: 16px;
 }
 @media (hover: hover) { html:root .co-card:hover { transform: translateY(-3px); box-shadow: var(--sh-card); border-color: color-mix(in srgb, var(--accent) 30%, var(--line-soft)); } }
 html:root .co-card-head h3 { font-size: var(--fs-4); font-weight: 700; line-height: 1.55; }
+.co-open { all: unset; cursor: pointer; } .co-open:focus-visible { outline: 2px solid var(--accent-fill); outline-offset: 4px; border-radius: var(--r-xs); }
 html:root .co-card-meta { font-size: var(--fs-1); }
 
 .co-chip { flex: none; display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-1); font-weight: 500; padding: 4px 12px; border-radius: var(--r-full); white-space: nowrap; }
@@ -166,7 +167,7 @@ html:root #topbar .tb-user {
   html:root #topbar .tb-user > .icon, html:root #topbar .tb-user > svg { display: none; }
   html:root #topbar .tb-title { flex: 1 1 auto !important; flex-shrink: 1 !important; min-width: 0 !important; }
   html:root #topbar .top-spacer { display: none; }
-  html:root #topbar .tb-user { padding: 4px !important; border: 1px solid var(--line-soft) !important; }
+  html:root #topbar .tb-user { padding: 4px !important; border: 1px solid var(--line) !important; }
 }
 @media (prefers-reduced-motion: reduce) { html:root #topbar .icon-btn { transition: none; } }
 
@@ -179,20 +180,11 @@ html:root #topbar .tb-user {
    الشريط الجانبي — متناسق مع الشريط العلوي العائم
    ============================================================ */
 /* العنصر الفعّال: خلفية ناعمة بلون الهوية فقط (بلا إطار أو ظل؛ كان سماوياً في الليلي) */
-html:root .nav-item[aria-current="page"] {
-  background: var(--surface-2) !important;
-  color: var(--text-2) !important;
-  border-color: transparent !important;
-  box-shadow: none !important;
-}
 
 /* رأس مجموعة بلا صفحة («النظام»): نفس شكل «القسم التجاري» */
-.nav-head-btn { width: 100%; border: 0; background: none; font-family: inherit; text-align: right; }
-.nav-head-btn .nav-toggle { margin-inline-start: auto; }
 
 
 /* رأس القائمة يكبر مع الاسم إذا التفّ لسطرين (بدل ارتفاع ثابت يقصّه) */
-html:root #sidebar .side-head { height: auto !important; min-height: 58px; padding-block: 12px; }
 
 /* ============================================================
    أزرار أسفل النوافذ: شريط ثابت ملتصق بالحافة (كانت «طايفة» فوق الحقول)
@@ -205,8 +197,6 @@ html:root .modal .modal-foot {
 html[data-theme="dark"] .modal .modal-foot { box-shadow: var(--sh-card); }
 
 /* الشريط الجانبي: بطاقة المهل + «دليل الاستخدام» مثبتتان أسفل الشريط (بدل فراغ كبير تحتهما) */
-html:root #sidebar .side-nav > .side-deadline { margin-top: auto !important; }
-html:root #sidebar .side-nav:not(:has(> .side-deadline)) > .side-help { margin-top: auto !important; }
 
 
 /* ============================================================
@@ -214,43 +204,16 @@ html:root #sidebar .side-nav:not(:has(> .side-deadline)) > .side-help { margin-t
    بلون خلفية الصفحة نفسها، ملتصق باليمين، العنصر الفعّال بطاقة بيضاء صغيرة
    ============================================================ */
 html:root { --sidebar-w: 240px; }
-html:root #sidebar {
-  background: var(--bg) !important;
-  -webkit-backdrop-filter: none !important; backdrop-filter: none;
-  border: 0 !important; border-inline-end: 1px solid var(--line-soft);
-  border-radius: 0 !important; margin: 0 !important; box-shadow: none !important;
-}
 
 /* الرأس: بلا خط فاصل، هادئ */
-html:root #sidebar .side-head { background: transparent !important; }
 
 /* العناصر: رمادية بأيقونات رفيعة؛ الفعّال بطاقة بيضاء بظل خفيف ونص داكن */
-html:root #sidebar .nav-item { border: 1px solid transparent !important; box-shadow: none !important; }
-html:root #sidebar .nav-item .icon { stroke-width: 1.6; }
-html:root #sidebar .nav-item[aria-current="page"] {
-  background: var(--surface) !important; color: var(--text) !important; font-weight: 500;
-  border-color: var(--line-soft) !important;
-  box-shadow: var(--sh-card) !important;
-}
-html[data-theme="dark"] #sidebar .nav-item[aria-current="page"] { box-shadow: var(--sh-card) !important; }
 
 /* رؤوس المجموعات: صغيرة ورمادية مثل «File / Apps» حتى لا تنافس العناصر */
-html:root #sidebar .nav-item-head { font-weight: 500 !important; min-height: 32px; margin-top: 8px; }
-html:root #sidebar .nav-item-head .icon { color: var(--text-3) !important; }
-html:root #sidebar .nav-item-head[aria-current="page"] { color: var(--text) !important; }
-html:root #sidebar .nav-toggle { color: var(--text-3) !important; }
 
 /* الفرعية: بلا خط شجرة ثقيل، نقطة صغيرة فقط */
-html:root #sidebar .nav-sub::before { background: var(--line-soft) !important; }
-html:root #sidebar .nav-tree-dot { background: var(--line) !important; }
-html:root #sidebar .nav-item.sub[aria-current="page"] .nav-tree-dot { box-shadow: none !important; }
-
-@media (max-width: 768px) {
-  html:root #sidebar { width: 272px !important; max-width: 82vw; border-radius: 0 !important; background: var(--bg) !important; }
-}
 
 /* اسم المكتب والوصف: سطر واحد لكل منهما مع اختصار (الشريط صار أنحف) */
-html:root #sidebar .side-head .min-w-0 > * { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* زر القائمة (☰) للهاتف فقط — قاعدة الأزرار الدائرية كانت تُظهره على الحاسبة */
 @media (min-width: 1025px) { html:root #topbar #menu-btn { display: none !important; } }
@@ -258,31 +221,6 @@ html:root #sidebar .side-head .min-w-0 > * { white-space: nowrap; overflow: hidd
 /* ============================================================
    الحاسبة: طي الشريط الجانبي إلى أيقونات فقط (زر في رأس الشريط)
    ============================================================ */
-.side-collapse { display: none; }
-@media (min-width: 1025px) {
-  .side-collapse {
-    display: grid; place-items: center; flex: none;
-    width: 30px; height: 30px; border-radius: var(--r-full); margin-inline-start: auto;
-    border: 1px solid var(--line-soft); background: var(--surface); color: var(--text-3); cursor: pointer;
-    transition: background-color .18s ease, color .18s ease;
-  }
-  .side-collapse:hover { background: var(--accent-soft); color: var(--accent); }
-  .side-collapse .icon { width: 16px; height: 16px; transform: rotate(0deg); transition: transform .2s ease; }
-
-  html:root #sidebar { transition: width .22s ease, min-width .22s ease, max-width .22s ease; }
-  html.side-collapsed #sidebar .side-head { flex-direction: column; gap: 8px; padding-inline: 0 !important; justify-content: center; }
-  html.side-collapsed #sidebar .side-head > .min-w-0 { display: none; }
-  html.side-collapsed #sidebar .side-collapse { margin: 0; }
-  html.side-collapsed #sidebar .side-collapse .icon { transform: rotate(180deg); }
-  html.side-collapsed #sidebar .nav-item { justify-content: center; padding-inline: 0 !important; }
-  html.side-collapsed #sidebar .nav-item > .truncate,
-  html.side-collapsed #sidebar .nav-item > .nav-num,
-  html.side-collapsed #sidebar .nav-item .nav-toggle,
-  html.side-collapsed #sidebar .nav-sub,
-  html.side-collapsed #sidebar .side-deadline { display: none !important; }
-  html.side-collapsed #sidebar .nav-badge { position: absolute; top: 2px; inset-inline-end: 8px; }
-  html.side-collapsed #sidebar .side-help > :not(.icon):not(svg) { display: none; }
-}
 
 /* ============================================================
    الهاتف: شريط سفلي عائم بأهم 4 أقسام + «القائمة»
@@ -296,7 +234,7 @@ html:root #sidebar .side-head .min-w-0 > * { white-space: nowrap; overflow: hidd
     padding: 8px; border-radius: var(--r-lg);
     background: color-mix(in srgb, var(--surface) 88%, transparent);
     -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%);
-    border: 1px solid var(--line-soft);
+    border: 1px solid var(--line);
     box-shadow: var(--sh-card);
   }
   html[data-theme="dark"] .tabbar { box-shadow: var(--sh-card); }
@@ -316,7 +254,6 @@ html:root #sidebar .side-head .min-w-0 > * { white-space: nowrap; overflow: hidd
   /* القائمة المنزلقة مفتوحة: الشريط السفلي يختفي */
   body.side-open .tabbar { opacity: 0; pointer-events: none; }
 }
-@media (prefers-reduced-motion: reduce) { html:root #sidebar, .side-collapse .icon { transition: none; } }
 
 /* ============================================================
    شاشة الدخول على الهاتف/الآيباد: بلا زجاج مغبّش ولا دوائر ضبابية ولا حركة دخول
@@ -340,8 +277,6 @@ html:root #sidebar .side-head .min-w-0 > * { white-space: nowrap; overflow: hidd
 /* ============================================================
    بطاقة الساعة والتاريخ (كحلي الشعار + لمسة ذهبية) وبطاقة تنبيهات الهاتف
    ============================================================ */
-.ck-wrap { display: flex; min-width: 0; }
-.ck-wrap > .bx-card { flex: 1; }
 @keyframes ck-blink { 50% { opacity: .25; } }
 
 .pc-card { gap: 12px !important; }
@@ -372,7 +307,7 @@ html[data-theme="dark"] .pc-error { color: var(--bad); background: color-mix(in 
    الحالة تظهر في شارة الموعد: متأخر أحمر · اليوم ذهبي · قادم كحلي · بلا موعد رمادي
    ============================================================ */
 html:root .rem-item {
-  border: 1px solid var(--line-soft) !important;
+  border: 1px solid var(--line) !important;
   border-inline-start: 1px solid var(--line-soft) !important;
   border-radius: var(--r-sm) !important;
   padding: 12px 12px 12px 12px !important;
@@ -407,7 +342,7 @@ html:root .rem-meta > * + *::before { content: none !important; }
   background: color-mix(in srgb, var(--rem-tone) 13%, transparent);
 }
 .rem-when::before { content: ''; width: 6px; height: 6px; border-radius: var(--r-full); background: var(--rem-tone); }
-.rem-who { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-1); font-weight: 500; color: var(--text-2); background: var(--surface-2); border: 1px solid var(--line-soft); border-radius: var(--r-full); padding: 0 8px; white-space: nowrap; }
+.rem-who { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-1); font-weight: 500; color: var(--text-2); background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-full); padding: 0 8px; white-space: nowrap; }
 html:root .rem-repeat { margin-inline-start: 0; }
 html:root .rem-co { font-weight: 500; }
 
@@ -424,7 +359,7 @@ html:root .tag {
 }
 /* 1) الحالات: ok / work / warn / bad / completed */
 html:root :is(.tag-ok, .tag-work, .tag-warn, .tag-bad, .badge-completed) {
-  background: var(--surface) !important; border: 1px solid var(--line-soft) !important; color: var(--text-2) !important;
+  background: var(--surface) !important; border: 1px solid var(--line) !important; color: var(--text-2) !important;
 }
 html:root :is(.tag-ok, .tag-work, .tag-warn, .tag-bad, .badge-completed)::before {
   content: ''; width: 7px; height: 7px; border-radius: var(--r-full); flex: none; background: var(--dot, var(--text-3));
@@ -439,10 +374,10 @@ html:root :is(.tag-ok, .tag-work, .tag-warn, .tag-bad, .badge-completed) > .mate
 html:root .tag-orange { border-color: transparent !important; }
 
 /* 3) محايد: إطار فقط */
-html:root :is(.tag-gray, .tag-mute, .tag-blue) { background: var(--surface) !important; border: 1px solid var(--line-soft) !important; color: var(--text-2) !important; }
+html:root :is(.tag-gray, .tag-mute, .tag-blue) { background: var(--surface) !important; border: 1px solid var(--line) !important; color: var(--text-2) !important; }
 
 /* شارات الشركة القديمة (co-pill) بنفس منطق الحالة */
-html:root .co-pill { background: var(--surface) !important; border: 1px solid var(--line-soft) !important; color: var(--text-2) !important; font-weight: 500; }
+html:root .co-pill { background: var(--surface) !important; border: 1px solid var(--line) !important; color: var(--text-2) !important; font-weight: 500; }
 html:root .co-pill.is-ok .material-symbols-outlined { color: var(--ok); }
 html:root .co-pill.is-bad .material-symbols-outlined { color: var(--bad); }
 html:root .co-pill.is-warn .material-symbols-outlined { color: var(--text-2); }
@@ -465,10 +400,7 @@ html:root :is(.tag-cat-orange, .tag-cat-green, .tag-cat-blue, .tag-cat-amber, .t
 /* 1) العنوان بلونين: الاسم غامق، والجملة رمادية — يظهر من ضبابي لواضح */
 html:root h1.ph-two { font-weight: 700 !important; margin: 0; text-wrap: balance;
 }
-.ph-title { color: var(--text); }
-.ph-tag { color: var(--text-3); font-weight: 500; }
-.ph-title, .ph-tag { display: inline; animation: ph-in .7s cubic-bezier(.2, .8, .2, 1) both; }
-.ph-tag { animation-delay: .14s; }
+.ph-two { animation: ph-in .7s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes ph-in { from { opacity: 0; filter: blur(8px); transform: translateY(6px); } to { opacity: 1; filter: blur(0); transform: none; } }
 html:root .page-head p { font-size: var(--fs-3); color: var(--text-3); margin-top: 8px; }
 
@@ -486,7 +418,7 @@ html:root #view-root {
 .rv { opacity: 0; transform: translateY(14px); }
 .rv.rv-in { opacity: 1; transform: none; transition: opacity .55s ease, transform .55s cubic-bezier(.2, .8, .2, 1); transition-delay: var(--rv-delay, 0ms); }
 @media (prefers-reduced-motion: reduce) {
-  .ph-title, .ph-tag { animation: none; }
+  .ph-two { animation: none; }
   .rv, .rv.rv-in { opacity: 1; transform: none; transition: none; }
 }
 

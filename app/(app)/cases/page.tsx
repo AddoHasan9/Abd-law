@@ -2,7 +2,7 @@ import CasesClient from '@/components/cases/CasesClient'
 import { listCasesAction } from './actions'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'الدعاوي — مكتب المحامي عبدالحسن الخزرجي' }
+export const metadata = { title: 'الدعاوي | مكتب المحامي عبدالحسن الخزرجي' }
 
 export default async function CasesPage() {
   const res = await listCasesAction()

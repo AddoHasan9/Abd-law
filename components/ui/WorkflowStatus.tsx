@@ -12,6 +12,8 @@ type WorkflowStatusConfig,
 } from '@/lib/workflow-status'
 import { updateWorkflowStatusAction } from '@/app/(app)/commercial/workflow-actions'
 import { cn } from '@/lib/utils'
+import { anchorMenu, type MenuPosition } from '@/lib/anchor'
+import { Icon } from '@/components/ui/Icon'
 
 export interface WorkflowStatusProps {
   status: string | null | undefined
@@ -59,12 +61,7 @@ export function WorkflowStatus({
   const [isOpen, setIsOpen] = useState(false)
   const [isUpdating, setIsUpdating] = useState(false)
   const [toastMessage, setToastMessage] = useState<string | null>(null)
-  const [dropdownCoords, setDropdownCoords] = useState<{
-    top?: number
-    bottom?: number
-    right: number
-    openUpward: boolean
-  } | null>(null)
+  const [dropdownCoords, setDropdownCoords] = useState<MenuPosition | null>(null)
 
   // Modal State for Business Rules
   const [pendingTargetKey, setPendingTargetKey] = useState<WorkflowStatusKey | null>(null)
@@ -124,29 +121,7 @@ export function WorkflowStatus({
 
   function calculateDropdownPosition() {
     if (!buttonRef.current) return
-    const rect = buttonRef.current.getBoundingClientRect()
-    const viewportHeight = window.innerHeight
-    const viewportWidth = window.innerWidth
-    const estimatedMenuHeight = 340
-
-    const spaceBelow = viewportHeight - rect.bottom
-    const openUpward = spaceBelow < estimatedMenuHeight && rect.top > estimatedMenuHeight
-
-    const rightFromViewport = viewportWidth - rect.right
-
-    if (openUpward) {
-      setDropdownCoords({
-        bottom: viewportHeight - rect.top + 6,
-        right: Math.max(12, rightFromViewport),
-        openUpward: true,
-      })
-    } else {
-      setDropdownCoords({
-        top: rect.bottom + 6,
-        right: Math.max(12, rightFromViewport),
-        openUpward: false,
-      })
-    }
+    setDropdownCoords(anchorMenu(buttonRef.current, { width: 220, height: 340 }))
   }
 
   function toggleDropdown(e: React.MouseEvent) {
@@ -322,11 +297,7 @@ export function WorkflowStatus({
         <div
           ref={menuRef}
           className="fixed z-[999999] min-w-[220px] bg-surface border border-border-glass rounded-lg shadow-modal p-2 animate-scale-in text-right divide-y divide-border-soft"
-          style={{
-            top: dropdownCoords.top !== undefined ? `${dropdownCoords.top}px` : 'auto',
-            bottom: dropdownCoords.bottom !== undefined ? `${dropdownCoords.bottom}px` : 'auto',
-            right: `${dropdownCoords.right}px`,
-          }}
+          style={dropdownCoords}
           onClick={e => e.stopPropagation()}
           dir="rtl"
         >
@@ -397,7 +368,7 @@ export function WorkflowStatus({
                 onClick={() => setPendingTargetKey(null)}
                 className="w-7 h-7 rounded-lg flex items-center justify-center text-text-3 hover:text-text hover:bg-surface-2 transition-colors cursor-pointer"
               >
-                ✕
+                <Icon name="x" />
               </button>
             </div>
 

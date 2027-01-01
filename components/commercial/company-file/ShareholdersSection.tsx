@@ -38,7 +38,7 @@ export default function ShareholdersSection({ company }: Props) {
                   <td className="py-3 px-4 font-medium text-ui text-[var(--text)]">
                     <div className="flex items-center gap-2">
                       <span>{sh.name}</span>
-                      {idx === 0 && <span className="tag tag-ok !text-xs !py-0.5 !px-2">المساهم الرئيسي ★</span>}
+                      {idx === 0 && <span className="tag tag-ok !text-xs !py-0.5 !px-2">المساهم الرئيسي</span>}
                     </div>
                   </td>
                   <td className="py-3 px-3 text-center align-middle font-medium text-[var(--text-2)]">{idx === 0 ? 'مؤسس أول' : 'شريك مساهم'}</td>

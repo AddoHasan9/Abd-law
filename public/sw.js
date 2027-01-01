@@ -22,7 +22,7 @@ self.addEventListener('push', event => {
       requireInteraction: isReminder,
       timestamp: Date.now(),
       // أزرار داخل الإشعار (الحاسبة وأندرويد؛ iPhone لا يدعمها فيفتح التذكير عند الضغط)
-      actions: data.rid ? [{ action: 'done', title: '✓ تم' }, { action: 'stop', title: '⏹ إيقاف' }] : [],
+      actions: data.rid ? [{ action: 'done', title: 'تم' }, { action: 'stop', title: 'إيقاف' }] : [],
       data: { url: data.url || '/dashboard', rid: data.rid || null },
     })
     // إن كان الموقع مفتوحاً: نبلّغ الصفحة لتشغيل نغمة وإظهار رسالة

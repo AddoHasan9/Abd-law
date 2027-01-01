@@ -6,6 +6,8 @@ import { Icon } from '@/components/ui/Icon'
 import { formatDate } from '@/lib/constants'
 import type { ProfileWithStats } from '@/lib/data/profiles'
 import { type UserAuditRecord } from '@/app/(app)/settings/users/actions'
+import { Portal } from '@/components/ui/Portal'
+import { ROLE_BADGES } from './UsersTable'
 
 interface Props {
   setViewingUser: Dispatch<SetStateAction<ProfileWithStats | null>>
@@ -15,6 +17,7 @@ interface Props {
 
 export default function UserViewModal({ setViewingUser, viewingUser, auditLogs }: Props) {
   return (
+    <Portal>
     <div id="modal-root" className="on">
       <div className="modal-veil" onClick={() => setViewingUser(null)} role="presentation" aria-hidden="true" />
       <div className="modal" style={{ '--modal-max-w': 'var(--modal-md, 560px)' } as React.CSSProperties}>
@@ -34,8 +37,7 @@ export default function UserViewModal({ setViewingUser, viewingUser, auditLogs }
             <Icon name="badge" />
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <h3 style={{ margin: 0, fontSize: 'var(--fs-4)', fontWeight: 700 }}>بيانات المستخدم: {viewingUser.name}</h3>
-            <span style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>عرض بطاقة العضو وسجل التدقيق والنشاط</span>
+            <h3 style={{ margin: 0, fontSize: 'var(--fs-4)', fontWeight: 700 }}>{viewingUser.name}</h3>
           </div>
           <button type="button" onClick={() => setViewingUser(null)} className="icon-btn" aria-label="إغلاق">
             <Icon name="x" />
@@ -45,22 +47,22 @@ export default function UserViewModal({ setViewingUser, viewingUser, auditLogs }
         <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '16px', padding: '24px' }}>
           <div className="p-4 rounded-lg bg-[var(--surface-2)] border border-[var(--line-soft)] flex flex-col gap-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs text-[var(--text-3)] font-medium">اسم البروفايل:</span>
+              <span className="text-xs text-[var(--text-3)] font-medium">الاسم:</span>
               <span className="text-sm font-medium text-[var(--text)]">{viewingUser.name}</span>
             </div>
             <div className="flex items-center justify-between">
               <span className="text-xs text-[var(--text-3)] font-medium">البريد الإلكتروني:</span>
-              <span className="text-sm font-medium text-[var(--accent)] font-mono">{viewingUser.email || '—'}</span>
+              <span className="text-sm font-medium">{viewingUser.email || '—'}</span>
             </div>
             <div className="flex items-center justify-between">
               <span className="text-xs text-[var(--text-3)] font-medium">الدور الوظيفي:</span>
-              <span className="text-xs font-medium px-3 py-1 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
-                {viewingUser.role}
+              <span className="text-xs font-medium px-3 py-1 rounded-full bg-[var(--surface-3)] text-[var(--text)]">
+                {ROLE_BADGES[viewingUser.role]?.label || viewingUser.role}
               </span>
             </div>
             <div className="flex items-center justify-between">
               <span className="text-xs text-[var(--text-3)] font-medium">القسم والمسمى:</span>
-              <span className="text-sm font-medium text-[var(--text-2)]">{viewingUser.dept || 'عام'} • {viewingUser.title || 'عضو فريق'}</span>
+              <span className="text-sm font-medium text-[var(--text-2)]">{viewingUser.dept || 'عام'} · {viewingUser.title || 'عضو فريق'}</span>
             </div>
             <div className="flex items-center justify-between">
               <span className="text-xs text-[var(--text-3)] font-medium">رقم الهاتف:</span>
@@ -71,23 +73,23 @@ export default function UserViewModal({ setViewingUser, viewingUser, auditLogs }
           <div>
             <h4 className="text-xs font-bold tracking-tight text-[var(--text-2)] mb-3 flex items-center gap-2">
               <Icon name="log" style={{ width: '15px', height: '15px' }} />
-              <span>سجل تدقيق النشاط والتعديلات:</span>
+              <span>سجل التعديلات على الحساب</span>
             </h4>
             <div className="flex flex-col gap-2 max-h-48 overflow-y-auto pr-1">
               {auditLogs
                 .filter(a => a.targetUserId === viewingUser.id)
                 .map(a => (
                   <div key={a.id} className="p-3 rounded-lg bg-[var(--surface-2)] border border-[var(--line-soft)] text-xs flex flex-col gap-1">
-                    <span className="font-medium text-[var(--accent)]">{a.action}</span>
+                    <span className="font-medium text-[var(--text)]">{a.action}</span>
                     <span className="text-[var(--text-2)]">{a.details}</span>
                     <span className="text-xs text-[var(--text-3)] mt-1">
-                      بواسطة: {a.performedBy} • {formatDate(a.timestamp, true)}
+                      بواسطة: {a.performedBy} · {formatDate(a.timestamp, true)}
                     </span>
                   </div>
                 ))}
               {auditLogs.filter(a => a.targetUserId === viewingUser.id).length === 0 && (
                 <div className="text-xs text-[var(--text-3)] p-3 rounded-lg bg-[var(--surface-2)] text-center">
-                  لا توجد سجلات تدقيق سابقة لهذا الحساب.
+                  لا توجد تعديلات مسجلة
                 </div>
               )}
             </div>
@@ -105,5 +107,6 @@ export default function UserViewModal({ setViewingUser, viewingUser, auditLogs }
         </div>
       </div>
     </div>
+    </Portal>
   )
 }

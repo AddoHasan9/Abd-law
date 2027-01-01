@@ -112,7 +112,7 @@ export async function updateWorkflowStatusAction(payload: StatusUpdatePayload) {
       category: entityType === 'company' ? 'companies' : 'transactions',
       entityType: entityType === 'company' ? 'شركة' : 'معاملة',
       entityId,
-      details: `تغيير الحالة: ${auditEntry.previousStatus} ← ${auditEntry.newStatus}${extraDetail ? ` — ${extraDetail}` : ''}`,
+      details: `تغيير الحالة: ${auditEntry.previousStatus} ← ${auditEntry.newStatus}${extraDetail ? `، ${extraDetail}` : ''}`,
     })
 
     // Revalidate paths across the ERP

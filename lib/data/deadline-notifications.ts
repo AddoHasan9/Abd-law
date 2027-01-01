@@ -74,7 +74,7 @@ export async function checkAndTriggerCompanyDeadlineNotificationsAction() {
       await notifyOnceAWeek(supabase, {
         related_company_id: rec.company_id,
         type: 'id_expiry',
-        title: `اقتراب انتهاء ${idLabel} — ${companyName}`,
+        title: `اقتراب انتهاء ${idLabel}، ${companyName}`,
         description: `تنتهي بتاريخ ${rec.expiry_date} (خلال ${daysLeft} يوماً).`,
         link_url: `/commercial/companies/${rec.company_id}`,
       })
@@ -95,7 +95,7 @@ export async function checkAndTriggerCompanyDeadlineNotificationsAction() {
         await notifyOnceAWeek(supabase, {
           related_company_id: fs.company_id,
           type: 'fs_tax_deadline',
-          title: `مهلة الضرائب (31/7) لحسابات ${fs.year} — ${companyName}`,
+          title: `مهلة الضرائب (31/7) لحسابات ${fs.year}، ${companyName}`,
           description: state.taxStatusLabel || `آخر موعد لتسليم الحسابات الختامية للهيئة العامة للضرائب (قسم الشركات) هو 31/7`,
           link_url: '/commercial/financial-statements',
         })
@@ -106,7 +106,7 @@ export async function checkAndTriggerCompanyDeadlineNotificationsAction() {
         await notifyOnceAWeek(supabase, {
           related_company_id: fs.company_id,
           type: 'fs_deadline',
-          title: `مهلة مسجل الشركات (7/10) لحسابات ${fs.year} — ${companyName}`,
+          title: `مهلة مسجل الشركات (7/10) لحسابات ${fs.year}، ${companyName}`,
           description: state.statusLabel,
           link_url: '/commercial/financial-statements',
         })
@@ -127,7 +127,7 @@ export async function checkAndTriggerCompanyDeadlineNotificationsAction() {
       await notifyOnceAWeek(supabase, {
         related_company_id: co.id,
         type: 'deposit_deadline',
-        title: `اقتراب موعد إرسال الوديعة — ${co.name}`,
+        title: `اقتراب موعد إرسال الوديعة، ${co.name}`,
         description: pen.label,
         link_url: '/commercial/deposits',
       })

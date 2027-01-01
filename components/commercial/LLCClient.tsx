@@ -95,7 +95,7 @@ export default function LLCClient({ transactions = [], companies = [], lawyers =
         icon="history_edu"
         tone="indigo"
         title="قسم المحدودة"
-        subtitle="إدارة ومتابعة كافة معاملات المحدودة: زيادة رأس المال، بيع الأسهم، تصديق الأوراق، استمرار التعيين، النشاط، نقل المقر، والحسابات الختامية"
+        subtitle="زيادة رأس المال، بيع الأسهم، تصديق الأوراق، نقل المقر وغيرها"
         actions={
           <>
 <div style={{ display: 'flex', gap: '12px' }}>
@@ -162,9 +162,9 @@ export default function LLCClient({ transactions = [], companies = [], lawyers =
                   // Custom detail subtitle for capital-up or share-sale
                   let customDetail = ''
                   if (tx.type === 'capital-up' && (tx.capital_before || tx.capital_after)) {
-                    customDetail = `من: ${tx.capital_before ? formatMoney(tx.capital_before) : '—'} ← إلى: ${tx.capital_after ? formatMoney(tx.capital_after) : '—'}`
+                    customDetail = `من: ${tx.capital_before ? formatMoney(tx.capital_before) : '—'}، إلى: ${tx.capital_after ? formatMoney(tx.capital_after) : '—'}`
                   } else if (tx.type === 'share-sale' && (tx.seller_name || tx.buyer_name)) {
-                    customDetail = `البائع: ${tx.seller_name || '—'} ➔ المشتري: ${tx.buyer_name || '—'}`
+                    customDetail = `البائع: ${tx.seller_name || '—'}، المشتري: ${tx.buyer_name || '—'}`
                   }
 
                   const compObj = tx.company_id ? companyMap.get(tx.company_id) : (tx.companies as CompanyWithWorkflow | null)

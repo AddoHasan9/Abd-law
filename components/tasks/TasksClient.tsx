@@ -103,7 +103,7 @@ export default function TasksClient({ initial }: { initial: Task[] }) {
     const r = await setTaskStatusAction(t.id, status, notes)
     if (!r.success) { toast.error(r.error); reload(); return }
     if (r.data) patchLocal(r.data)
-    if (status === 'done') toast.success('أُنجزت المهمة ✓', { action: { label: 'تراجع', onClick: () => setStatus({ ...t, status: 'done' }, 'todo') } })
+    if (status === 'done') toast.success('أُنجزت المهمة', { action: { label: 'تراجع', onClick: () => setStatus({ ...t, status: 'done' }, 'todo') } })
   }
 
   const toggleDoc = async (t: Task, i: number) => {
@@ -141,7 +141,7 @@ export default function TasksClient({ initial }: { initial: Task[] }) {
       </div>
 
       {counts.late > 0 && filter !== 'done' && (
-        <div className="tk-late-note" role="status"><Mi n="warning" />عندك {counts.late} {counts.late === 1 ? 'مهمة متأخرة' : 'مهام متأخرة'} — راجعها أو غيّر موعدها.</div>
+        <div className="tk-late-note" role="status"><Mi n="warning" />عندك {counts.late} {counts.late === 1 ? 'مهمة متأخرة' : 'مهام متأخرة'}، راجعها أو غيّر موعدها.</div>
       )}
 
       {groups.length === 0 ? (
@@ -210,8 +210,8 @@ export default function TasksClient({ initial }: { initial: Task[] }) {
                               {t.result_notes && <p className="tk-result"><Mi n="check_circle" />النتيجة: {t.result_notes}</p>}
                               <div className="tk-actions">
                                 {t.status === 'todo' && <button type="button" className="btn btn-go btn-sm" onClick={() => setStatus(t, 'in_progress')}>▶ ابدأ</button>}
-                                {t.status !== 'done' && <button type="button" className="btn btn-primary btn-sm" onClick={() => { setFinishing(t); setResult(t.result_notes || '') }}>✓ إنجاز</button>}
-                                {t.status === 'done' && <button type="button" className="btn btn-ghost btn-sm" onClick={() => setStatus(t, 'todo')}>↺ إعادة فتح</button>}
+                                {t.status !== 'done' && <button type="button" className="btn btn-primary btn-sm" onClick={() => { setFinishing(t); setResult(t.result_notes || '') }}>إنجاز</button>}
+                                {t.status === 'done' && <button type="button" className="btn btn-ghost btn-sm" onClick={() => setStatus(t, 'todo')}>إعادة فتح</button>}
                                 <button type="button" className="btn btn-ghost btn-sm" onClick={() => setModal({ open: true, task: t })}>تعديل</button>
                                 {!t.is_private && <NudgeButton record={{ kind: 'task', id: t.id }} />}
                                 <button type="button" className="btn btn-ghost btn-sm tk-del" onClick={() => remove(t)}>حذف</button>
@@ -239,7 +239,7 @@ export default function TasksClient({ initial }: { initial: Task[] }) {
             <motion.div className="tk-finish" role="dialog" aria-modal="true" aria-label="إنجاز المهمة"
               initial={reduce ? false : { y: 30, scale: 0.97, opacity: 0 }} animate={{ y: 0, scale: 1, opacity: 1 }} exit={{ y: 20, opacity: 0 }}
               onClick={e => e.stopPropagation()}>
-              <div className="tk-finish-ic">✓</div>
+              <div className="tk-finish-ic"><Icon name="tick" /></div>
               <h3>إنجاز «{finishing.title}»</h3>
               <label htmlFor="tk-res" className="tk-label">نتيجة المراجعة <span className="tk-opt">اختياري</span></label>
               <textarea id="tk-res" className="input" rows={3} value={result} onChange={e => setResult(e.target.value)} placeholder="مثلاً: تم التصديق، الاستلام يوم الأحد" autoFocus />

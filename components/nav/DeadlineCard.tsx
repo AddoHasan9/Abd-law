@@ -1,14 +1,8 @@
 'use client'
-
-/**
- * عدّاد ومروّج المهل والمستحقات الحي (Live Rotating Deadlines & Penalties Card)
- * -----------------------------------------------------------------------------------
- * يعرض غرامات إطلاق الوديعة، والحسابات الختامية، والهويات الحكومية المنتهية أو الوشيكة.
- * يتبدّل تلقائياً كل 10 ثوانٍ مع إمكانية التنقل اليدوي وتوقف التبديل عند الوقوف بالفأرة.
- * يظل معروضاً دائماً بالشريط الجانبي وفق المعايير التصميمية.
- */
-import { useState, useEffect, useCallback } from 'react'
+/** المهل والغرامات أسفل القائمة: وديعة، حسابات ختامية، هويات. تتبدّل كل 10 ثوانٍ وتتوقف عند الوقوف عليها */
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { Icon } from '@/components/ui/Icon'
 import { formatDate, formatMoney } from '@/lib/constants'
 
 export interface DeadlineItem {
@@ -25,212 +19,49 @@ export interface DeadlineItem {
   linkUrl: string
 }
 
-interface Props {
-  deadlines?: DeadlineItem[]
-  item?: DeadlineItem | null
-}
+const status = (d: DeadlineItem) => d.daysLeft < 0 ? `متأخرة ${-d.daysLeft} يوم` : d.daysLeft === 0 ? 'تنتهي اليوم' : d.daysLeft === 1 ? 'تنتهي غداً' : `باقي ${d.daysLeft} يوم`
 
-export default function DeadlineCard({ deadlines = [], item = null }: Props) {
-  // Normalize items array
-  const items: DeadlineItem[] = deadlines.length > 0
-    ? deadlines
-    : item
-    ? [item]
-    : []
+export default function DeadlineCard({ deadlines = [], item = null }: { deadlines?: DeadlineItem[]; item?: DeadlineItem | null }) {
+  const items = deadlines.length ? deadlines : item ? [item] : []
+  const count = items.length
+  const [index, setIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const late = items.filter(d => d.daysLeft <= 0).length
 
-  const [currentIndex, setCurrentIndex] = useState(0)
-  const [isPaused, setIsPaused] = useState(false)
-  const [isTransitioning, setIsTransitioning] = useState(false)
-
-  // Ensure currentIndex stays within bounds if list length changes
   useEffect(() => {
-    if (currentIndex >= items.length && items.length > 0) {
-      setCurrentIndex(0)
-    }
-  }, [items.length, currentIndex])
+    if (count < 2 || paused) return
+    const t = setInterval(() => setIndex(i => i + 1), 10000)
+    return () => clearInterval(t)
+  }, [count, paused])
 
-  const goToNext = useCallback(() => {
-    if (items.length <= 1) return
-    setIsTransitioning(true)
-    setTimeout(() => {
-      setCurrentIndex(prev => (prev + 1) % items.length)
-      setIsTransitioning(false)
-    }, 180)
-  }, [items.length])
+  if (!count) return (
+    <section className="side-due" aria-label="المهل">
+      <header><b>المهل</b></header>
+      <p className="side-due-none">لا توجد مهل قريبة</p>
+    </section>
+  )
 
-  const goToPrev = useCallback(() => {
-    if (items.length <= 1) return
-    setIsTransitioning(true)
-    setTimeout(() => {
-      setCurrentIndex(prev => (prev - 1 + items.length) % items.length)
-      setIsTransitioning(false)
-    }, 180)
-  }, [items.length])
-
-  // 10-second live auto-rotation interval
-  useEffect(() => {
-    if (items.length <= 1 || isPaused) return
-
-    const timer = setInterval(() => {
-      goToNext()
-    }, 10000)
-
-    return () => clearInterval(timer)
-  }, [items.length, isPaused, goToNext])
-
-  const handlePrev = (e: React.MouseEvent) => {
-    e.preventDefault()
-    e.stopPropagation()
-    goToPrev()
-  }
-
-  const handleNext = (e: React.MouseEvent) => {
-    e.preventDefault()
-    e.stopPropagation()
-    goToNext()
-  }
-
-
+  const at = ((index % count) + count) % count
+  const d = items[at]
+  const tone = d.daysLeft <= 0 ? ' is-late' : d.daysLeft <= 7 ? ' is-soon' : ''
   return (
-    <div
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      className="side-deadline w-full flex-none mt-3 mb-1"
-    >
-      {items.length === 0 ? (
-        /* لا مهل قريبة: بطاقة هادئة بسطرين بدل نص دعائي */
-        <Link
-          href="/commercial/financial-statements"
-          className="flex items-center gap-3 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] p-3 border border-[var(--line-soft)] transition"
-        >
-          <span className="w-8 h-8 rounded-full bg-ok/12 text-[var(--ok)] grid place-items-center shrink-0">
-            <span className="material-symbols-outlined text-xl" aria-hidden>event_available</span>
+    <section className="side-due" aria-label="المهل" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+      <header>
+        <b>المهل</b>
+        {late > 0 && <span className="side-due-late"><span className="num">{late}</span> متأخرة</span>}
+        {count > 1 && (
+          <span className="side-due-nav">
+            <button type="button" aria-label="السابقة" onClick={() => setIndex(at - 1)}><Icon name="chev" /></button>
+            <span className="num">{at + 1}/{count}</span>
+            <button type="button" aria-label="التالية" onClick={() => setIndex(at + 1)}><Icon name="chev" /></button>
           </span>
-          <span className="flex flex-col min-w-0 leading-tight">
-            <span className="text-ui font-medium text-[var(--text)]">لا توجد مهل قريبة</span>
-            <span className="text-xs text-[var(--text-3)] mt-0.5">المهل القانونية كلها ضمن المدة</span>
-          </span>
-        </Link>
-      ) : (
-        /* Active Deadlines Rotating Card - Compact & Proportional */
-        (() => {
-          const current = items[currentIndex] || items[0]
-          const { daysLeft, total = 30 } = current
-          const late = daysLeft <= 0
-          const warn = !late && daysLeft <= 7
-          const companyDisplayName = current.companyName || current.title
-          const serviceDetail = current.companyName ? current.title : current.categoryLabel
-          const progressRatio = Math.max(0, Math.min(1, late ? 1 : (total - daysLeft) / total))
-
-          return (
-            <Link
-              href={current.linkUrl}
-              className={`block rounded-lg p-2 transition relative overflow-hidden group shadow-card ${
-                late
-                  ? 'bg-gradient-to-b from-bad/[0.08] to-bad/[0.02] border border-bad/30 hover:border-bad/50'
-                  : warn
-                  ? 'bg-gradient-to-b from-accent/[0.08] to-accent/[0.02] border border-accent/30 hover:border-accent/50'
-                  : 'bg-[color:color-mix(in_srgb,var(--surface-2)_90%,transparent)] border border-[var(--line)] hover:border-[color:color-mix(in_srgb,var(--accent)_50%,transparent)]'
-              }`}
-            >
-              {/* Top Sub-Header: Category Pill + Micro Controls */}
-              <div className="flex items-center justify-between mb-1">
-                <span
-                  className={`text-xs font-medium px-2 py-0.5 rounded-md ${
-                    late
-                      ? 'bg-bad/15 text-[var(--bad)] border border-bad/30'
-                      : warn
-                      ? 'bg-accent/15 text-[var(--warn)] border border-accent/30'
-                      : 'bg-[var(--surface-3)] text-[var(--text-2)] border border-[var(--line-soft)]'
-                  }`}
-                >
-                  {current.categoryLabel}
-                </span>
-
-                {/* Micro Carousel Buttons */}
-                {items.length > 1 && (
-                  <div
-                    className="flex items-center gap-1"
-                    onClick={e => {
-                      e.preventDefault()
-                      e.stopPropagation()
-                    }}
-                  >
-                    <button
-                      type="button"
-                      onClick={handlePrev}
-                      className="w-4 h-4 rounded-md bg-[var(--surface)] border border-[var(--line-soft)] text-[var(--text-2)] hover:text-[var(--text)] hover:bg-[var(--surface-3)] flex items-center justify-center text-xs font-medium cursor-pointer transition-colors"
-                      title="السابق"
-                    >
-                      ›
-                    </button>
-                    <span className="text-xs font-mono font-medium text-[var(--text-3)] px-0.5">
-                      {currentIndex + 1}/{items.length}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={handleNext}
-                      className="w-4 h-4 rounded-md bg-[var(--surface)] border border-[var(--line-soft)] text-[var(--text-2)] hover:text-[var(--text)] hover:bg-[var(--surface-3)] flex items-center justify-center text-xs font-medium cursor-pointer transition-colors"
-                      title="التالي"
-                    >
-                      ‹
-                    </button>
-                  </div>
-                )}
-              </div>
-
-              {/* Dynamic Body */}
-              <div
-                style={{
-                  opacity: isTransitioning ? 0 : 1,
-                  transform: isTransitioning ? 'translateY(-2px)' : 'translateY(0)',
-                  transition: 'opacity 180ms ease-in-out, transform 180ms ease-in-out',
-                }}
-              >
-                <div
-                  className="text-xs font-medium text-[var(--text)] leading-snug line-clamp-1"
-                  title={companyDisplayName}
-                >
-                  {companyDisplayName}
-                </div>
-
-                <div className="text-xs text-[var(--text-3)] font-medium mt-0.5 line-clamp-1">
-                  {serviceDetail}
-                </div>
-
-                {/* Timing & Penalty Status Row */}
-                <div className="flex items-center justify-between gap-1 pt-2 mt-1 border-t border-dashed border-[var(--line-soft)]">
-                  <span
-                    className={`text-xs font-medium ${
-                      late ? 'text-[var(--bad)]' : warn ? 'text-[var(--warn)]' : 'text-[var(--text-2)]'
-                    }`}
-                  >
-                    {late
-                      ? `متأخرة ${Math.abs(daysLeft)} يوم`
-                      : `متبقي ${daysLeft} يوم (${formatDate(current.due)})`}
-                  </span>
-
-                  {late && current.amount && current.amount > 0 ? (
-                    <span className="text-xs font-mono font-medium text-[var(--bad)]">
-                      {formatMoney(current.amount)}
-                    </span>
-                  ) : null}
-                </div>
-
-                {/* Progress Bar */}
-                <div className="w-full h-1 rounded-full bg-[var(--surface-3)] mt-2 overflow-hidden">
-                  <div
-                    className={`h-full transition-all duration-300 ${
-                      late ? 'bg-bad-fill' : warn ? 'bg-accent-fill' : 'bg-accent-fill'
-                    }`}
-                    style={{ width: `${Math.round(progressRatio * 100)}%` }}
-                  />
-                </div>
-              </div>
-            </Link>
-          )
-        })()
-      )}
-    </div>
+        )}
+      </header>
+      <Link key={d.id} href={d.linkUrl} className={`side-due-item${tone}`}>
+        <b title={d.companyName || d.title}>{d.companyName || d.title}</b>
+        <span>{d.companyName ? d.title : d.categoryLabel}</span>
+        <p><em>{status(d)}</em><span className="num">{d.amount && d.daysLeft <= 0 ? formatMoney(d.amount) : formatDate(d.due)}</span></p>
+      </Link>
+    </section>
   )
 }

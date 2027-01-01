@@ -211,7 +211,7 @@ export default function AddLLCTransactionModal({
             <Icon name="badge" />
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <h3 style={{ margin: 0, fontSize: 'var(--fs-4)' }}>معاملة جديدة — قسم المحدودة</h3>
+            <h3 style={{ margin: 0, fontSize: 'var(--fs-4)' }}>معاملة جديدة، قسم المحدودة</h3>
             <span style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)' }}>
               إدراج معاملة للشركات المحدودة مع إمكانية ربط شركة مسجلة أو إدخال يدوي
             </span>
@@ -266,11 +266,11 @@ export default function AddLLCTransactionModal({
                 </label>
                 {selectedCompany ? (
                   <span style={{ fontSize: 'var(--fs-1)', color: 'var(--ok)', fontWeight: 500 }}>
-                    ✓ شركة مسجلة بالنظام
+                    شركة مسجلة بالنظام
                   </span>
                 ) : companySearch.trim() ? (
                   <span style={{ fontSize: 'var(--fs-1)', color: 'var(--accent)', fontWeight: 500 }}>
-                    ✎ كتابة يدوية
+                    كتابة يدوية
                   </span>
                 ) : null}
               </div>

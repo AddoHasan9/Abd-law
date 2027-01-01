@@ -98,7 +98,7 @@ export function calculateExpiryDaysAndPriority(expiryDateStr: string): {
     return {
       daysLeft,
       priority: 'critical',
-      priorityLabel: `تنبيه حرج — تنتهي خلال ${daysLeft === 0 ? 'اليوم' : daysLeft === 1 ? 'يوم واحد' : daysLeft + ' يوماً'}`,
+      priorityLabel: `تنبيه حرج، تنتهي خلال ${daysLeft === 0 ? 'اليوم' : daysLeft === 1 ? 'يوم واحد' : daysLeft + ' يوماً'}`,
       badgeClass: 'tag-bad',
       colorTheme: {
         bg: 'color-mix(in srgb, var(--bad-fill) 8%, transparent)',
@@ -114,7 +114,7 @@ export function calculateExpiryDaysAndPriority(expiryDateStr: string): {
     return {
       daysLeft,
       priority: 'high',
-      priorityLabel: `أولوية مرتفعة — تنتهي خلال ${daysLeft} يوماً`,
+      priorityLabel: `أولوية مرتفعة، تنتهي خلال ${daysLeft} يوماً`,
       badgeClass: 'tag-warn',
       colorTheme: {
         bg: 'color-mix(in srgb, var(--accent-fill) 8%, transparent)',
@@ -130,7 +130,7 @@ export function calculateExpiryDaysAndPriority(expiryDateStr: string): {
     return {
       daysLeft,
       priority: 'warning',
-      priorityLabel: `تحذير — تنتهي خلال ${daysLeft} يوماً`,
+      priorityLabel: `تحذير، تنتهي خلال ${daysLeft} يوماً`,
       badgeClass: 'tag-warn',
       colorTheme: {
         bg: 'color-mix(in srgb, var(--accent-fill) 8%, transparent)',

@@ -20,6 +20,7 @@ markNotificationReadAction,
 markAllNotificationsReadAction
 } from '@/app/(app)/notifications/actions'
 import type { NotificationItem } from '@/types/database'
+import { anchorMenu } from '@/lib/anchor'
 
 interface Props {
   initialCount?: number
@@ -44,10 +45,7 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
   const [pos, setPos] = useState<{ top: number; left: number } | null>(null)
   const togglePanel = (btn: HTMLElement) => {
     if (isOpen) { setIsOpen(false); return }
-    const r = btn.getBoundingClientRect()
-    const w = Math.min(390, window.innerWidth - 16)
-    const left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, window.innerWidth - w - 8))
-    setPos({ top: Math.round(r.bottom + 10), left: Math.round(left) })
+    setPos(anchorMenu(btn, { width: Math.min(390, window.innerWidth - 16), height: 0 }, 'center'))
     setIsOpen(true)
   }
 
@@ -331,7 +329,7 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
                       )}
                       <div style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)', display: 'flex', gap: '8px' }}>
                         <span>{formatDate(item.created_at)}</span>
-                        <span>•</span>
+                        <span>·</span>
                         <span>{formatTime(item.created_at)}</span>
                       </div>
                     </div>

@@ -117,7 +117,7 @@ export default function TxBoard({ rows }: { rows: TransactionFull[] }) {
         })}
       </div>
       {hiddenCount > 0 && (
-        <p className="kb-note">لا تظهر في اللوحة <span className="num">{hiddenCount}</span> معاملة مغلقة أو ملغاة — تجدها في عرض الجدول.</p>
+        <p className="kb-note">لا تظهر في اللوحة <span className="num">{hiddenCount}</span> معاملة مغلقة أو ملغاة، تجدها في عرض الجدول.</p>
       )}
     </div>
   )

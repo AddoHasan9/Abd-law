@@ -4,6 +4,7 @@
 import type { Dispatch, SetStateAction } from 'react'
 import { Portal } from '@/components/ui/Portal'
 import type { TransactionFull } from '@/types/database'
+import { Icon } from '@/components/ui/Icon'
 
 interface Props {
   setAssignLawyerTx: Dispatch<SetStateAction<TransactionFull | null>>
@@ -49,7 +50,7 @@ export default function AssignLawyerModal({ setAssignLawyerTx, assignLawyerTx, l
             onClick={() => setAssignLawyerTx(null)}
             style={{ border: 'none', background: 'none', fontSize: 'var(--fs-5)', color: 'var(--text-3)', cursor: 'pointer' }}
           >
-            ✕
+            <Icon name="x" />
           </button>
         </div>
 

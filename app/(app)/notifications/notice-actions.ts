@@ -77,7 +77,7 @@ export async function answerNoticeAction(id: string, answer: 'ack' | 'done'): Pr
   if (error) return { success: false, error: 'تعذر الحفظ. حاول مرة أخرى' }
   if (answer === 'done' && !n.done_at && n.sender_id) {
     const r = n.record as NoticeRecord | null
-    await sendNotice({ from: me, to: [n.sender_id], type: 'reply', title: `${firstName(me.name)} خلّصها ✓`, body: r ? `${r.section}: ${r.name}` : n.description, url: n.link_url }).catch(err => console.error('done notice:', err))
+    await sendNotice({ from: me, to: [n.sender_id], type: 'reply', title: `${firstName(me.name)} خلّصها`, body: r ? `${r.section}: ${r.name}` : n.description, url: n.link_url }).catch(err => console.error('done notice:', err))
   }
   return { success: true }
 }

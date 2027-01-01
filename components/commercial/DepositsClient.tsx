@@ -204,7 +204,7 @@ export default function DepositsClient({ deposits = [], companyId, clearances = 
 
   return (
     <div className="flex flex-col gap-6 w-full animate-fade-in-up">
-      <PageHeader icon="account_balance" tone="blue" title="إطلاق الودائع" subtitle="متابعة مراحل إطلاق الوديعة المصرفية لكل شركة: الإرسال، المشاور، المحاسب، والباركود" />
+      <PageHeader icon="account_balance" tone="blue" title="إطلاق الودائع" subtitle="الإرسال، المشاور، المحاسب، والباركود" />
 
       {/* Notification Toast */}
       {notification && (
@@ -228,7 +228,7 @@ export default function DepositsClient({ deposits = [], companyId, clearances = 
             <span>{notification}</span>
           </div>
           <button type="button" onClick={() => setNotification(null)} style={{ border: 'none', background: 'none', color: 'var(--ok)', cursor: 'pointer', fontWeight: 700 }}>
-            ✕
+            <Icon name="x" />
           </button>
         </div>
       )}
