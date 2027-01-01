@@ -9,15 +9,23 @@ import { getCurrentUserProfile } from '@/lib/auth/require-permission'
 
 /** آخر إشعارات الموظف (العامة والخاصة به) مع حالة قراءته هو */
 async function visibleNotifications(userId: string): Promise<NotificationItem[]> {
-  const { data, error } = await createAdminClient()
+  const list = () => createAdminClient()
     .from('notifications')
-    .select('*, notification_reads(user_id)')
-    .or(`user_id.is.null,user_id.eq.${userId}`)
+    .select('*, notification_reads(user_id), sender:profiles!notifications_sender_id_fkey(name)')
     .eq('notification_reads.user_id', userId)
     .order('created_at', { ascending: false })
-    .limit(40)
+  // العاجل غير المستلَم يُجلب دائماً، ولو صار أقدم من آخر 40
+  const [recent, waiting] = await Promise.all([
+    list().or(`user_id.is.null,user_id.eq.${userId}`).limit(40),
+    list().eq('user_id', userId).eq('urgent', true).is('acked_at', null).limit(20),
+  ])
+  const error = recent.error || waiting.error
   if (error) throw new Error(error.message)
-  return data.map(({ notification_reads, ...n }) => ({ ...n, is_read: notification_reads.length > 0 }))
+  const seen = new Set<string>()
+  return [...(waiting.data || []), ...(recent.data || [])]
+    .filter(n => !seen.has(n.id) && seen.add(n.id))
+    .map(({ notification_reads, sender, ...n }) => ({ ...n, sender_name: sender?.name || null, is_read: notification_reads.length > 0 }))
+    .sort((a, b) => b.created_at.localeCompare(a.created_at))
 }
 
 const markRead = (userId: string, ids: string[]) =>

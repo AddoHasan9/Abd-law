@@ -43,7 +43,7 @@ async function readAccessInTime(supabase: SupabaseClient): Promise<Access> {
 function unreachablePage() {
   return new NextResponse(
     `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="5"><title>الاتصال بطيء</title></head>
-<body style="margin:0;min-height:100vh;display:grid;place-items:center;font-family:Tajawal,system-ui,sans-serif;background:#F8FAFC;color:#0F172A;text-align:center"><main style="padding:24px"><h1 style="font-size:22px">الاتصال بالخادم بطيء حالياً</h1><p>حسابك وبياناتك بأمان. نعيد المحاولة تلقائياً خلال ثوانٍ.</p><p><a href="" style="color:#B93A0B;font-weight:700">إعادة المحاولة الآن</a></p></main></body></html>`,
+<body style="margin:0;min-height:100vh;display:grid;place-items:center;font-family:Tajawal,system-ui,sans-serif;background:#F8FAFC;color:#0F172A;text-align:center"><main style="padding:24px"><h1 style="font-size:22px">الاتصال بالخادم بطيء حالياً</h1><p>حسابك وبياناتك بأمان. نعيد المحاولة تلقائياً خلال ثوانٍ.</p><p><a href="" style="color:#0F172A;font-weight:700">إعادة المحاولة الآن</a></p></main></body></html>`,
     { status: 503, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'retry-after': '5' } }
   )
 }

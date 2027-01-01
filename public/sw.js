@@ -6,7 +6,7 @@ self.addEventListener('push', event => {
   let data = {}
   try { data = event.data ? event.data.json() : {} } catch { data = { title: 'مكتب الخزرجي', body: event.data ? event.data.text() : '' } }
   const title = data.title || 'مكتب الخزرجي'
-  const isReminder = String(data.tag || '').startsWith('reminder') || data.tag === 'test'
+  const isReminder = String(data.tag || '').startsWith('reminder') || String(data.tag || '').startsWith('urgent') || data.tag === 'test'
   event.waitUntil((async () => {
     await self.registration.showNotification(title, {
       body: data.body || '',
@@ -27,7 +27,7 @@ self.addEventListener('push', event => {
     })
     // إن كان الموقع مفتوحاً: نبلّغ الصفحة لتشغيل نغمة وإظهار رسالة
     const all = await self.clients.matchAll({ type: 'window', includeUncontrolled: true })
-    for (const c of all) c.postMessage({ type: 'push', title, body: data.body || '', url: data.url || '/dashboard' })
+    for (const c of all) c.postMessage({ type: 'push', title, body: data.body || '', url: data.url || '/dashboard', tag: data.tag || '' })
   })())
 })
 

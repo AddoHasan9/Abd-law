@@ -33,6 +33,7 @@ export default function TaskModal({ open, task, onClose, onSaved }: Props) {
   const [priority, setPriority] = useState<TaskPriority>('normal')
   const [remind, setRemind] = useState<number | null>(60)
   const [assignee, setAssignee] = useState('')
+  const [isPrivate, setIsPrivate] = useState(false)
   const [companyMode, setCompanyMode] = useState<CompanyMode>('none')
   const [companyId, setCompanyId] = useState('')
   const [companyQuery, setCompanyQuery] = useState('')
@@ -48,12 +49,12 @@ export default function TaskModal({ open, task, onClose, onSaved }: Props) {
     taskFormOptionsAction().then(r => { if (r.success && r.data) setOpts(r.data) })
     if (task) {
       setTitle(task.title); setAgency(task.agency || ''); setDate(task.task_date || ''); setTime(hhmm(task.task_time) || '')
-      setPriority(task.priority); setRemind(task.remind_before); setAssignee(task.assignee_id || '')
+      setPriority(task.priority); setRemind(task.remind_before); setAssignee(task.assignee_id || ''); setIsPrivate(task.is_private)
       setCompanyMode(task.company_id ? 'system' : task.company_name ? 'text' : 'none')
       setCompanyId(task.company_id || ''); setCompanyQuery(task.company_id ? task.company_display || '' : ''); setCompanyText(task.company_name || '')
       setChecklist(task.checklist || []); setNotes(task.notes || '')
     } else {
-      setTitle(''); setAgency(''); setDate(baghdadNow().date); setTime(''); setPriority('normal'); setRemind(60); setAssignee('')
+      setTitle(''); setAgency(''); setDate(baghdadNow().date); setTime(''); setPriority('normal'); setRemind(60); setAssignee(''); setIsPrivate(false)
       setCompanyMode('none'); setCompanyId(''); setCompanyQuery(''); setCompanyText(''); setChecklist([]); setNotes('')
     }
     setDocInput('')
@@ -90,7 +91,7 @@ export default function TaskModal({ open, task, onClose, onSaved }: Props) {
     const res = await saveTaskAction({
       title, agency, notes, task_date: date || null, task_time: time || null, priority,
       remind_before: date ? remind : null,
-      assignee_id: assignee || null,
+      assignee_id: isPrivate ? null : assignee || null, is_private: isPrivate,
       company_id: companyMode === 'system' ? companyId || null : null,
       company_name: companyMode === 'text' ? companyText : null,
       checklist: docInput.trim() ? [...checklist, { text: docInput.trim(), done: false }] : checklist,
@@ -162,10 +163,13 @@ export default function TaskModal({ open, task, onClose, onSaved }: Props) {
 
             <div className="field">
               <label htmlFor="tk-who">المحامي المسؤول <span className="tk-opt">يصله التنبيه</span></label>
-              <select id="tk-who" className="input" value={assignee} onChange={e => setAssignee(e.target.value)}>
+              <select id="tk-who" className="input" value={isPrivate ? '' : assignee} disabled={isPrivate} onChange={e => setAssignee(e.target.value)}>
                 <option value="">أنا</option>
                 {(opts?.people || []).filter(p => p.id !== opts?.me).map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
               </select>
+              {(!task || !opts || task.owner_id === opts.me) && (
+                <label className="tk-private"><input type="checkbox" checked={isPrivate} onChange={e => setIsPrivate(e.target.checked)} /><span><b>خاصة بي</b> ما يشوفها غيرك، ولا المدير</span></label>
+              )}
             </div>
 
             <div className="field">

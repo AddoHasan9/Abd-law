@@ -8,6 +8,7 @@ import { useState, useMemo, useEffect } from 'react'
 import dynamic from 'next/dynamic'
 import { toast } from 'sonner'
 import { Mi } from '@/components/ui/Mi'
+import { NudgeButton } from '@/components/notices/NudgeHost'
 import { confirmAction, runAction } from '@/components/ui/ConfirmDialog'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
@@ -411,6 +412,7 @@ export default function Company360Client({
           <span>← العودة لقائمة الشركات</span>
         </Link>
         <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+          <NudgeButton subject={company.name} url={`/commercial/companies/${company.id}`} />
           {!canEdit && (
             <span className="tag tag-warn" style={{ fontSize: 'var(--fs-1)' }}>
               <Mi n="lock" />وضع العرض فقط (لست أدمن)

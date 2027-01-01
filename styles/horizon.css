@@ -68,8 +68,8 @@ html:root .btn.btn-sm { border-radius: var(--r-full) !important; padding-inline:
 html:root .btn-primary { background: var(--btn) !important; color: var(--on-btn) !important; border: 1px solid var(--btn) !important; box-shadow: var(--sh-card) !important; }
 html:root .btn-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--btn) 88%, var(--accent)) !important; box-shadow: var(--sh-card) !important; transform: translateY(-1px); }
 /* الإجراء المتكرر: برتقالي فاتح */
-html:root .btn-go { background: var(--accent-soft) !important; color: var(--accent) !important; border: 1px solid color-mix(in srgb, var(--accent-fill) 26%, transparent) !important; box-shadow: none !important; }
-html:root .btn-go:hover:not(:disabled) { background: color-mix(in srgb, var(--accent-fill) 22%, var(--surface)) !important; }
+html:root .btn-go { background: var(--surface-2) !important; color: var(--text) !important; border: 1px solid var(--line) !important; box-shadow: none !important; }
+html:root .btn-go:hover:not(:disabled) { background: var(--surface-3) !important; }
 /* الثانوي: زجاجي */
 html:root .btn-ghost { background: color-mix(in srgb, var(--surface) 72%, transparent) !important; border: 1px solid var(--line) !important; color: var(--text) !important; box-shadow: none !important; }
 @media (hover: hover) { html:root .btn-ghost:hover:not(:disabled) { background: var(--surface) !important; border-color: color-mix(in srgb, var(--text) 18%, transparent) !important; } }
@@ -90,7 +90,7 @@ html:root .input:focus, html:root .input:focus-visible {
   border-color: color-mix(in srgb, var(--accent-fill) 70%, var(--input-border)) !important;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-fill) 18%, transparent) !important; background-color: var(--surface) !important; outline: none !important;
 }
-html:root input[type="checkbox"], html:root input[type="radio"] { accent-color: var(--accent-fill); }
+html:root input[type="checkbox"], html:root input[type="radio"] { accent-color: var(--btn); }
 
 /* ---------- 7) النوافذ المنبثقة ---------- */
 html:root .modal-veil { background: color-mix(in srgb, var(--text) 30%, transparent) !important; -webkit-backdrop-filter: blur(8px) saturate(1.1) !important; backdrop-filter: blur(8px) saturate(1.1) !important; }
@@ -141,7 +141,6 @@ html:root #topbar .icon-btn { background: color-mix(in srgb, var(--surface) 62%,
 @media (hover: hover) { html:root #topbar .icon-btn:hover { background: var(--surface) !important; color: var(--text) !important; border-color: var(--glass-line) !important; } }
 html:root #topbar .search-trigger { border-radius: var(--r-full) !important; background: color-mix(in srgb, var(--surface) 62%, transparent) !important; border: 1px solid var(--glass-line) !important; min-height: 44px; }
 html:root #topbar .tb-user { border-radius: var(--r-full) !important; background: color-mix(in srgb, var(--surface) 62%, transparent) !important; border: 1px solid var(--glass-line) !important; }
-html:root #topbar .tb-user .bg-\[var\(--accent-fill\)\] { background: var(--accent-fill) !important; }
 /* النهاري: حدود الزجاج بيضاء فتختفي فوق الخلفية الفاتحة؛ حلقة رمادية خفيفة تجعل الدوائر واضحة مثل الليلي */
 html:root:not([data-theme="dark"]) #topbar :is(.icon-btn, .search-trigger, .tb-user) { border-color: rgb(var(--shade) / .13) !important; background: var(--surface) !important; box-shadow: var(--sh-card); }
 @media (hover: hover) { html:root:not([data-theme="dark"]) #topbar :is(.icon-btn, .search-trigger, .tb-user):hover { border-color: rgb(var(--shade) / .22) !important; background: var(--surface) !important; } }
@@ -175,12 +174,12 @@ html:root #sidebar .nav-item[aria-current="page"], html[data-theme="dark"] #side
   background: var(--surface) !important; color: var(--text) !important; font-weight: 700;
   border: 1px solid var(--line-soft) !important; box-shadow: var(--sh-card) !important;
 }
-html:root #sidebar .nav-item[aria-current="page"] .icon { color: var(--accent) !important; }
+html:root #sidebar .nav-item[aria-current="page"] .icon { color: var(--text-2) !important; }
 html:root #sidebar .nav-item-head { color: var(--text-3) !important; font-size: var(--fs-1) !important; letter-spacing: .04em; }
 html:root #sidebar .nav-item-head[aria-current="page"] { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
 html:root #sidebar :is(.nav-num, .nav-badge) { background: color-mix(in srgb, var(--surface) 70%, transparent) !important; color: var(--text-3) !important; border-radius: var(--r-full) !important; font-weight: 700; }
-html:root #sidebar .nav-item[aria-current="page"] :is(.nav-num, .nav-badge) { background: var(--accent-soft) !important; color: var(--accent) !important; }
-html:root #sidebar .nav-item.sub[aria-current="page"] .nav-tree-dot { background: var(--accent-fill) !important; }
+html:root #sidebar .nav-item[aria-current="page"] :is(.nav-num, .nav-badge) { background: var(--surface-2) !important; color: var(--text-2) !important; }
+html:root #sidebar .nav-item.sub[aria-current="page"] .nav-tree-dot { background: var(--text-2) !important; }
 html:root #sidebar .side-help { background: color-mix(in srgb, var(--surface) 60%, transparent) !important; border: 1px solid var(--glass-line) !important; }
 html:root #sidebar .side-collapse { background: var(--surface) !important; border-color: var(--line-soft) !important; }
 
@@ -191,31 +190,31 @@ html:root .tabbar-item.is-on { background: var(--sel) !important; color: var(--o
 html:root .tabbar-item.is-on .icon { color: var(--on-sel) !important; }
 
 /* ---------- 15) الساعة ---------- */
-html:root .cr-card { --c1: var(--accent); --c2: var(--accent); --c3: var(--text-2); background: var(--surface-glass) !important; border: 1px solid var(--glass-line) !important; border-radius: var(--r-lg) !important; box-shadow: var(--sh-card) !important; }
+html:root .cr-card { --c1: var(--text-2); --c2: var(--text-2); --c3: var(--text-2); background: var(--surface-glass) !important; border: 1px solid var(--glass-line) !important; border-radius: var(--r-lg) !important; box-shadow: var(--sh-card) !important; }
 html:root .cr-mesh i { opacity: .14 !important; }
 html:root .cr-digits { font-weight: 700 !important; }
-html:root .cr-colon i { background: var(--accent-fill) !important; }
-html:root .cr-period { background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; color: var(--accent) !important; }
-html:root .cr-tz { color: var(--accent) !important; background: var(--accent-soft) !important; }
-html:root .cr-fill { background: linear-gradient(270deg, var(--accent-fill), var(--accent-fill) 60%, var(--accent-soft)) !important; background-size: 100% 100% !important; animation: none !important; }
-html:root .cr-orb { box-shadow: var(--sh-card), inset 0 0 0 4px var(--accent-fill) !important; }
-html:root .cr-orb::before, html:root .cr-orb::after { border-color: var(--accent-fill) !important; }
+html:root .cr-colon i { background: var(--text-2) !important; }
+html:root .cr-period { background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; color: var(--text-2) !important; }
+html:root .cr-tz { color: var(--text-2) !important; background: var(--surface-2) !important; }
+html:root .cr-fill { background: var(--text-2) !important; background-size: 100% 100% !important; animation: none !important; }
+html:root .cr-orb { box-shadow: var(--sh-card), inset 0 0 0 4px var(--text-2) !important; }
+html:root .cr-orb::before, html:root .cr-orb::after { border-color: var(--text-2) !important; }
 
 /* ---------- 16) لوحة التحكم: الأسبوع والمهل والتأسيس ---------- */
 html:root .wk-col { background: color-mix(in srgb, var(--surface) 70%, transparent) !important; box-shadow: inset 0 0 0 1px var(--glass-line); border-radius: var(--r-sm) !important; }
-html:root .wk-fill { background: linear-gradient(180deg, var(--accent-soft), var(--accent-fill)) !important; border-radius: var(--r-sm) !important; }
-html:root .bx-day.wk.is-today .wk-fill, html[data-theme="dark"] .bx-day.wk.is-today .wk-fill { background: var(--accent-fill) !important; box-shadow: none !important; }
-html:root .bx-day.wk.is-today .wk-col { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent-fill) 35%, transparent) !important; }
-html[data-theme="dark"] .wk-fill { background: var(--accent-fill) !important; }
-html:root .bx-avatar { background: var(--accent-fill) !important; color: var(--on-accent) !important; }
+html:root .wk-fill { background: var(--text-2) !important; border-radius: var(--r-sm) !important; }
+html:root .bx-day.wk.is-today .wk-fill, html[data-theme="dark"] .bx-day.wk.is-today .wk-fill { background: var(--text-2) !important; box-shadow: none !important; }
+html:root .bx-day.wk.is-today .wk-col { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--text-2) 35%, transparent) !important; }
+html[data-theme="dark"] .wk-fill { background: var(--text-2) !important; }
+html:root .bx-avatar { background: var(--text-2) !important; color: var(--surface) !important; }
 html:root .bx-row, html:root .dl-row { border-radius: var(--r-lg) !important; }
 html:root .bx-action { border-radius: var(--r-lg) !important; background: color-mix(in srgb, var(--surface) 62%, transparent) !important; border: 1px solid var(--glass-line) !important; }
-html[data-theme="dark"] .bx-action .material-symbols-outlined { color: var(--accent) !important; }
+html[data-theme="dark"] .bx-action .material-symbols-outlined { color: var(--text-2) !important; }
 
 /* ---------- 17) لوحة التحكم: التحية والإضافة السريعة ---------- */
 .hz-hero { text-align: center; max-width: 860px; margin: 16px auto 32px; position: relative; z-index: 1; }
 .hz-pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 16px 4px 4px; border-radius: var(--r-full); font-size: var(--fs-2); font-weight: 500; color: var(--text-2); background: var(--surface-glass); border: 1px solid var(--glass-line); box-shadow: var(--sh-card); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
-.hz-pill b { font-size: var(--fs-1); font-weight: 500; color: var(--on-accent); background: var(--accent-fill); border-radius: var(--r-full); padding: 4px 12px; }
+.hz-pill b { font-size: var(--fs-1); font-weight: 500; color: var(--surface); background: var(--text-2); border-radius: var(--r-full); padding: 4px 12px; }
 .hz-greet { margin: 16px 0 0; font-size: var(--fs-6); font-weight: 700; line-height: 1.12; letter-spacing: -.035em; color: var(--text); text-wrap: balance; }
 .hz-sub { margin: 12px auto 24px; max-width: 54ch; font-size: var(--fs-4); color: var(--text-2); }
 .hz-box { max-width: 680px; margin: 0 auto; border-radius: var(--r-lg); padding: 8px; text-align: start; background: var(--surface-glass); border: 1px solid var(--glass-line); box-shadow: var(--sh-card); -webkit-backdrop-filter: blur(22px) saturate(1.2); backdrop-filter: blur(22px) saturate(1.2); transition: box-shadow .2s ease, border-color .2s ease; }
@@ -224,7 +223,7 @@ html[data-theme="dark"] .bx-action .material-symbols-outlined { color: var(--acc
 .hz-row { display: flex; align-items: center; gap: 8px; }
 html:root .hz-box input.hz-input { flex: 1; min-width: 0; height: 44px; border: 0 !important; outline: 0 !important; box-shadow: none !important; background: transparent !important; color: var(--text); font: inherit; font-size: var(--fs-4); padding: 0 12px; border-radius: var(--r-sm); }
 .hz-input::placeholder { color: var(--text-3); }
-.hz-send { flex: none; width: 40px; height: 40px; border-radius: var(--r-full); border: 0; background: var(--accent-fill); color: var(--on-accent); display: grid; place-items: center; cursor: pointer; box-shadow: none; transition: transform .2s ease, opacity .2s ease, background-color .2s ease; }
+.hz-send { flex: none; width: 40px; height: 40px; border-radius: var(--r-full); border: 0; background: var(--surface-3); color: var(--text-3); display: grid; place-items: center; cursor: pointer; box-shadow: none; transition: transform .2s ease, opacity .2s ease, background-color .2s ease; }
 .hz-send:hover:not(:disabled) { transform: translateY(-1px); }
 .hz-send:disabled { opacity: .5; box-shadow: none; cursor: default; }
 html[data-theme="dark"] .hz-send:disabled { opacity: .62; }
@@ -248,8 +247,8 @@ html:root .hz-chip:not(.has-val) input[type="time"] { position: absolute; inset:
 .hz-chip input[type="time"] { width: 64px; text-align: center; }
 .hz-chip:not(.has-val) input[type="time"] { position: absolute; inset: 0; width: 100%; opacity: 0; }
 .hz-chip-ph { color: var(--text-3); }
-.hz-chip.has-val { color: var(--accent); background: var(--accent-soft); }
-.hz-chip.has-val .material-symbols-outlined { color: var(--accent); }
+.hz-chip.has-val { color: var(--text-2); background: var(--surface-2); }
+.hz-chip.has-val .material-symbols-outlined { color: var(--text-2); }
 .hz-chip:focus-within { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-fill) 45%, transparent); }
 .hz-chips { display: flex; justify-content: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
 .hz-chips button { font: inherit; font-size: var(--fs-2); color: var(--text-2); padding: 0 16px; height: 34px; border-radius: var(--r-full); cursor: pointer; background: color-mix(in srgb, var(--surface) 55%, transparent); border: 1px solid var(--glass-line); white-space: nowrap; flex: none; transition: background-color .2s ease; }
@@ -275,7 +274,7 @@ html:root .hz-chip:not(.has-val) input[type="time"] { position: absolute; inset:
 
 /* ---------- 18) نصوص وروابط عامة ---------- */
 html:root ::selection { background: color-mix(in srgb, var(--accent-fill) 28%, transparent); }
-html:root a.text-\[var\(--accent\)\], html:root .link { color: var(--accent) !important; }
+html:root a.text-\[var\(--accent\)\], html:root .link { color: var(--text-2) !important; }
 html:root .empty, html:root .bx-empty { color: var(--text-3) !important; }
 
 @media (prefers-reduced-motion: reduce) { .hz-hero > * { animation: none; } }
@@ -312,7 +311,7 @@ html:root .kpi-card.is-alert .kpi-value { color: var(--bad) !important; }
 .hz-login-brand-body { display: flex; flex-direction: column; gap: 16px; }
 .hz-login-logo { width: 84px; height: 84px; border-radius: var(--r-lg); padding: 12px; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--glass-line); box-shadow: var(--sh-card); }
 .hz-login-logo-sm { width: 72px; height: 72px; border-radius: var(--r-lg); margin: 0 auto 12px; }
-.hz-login-badge { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: var(--r-full); font-size: var(--fs-1); font-weight: 500; color: var(--accent); background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent-fill) 24%, transparent); }
+.hz-login-badge { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: var(--r-full); font-size: var(--fs-1); font-weight: 500; color: var(--text-2); background: var(--surface-2); border: 1px solid color-mix(in srgb, var(--text-2) 24%, transparent); }
 .hz-login-name { margin: 12px 0 0; font-size: var(--fs-6); font-weight: 700; letter-spacing: -.02em; line-height: 1.3; color: var(--text); }
 .hz-login-tag { margin: 2px 0 0; font-size: var(--fs-3); font-weight: 500; color: var(--text-3); }
 .hz-login-desc { margin: 0; font-size: var(--fs-3); line-height: 1.9; color: var(--text-2); }
@@ -323,7 +322,7 @@ html:root .kpi-card.is-alert .kpi-value { color: var(--bad) !important; }
 .hz-login-feat b { display: block; font-size: var(--fs-3); font-weight: 500; color: var(--text); }
 .hz-login-feat small { display: block; font-size: var(--fs-1); color: var(--text-3); }
 .hz-login-foot { display: flex; align-items: center; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line-soft); font-size: var(--fs-2); color: var(--text-3); }
-.hz-login-foot svg { color: var(--accent); flex: none; }
+.hz-login-foot svg { color: var(--text-2); flex: none; }
 .hz-login-form { display: grid; place-items: center; padding: 48px 48px; }
 .hz-lf-mhead { display: none; text-align: center; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--line-soft); }
 .hz-lf-title { margin: 0; font-size: var(--fs-6); font-weight: 700; letter-spacing: -.025em; color: var(--text); }
@@ -337,11 +336,11 @@ html:root input.auth-input.hz-lf-input[aria-invalid="true"] { border-color: var(
 .hz-lf-ic { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--text-3); pointer-events: none; transition: color .2s ease; }
 .group:focus-within .hz-lf-ic { color: var(--accent); }
 .hz-lf-eye { position: absolute; left: 6px; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: var(--r-sm); border: 0; background: transparent; color: var(--text-3); display: grid; place-items: center; cursor: pointer; }
-.hz-lf-eye[aria-pressed="true"] { color: var(--accent); }
+.hz-lf-eye[aria-pressed="true"] { color: var(--text-2); }
 @media (hover: hover) { .hz-lf-eye:hover { background: var(--surface-2); color: var(--text); } }
 .hz-lf-err { margin: 0; font-size: var(--fs-2); font-weight: 500; color: var(--bad); }
-.hz-lf-caps { margin: 0; font-size: var(--fs-2); font-weight: 500; color: var(--accent); }
-.hz-lf-link { font-size: var(--fs-3); font-weight: 500; color: var(--accent); text-decoration: none; padding: 8px 2px; display: inline-block; }
+.hz-lf-caps { margin: 0; font-size: var(--fs-2); font-weight: 500; color: var(--text-2); }
+.hz-lf-link { font-size: var(--fs-3); font-weight: 500; color: var(--text-2); text-decoration: none; padding: 8px 2px; display: inline-block; }
 @media (hover: hover) { .hz-lf-link:hover { text-decoration: underline; } }
 .hz-lf-btn { width: 100%; height: 54px; margin-top: 4px; border: 0; border-radius: var(--r-full); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 12px;
   background: var(--accent-fill); color: var(--on-accent); font: inherit; font-size: var(--fs-4); font-weight: 700; box-shadow: var(--sh-card); transition: transform .15s ease, box-shadow .2s ease, background-color .2s ease; }
@@ -350,7 +349,7 @@ html:root input.auth-input.hz-lf-input[aria-invalid="true"] { border-color: var(
 .hz-lf-btn:disabled { opacity: .6; pointer-events: none; }
 .hz-lf-btn:focus-visible, .hz-lf-link:focus-visible, .hz-lf-eye:focus-visible, .hz-theme-pill:focus-visible { outline: 2px solid var(--accent-fill); outline-offset: 2px; }
 .hz-lf-mfoot { display: none; align-items: center; justify-content: center; gap: 8px; padding-top: 8px; font-size: var(--fs-1); color: var(--text-3); }
-.hz-lf-mfoot svg { color: var(--accent); }
+.hz-lf-mfoot svg { color: var(--text-2); }
 @media (max-width: 1023px) {
   .hz-login-shell { grid-template-columns: 1fr; width: min(520px, 100%); border-radius: var(--r-lg); }
   .hz-login-brand { display: none; }
@@ -405,7 +404,7 @@ html:root input.auth-input.hz-lf-input[aria-invalid="true"] { border-color: var(
   html.side-collapsed #sidebar .nav-item-head + .nav-toggle { display: none !important; }
   /* القسم الأب يُبرز إذا كانت الصفحة الحالية من أقسامه الفرعية (مثل «تأسيس الشركات» ← القسم التجاري) */
   html.side-collapsed #sidebar .nav-group:has(.nav-item.sub[aria-current="page"]) .nav-item-head { background: var(--surface) !important; border: 1px solid var(--line-soft) !important; box-shadow: var(--sh-card) !important; }
-  html.side-collapsed #sidebar .nav-group:has(.nav-item.sub[aria-current="page"]) .nav-item-head .icon { color: var(--accent) !important; }
+  html.side-collapsed #sidebar .nav-group:has(.nav-item.sub[aria-current="page"]) .nav-item-head .icon { color: var(--text-2) !important; }
   html.side-collapsed #sidebar .side-help { width: 48px; min-width: 48px; height: 44px; justify-content: center; padding: 0 !important; margin-inline: auto; }
   html.side-collapsed #sidebar .side-collapse { width: 34px; height: 34px; }
   html.side-collapsed #sidebar .side-head .w-\[38px\] { width: 44px !important; height: 44px !important; }
@@ -439,8 +438,7 @@ html:root[data-theme="dark"] body .tabbar:not(#_) .tabbar-item:not(.is-on) { col
 
 /* البطاقات: بيضاء صافية بحدود رمادية رفيعة وزوايا 28px */
 html:root :is(.card, .glass-card, .bx-card, .data-panel, .tk-card, .tool-panel) { border-radius: var(--r-lg) !important; }
-.hz-greet span { color: var(--accent-fill); }
-html:root #topbar .tb-user .bg-\[var\(--accent-fill\)\], html:root .bx-avatar { background: var(--accent-fill) !important; }
+.hz-greet span { color: inherit; }
 
 /* المؤشرات: الأيقونة برتقالية، والأخضر للمكتمل والأحمر للمتأخر فقط */
 html:root .kpi-card { background: var(--surface) !important; border-color: var(--glass-line) !important; }
@@ -452,7 +450,7 @@ html:root .kpi-card.is-alert :is(.kpi-value, .kpi-hint) { color: var(--bad) !imp
 @media (hover: hover) { html:root .kpi-card:hover { border-color: var(--input-border) !important; } }
 
 /* الوسوم بألوان التصميم */
-html:root .tag-orange { background: var(--accent-soft) !important; color: var(--accent) !important; }
+html:root .tag-orange { background: var(--surface-2) !important; color: var(--text-2) !important; }
 html:root :is(.tag-cat-orange, .tag-cat-green, .tag-cat-blue, .tag-cat-amber, .tag-cat-violet) { background: var(--surface-2) !important; color: var(--text-2) !important; border-color: var(--line) !important; }
 
 /* المهل القريبة: كل مهلة بطاقة صغيرة محدّدة، والمتأخرة بإطار وردي */
@@ -484,8 +482,8 @@ html:root .dl-row.is-top .dl-chip { order: -1; flex: 1 0 100%; padding: 0; borde
 /* المؤشرات الست بصف واحد من 1100px */
 @media (min-width: 1100px) { .kpi-grid:not(.cols-3):not(.cols-4) { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; } }
 /* الساعة وشريط الدوام بالبرتقالي */
-html:root .bx-ring-fg { stroke: var(--accent-fill) !important; }
-html:root .bx-fill { background: var(--accent-fill) !important; }
+html:root .bx-ring-fg { stroke: var(--text-2) !important; }
+html:root .bx-fill { background: var(--text-2) !important; }
 
 
 /* =====================================================================
@@ -630,10 +628,10 @@ html:root body :is(.hz-chips button, .hz-chips a, .hz-chip, .hz-pill):not(#_) {
   background: color-mix(in srgb, var(--surface) 38%, transparent) !important; border: 1px solid var(--rim) !important; box-shadow: none !important;
 }
 /* زر الإرسال وزر الإضافة: برتقالي بعمق ولمعة مثل النموذج */
-html:root body .hz-send:not(#_):not(:disabled) { background: var(--accent-fill) !important; color: var(--on-accent) !important; box-shadow: none !important; }
+html:root body .hz-send:not(#_):not(:disabled) { background: var(--btn) !important; color: var(--on-btn) !important; box-shadow: none !important; }
 /* الساعة: بدون توهّج الذهبي القديم داخل البطاقة */
-html:root body .cr-colon i:not(#_) { background: var(--accent-fill) !important; }
-html:root body .cr-period:not(#_) { color: var(--accent) !important; }
+html:root body .cr-colon i:not(#_) { background: var(--text-2) !important; }
+html:root body .cr-period:not(#_) { color: var(--text-2) !important; }
 
 
 /* =====================================================================

@@ -46,8 +46,8 @@
 .tool-file { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 12px; border-radius: var(--r-sm); background: var(--surface-2); min-width: 0; }
 .tool-file .truncate { flex: 1; min-width: 0; }
 .tool-list-plain { display: flex; flex-direction: column; gap: 8px; max-height: 260px; overflow: auto; }
-.tool-note { display: flex; gap: 8px; margin: 0; padding: 12px 12px; border-radius: var(--r-sm); font-size: var(--fs-2); line-height: 1.7; color: var(--text-2); background: color-mix(in srgb, var(--accent-fill) 9%, var(--surface)); }
-.tool-note .material-symbols-outlined { font-size: var(--fs-5); color: var(--accent); }
+.tool-note { display: flex; gap: 8px; margin: 0; padding: 12px 12px; border-radius: var(--r-sm); font-size: var(--fs-2); line-height: 1.7; color: var(--text-2); background: color-mix(in srgb, var(--text-2) 9%, var(--surface)); }
+.tool-note .material-symbols-outlined { font-size: var(--fs-5); color: var(--text-2); }
 
 /* خيارات */
 .tool-choice { border: 0; margin: 0; padding: 0; min-width: 0; }

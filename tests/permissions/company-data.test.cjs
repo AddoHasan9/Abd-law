@@ -16,6 +16,8 @@ const shareholders = load('lib/data/company-shareholders.ts', { '@/lib/data/db-g
 const manager = (id, name, active = true) => ({ id, company_id: CO, name, active })
 const activeNames = db => db.tables.company_managers.filter(m => m.active).map(m => m.name)
 
+/** من بُلّغ بالتكليف: [المعاملة، المسؤول الجديد، السابق] */
+const notified = []
 /** يحمّل ملف الإجراءات بصلاحيات محددة مثل ['transactions.edit'] */
 function actions(file, db, granted) {
   const requirePermission = async (category, action) => granted.includes(`${category}.${action}`) ? null : { success: false, error: 'denied' }
@@ -25,7 +27,7 @@ function actions(file, db, granted) {
     '@/lib/auth/require-permission': { requirePermission },
   })
   return load(file, {
-    '@/lib/auth/record-access': access, '@/lib/date': date,
+    '@/lib/auth/record-access': access, '@/lib/date': date, '@/lib/notices/send': { notifyTxAssignee: async (...a) => { notified.push(a) } },
     '@/lib/auth/require-permission': { requirePermission, getCurrentUserProfile: async () => ({ id: 'me', name: 'Me' }) },
     '@/lib/supabase/server': { createAdminClient: () => db, createClient: async () => db },
     '@/lib/data/db-guard': guard, '@/lib/data/timeline': timeline, '@/lib/data/company-managers': managers,
@@ -66,6 +68,15 @@ for (const [label, file, fn, args] of [
     for (const manager_name of ['علي', 'حسن', 'حسن']) assert.equal((await api[fn](...args({ company_id: CO, manager_name, fee: 5 }))).success, true)
     assert.deepEqual(activeNames(db), ['حسن'])
     assert.equal(db.tables.company_managers.length, 2)
+  })
+  test(`${label} edit: reports the new and the previous lawyer, and nobody when denied`, async () => {
+    const db = seed()
+    db.tables.transactions[0].lawyer_id = 'old'
+    notified.length = 0
+    assert.equal((await actions(file, db, [])[fn](...args({ lawyer_id: 'abbas' }))).success, false)
+    assert.deepEqual(notified, [])
+    assert.equal((await actions(file, db, ['transactions.edit'])[fn](...args({ lawyer_id: 'abbas' }))).success, true)
+    assert.deepEqual(notified, [[TX, 'abbas', 'old']])
   })
   test(`${label} edit: changing the manager needs companies.edit and writes nothing when denied`, async () => {
     const db = seed()
@@ -132,7 +143,7 @@ test('notification reads migration: per-user state, old reads preserved, no dire
 })
 test('mark-all writes only the caller\'s own read rows', async () => {
   const upserts = []
-  const q = { select: () => q, or: f => { q.filter = f; return q }, eq: () => q, order: () => q, limit: async () => ({ data: [{ id: 'n1', notification_reads: [] }, { id: 'n2', notification_reads: [{ user_id: 'me' }] }], error: null }) }
+  const q = { select: () => q, or: f => { q.filter = f; return q }, eq: () => q, order: () => q, is: () => q, limit: async () => ({ data: [{ id: 'n1', created_at: '2', notification_reads: [] }, { id: 'n2', created_at: '1', notification_reads: [{ user_id: 'me' }] }], error: null }) }
   const api = load('app/(app)/notifications/actions.ts', {
     '@/lib/auth/require-permission': { requirePermission: async () => null, getCurrentUserProfile: async () => ({ id: 'me' }) },
     '@/lib/data/db-guard': guard, 'next/cache': { revalidatePath: () => {} },

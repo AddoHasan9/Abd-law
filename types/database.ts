@@ -317,6 +317,12 @@ export interface Notification {
   read: boolean
   is_read?: boolean
   created_at: string
+  /** إشعار موجّه من زميل */
+  sender_id?: string | null
+  sender_name?: string | null
+  urgent?: boolean
+  acked_at?: string | null
+  done_at?: string | null
 }
 
 export type NotificationItem = Notification
@@ -351,7 +357,7 @@ export interface Reminder {
   clearance_id?: string | null
 }
 
-export type ReminderItem = Reminder
+export type ReminderItem = Reminder & { is_private?: boolean }
 
 export interface Comm {
   id: string

@@ -14,6 +14,7 @@ APPEAL_TERMS, CASE_STATUS, CLIENT_ROLES, caseTitle, daysBetween, deadlineFrom, i
 type CaseStatus, type DecisionInput, type LegalCase, type SessionInput,
 } from '@/lib/cases/model'
 import { addSessionAction, deleteCaseAction, deleteSessionAction, recordResultAction, setDecisionAction } from '@/app/(app)/cases/actions'
+import { NudgeButton } from '@/components/notices/NudgeHost'
 import CaseFiles from './CaseFiles'
 import CaseMoney from './CaseMoney'
 import CasePrint from './CasePrint'
@@ -192,6 +193,7 @@ export default function CaseDetailsModal({ item: c, today, onClose, onChange, on
             {c.status !== 'closed' && can('transactions', 'close') && <button type="button" className="btn btn-ghost" disabled={busy} onClick={() => setStatus('closed', 'أُغلقت الدعوى')}>إغلاق</button>}
             {can('transactions', 'delete') && <button type="button" className="btn btn-ghost cs-del" onClick={remove}>حذف</button>}
             </>}
+            <NudgeButton className="btn btn-ghost" subject={`دعوى ${caseTitle(c)}`} url={`/cases?c=${c.id}`} />
             <button type="button" className="btn btn-ghost" onClick={() => window.print()}>طباعة</button>
           </div></div>
         )}

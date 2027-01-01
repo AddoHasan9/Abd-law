@@ -8,10 +8,10 @@ import { usePathname } from 'next/navigation'
 import { Icon } from '@/components/ui/Icon'
 
 const TABS = [
+  { href: '/me', label: 'مساحتي', icon: 'user', match: (p: string) => p === '/me' },
   { href: '/dashboard', label: 'الرئيسية', icon: 'grid', match: (p: string) => p === '/dashboard' },
   { href: '/commercial', label: 'المعاملات', icon: 'brief', match: (p: string) => p === '/commercial' },
   { href: '/commercial/companies-registry', label: 'الشركات', icon: 'build2', match: (p: string) => p.startsWith('/commercial/companies') },
-  { href: '/commercial/ids', label: 'الهويات', icon: 'idcard', match: (p: string) => p.startsWith('/commercial/ids') },
 ] as const
 
 export default function MobileTabBar({ onMenu }: { onMenu: () => void }) {

@@ -21,8 +21,9 @@ export async function applyReminderAct(
 ): Promise<{ success: boolean; error?: string }> {
   if (!id || !['stop', 'done'].includes(act)) return { success: false, error: 'طلب غير صالح' }
   const admin = createAdminClient()
-  const { data: r } = await admin.from('reminders').select('id, owner_id, assignee_id, task_id, clearance_id').eq('id', id).maybeSingle()
+  const { data: r } = await admin.from('reminders').select('id, owner_id, assignee_id, task_id, clearance_id, is_private').eq('id', id).maybeSingle()
   if (!r) return { success: false, error: 'التذكير غير موجود' }
+  if (r.is_private && r.owner_id !== profile.id) return { success: false, error: 'التذكير غير موجود' }
   const isAdmin = ['super_admin', 'admin'].includes(String(profile.role || ''))
   if (!isAdmin && profile.id !== r.owner_id && profile.id !== r.assignee_id) return { success: false, error: 'ليس لديك صلاحية على هذا التذكير' }
   // تذكير الموافقة يتكرر حتى تُسجَّل الخطوة نفسها: «تم» على الإشعار لا يوقفه

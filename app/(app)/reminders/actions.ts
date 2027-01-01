@@ -23,16 +23,20 @@ export async function listReminderAssigneesAction(): Promise<{ id: string; name:
   return (data || []) as { id: string; name: string }[]
 }
 
+/** التذكير الخاص لا وجود له عند غير صاحبه */
+const mine = (userId: string) => `is_private.eq.false,owner_id.eq.${userId}`
+
 function safeRepeat(r: unknown): ReminderRepeat {
   return REPEAT_OPTIONS.some(o => o.value === r) ? (r as ReminderRepeat) : 'none'
 }
 
 
 export async function getRemindersAction(filter?: 'active' | 'completed' | 'archived' | 'all' | 'pending') {
-  if (!await getCurrentUserProfile()) return { success: false, data: [], error: 'الحساب غير مخول' }
+  const me = await getCurrentUserProfile()
+  if (!me) return { success: false, data: [], error: 'الحساب غير مخول' }
   try {
     const supabase = createAdminClient()
-    let query = supabase.from('reminders').select('*').order('created_at', { ascending: false })
+    let query = supabase.from('reminders').select('*').or(mine(me.id)).order('created_at', { ascending: false })
 
     if (filter === 'completed') {
       query = query.eq('is_completed', true).eq('is_archived', false)
@@ -87,6 +91,7 @@ export async function createReminderAction(payload: {
   due_time?: string
   repeat?: ReminderRepeat
   assignee_id?: string
+  is_private?: boolean
 }) {
   const profile = await getCurrentUserProfile()
   if (!profile) {
@@ -126,7 +131,8 @@ export async function createReminderAction(payload: {
         // صاحب التذكير ⇒ التنبيه يصل لأجهزته فقط (كان لا يُحفظ فيصل للجميع)
         owner_id: profile.id,
         // المحامي المسؤول: يصله التنبيه وحده (افتراضياً منشئ التذكير)
-        assignee_id: (await validAssignee(supabase, payload.assignee_id)) || profile.id,
+        assignee_id: (!payload.is_private && await validAssignee(supabase, payload.assignee_id)) || profile.id,
+        is_private: payload.is_private === true,
         // التكرار يحتاج تاريخاً؛ بلا تاريخ يبقى «مرة واحدة»
         repeat: newReminder.due_date ? safeRepeat(payload.repeat) : 'none',
         is_completed: false,
@@ -164,6 +170,7 @@ export async function updateReminderAction(
     due_time?: string
     repeat?: ReminderRepeat
     assignee_id?: string
+    is_private?: boolean
   }
 ) {
   const profile = await getCurrentUserProfile()
@@ -188,6 +195,12 @@ export async function updateReminderAction(
       const a = await validAssignee(supabase, payload.assignee_id)
       if (a) updateData.assignee_id = a
     }
+    if (payload.is_private !== undefined) {
+      const { data: r } = await supabase.from('reminders').select('owner_id').eq('id', id).maybeSingle()
+      if (payload.is_private && r?.owner_id !== profile.id) return { success: false, error: 'صاحب التذكير وحده يجعله خاصاً' }
+      updateData.is_private = payload.is_private
+      if (payload.is_private) updateData.assignee_id = profile.id
+    }
     if (payload.due_date !== undefined && !payload.due_date) updateData.repeat = 'none'
     // تغيير الموعد أو التكرار ⇒ يُنبَّه من جديد (كان التذكير المُنبَّه سابقاً لا يعود أبداً)
     if (payload.due_date !== undefined || payload.due_time !== undefined || payload.repeat !== undefined) updateData.alert_sent = false
@@ -195,7 +208,7 @@ export async function updateReminderAction(
     const { error } = await supabase
       .from('reminders')
       .update(updateData)
-      .eq('id', id)
+      .eq('id', id).or(mine(profile.id))
 
     if (error) return { success: false, error: 'تعذّر الحفظ في قاعدة البيانات. تحقق من الاتصال وحاول مجدداً' }
 
@@ -221,7 +234,7 @@ export async function toggleReminderCompleteAction(id: string, is_completed: boo
     const { error } = await supabase
       .from('reminders')
       .update({ is_completed })
-      .eq('id', id)
+      .eq('id', id).or(mine(profile.id))
 
     if (error) return { success: false, error: 'تعذّر الحفظ في قاعدة البيانات. تحقق من الاتصال وحاول مجدداً' }
 
@@ -247,7 +260,7 @@ export async function toggleReminderArchiveAction(id: string, is_archived: boole
     const { error } = await supabase
       .from('reminders')
       .update({ is_archived })
-      .eq('id', id)
+      .eq('id', id).or(mine(profile.id))
 
     if (error) return { success: false, error: 'تعذّر الحفظ في قاعدة البيانات. تحقق من الاتصال وحاول مجدداً' }
 
@@ -273,7 +286,7 @@ export async function deleteReminderAction(id: string) {
     const { error } = await supabase
       .from('reminders')
       .delete()
-      .eq('id', id)
+      .eq('id', id).or(mine(profile.id))
 
     if (error) return { success: false, error: 'تعذّر الحذف من قاعدة البيانات. حاول مجدداً' }
 

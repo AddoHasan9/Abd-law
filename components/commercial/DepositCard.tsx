@@ -6,6 +6,7 @@
  * المنطق (الصلاحيات، قاعدة الـ15 يوماً، قفل الباركود) كما هو؛ الشكل والحركة فقط تغيّرت.
  */
 import { useEffect, useRef, useState } from 'react'
+import { NudgeButton } from '@/components/notices/NudgeHost'
 import { Icon } from '@/components/ui/Icon'
 import { Mi } from '@/components/ui/Mi'
 import { formatDate, formatMoney } from '@/lib/constants'
@@ -126,6 +127,7 @@ export default function DepositCard(p: Props) {
           <small>بدأت المتابعة <span className="num">{formatDate(dep.started_at)}</span></small>
         </div>
         <span className={`dpc-count num${isCompleted ? ' is-ok' : ''}`}>{isCompleted ? '✓ مطلقة' : `${doneCount}/${n}`}</span>
+        {company && <NudgeButton iconOnly className="id-icon-btn nudge-ic" subject={`وديعة ${company.name}`} url={`/commercial/deposits?company=${company.id}`} />}
       </div>
 
       {/* عدّاد المهلة */}

@@ -11,6 +11,7 @@ import { saveShareholders } from '@/lib/data/company-shareholders'
 import { requireRecordAccess } from '@/lib/auth/record-access'
 import { revalidatePath } from 'next/cache'
 import { createAdminClient, createClient } from '@/lib/supabase/server'
+import { notifyAssignee } from '@/lib/notices/send'
 import { WORKFLOW, sanitizeFormationWorkflowSteps } from '@/lib/constants'
 import type { WorkflowStep, WfState, CompanyWithWorkflow, CompanyManager, CompanyShareholder, CompanyIDRecord, FinancialStatement, DepositStage, Trademark, TaxAssessment } from '@/types/database'
 import { createNotificationAction } from '@/app/(app)/notifications/actions'
@@ -217,6 +218,8 @@ export async function createCompanyFormationAction(payload: {
         services: txObj.services,
         phone: txObj.phone,
       }), 'transactions')
+      const me = await getCurrentUserProfile()
+      if (me) await notifyAssignee({ from: me, next: payload.lawyer_id, what: `تأسيس ${company.name}`, url: `/commercial/companies/${company.id}` })
     } catch (dbErr) {
       rethrowDbError(dbErr)
       // Ignored

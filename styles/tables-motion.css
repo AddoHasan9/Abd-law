@@ -14,8 +14,8 @@
   justify-content: space-between;
   gap: 12px;
   padding: 16px 16px;
-  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
-  border-bottom: 1px solid color-mix(in srgb, var(--accent) 16%, var(--line-soft));
+  background: color-mix(in srgb, var(--text-2) 7%, var(--surface));
+  border-bottom: 1px solid color-mix(in srgb, var(--text-2) 16%, var(--line-soft));
 }
 .data-panel-title {
   display: flex;
@@ -129,7 +129,7 @@
 }
 @media (hover: hover) {
   .data-panel tbody tr:hover {
-    background: color-mix(in srgb, var(--accent) 4%, var(--surface));
+    background: color-mix(in srgb, var(--text-2) 4%, var(--surface));
   }
 }
 

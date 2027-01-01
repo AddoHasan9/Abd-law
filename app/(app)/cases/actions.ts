@@ -5,6 +5,7 @@
  */
 import { revalidatePath } from 'next/cache'
 import { createAdminClient } from '@/lib/supabase/server'
+import { notifyAssignee } from '@/lib/notices/send'
 import { getCurrentUserProfile, requirePermission } from '@/lib/auth/require-permission'
 import { hhmm, reminderDueFor } from '@/lib/tasks/model'
 import {
@@ -147,6 +148,7 @@ export async function saveCaseAction(input: CaseInput, id?: string, firstSession
     filed_date: date(input.filed_date), claim_amount: money(input.claim_amount),
     notes: text(input.notes, 4000), updated_at: new Date().toISOString(),
   }
+  const { data: before } = id ? await admin.from('cases').select('assignee_id').eq('id', id).maybeSingle() : { data: null }
   const { data, error } = id
     ? await admin.from('cases').update(row).eq('id', id).select('id').single()
     : await admin.from('cases').insert({ ...row, owner_id: me!.id }).select('id').single()
@@ -161,6 +163,10 @@ export async function saveCaseAction(input: CaseInput, id?: string, firstSession
     const { error: e } = await admin.from('case_payments').insert({ ...payment, case_id: data.id, created_by: me!.id })
     if (e) return { success: false, error: 'حُفظت الدعوى، لكن تعذر حفظ المبلغ المدفوع. افتحها وأضف الدفعة' }
   }
+  await notifyAssignee({
+    from: me!, next: row.assignee_id, prev: before?.assignee_id, what: `دعوى ${opponent_name || client_name}`, url: `/cases?c=${data.id}`,
+    body: [subject, row.court, session && `الجلسة ${session.session_date}`].filter(Boolean).join('\n'),
+  })
   return finish(admin, data.id)
 }
 

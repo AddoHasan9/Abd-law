@@ -2,6 +2,13 @@
 
 import { useVisiblePoll } from '@/lib/hooks/useVisiblePoll'
 import { useState, useEffect, useRef } from 'react'
+import { useRouter } from 'next/navigation'
+import { toast } from 'sonner'
+import { createClient } from '@/lib/supabase/client'
+import { usePermissions } from '@/lib/context/UserRoleContext'
+import { answerNoticeAction } from '@/app/(app)/notifications/notice-actions'
+import { NudgeButton } from '@/components/notices/NudgeHost'
+import { UrgentNotices } from '@/components/notices/UrgentNotices'
 import { runAction } from '@/components/ui/ConfirmDialog'
 import { Icon } from '@/components/ui/Icon'
 import { Portal } from '@/components/ui/Portal'
@@ -18,6 +25,8 @@ interface Props {
 }
 
 export default function NotificationCenter({ initialCount = 0 }: Props) {
+  const router = useRouter()
+  const userId = usePermissions().profile?.id
   const [isOpen, setIsOpen] = useState(false)
   const [notifications, setNotifications] = useState<NotificationItem[]>([])
   const [unreadCount, setUnreadCount] = useState(initialCount)
@@ -41,11 +50,40 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
     setIsOpen(true)
   }
 
+  /** رسالة زميل جديدة: تظهر لحظة وصولها، أو أول ما يُفتح الموقع. العاجل له بطاقته الثابتة */
+  const known = useRef(new Set<string>())
+  const announce = (list: NotificationItem[]) => {
+    const fresh = list.filter(n => n.sender_id && !n.urgent && !n.is_read && !known.current.has(n.id))
+    fresh.forEach(n => known.current.add(n.id))
+    if (fresh.length > 2) { toast(`عندك ${fresh.length} رسائل جديدة من زملائك`, { action: { label: 'عرض', onClick: () => router.push('/me') } }); return }
+    fresh.forEach(n => toast(n.title, { description: n.description || undefined, duration: 9000, action: { label: n.link_url ? 'فتح' : 'عرض', onClick: () => openItem(n) } }))
+  }
+
+  const markRead = async (item: NotificationItem) => {
+    if (item.is_read) return
+    const res = await runAction(markNotificationReadAction(item.id), 'الإشعارات · تعليم كمقروء')
+    if (!res?.success) return
+    setNotifications(prev => prev.map(n => (n.id === item.id ? { ...n, is_read: true } : n)))
+    setUnreadCount(prev => Math.max(0, prev - 1))
+  }
+  const openItem = (item: NotificationItem) => {
+    void markRead(item)
+    if (item.link_url || item.sender_id) { setIsOpen(false); router.push(item.link_url || '/me') }
+  }
+  const acknowledge = async (id: string) => {
+    const res = await runAction(answerNoticeAction(id, 'ack'), 'الإشعارات · استلمت')
+    if (!res?.success) return
+    const wasUnread = notifications.some(n => n.id === id && !n.is_read)
+    setNotifications(prev => prev.map(n => (n.id === id ? { ...n, is_read: true, acked_at: new Date().toISOString() } : n)))
+    if (wasUnread) setUnreadCount(prev => Math.max(0, prev - 1))
+  }
+
   const fetchNotifications = async () => {
     setLoading(true)
     try {
       const res = await getNotificationsAction()
       if (res.success) {
+        announce(res.data)
         setNotifications(res.data)
         setUnreadCount(res.unreadCount)
       }
@@ -56,8 +94,18 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
     }
   }
 
-  // تحديث كل 90 ثانية والتبويب ظاهر فقط (التنبيهات العاجلة تصل بإشعارات الدفع أصلاً)
+  // احتياط كل 90 ثانية والتبويب ظاهر فقط. الوصول الفوري: إشارة فارغة من الخادم عند إرسال زميل
   useVisiblePoll(fetchNotifications, 90_000)
+  const refetch = useRef(fetchNotifications)
+  refetch.current = fetchNotifications
+  useEffect(() => {
+    const run = () => void refetch.current()
+    window.addEventListener('notices-refresh', run)
+    if (!userId) return () => window.removeEventListener('notices-refresh', run)
+    const supabase = createClient()
+    const channel = supabase.channel(`inbox-${userId}`).on('broadcast', { event: 'new' }, run).subscribe()
+    return () => { window.removeEventListener('notices-refresh', run); void supabase.removeChannel(channel) }
+  }, [userId])
 
   // Close dropdown on click outside
   useEffect(() => {
@@ -87,11 +135,13 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
   const getTypeIcon = (type: string) => {
     switch (type) {
       case 'company_created':
-        return <Icon name="build" style={{ color: 'var(--accent)' }} />
+        return <Icon name="build" />
       case 'step_completed':
         return <Icon name="steps" style={{ color: 'var(--ok)' }} />
       case 'deposit_stage':
         return <Icon name="vault" style={{ color: 'var(--warn)' }} />
+      case 'direct':
+        return <Icon name="send" />
       case 'reminder_alert':
         return <Icon name="bell" style={{ color: 'var(--bad)' }} />
       default:
@@ -101,6 +151,7 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
 
   return (
     <div style={{ position: 'relative' }} ref={dropdownRef}>
+      <UrgentNotices items={notifications} onAck={acknowledge} />
       {/* Bell Button */}
       <button
         type="button"
@@ -140,7 +191,7 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
             color: 'var(--text)',
             border: '1px solid var(--border)',
             borderRadius: 'var(--r-lg)',
-            boxShadow: '0 20px 50px rgb(var(--shade) / .25), 0 2px 10px rgb(var(--shade) / .1)',
+            boxShadow: 'var(--sh-modal)',
             zIndex: 99999,
             display: 'flex',
             flexDirection: 'column',
@@ -159,8 +210,8 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Icon name="bell" style={{ color: 'var(--accent)' }} />
-              <span style={{ fontSize: 'var(--fs-3)', fontWeight: 500 }}>مركز الإشعارات والتنبيهات</span>
+              <span style={{ fontSize: 'var(--fs-4)', fontWeight: 700 }}>الإشعارات</span>
+              <NudgeButton />
             </div>
             {unreadCount > 0 && (
               <button
@@ -169,13 +220,13 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
                 style={{
                   border: 'none',
                   background: 'none',
-                  color: 'var(--accent)',
+                  color: 'var(--text-2)',
                   fontSize: 'var(--fs-1)',
                   fontWeight: 500,
                   cursor: 'pointer',
                 }}
               >
-                تحديد الكل كـ مقروء
+                تعليم الكل كمقروء
               </button>
             )}
           </div>
@@ -199,7 +250,7 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
                 border: 'none',
                 borderRadius: 'var(--r-sm)',
                 background: filter === 'all' ? 'var(--surface)' : 'transparent',
-                color: filter === 'all' ? 'var(--accent)' : 'var(--text-3)',
+                color: filter === 'all' ? 'var(--text)' : 'var(--text-3)',
                 fontSize: 'var(--fs-1)',
                 fontWeight: filter === 'all' ? 700 : 500,
                 cursor: 'pointer',
@@ -216,7 +267,7 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
                 border: 'none',
                 borderRadius: 'var(--r-sm)',
                 background: filter === 'unread' ? 'var(--surface)' : 'transparent',
-                color: filter === 'unread' ? 'var(--accent)' : 'var(--text-3)',
+                color: filter === 'unread' ? 'var(--text)' : 'var(--text-3)',
                 fontSize: 'var(--fs-1)',
                 fontWeight: filter === 'unread' ? 700 : 500,
                 cursor: 'pointer',
@@ -239,25 +290,16 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
             ) : (
               filteredNotifications.map(item => {
                 // Determine severity colors
-                const isUrgent = item.type === 'reminder_alert' || item.title.includes('غرامة') || item.title.includes('متأخرة')
+                const isUrgent = item.urgent || item.type === 'reminder_alert' || item.title.includes('غرامة') || item.title.includes('متأخرة')
                 const isWarn = item.type === 'deposit_stage' || item.title.includes('ينتهي') || item.title.includes('قريباً')
                 const isDone = item.type === 'step_completed' || item.title.includes('مكتملة')
 
-                const tone = isUrgent ? 'bad' : isWarn ? 'warn' : isDone ? 'ok' : 'accent'
+                const tone = isUrgent ? 'bad' : isWarn ? 'warn' : isDone ? 'ok' : 'plain'
 
                 return (
                   <div
                     key={item.id}
-                    onClick={async () => {
-                      if (!item.is_read) {
-                        const res = await runAction(markNotificationReadAction(item.id), 'الإشعارات · تعليم كمقروء')
-                        if (!res?.success) return
-                        setNotifications(prev =>
-                          prev.map(n => (n.id === item.id ? { ...n, is_read: true } : n))
-                        )
-                        setUnreadCount(prev => Math.max(0, prev - 1))
-                      }
-                    }}
+                    onClick={() => openItem(item)}
                     className={`nf-item nf-${tone}${item.is_read ? '' : ' is-unread'}`}
                   >
                     <div className="nf-ico">
@@ -265,7 +307,7 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '2px' }}>
-                        <span style={{ fontSize: 'var(--fs-2)', fontWeight: item.is_read ? 600 : 700, color: 'var(--text)' }}>
+                        <span style={{ fontSize: 'var(--fs-2)', fontWeight: item.is_read ? 500 : 700, color: 'var(--text)' }}>
                           {item.title}
                         </span>
                         {!item.is_read && (

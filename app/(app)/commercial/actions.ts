@@ -11,6 +11,7 @@ import { DbWriteError, dbWrite, rethrowDbError } from '@/lib/data/db-guard'
 import { managerWouldChange, setActiveManager } from '@/lib/data/company-managers'
 import { revalidatePath } from 'next/cache'
 import { createAdminClient } from '@/lib/supabase/server'
+import { notifyTxAssignee } from '@/lib/notices/send'
 import type { TxPriority } from '@/types/database'
 import { logTimelineEvent } from '@/lib/data/timeline'
 import { requirePermission } from '@/lib/auth/require-permission'
@@ -110,6 +111,7 @@ export async function createTransactionAction(formData: FormData) {
         lawyer_id: txObj.lawyer_id,
         tx_date: txObj.tx_date,
       }), 'transactions')
+      await notifyTxAssignee(txObj.id, txObj.lawyer_id, null)
     } catch (dbErr) {
       rethrowDbError(dbErr)
       // Ignored for disk fallback
@@ -163,12 +165,14 @@ export async function assignLawyerToTransactionAction(
     const supabase = createAdminClient()
 
     try {
+      const { data: before } = await supabase.from('transactions').select('lawyer_id').eq('id', txId).maybeSingle()
       await dbWrite(supabase
         .from('transactions')
         .update({
           lawyer_id: lawyerId,
         })
         .eq('id', txId), 'transactions')
+      await notifyTxAssignee(txId, lawyerId, before?.lawyer_id)
     } catch (e) {
       rethrowDbError(e)
       console.warn('Supabase assign lawyer notice:', e)
@@ -264,13 +268,14 @@ export async function updateTransactionDetailsAction(
     if (payload.lawyer_id !== undefined) txDataToSave.lawyer_id = payload.lawyer_id
 
     let existsInDb = false
+    let prevLawyer: string | null = null
     if (!isSynthetic) {
       const { data: existingRow } = await supabase
         .from('transactions')
-        .select('id')
+        .select('id, lawyer_id')
         .eq('id', txId)
         .maybeSingle()
-      if (existingRow) existsInDb = true
+      if (existingRow) { existsInDb = true; prevLawyer = existingRow.lawyer_id }
     }
 
     if (existsInDb) {
@@ -291,6 +296,7 @@ export async function updateTransactionDetailsAction(
       }
       await dbWrite(supabase.from('transactions').insert(insertObj), 'transactions')
     }
+    if (payload.lawyer_id !== undefined) await notifyTxAssignee(realTxId, payload.lawyer_id, prevLawyer)
 
     if (targetCompanyId) {
       await logTimelineEvent({

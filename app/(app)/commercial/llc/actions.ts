@@ -5,6 +5,7 @@ import { requireCompanyEdit, requireRecordAccess } from '@/lib/auth/record-acces
 import { dbWrite, rethrowDbError } from '@/lib/data/db-guard'
 import { revalidatePath } from 'next/cache'
 import { createAdminClient } from '@/lib/supabase/server'
+import { notifyTxAssignee } from '@/lib/notices/send'
 import { logTimelineEvent } from '@/lib/data/timeline'
 import { managerWouldChange, setActiveManager } from '@/lib/data/company-managers'
 import { requirePermission } from '@/lib/auth/require-permission'
@@ -162,6 +163,7 @@ export async function createLLCTransactionAction(payload: CreateLLCTransactionPa
     // Save to Supabase DB
     try {
       await dbWrite(supabase.from('transactions').insert(txRecord), 'transactions')
+      await notifyTxAssignee(txId, lawyerId)
     } catch (dbErr) {
       rethrowDbError(dbErr)
       console.warn('Supabase insert transaction error:', dbErr)
@@ -252,8 +254,10 @@ export async function updateLLCTransactionAction(payload: UpdateLLCTransactionPa
     }
 
     // DB update
+    const { data: before } = await supabase.from('transactions').select('lawyer_id').eq('id', txId).maybeSingle()
     try {
       await dbWrite(supabase.from('transactions').update(updates).eq('id', txId), 'transactions')
+      await notifyTxAssignee(txId, payload.lawyer_id, before?.lawyer_id)
     } catch (dbErr) {
       rethrowDbError(dbErr)
       console.warn('Supabase update transaction error:', dbErr)

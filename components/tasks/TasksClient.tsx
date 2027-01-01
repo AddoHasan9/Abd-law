@@ -13,6 +13,7 @@ import { baghdadNow } from '@/lib/push/time'
 import { hhmm, remindLabel, STATUS_META, type Task, type TaskStatus } from '@/lib/tasks/model'
 import { deleteTaskAction, listTasksAction, setTaskStatusAction, updateChecklistAction } from '@/app/(app)/tasks/actions'
 import TaskModal from './TaskModal'
+import { NudgeButton } from '@/components/notices/NudgeHost'
 
 type Filter = 'active' | 'today' | 'urgent' | 'done'
 type Group = { key: string; label: string; tone: string; items: Task[] }
@@ -183,7 +184,8 @@ export default function TasksClient({ initial }: { initial: Task[] }) {
                               </span>
                             )}
                             {t.company_display && <span className="tk-chipline"><Mi n="business" />{t.company_display}</span>}
-                            {t.assignee_name && <span className="tk-chipline"><Mi n="person" />{t.assignee_name}</span>}
+                            {t.is_private && <span className="tk-chipline"><Mi n="lock" />خاصة بك</span>}
+                            {!t.is_private && t.assignee_name && <span className="tk-chipline"><Mi n="person" />{t.assignee_name}</span>}
                             {t.remind_before != null && t.task_date && t.status !== 'done' && <span className="tk-chipline"><Mi n="notifications" />{remindLabel(t.remind_before)}</span>}
                             {t.checklist.length > 0 && <span className={`tk-chipline${docsDone === t.checklist.length ? ' is-ok' : ''}`}><Mi n="description" />{docsDone}/{t.checklist.length}</span>}
                             {t.status === 'in_progress' && <span className="tag tag-work">{STATUS_META.in_progress.label}</span>}
@@ -212,6 +214,7 @@ export default function TasksClient({ initial }: { initial: Task[] }) {
                                 {t.status !== 'done' && <button type="button" className="btn btn-primary btn-sm" onClick={() => { setFinishing(t); setResult(t.result_notes || '') }}>✓ إنجاز</button>}
                                 {t.status === 'done' && <button type="button" className="btn btn-ghost btn-sm" onClick={() => setStatus(t, 'todo')}>↺ إعادة فتح</button>}
                                 <button type="button" className="btn btn-ghost btn-sm" onClick={() => setModal({ open: true, task: t })}>تعديل</button>
+                                {!t.is_private && <NudgeButton subject={t.title} url={`/tasks?t=${t.id}`} />}
                                 <button type="button" className="btn btn-ghost btn-sm tk-del" onClick={() => remove(t)}>حذف</button>
                               </div>
                             </div>

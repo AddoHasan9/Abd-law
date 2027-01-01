@@ -12,6 +12,7 @@ import { QueryProvider } from '@/components/providers/QueryProvider'
 import '@/styles/globals.css'
 import '@/styles/cases.css'
 import '@/styles/clearance.css'
+import '@/styles/notices.css'
 import '@/styles/horizon.css'
 
 const plex = Tajawal({

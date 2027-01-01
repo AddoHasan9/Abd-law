@@ -21,6 +21,8 @@ export interface Task {
   checklist: ChecklistItem[]
   remind_before: number | null
   result_notes: string | null
+  /** خاصة بصاحبها: لا يراها أحد غيره، ولا المدير */
+  is_private: boolean
   done_at: string | null
   created_at: string
   updated_at: string
@@ -41,6 +43,7 @@ export interface TaskInput {
   assignee_id?: string | null
   checklist?: ChecklistItem[]
   remind_before?: number | null
+  is_private?: boolean
 }
 
 export const STATUS_META: Record<TaskStatus, { label: string; tone: string }> = {

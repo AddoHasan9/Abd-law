@@ -4,6 +4,7 @@ import { dbWrite, rethrowDbError } from '@/lib/data/db-guard'
 import { requireRecordAccess } from '@/lib/auth/record-access'
 import { revalidatePath } from 'next/cache'
 import { createAdminClient, createClient } from '@/lib/supabase/server'
+import { notifyTxAssignee } from '@/lib/notices/send'
 import { logTimelineEvent } from '@/lib/data/timeline'
 import { listCompanies } from '@/lib/data/companies'
 import type { TaxAssessment } from '@/types/database'
@@ -202,6 +203,7 @@ export async function createTaxAssessmentAction(payload: CreateTaxAssessmentPayl
         description: payload.notes?.trim() || `تحاسب ضريبي لسنة ${newRecord.year}`,
         created_at: createdAt,
       }), 'transactions')
+      await notifyTxAssignee(assessmentId, payload.lawyer_id)
     } catch (dbErr) {
     rethrowDbError(dbErr)}
 
@@ -275,6 +277,7 @@ export async function updateTaxAssessmentAction(
     const { id: _id, created_at: _c, company_name: _n, ...changes } = updatedRecord as TaxAssessment & { company_name?: string | null }
     void _id; void _c; void _n
     await dbWrite(createAdminClient().from('tax_assessments').update(changes).eq('id', id), 'tax_assessments')
+    await notifyTxAssignee(id, payload.lawyer_id, current.lawyer_id)
 
     // Update corresponding transaction in transactions.json
     const isCleared = updatedRecord.status === 'tax_cleared'

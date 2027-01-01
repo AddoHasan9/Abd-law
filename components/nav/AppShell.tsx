@@ -16,6 +16,7 @@ import { NavigationProgressBar } from '@/components/ui/NavigationProgressBar'
 import type { DeadlineItem } from './DeadlineCard'
 import { FSAlertBanner } from './FSAlertBanner'
 import { ClearanceHost } from '@/components/clearance/ClearanceAlert'
+import { NudgeHost } from '@/components/notices/NudgeHost'
 import MobileTabBar from './MobileTabBar'
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
 import { useRouter } from 'next/navigation'
@@ -45,9 +46,11 @@ export default function AppShell({
   useEffect(() => {
     if (!('serviceWorker' in navigator)) return
     const onMsg = (e: MessageEvent) => {
-      const d = e.data as { type?: string; title?: string; body?: string; url?: string } | null
+      const d = e.data as { type?: string; title?: string; body?: string; url?: string; tag?: string } | null
       if (!d || d.type !== 'push') return
       playChime()
+      // إشعار من زميل: يعرضه مركز الإشعارات (عادي أو عاجل)، فلا يظهر مرتين
+      if (/^(n|urgent)-/.test(d.tag || '')) { window.dispatchEvent(new Event('notices-refresh')); return }
       toast(d.title || 'تنبيه جديد', {
         description: d.body || undefined,
         duration: 9000,
@@ -128,6 +131,7 @@ export default function AppShell({
         <MobileTabBar onMenu={() => setOpen(v => !v)} />
         <RevealOnScroll />
         <ClearanceHost />
+        <NudgeHost />
         {/* Dynamic Page Help & Guidance Guide */}
         <QuickHelpGuide />
       </div>

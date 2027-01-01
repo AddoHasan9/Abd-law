@@ -10,6 +10,7 @@ import dynamic from 'next/dynamic'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { KpiCard } from '@/components/ui/KpiCard'
 import { Mi } from '@/components/ui/Mi'
+import { NudgeButton } from '@/components/notices/NudgeHost'
 import { confirmAction, runAction } from '@/components/ui/ConfirmDialog'
 import { DataPanel } from '@/components/ui/DataPanel'
 import { Icon } from '@/components/ui/Icon'
@@ -393,6 +394,7 @@ export default function IDsClient({ companies = [], initialCompanyId }: Props) {
                               <span className="material-symbols-outlined" aria-hidden>edit</span>
                             </button>
                           )}
+                          <NudgeButton iconOnly className="id-icon-btn nudge-ic" subject={`هوية ${r.company_name}`} url={`/commercial/ids?companyId=${r.company_id}`} />
                           {canDeleteID && (
                             <button type="button" onClick={() => handleDelete(r.id, r.company_name)} className="id-icon-btn is-danger" title="حذف الهوية" aria-label="حذف الهوية">
                               <span className="material-symbols-outlined" aria-hidden>delete</span>

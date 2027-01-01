@@ -34,6 +34,7 @@ export default function ReminderModal({ isOpen, onClose, companies = [], editing
   const [repeat, setRepeat] = useState<ReminderRepeat>('none')
   // المحامي المسؤول: '' = أنا (منشئ التذكير)
   const [assigneeId, setAssigneeId] = useState('')
+  const [isPrivate, setIsPrivate] = useState(false)
   const [assignees, setAssignees] = useState<{ id: string; name: string }[]>([])
 
   useEffect(() => {
@@ -55,6 +56,7 @@ export default function ReminderModal({ isOpen, onClose, companies = [], editing
       setDueTime(editingReminder.due_time || '')
       setRepeat((editingReminder.repeat as ReminderRepeat) || 'none')
       setAssigneeId(editingReminder.assignee_id || '')
+      setIsPrivate(!!editingReminder.is_private)
     } else {
       setTitle('')
       setNotes('')
@@ -64,6 +66,7 @@ export default function ReminderModal({ isOpen, onClose, companies = [], editing
       setDueTime('')
       setRepeat('none')
       setAssigneeId('')
+      setIsPrivate(false)
     }
     setError(null)
   }, [editingReminder, initialCompanyId, isOpen])
@@ -99,7 +102,8 @@ export default function ReminderModal({ isOpen, onClose, companies = [], editing
         due_date: dueDate,
         due_time: dueTime,
         repeat: dueDate ? repeat : 'none',
-        assignee_id: assigneeId || undefined,
+        assignee_id: isPrivate ? undefined : assigneeId || undefined,
+        is_private: isPrivate,
       })
     } else {
       res = await createReminderAction({
@@ -110,7 +114,8 @@ export default function ReminderModal({ isOpen, onClose, companies = [], editing
         due_date: dueDate,
         due_time: dueTime,
         repeat: dueDate ? repeat : 'none',
-        assignee_id: assigneeId || undefined,
+        assignee_id: isPrivate ? undefined : assigneeId || undefined,
+        is_private: isPrivate,
       })
     }
 
@@ -241,10 +246,11 @@ export default function ReminderModal({ isOpen, onClose, companies = [], editing
             </div>
             <div className="field">
               <label htmlFor="rem-assignee">المحامي المسؤول (يصله التنبيه)</label>
-              <select id="rem-assignee" className="input" value={assigneeId} onChange={e => setAssigneeId(e.target.value)}>
+              <select id="rem-assignee" className="input" value={isPrivate ? '' : assigneeId} disabled={isPrivate} onChange={e => setAssigneeId(e.target.value)}>
                 <option value="">أنا</option>
                 {assignees.map(a => <option key={a.id} value={a.id}>{a.name}</option>)}
               </select>
+              <label className="tk-private"><input type="checkbox" checked={isPrivate} onChange={e => setIsPrivate(e.target.checked)} /><span><b>خاص بي</b> ما يشوفه غيرك، ولا المدير</span></label>
             </div>
 
             <div className="field">
@@ -262,7 +268,7 @@ export default function ReminderModal({ isOpen, onClose, companies = [], editing
 
             <span style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)', lineHeight: 1.8 }}>
               {dueDate
-                ? `🔔 ${assigneeId ? `يصل تنبيه بصوت لأجهزة ${assignees.find(a => a.id === assigneeId)?.name || 'المحامي المختار'}` : 'يصلك تنبيه بصوت على أجهزتك المفعّلة'} ${dueTime ? `الساعة ${dueTime}` : 'الساعة 9:00 صباحاً'} بتوقيت بغداد${repeat !== 'none' ? '، ويتكرر تلقائياً' : ''}. التذكير نفسه ظاهر للجميع.`
+                ? `🔔 ${assigneeId ? `يصل تنبيه بصوت لأجهزة ${assignees.find(a => a.id === assigneeId)?.name || 'المحامي المختار'}` : 'يصلك تنبيه بصوت على أجهزتك المفعّلة'} ${dueTime ? `الساعة ${dueTime}` : 'الساعة 9:00 صباحاً'} بتوقيت بغداد${repeat !== 'none' ? '، ويتكرر تلقائياً' : ''}. ${isPrivate ? 'التذكير ظاهر لك وحدك.' : 'التذكير نفسه ظاهر للجميع.'}`
                 : 'بدون تاريخ يُحفظ التذكير كملاحظة بلا تنبيه. اختر تاريخاً (ووقتاً) لتصلك التنبيهات والتكرار.'}
             </span>
           </div>

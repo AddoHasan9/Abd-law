@@ -158,7 +158,7 @@ export default function RemindersWidget({ companies = [], hideIfEmpty = false }:
             border: 'none',
             borderRadius: 'var(--r-sm)',
             background: activeTab === 'pending' ? 'var(--surface)' : 'transparent',
-            color: activeTab === 'pending' ? 'var(--accent)' : 'var(--text-2)',
+            color: activeTab === 'pending' ? 'var(--text)' : 'var(--text-3)',
             fontWeight: activeTab === 'pending' ? 700 : 500,
             fontSize: 'var(--fs-1)',
             cursor: 'pointer',
@@ -176,7 +176,7 @@ export default function RemindersWidget({ companies = [], hideIfEmpty = false }:
             border: 'none',
             borderRadius: 'var(--r-sm)',
             background: activeTab === 'completed' ? 'var(--surface)' : 'transparent',
-            color: activeTab === 'completed' ? 'var(--accent)' : 'var(--text-2)',
+            color: activeTab === 'completed' ? 'var(--text)' : 'var(--text-3)',
             fontWeight: activeTab === 'completed' ? 700 : 500,
             fontSize: 'var(--fs-1)',
             cursor: 'pointer',
@@ -194,7 +194,7 @@ export default function RemindersWidget({ companies = [], hideIfEmpty = false }:
             border: 'none',
             borderRadius: 'var(--r-sm)',
             background: activeTab === 'archived' ? 'var(--surface)' : 'transparent',
-            color: activeTab === 'archived' ? 'var(--accent)' : 'var(--text-2)',
+            color: activeTab === 'archived' ? 'var(--text)' : 'var(--text-3)',
             fontWeight: activeTab === 'archived' ? 700 : 500,
             fontSize: 'var(--fs-1)',
             cursor: 'pointer',
@@ -266,16 +266,16 @@ export default function RemindersWidget({ companies = [], hideIfEmpty = false }:
           {/* Upcoming (Blue) */}
           {upcomingList.length > 0 && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <div style={{ fontSize: 'var(--fs-1)', fontWeight: 500, color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--accent-fill)' }} />
+              <div style={{ fontSize: 'var(--fs-1)', fontWeight: 500, color: 'var(--text-2)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--text-3)' }} />
                 <span>قادمة قريباً ({upcomingList.length})</span>
               </div>
               {upcomingList.map(item => (
                 <ReminderItemCard
                   key={item.id}
                   item={item}
-                  badgeColor="var(--accent-soft)"
-                  borderColor="var(--accent)"
+                  badgeColor="var(--surface-2)"
+                  borderColor="var(--line)"
                   onToggleComplete={() => handleToggleComplete(item)}
                   onEdit={() => {
                     setEditingReminder(item)
