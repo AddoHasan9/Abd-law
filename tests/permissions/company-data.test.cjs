@@ -143,7 +143,7 @@ test('notification reads migration: per-user state, old reads preserved, no dire
 })
 test('mark-all writes only the caller\'s own read rows', async () => {
   const upserts = []
-  const q = { select: () => q, or: f => { q.filter ??= f; return q }, eq: () => q, order: () => q, is: () => q, not: () => q, limit: async () => ({ data: [{ id: 'n1', created_at: '2', notification_reads: [] }, { id: 'n2', created_at: '1', notification_reads: [{ user_id: 'me' }] }], error: null }) }
+  const q = { select: () => q, or: f => { q.filter ??= f; return q }, eq: () => q, order: () => q, is: () => q, not: () => q, limit: async () => ({ data: [{ id: 'n1', title: 'أ', created_at: '2', notification_reads: [] }, { id: 'n2', title: 'ب', created_at: '1', notification_reads: [{ user_id: 'me' }] }], error: null }) }
   const api = load('app/(app)/notifications/actions.ts', {
     '@/lib/auth/require-permission': { requirePermission: async () => null, getCurrentUserProfile: async () => ({ id: 'me' }) },
     '@/lib/data/db-guard': guard, 'next/cache': { revalidatePath: () => {} },
