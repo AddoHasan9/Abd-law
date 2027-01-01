@@ -323,6 +323,7 @@ export interface Notification {
   urgent?: boolean
   acked_at?: string | null
   done_at?: string | null
+  record?: import('@/lib/notices/model').NoticeRecord | null
 }
 
 export type NotificationItem = Notification

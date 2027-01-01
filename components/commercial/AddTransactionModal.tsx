@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import { useRecordNotice } from '@/components/notices/useRecordNotice'
 import { toast } from 'sonner'
 import { createPortal } from 'react-dom'
 import { Icon } from '@/components/ui/Icon'
@@ -19,6 +20,7 @@ interface Props {
 
 export default function AddTransactionModal({ isOpen, onClose, companies, lawyers: initialLawyers }: Props) {
   useModalBodyLock(isOpen)
+  const notice = useRecordNotice()
   const [mounted, setMounted] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -114,6 +116,7 @@ export default function AddTransactionModal({ isOpen, onClose, companies, lawyer
     setLoading(false)
     if (res.success) {
       toast.success('تمت إضافة المعاملة بنجاح')
+      if (res.tx) notice.send({ kind: 'tx', id: res.tx.id })
       onClose()
     } else {
       setError(res.error || 'حدث خطأ أثناء حفظ المعاملة')
@@ -144,6 +147,7 @@ export default function AddTransactionModal({ isOpen, onClose, companies, lawyer
                 {error}
               </div>
             )}
+            {notice.field}
 
             {/* Dual Searchable Company Input */}
             <div className="field" style={{ position: 'relative', width: '100%' }} ref={autocompleteRef}>

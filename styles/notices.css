@@ -21,9 +21,10 @@ a.me-row:hover .me-main b { text-decoration: underline; text-underline-offset: 3
 .me-tx b { font-size: var(--fs-5); font-weight: 700; color: var(--text); }
 
 .me-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.me-list li { display: flex; flex-direction: column; gap: 4px; padding: 12px 0; }
-.me-list li + li { border-top: 1px solid var(--line-soft); }
-.me-list li > b { font-size: var(--fs-3); font-weight: 500; line-height: 1.6; color: var(--text); overflow-wrap: anywhere; }
+.me-list > li { display: flex; flex-direction: column; gap: 4px; padding: 12px 0; }
+.me-list > li + li { border-top: 1px solid var(--line-soft); }
+.me-list > li > b { font-size: var(--fs-3); font-weight: 500; line-height: 1.6; color: var(--text); overflow-wrap: anywhere; }
+.me-who { font-size: var(--fs-2); color: var(--text-3); }
 .me-list p { margin: 0; font-size: var(--fs-3); line-height: 1.7; color: var(--text-2); white-space: pre-line; overflow-wrap: anywhere; }
 .me-list small { font-size: var(--fs-1); color: var(--text-3); }
 .me-list .is-done > b, .me-list .is-done > p { color: var(--text-3); }
@@ -40,17 +41,77 @@ a.me-row:hover .me-main b { text-decoration: underline; text-underline-offset: 3
 .nudge-form textarea { resize: vertical; }
 .nudge-ic .icon { width: 16px; height: 16px; }
 
-/* العاجل: تحت الشريط العلوي، فوق الصفحة والنوافذ */
-.urgent { position: fixed; z-index: 1400; top: calc(env(safe-area-inset-top, 0px) + 72px); inset-inline: 16px; margin-inline: auto; max-width: 560px; display: flex; align-items: center; gap: 16px; padding: 16px;
-  border-radius: var(--r-lg); border: 1px solid color-mix(in srgb, var(--bad-fill) 45%, transparent); background: var(--surface); box-shadow: var(--sh-modal); animation: urgent-in .32s cubic-bezier(.2, .8, .2, 1); }
-.urgent-ic { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: var(--r-full); background: var(--bad-soft); color: var(--bad); }
-.urgent-text { flex: 1; min-width: 0; max-height: 40vh; overflow: auto; }
-.urgent-text b { font-size: var(--fs-4); font-weight: 700; color: var(--text); }
-.urgent-text p { margin: 2px 0 0; font-size: var(--fs-3); line-height: 1.7; color: var(--text-2); white-space: pre-line; overflow-wrap: anywhere; }
-.urgent-text small { font-size: var(--fs-1); color: var(--text-3); }
-.urgent-acts { flex: none; display: flex; flex-direction: column; gap: 8px; }
-.urgent-acts .btn { justify-content: center; }
-@keyframes urgent-in { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .urgent { animation: none; } }
-@media (max-width: 560px) { .urgent { flex-wrap: wrap; } .urgent-text { flex-basis: calc(100% - 56px); } .urgent-acts { flex: 1 0 100%; flex-direction: row; } .urgent-acts .btn { flex: 1; } }
 @media (max-width: 760px) { .me-col { gap: 16px; } }
+
+/* ============ تنبيه الزميل ============ */
+/* المعاملة: أيقونة القسم، الاسم، والتفاصيل */
+.nz-record { display: flex; gap: 12px; min-width: 0; flex: 1; }
+.nz-ico { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--r-sm); background: var(--surface); color: var(--text-2); box-shadow: var(--hairline); }
+.nz-ico .icon { width: 22px; height: 22px; }
+.nz-rtext { min-width: 0; flex: 1; }
+.nz-rtext small { font-size: var(--fs-1); color: var(--text-3); }
+.nz-rtext b { display: block; font-size: var(--fs-4); font-weight: 700; line-height: 1.5; color: var(--text); overflow-wrap: anywhere; }
+.nz-rtext ul { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 16px; }
+.nz-rtext li { font-size: var(--fs-2); line-height: 1.7; color: var(--text-2); overflow-wrap: anywhere; }
+
+/* الزملاء */
+.nz-people { display: flex; flex-wrap: wrap; gap: 8px; }
+.nz-person { font: inherit; font-size: var(--fs-2); font-weight: 500; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 4px 4px 4px 12px; border-radius: var(--r-full); border: 1px solid var(--line); background: var(--surface); color: var(--text-2); cursor: pointer; transition: background-color .15s, color .15s, border-color .15s, transform .1s; }
+.nz-person:active { transform: scale(.96); }
+.nz-person.is-on { background: var(--sel); color: var(--on-sel); border-color: var(--sel-line); }
+.nz-person:focus-visible { outline: 2px solid var(--accent-fill); outline-offset: 2px; }
+.nz-av { position: relative; flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: var(--r-full); background: var(--tile); color: var(--on-tile); font-size: var(--fs-1); font-weight: 700; }
+.nz-person.is-on .nz-av { background: color-mix(in srgb, var(--on-sel) 18%, transparent); color: inherit; }
+
+/* الخانة داخل نموذج المعاملة */
+.nz-field { border: 1px solid var(--line-soft); border-radius: var(--r-lg); background: var(--surface-2); padding: 12px 16px; transition: border-color .2s, background-color .2s; }
+.nz-field.is-on { border-color: var(--line); background: var(--surface); }
+.nz-field-head { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.nz-field-head > div:nth-child(2) { flex: 1 1 200px; min-width: 0; }
+.nz-field-head b { display: block; font-size: var(--fs-3); font-weight: 700; color: var(--text); }
+.nz-field-head small { font-size: var(--fs-1); line-height: 1.6; color: var(--text-3); }
+.nz-field-ic { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: var(--r-sm); background: var(--surface); color: var(--on-tile); box-shadow: var(--hairline); }
+.nz-field-more { overflow: hidden; }
+.nz-note-row { display: flex; align-items: center; gap: 8px; padding-top: 12px; }
+.nz-note-row .input { flex: 1; min-width: 0; }
+
+/* نافذة «نبّه زميل» */
+.nz-preview { display: flex; align-items: flex-start; gap: 12px; padding: 16px; border-radius: var(--r-lg); background: var(--surface-2); }
+.nz-loading { flex: 1; height: 48px; border-radius: var(--r-sm); background: var(--surface-3); opacity: .6; animation: nz-pulse 1.2s ease-in-out infinite; }
+@keyframes nz-pulse { 50% { opacity: .3; } }
+.nz-found { list-style: none; margin: 8px 0 0; padding: 0; max-height: 232px; overflow: auto; }
+.nz-found button { font: inherit; width: 100%; min-height: 44px; display: flex; align-items: center; gap: 12px; padding: 8px 12px; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-2); text-align: start; cursor: pointer; }
+.nz-found button:hover, .nz-found button:focus-visible { background: var(--surface-2); }
+.nz-found b { flex: 1; min-width: 0; font-size: var(--fs-3); font-weight: 500; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nz-found small { flex: none; font-size: var(--fs-1); color: var(--text-3); }
+.nz-urgent-row { display: flex; align-items: center; gap: 12px; }
+.nz-urgent-row .tk-hint { margin: 0; }
+
+/* البطاقة عند المستلم: تحت الشريط العلوي، فوق الصفحة والنوافذ */
+.nz-stack { position: fixed; z-index: 1400; top: calc(env(safe-area-inset-top, 0px) + 72px); inset-inline: 12px; display: grid; justify-items: center; pointer-events: none; }
+.nz-stack > * { pointer-events: auto; }
+.nz-card { position: relative; width: min(100%, 440px); display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--sh-modal); max-height: calc(100dvh - 160px); overflow-y: auto; }
+.nz-card.is-urgent { border-color: color-mix(in srgb, var(--bad-fill) 55%, transparent); }
+.nz-card.has-more { box-shadow: 0 8px 0 -4px var(--surface-3), var(--sh-modal); }
+.nz-card header { display: flex; align-items: center; gap: 12px; }
+.nz-av.is-lg { width: 40px; height: 40px; font-size: var(--fs-4); }
+.nz-av.is-lg i { position: absolute; bottom: -4px; inset-inline-end: -4px; width: 20px; height: 20px; display: grid; place-items: center; border-radius: var(--r-full); background: var(--accent-fill); color: var(--on-accent); }
+.nz-card.is-urgent .nz-av.is-lg i { background: var(--bad-fill); color: var(--on-fill); }
+html:root .nz-av.is-lg i svg.icon { width: 12px !important; height: 12px !important; }
+.nz-from { flex: 1; min-width: 0; }
+.nz-from b { display: flex; align-items: center; gap: 8px; font-size: var(--fs-4); font-weight: 700; color: var(--text); }
+.nz-from small { font-size: var(--fs-1); color: var(--text-3); }
+.nz-more { flex: none; font-size: var(--fs-1); color: var(--text-3); }
+.nz-card .nz-record { padding: 12px; border-radius: var(--r-sm); background: var(--surface-2); }
+.nz-note { margin: 0; padding-inline-start: 12px; border-inline-start: 3px solid var(--line); font-size: var(--fs-3); line-height: 1.8; color: var(--text); white-space: pre-line; overflow-wrap: anywhere; }
+.nz-card footer { display: flex; gap: 8px; }
+.nz-card footer .btn { flex: 1; justify-content: center; min-height: 44px; }
+.nz-ack > span { display: inline-flex; align-items: center; gap: 8px; }
+html:root body .nz-ack.is-done:not(#_) { background: var(--ok-fill) !important; color: var(--on-fill) !important; opacity: 1; }
+.nz-pill { font: inherit; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px; border: 1px solid var(--line); border-radius: var(--r-full); background: var(--surface); color: var(--text); font-size: var(--fs-2); font-weight: 500; box-shadow: var(--sh-modal); cursor: pointer; }
+.nz-pill .icon { width: 16px; height: 16px; color: var(--accent); }
+@media (max-width: 560px) { .nz-note-row { flex-wrap: wrap; } .nz-note-row .input { flex: 1 0 100%; } .nz-card footer { flex-direction: column; } }
+.me-list .nz-rtext b { font-size: var(--fs-3); font-weight: 500; }
+.me-list .nz-ico { width: 36px; height: 36px; background: var(--tile); box-shadow: none; }
+.cl-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+@media (max-width: 560px) { .modal-head .nz-head { order: 4; } }

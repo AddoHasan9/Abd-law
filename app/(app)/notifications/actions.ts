@@ -14,10 +14,10 @@ async function visibleNotifications(userId: string): Promise<NotificationItem[]>
     .select('*, notification_reads(user_id), sender:profiles!notifications_sender_id_fkey(name)')
     .eq('notification_reads.user_id', userId)
     .order('created_at', { ascending: false })
-  // العاجل غير المستلَم يُجلب دائماً، ولو صار أقدم من آخر 40
+  // ما ينتظر «استلمت» يُجلب دائماً، ولو صار أقدم من آخر 40
   const [recent, waiting] = await Promise.all([
     list().or(`user_id.is.null,user_id.eq.${userId}`).limit(40),
-    list().eq('user_id', userId).eq('urgent', true).is('acked_at', null).limit(20),
+    list().eq('user_id', userId).not('sender_id', 'is', null).or('urgent.eq.true,record.not.is.null').is('acked_at', null).limit(20),
   ])
   const error = recent.error || waiting.error
   if (error) throw new Error(error.message)

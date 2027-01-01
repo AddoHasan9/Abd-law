@@ -1,6 +1,7 @@
 'use client'
 
 import { isEstablishedCompany } from '@/lib/company-status'
+import { NudgeButton } from '@/components/notices/NudgeHost'
 import { activeManagerName } from '@/lib/company-manager'
 import { useState, useEffect } from 'react'
 import { useOpenOnNewParam } from '@/lib/hooks/useOpenOnNewParam'
@@ -333,6 +334,7 @@ export default function CompaniesClient({ initialCompanies, clearances = [] }: P
                       <span>{co.kind ?? 'شركة'}</span>
                     </p>
                   </div>
+                  {!isEstablished && <NudgeButton iconOnly record={{ kind: 'formation', id: co.id }} />}
                   <span className={`co-chip ${isEstablished ? 'is-ok' : co.cert_date ? 'is-deposit' : 'is-forming'}`}>
                     <span className="co-chip-dot" aria-hidden />
                     {isEstablished ? 'مؤسسة' : co.cert_date ? 'إطلاق الوديعة' : 'قيد التأسيس'}

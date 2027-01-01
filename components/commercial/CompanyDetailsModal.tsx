@@ -1,6 +1,7 @@
 'use client'
 
 import { activeManagerName } from '@/lib/company-manager'
+import { NudgeButton } from '@/components/notices/NudgeHost'
 import { useState, useEffect, useCallback } from 'react'
 import dynamic from 'next/dynamic'
 import { toast } from 'sonner'
@@ -455,6 +456,7 @@ export default function CompanyDetailsModal({ company, isOpen, onClose, onDelete
             </div>
             <span style={{ fontSize: 'var(--fs-1)', color: 'var(--text-3)', marginTop: '4px', display: 'block' }}>تعديل ومتابعة بيانات الشركة وتحديث المحطات والمستندات</span>
           </div>
+          {company.status !== 'established' && <NudgeButton record={{ kind: 'formation', id: company.id }} className="btn btn-ghost btn-sm nz-head" />}
           <button type="button" onClick={onClose} className="icon-btn" aria-label="إغلاق">
             <Icon name="x" />
           </button>

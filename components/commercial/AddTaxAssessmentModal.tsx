@@ -1,6 +1,7 @@
 'use client'
 
 import { baghdadDay } from '@/lib/date'
+import { useRecordNotice } from '@/components/notices/useRecordNotice'
 import { useState, useEffect } from 'react'
 import { AttachmentField } from '@/components/ui/AttachmentField'
 import { toast } from 'sonner'
@@ -67,6 +68,7 @@ export default function AddTaxAssessmentModal({
   const [importsInfo, setImportsInfo] = useState('')
   const [importsAmount, setImportsAmount] = useState('')
   const [lawyerId, setLawyerId] = useState('')
+  const notice = useRecordNotice()
   const [txStartDate, setTxStartDate] = useState(baghdadDay())
   const [status, setStatus] = useState<'in_progress' | 'auditing' | 'assessed' | 'tax_cleared'>('in_progress')
   const [taxAmountAssessed, setTaxAmountAssessed] = useState('')
@@ -188,6 +190,7 @@ export default function AddTaxAssessmentModal({
     setLoading(false)
     if (res.success) {
       toast.success('تم حفظ ملف التحاسب الضريبي')
+      if (res.data) notice.send({ kind: 'tax', id: res.data.id })
       onSuccess?.()
       onClose()
     } else {
@@ -236,6 +239,7 @@ export default function AddTaxAssessmentModal({
                 {error}
               </div>
             )}
+            {notice.field}
 
             {/* 1. Company Selection (Strictly Registered Companies) */}
             <div className="field">

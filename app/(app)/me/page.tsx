@@ -18,7 +18,7 @@ export default async function MyPage() {
   ])
   return (
     <div className="view">
-      <PageHeader icon="person" title="مساحتي" subtitle={`${me.name} — مهامك ودعاويك ورسائل زملائك`} actions={<NudgeButton className="btn btn-primary" />} />
+      <PageHeader icon="person" title="مساحتي" subtitle={`${me.name} — مهامك ودعاويك وتنبيهات زملائك`} actions={<NudgeButton className="btn btn-primary" />} />
       <MySpace space={space} received={received.data.filter(n => n.sender_id)} sent={sent} officeFirst={me.role === 'manager'} />
     </div>
   )

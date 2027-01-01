@@ -1,6 +1,7 @@
 'use client'
 
 import { daysBetween } from '@/lib/constants'
+import { useOpenParam } from '@/lib/hooks/useOpenParam'
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { useOpenOnNewParam } from '@/lib/hooks/useOpenOnNewParam'
 import { AttachmentChip } from '@/components/ui/AttachmentField'
@@ -106,6 +107,7 @@ export default function IDsClient({ companies = [], initialCompanyId }: Props) {
     setSelectedCompanyForModal(companies.find(c => c.id === record.company_id) || null)
     setIsModalOpen(true)
   }
+  useOpenParam(records, openEditModal)
 
   // KPI Statistics
   const stats = useMemo(() => {
@@ -394,7 +396,7 @@ export default function IDsClient({ companies = [], initialCompanyId }: Props) {
                               <span className="material-symbols-outlined" aria-hidden>edit</span>
                             </button>
                           )}
-                          <NudgeButton iconOnly className="id-icon-btn nudge-ic" subject={`هوية ${r.company_name}`} url={`/commercial/ids?companyId=${r.company_id}`} />
+                          <NudgeButton iconOnly record={{ kind: 'id', id: r.id }} />
                           {canDeleteID && (
                             <button type="button" onClick={() => handleDelete(r.id, r.company_name)} className="id-icon-btn is-danger" title="حذف الهوية" aria-label="حذف الهوية">
                               <span className="material-symbols-outlined" aria-hidden>delete</span>

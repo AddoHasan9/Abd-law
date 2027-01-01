@@ -5,7 +5,7 @@ import { dbWrite, rethrowDbError } from '@/lib/data/db-guard'
 import { requireRecordAccess } from '@/lib/auth/record-access'
 import { revalidatePath } from 'next/cache'
 import { createAdminClient, createClient } from '@/lib/supabase/server'
-import { notifyTxAssignee } from '@/lib/notices/send'
+import { notifyAssignee } from '@/lib/notices/send'
 import { logTimelineEvent } from '@/lib/data/timeline'
 import type { CompanyIDRecord, CompanyIDStatus } from '@/types/database'
 import { requirePermission } from '@/lib/auth/require-permission'
@@ -286,7 +286,7 @@ export async function createCompanyIDAction(payload: {
         description: payload.notes?.trim() || `إصدار ${ID_TYPE_LABELS[payload.id_type] || payload.id_type}`,
         created_at: createdAt,
       }), 'transactions')
-      await notifyTxAssignee(recordId, lawyerId)
+      await notifyAssignee({ kind: 'id', id: recordId }, lawyerId)
     } catch (txDbErr) {
       rethrowDbError(txDbErr)
       console.warn('transactions insert for company_ids notice:', txDbErr)

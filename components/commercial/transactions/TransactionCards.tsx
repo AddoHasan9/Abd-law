@@ -2,6 +2,7 @@
 
 /** بطاقات المعاملات (الهاتف) */
 import type { Dispatch, SetStateAction } from 'react'
+import { NudgeButton } from '@/components/notices/NudgeHost'
 import { priorityOf, formatDate } from '@/lib/constants'
 import { WorkflowStatus } from '@/components/ui/WorkflowStatus'
 import type { TransactionFull, Company, CompanyWithWorkflow } from '@/types/database'
@@ -34,6 +35,7 @@ export default function TransactionCards({ filteredRows, companyMap, getPersonIn
                 <b>{companyName || 'سجل غير مكتمل'}</b>
                 {t.description && <small>{t.description}</small>}
               </div>
+              {!t.id.startsWith('tx_') && <NudgeButton iconOnly record={['tasis', 'formation'].includes(t.type) && t.company_id ? { kind: 'formation', id: t.company_id } : { kind: 'tx', id: t.id }} />}
               <button type="button" className={`txm-more${isMenuOpen ? ' is-on' : ''}`} aria-label="خيارات المعاملة"
                 onClick={e => { e.stopPropagation(); openTxMenu(e.currentTarget, t) }}>
                 <span className="material-symbols-outlined" aria-hidden>more_vert</span>

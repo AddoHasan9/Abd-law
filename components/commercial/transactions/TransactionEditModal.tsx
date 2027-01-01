@@ -2,6 +2,7 @@
 
 /** تعديل المعاملة */
 import { activeManagerName } from '@/lib/company-manager'
+import { useRecordNotice } from '@/components/notices/useRecordNotice'
 import { baghdadDay } from '@/lib/date'
 import type { useRouter } from 'next/navigation'
 import { useState, type Dispatch, type SetStateAction } from 'react'
@@ -28,6 +29,7 @@ interface Props {
 
 export default function TransactionEditModal({ setEditTx, editTx, setLocalRows, companyMap, triggerToast, router, companies, lawyerList, handleDelete }: Props) {
   // حقلا الاسم والمدير يتبعان الشركة المختارة، حتى لا يُحفظ اسم شركة أو مديرها على شركة أخرى
+  const notice = useRecordNotice()
   const [companyId, setCompanyId] = useState(editTx.company_id || '')
   const company = companyMap.get(companyId)
   return (
@@ -87,6 +89,7 @@ export default function TransactionEditModal({ setEditTx, editTx, setLocalRows, 
 
             if (res.success) {
               toast.success('تم حفظ تعديلات المعاملة')
+              notice.send({ kind: 'tx', id: String(res.updatedTx?.id || editTx.id) })
               // تحديث حالة العميل التفاعلية مباشرة حتى يظهر السجل المكتمل بالبيانات الحقيقية
               setLocalRows(prev =>
                 prev.map(t => {
@@ -126,6 +129,7 @@ export default function TransactionEditModal({ setEditTx, editTx, setLocalRows, 
           style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden' }}
         >
           <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+            {notice.field}
             {/* 1. الشركة والمرتبط بها + تعديل اسم الشركة */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
               <div className="field">

@@ -412,7 +412,8 @@ export default function Company360Client({
           <span>← العودة لقائمة الشركات</span>
         </Link>
         <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-          <NudgeButton subject={company.name} url={`/commercial/companies/${company.id}`} />
+          {/* معاملة التأسيس الجارية فقط، لا الشركات المؤسسة */}
+          {company.status !== 'established' && <NudgeButton record={{ kind: 'formation', id: company.id }} />}
           {!canEdit && (
             <span className="tag tag-warn" style={{ fontSize: 'var(--fs-1)' }}>
               <Mi n="lock" />وضع العرض فقط (لست أدمن)

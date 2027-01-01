@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { needsAck, newAssignee, recipientState, safeLink } from '../lib/notices/model'
+import { isRecordRef, needsAck, newAssignee, pushText, recipientState, safeLink } from '../lib/notices/model'
 
 const src = (f: string) => readFileSync(f, 'utf8')
 
@@ -21,6 +21,22 @@ describe('notices', () => {
     assert.equal(needsAck({ urgent: true, acked_at: null, sender_id: 'a' }), true)
     assert.equal(needsAck({ urgent: true, acked_at: '2027-01-01', sender_id: 'a' }), false)
     assert.equal(needsAck({ urgent: false, acked_at: null, sender_id: 'a' }), false)
+    // المربوط بمعاملة ينتظر «استلمت» ولو لم يكن عاجلاً؛ وإشعارات النظام (بلا مرسل) لا تنتظر
+    assert.equal(needsAck({ urgent: false, acked_at: null, sender_id: 'a', record: {} }), true)
+    assert.equal(needsAck({ urgent: true, acked_at: null, sender_id: null, record: {} }), false)
+  })
+  it('accepts only known record kinds with a real id', () => {
+    const id = '11111111-1111-4111-8111-111111111111'
+    assert.equal(isRecordRef({ kind: 'tax', id }), true)
+    for (const bad of [{ kind: 'users', id }, { kind: 'toString', id }, { kind: 'tax', id: 'tx_1' }, { kind: 'fs', id: 'custom_x' }, null]) assert.equal(isRecordRef(bad), false)
+  })
+  it('puts the note first on the phone, then the record details', () => {
+    assert.equal(pushText({ kind: 'tax', id: 'x', section: 'تحاسب ضريبي', name: 'الأفق', facts: ['سنة 2026'], url: '/', note: 'باچر' }), 'باچر\nتحاسب ضريبي · سنة 2026')
+  })
+  it('every new-transaction form offers the colleague field and sends it after saving', () => {
+    for (const f of ['NewCompanyModal', 'AddTransactionModal', 'AddLLCTransactionModal', 'LLCTransactionDetailsModal', 'AddIDModal', 'AddTaxAssessmentModal', 'transactions/TransactionEditModal'].map(x => `components/commercial/${x}.tsx`).concat('components/cases/CaseFormModal.tsx', 'components/financial-statements/AddFinancialStatementModal.tsx')) {
+      assert.match(src(f), /\{notice\.field\}/, f); assert.match(src(f), /notice\.send\(\{ kind:/, f)
+    }
   })
   it('shows the sender the furthest step each recipient reached', () => {
     const r = { id: '1', name: 'x', devices: 0, read: false, acked_at: null, done_at: null }

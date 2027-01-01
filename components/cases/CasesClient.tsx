@@ -4,6 +4,7 @@
  * ما فات موعده بلا نتيجة يظهر أولاً حتى لا يضيع موعد التأجيل.
  */
 import { useEffect, useMemo, useState } from 'react'
+import { useOpenParam } from '@/lib/hooks/useOpenParam'
 import { Icon } from '@/components/ui/Icon'
 import { Mi } from '@/components/ui/Mi'
 import { AnimatedTabs } from '@/components/ui/AnimatedTabs'
@@ -39,10 +40,7 @@ export default function CasesClient({ initial, loadError }: { initial: LegalCase
   const today = baghdadNow().date
 
   // فتح دعوى من إشعار الهاتف: /cases?c=<id>
-  useEffect(() => {
-    const id = new URLSearchParams(window.location.search).get('c')
-    if (id) setOpenId(id)
-  }, [])
+  useOpenParam(cases, c => setOpenId(c.id), 'c')
 
   const upsert = (c: LegalCase) => setCases(list => (list.some(x => x.id === c.id) ? list.map(x => (x.id === c.id ? c : x)) : [c, ...list]))
 

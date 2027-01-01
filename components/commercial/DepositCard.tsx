@@ -127,7 +127,7 @@ export default function DepositCard(p: Props) {
           <small>بدأت المتابعة <span className="num">{formatDate(dep.started_at)}</span></small>
         </div>
         <span className={`dpc-count num${isCompleted ? ' is-ok' : ''}`}>{isCompleted ? '✓ مطلقة' : `${doneCount}/${n}`}</span>
-        {company && <NudgeButton iconOnly className="id-icon-btn nudge-ic" subject={`وديعة ${company.name}`} url={`/commercial/deposits?company=${company.id}`} />}
+        {company && <NudgeButton iconOnly record={{ kind: 'deposit', id: company.id }} />}
       </div>
 
       {/* عدّاد المهلة */}

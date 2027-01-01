@@ -2,6 +2,7 @@
 
 /** جدول المعاملات (الحاسبة) */
 import { txType, priorityOf, formatDate } from '@/lib/constants'
+import { NudgeButton } from '@/components/notices/NudgeHost'
 import { WorkflowStatus } from '@/components/ui/WorkflowStatus'
 import type { TransactionFull, Company, CompanyWithWorkflow } from '@/types/database'
 
@@ -125,6 +126,8 @@ export default function TransactionsTable({ filteredRows, companyMap, getPersonI
 
               {/* 8. Actions Menu (⋮) on Every Row */}
               <td className="py-4 px-2 text-center align-middle">
+                <div className="id-actions">
+                {!t.id.startsWith('tx_') && <NudgeButton iconOnly record={['tasis', 'formation'].includes(t.type) && t.company_id ? { kind: 'formation', id: t.company_id } : { kind: 'tx', id: t.id }} />}
                 <button
                   type="button"
                   onClick={e => { e.stopPropagation(); openTxMenu(e.currentTarget, t) }}
@@ -137,6 +140,7 @@ export default function TransactionsTable({ filteredRows, companyMap, getPersonI
                 >
                   ⋮
                 </button>
+                </div>
               </td>
             </tr>
           )

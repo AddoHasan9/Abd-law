@@ -164,10 +164,7 @@ export async function saveTaskAction(input: TaskInput, id?: string): Promise<Res
   }
   const [decorated] = await decorate(admin, [saved])
   await syncReminder(admin, decorated, timingChanged)
-  await notifyAssignee({
-    from: profile, next: assignee, prev: prevAssignee, what: title, url: `/tasks?t=${saved.id}`,
-    body: [task_date && `الموعد ${task_date}${task_time ? ` · ${task_time}` : ''}`, row.agency, decorated.company_display].filter(Boolean).join('\n'),
-  })
+  if (!is_private) await notifyAssignee({ kind: 'task', id: saved.id }, assignee, prevAssignee)
   refresh()
   return { success: true, data: decorated }
 }

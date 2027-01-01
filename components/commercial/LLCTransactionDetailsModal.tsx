@@ -1,6 +1,7 @@
 'use client'
 
 import { activeManagerName } from '@/lib/company-manager'
+import { useRecordNotice } from '@/components/notices/useRecordNotice'
 import { useState, useEffect } from 'react'
 import { toast } from 'sonner'
 import { Mi } from '@/components/ui/Mi'
@@ -67,6 +68,7 @@ export default function LLCTransactionDetailsModal({
   const [phone, setPhone] = useState('')
   const [priority, setPriority] = useState('medium')
   const [lawyerId, setLawyerId] = useState('')
+  const notice = useRecordNotice()
 
   // Specialized Fields
   const [capitalBefore, setCapitalBefore] = useState('')
@@ -140,6 +142,7 @@ export default function LLCTransactionDetailsModal({
 
     if (res.success) {
       toast.success('تم حفظ تعديلات المعاملة')
+      notice.send({ kind: 'llc', id: transaction.id })
       if (onUpdated) onUpdated()
       onClose()
     } else {
@@ -213,6 +216,7 @@ export default function LLCTransactionDetailsModal({
                 {error}
               </div>
             )}
+            {notice.field}
 
             {/* Row 1: Company Name & 360 link */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '12px', alignItems: 'flex-end' }}>

@@ -1,6 +1,7 @@
 'use client'
 
 import { baghdadDay } from '@/lib/date'
+import { useRecordNotice } from '@/components/notices/useRecordNotice'
 import { useState, useEffect, useRef } from 'react'
 import { isEstablishedCompany } from '@/lib/company-status'
 import { Mi } from '@/components/ui/Mi'
@@ -44,6 +45,7 @@ export default function AddFinancialStatementModal({
 }: Props) {
   useModalBodyLock(isOpen)
   const router = useRouter()
+  const notice = useRecordNotice()
   const [mounted, setMounted] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -263,6 +265,7 @@ export default function AddFinancialStatementModal({
       setLoading(false)
       if (res.success) {
         setSuccessMsg('تم حفظ وتعديل بيانات الحسابات الختامية بنجاح')
+        notice.send({ kind: 'fs', id: editingStatement.company_id })
         setTimeout(() => {
           router.refresh()
           onClose()
@@ -295,6 +298,7 @@ export default function AddFinancialStatementModal({
 
       setLoading(false)
       if (res.success) {
+        notice.send({ kind: 'fs', id: targetCompanyId })
         setSuccessMsg(`تم حفظ الحسابات الختامية بنجاح لـ (${targetCompanyName})!`)
         setTimeout(() => {
           router.refresh()
@@ -348,6 +352,7 @@ export default function AddFinancialStatementModal({
                 {error}
               </div>
             )}
+            {notice.field}
 
             {successMsg && (
               <div style={{ padding: '12px 16px', background: 'var(--ok-soft)', border: '1px solid var(--ok)', borderRadius: 'var(--r-sm)', color: 'var(--ok)', fontSize: 'var(--fs-2)', fontWeight: 500 }}>

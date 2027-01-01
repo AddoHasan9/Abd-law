@@ -1,10 +1,11 @@
 'use client'
-/** رسائل الزملاء: ما وصلني (وأجاوب عليه)، وما أرسلته مع حالة كل مستلم */
+/** تنبيهات الزملاء: ما وصلني (وأجاوب عليه)، وما أرسلته مع حالة كل مستلم */
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { toast } from 'sonner'
 import AnimatedTabs from '@/components/ui/AnimatedTabs'
 import { runAction } from '@/components/ui/ConfirmDialog'
+import { RecordSummary } from '@/components/notices/RecordSummary'
 import { noticeTime, recipientState, type SentNotice } from '@/lib/notices/model'
 import { getNotificationsAction } from '@/app/(app)/notifications/actions'
 import { answerNoticeAction, sentNoticesAction } from '@/app/(app)/notifications/notice-actions'
@@ -42,17 +43,18 @@ export default function MyNotices(props: { received: NotificationItem[]; sent: S
   }
 
   return (
-    <section className="bx-card me-msgs" aria-label="رسائل الزملاء">
-      <div className="bx-card-head"><h2>رسائل الزملاء</h2></div>
+    <section className="bx-card me-msgs" aria-label="تنبيهات الزملاء">
+      <div className="bx-card-head"><h2>تنبيهات الزملاء</h2></div>
       <AnimatedTabs<Tab> layoutId="my-notices" size="sm" activeTab={tab} onChange={setTab}
         tabs={[{ id: 'in', label: 'وصلتني', count: received.filter(n => !n.done_at).length }, { id: 'out', label: 'أرسلتها', count: sent.length }]} />
       {tab === 'in' ? (
-        received.length === 0 ? <div className="bx-empty">ما وصلتك رسائل بعد</div> : (
+        received.length === 0 ? <div className="bx-empty">ما وصلتك تنبيهات بعد</div> : (
           <ul className="me-list">
             {received.slice(0, 12).map(n => (
               <li key={n.id} className={n.done_at ? 'is-done' : ''}>
-                <b>{n.urgent && <i className="me-urgent">عاجل</i>}{n.title.replace(/^عاجل من/, 'من')}</b>
-                {n.description && <p>{n.description}</p>}
+                <span className="me-who">{n.urgent && <i className="me-urgent">عاجل</i>}{n.record ? n.title.split(':')[0] : n.title}</span>
+                {n.record ? <RecordSummary card={n.record} /> : null}
+                {(n.record ? n.record.note : n.description) && <p>{n.record ? n.record.note : n.description}</p>}
                 <small>{noticeTime(n.created_at)}</small>
                 <div className="me-acts">
                   {n.link_url && <Link href={n.link_url} className="btn btn-ghost btn-sm">فتح</Link>}
@@ -62,11 +64,13 @@ export default function MyNotices(props: { received: NotificationItem[]; sent: S
             ))}
           </ul>
         )
-      ) : sent.length === 0 ? <div className="bx-empty">ما أرسلت رسائل بعد. اضغط «نبّه زميل».</div> : (
+      ) : sent.length === 0 ? <div className="bx-empty">ما أرسلت تنبيهات بعد. اضغط «نبّه زميل» بأي معاملة.</div> : (
         <ul className="me-list">
           {sent.slice(0, 12).map(n => (
             <li key={n.batch}>
-              <b>{n.urgent && <i className="me-urgent">عاجل</i>}{n.description || n.title}</b>
+              {n.urgent && <span className="me-who"><i className="me-urgent">عاجل</i></span>}
+              {n.record ? <RecordSummary card={n.record} /> : null}
+              {(n.record ? n.record.note : n.description) && <p>{n.record ? n.record.note : n.description}</p>}
               <small>{noticeTime(n.created_at)}</small>
               <div className="me-to">
                 {n.to.map(r => { const s = recipientState(r); return <span key={r.id}>{r.name.split(' ')[0]} <i className={`is-${s.tone}`}>{s.label}</i></span> })}

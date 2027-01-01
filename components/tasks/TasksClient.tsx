@@ -4,6 +4,7 @@
  * بطاقات قابلة للتوسيع، حركة دخول/خروج ناعمة، وإنجاز مع «نتيجة المراجعة».
  */
 import { useEffect, useMemo, useState } from 'react'
+import { useOpenParam } from '@/lib/hooks/useOpenParam'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { toast } from 'sonner'
 import { Icon } from '@/components/ui/Icon'
@@ -45,16 +46,14 @@ export default function TasksClient({ initial }: { initial: Task[] }) {
   const reload = async () => { const r = await listTasksAction(); if (r.success && r.data) setTasks(r.data) }
 
   // فتح مهمة من إشعار الهاتف: /tasks?t=<id>
-  useEffect(() => {
-    const t = new URLSearchParams(window.location.search).get('t')
-    if (!t) return
-    setOpenId(t)
+  useOpenParam(tasks, ({ id }) => {
+    setOpenId(id)
     setTimeout(() => {
-      const el = document.querySelector<HTMLElement>(`[data-tid="${CSS.escape(t)}"]`)
+      const el = document.querySelector<HTMLElement>(`[data-tid="${CSS.escape(id)}"]`)
       el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
       el?.classList.add('is-focus'); setTimeout(() => el?.classList.remove('is-focus'), 3500)
     }, 350)
-  }, [])
+  }, 't')
 
   const counts = useMemo(() => {
     const active = tasks.filter(t => t.status !== 'done')
@@ -214,7 +213,7 @@ export default function TasksClient({ initial }: { initial: Task[] }) {
                                 {t.status !== 'done' && <button type="button" className="btn btn-primary btn-sm" onClick={() => { setFinishing(t); setResult(t.result_notes || '') }}>✓ إنجاز</button>}
                                 {t.status === 'done' && <button type="button" className="btn btn-ghost btn-sm" onClick={() => setStatus(t, 'todo')}>↺ إعادة فتح</button>}
                                 <button type="button" className="btn btn-ghost btn-sm" onClick={() => setModal({ open: true, task: t })}>تعديل</button>
-                                {!t.is_private && <NudgeButton subject={t.title} url={`/tasks?t=${t.id}`} />}
+                                {!t.is_private && <NudgeButton record={{ kind: 'task', id: t.id }} />}
                                 <button type="button" className="btn btn-ghost btn-sm tk-del" onClick={() => remove(t)}>حذف</button>
                               </div>
                             </div>

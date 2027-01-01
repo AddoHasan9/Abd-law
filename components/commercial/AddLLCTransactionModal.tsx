@@ -1,6 +1,7 @@
 'use client'
 
 import { activeManagerName } from '@/lib/company-manager'
+import { useRecordNotice } from '@/components/notices/useRecordNotice'
 import { baghdadDay } from '@/lib/date'
 import { useState, useEffect, useRef } from 'react'
 import { toast } from 'sonner'
@@ -76,6 +77,7 @@ export default function AddLLCTransactionModal({
   const [phone, setPhone] = useState('')
   const [priority, setPriority] = useState('medium')
   const [lawyerId, setLawyerId] = useState('')
+  const notice = useRecordNotice()
 
   // Specialized Fields for Capital Up & Share Sale
   const [capitalBefore, setCapitalBefore] = useState('')
@@ -173,6 +175,7 @@ export default function AddLLCTransactionModal({
 
     if (res.success) {
       toast.success('تمت إضافة المعاملة بنجاح')
+      if (res.txId) notice.send({ kind: 'llc', id: res.txId })
       if (onSuccess) onSuccess()
       onClose()
     } else {
@@ -235,6 +238,7 @@ export default function AddLLCTransactionModal({
                 {error}
               </div>
             )}
+            {notice.field}
 
             {/* 1. نوع المعاملة (جميع معاملات المحدودة) */}
             <div className="field">

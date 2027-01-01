@@ -1,6 +1,7 @@
 'use client'
 
 import { baghdadDay } from '@/lib/date'
+import { NudgeButton } from '@/components/notices/NudgeHost'
 import { useState, useEffect, useCallback } from 'react'
 import { Portal } from '@/components/ui/Portal'
 import { useOpenOnNewParam } from '@/lib/hooks/useOpenOnNewParam'
@@ -462,9 +463,12 @@ export default function FinancialStatementsClient({ companies = [] }: Props) {
                       </td>
 
                       <td style={{ padding: '12px 16px', textAlign: 'left' }}>
+                        <div className="id-actions">
+                        {item.companyId && !item.companyId.startsWith('custom_') && <NudgeButton iconOnly record={{ kind: 'fs', id: item.companyId }} />}
                         <button type="button" onClick={() => setSelectedFSCompany(item)} className="id-icon-btn" title="عرض سجل الحسابات الختامية" aria-label="عرض سجل الحسابات الختامية">
                           <span className="material-symbols-outlined" aria-hidden>chevron_left</span>
                         </button>
+                        </div>
                       </td>
                     </tr>
                   ))}

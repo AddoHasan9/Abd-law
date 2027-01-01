@@ -11,7 +11,7 @@ import { DbWriteError, dbWrite, rethrowDbError } from '@/lib/data/db-guard'
 import { managerWouldChange, setActiveManager } from '@/lib/data/company-managers'
 import { revalidatePath } from 'next/cache'
 import { createAdminClient } from '@/lib/supabase/server'
-import { notifyTxAssignee } from '@/lib/notices/send'
+import { notifyAssignee } from '@/lib/notices/send'
 import type { TxPriority } from '@/types/database'
 import { logTimelineEvent } from '@/lib/data/timeline'
 import { requirePermission } from '@/lib/auth/require-permission'
@@ -111,7 +111,7 @@ export async function createTransactionAction(formData: FormData) {
         lawyer_id: txObj.lawyer_id,
         tx_date: txObj.tx_date,
       }), 'transactions')
-      await notifyTxAssignee(txObj.id, txObj.lawyer_id, null)
+      await notifyAssignee({ kind: 'tx', id: txObj.id }, txObj.lawyer_id, null)
     } catch (dbErr) {
       rethrowDbError(dbErr)
       // Ignored for disk fallback
@@ -172,7 +172,7 @@ export async function assignLawyerToTransactionAction(
           lawyer_id: lawyerId,
         })
         .eq('id', txId), 'transactions')
-      await notifyTxAssignee(txId, lawyerId, before?.lawyer_id)
+      await notifyAssignee({ kind: 'tx', id: txId }, lawyerId, before?.lawyer_id)
     } catch (e) {
       rethrowDbError(e)
       console.warn('Supabase assign lawyer notice:', e)
@@ -296,7 +296,7 @@ export async function updateTransactionDetailsAction(
       }
       await dbWrite(supabase.from('transactions').insert(insertObj), 'transactions')
     }
-    if (payload.lawyer_id !== undefined) await notifyTxAssignee(realTxId, payload.lawyer_id, prevLawyer)
+    if (payload.lawyer_id !== undefined) await notifyAssignee({ kind: 'tx', id: realTxId }, payload.lawyer_id, prevLawyer)
 
     if (targetCompanyId) {
       await logTimelineEvent({

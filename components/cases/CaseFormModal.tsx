@@ -4,6 +4,7 @@
  * والأنواع الأخرى تستعمل نفس النموذج بلا حقول الموظف.
  */
 import { useEffect, useState } from 'react'
+import { useRecordNotice } from '@/components/notices/useRecordNotice'
 import { createPortal } from 'react-dom'
 import { toast } from 'sonner'
 import { Icon } from '@/components/ui/Icon'
@@ -37,6 +38,7 @@ export default function CaseFormModal({ open, item, last, onClose, onSaved }: Pr
   const [session, setSession] = useState<SessionInput>(emptySession)
   const [paid, setPaid] = useState<number | null>(null)
   const [saving, setSaving] = useState(false)
+  const notice = useRecordNotice()
   const [opts, setOpts] = useState<{ companies: { id: string; name: string }[]; people: { id: string; name: string }[]; me: string }>({ companies: [], people: [], me: '' })
 
   useEffect(() => {
@@ -74,7 +76,7 @@ export default function CaseFormModal({ open, item, last, onClose, onSaved }: Pr
     }, item?.id, session.date ? session : null, paid ? { amount: paid, paid_on: baghdadNow().date, note: 'مدفوع قبل تسجيل الدعوى' } : null), 'الدعاوي · الحفظ')
     setSaving(false)
     if (!res?.success) return
-    if (res.data) onSaved(res.data)
+    if (res.data) { onSaved(res.data); notice.send({ kind: 'case', id: res.data.id }) }
     toast.success(item ? 'حُفظت التعديلات' : 'أُضيفت الدعوى')
     onClose()
   }
@@ -91,6 +93,7 @@ export default function CaseFormModal({ open, item, last, onClose, onSaved }: Pr
         </div>
         <form onSubmit={submit} className="cs-form">
           <div className="modal-body tk-body">
+            {notice.field}
             <div className="field">
               <span className="tk-label" id="cs-type-l">نوع الدعوى</span>
               <div className="tk-chips" role="group" aria-labelledby="cs-type-l">

@@ -163,10 +163,7 @@ export async function saveCaseAction(input: CaseInput, id?: string, firstSession
     const { error: e } = await admin.from('case_payments').insert({ ...payment, case_id: data.id, created_by: me!.id })
     if (e) return { success: false, error: 'حُفظت الدعوى، لكن تعذر حفظ المبلغ المدفوع. افتحها وأضف الدفعة' }
   }
-  await notifyAssignee({
-    from: me!, next: row.assignee_id, prev: before?.assignee_id, what: `دعوى ${opponent_name || client_name}`, url: `/cases?c=${data.id}`,
-    body: [subject, row.court, session && `الجلسة ${session.session_date}`].filter(Boolean).join('\n'),
-  })
+  await notifyAssignee({ kind: 'case', id: data.id }, row.assignee_id, before?.assignee_id)
   return finish(admin, data.id)
 }
 

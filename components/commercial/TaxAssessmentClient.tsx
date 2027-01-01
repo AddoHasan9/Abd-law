@@ -1,6 +1,8 @@
 'use client'
 
 import { baghdadDay } from '@/lib/date'
+import { useOpenParam } from '@/lib/hooks/useOpenParam'
+import { NudgeButton } from '@/components/notices/NudgeHost'
 import { useState, useEffect } from 'react'
 import { useOpenOnNewParam } from '@/lib/hooks/useOpenOnNewParam'
 import { AttachmentChip } from '@/components/ui/AttachmentField'
@@ -111,6 +113,7 @@ export default function TaxAssessmentClient({ assessments = [], companies = [], 
     setEditingItem(item)
     setIsModalOpen(true)
   }
+  useOpenParam(assessments, openEditModal)
 
   const handleDelete = async (id: string, coName: string) => {
     if (!(await confirmAction({ title: 'حذف سجل التحاسب الضريبي', message: `سيُحذف سجل التحاسب الضريبي لشركة «${coName}».`, tone: 'danger' }))) return
@@ -378,6 +381,7 @@ export default function TaxAssessmentClient({ assessments = [], companies = [], 
                           <button type="button" onClick={() => openEditModal(item)} className="id-icon-btn" title="فتح ملف التحاسب" aria-label="فتح ملف التحاسب">
                             <span className="material-symbols-outlined" aria-hidden>edit</span>
                           </button>
+                          <NudgeButton iconOnly record={{ kind: 'tax', id: item.id }} />
                           {canDelete && (
                             <button type="button" onClick={() => handleDelete(item.id, coName)} className="id-icon-btn is-danger" title="حذف ملف التحاسب" aria-label="حذف ملف التحاسب">
                               <span className="material-symbols-outlined" aria-hidden>delete</span>

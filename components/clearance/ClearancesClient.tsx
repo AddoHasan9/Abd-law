@@ -1,6 +1,7 @@
 'use client'
 /** كل الشركات التي تحتاج موافقة بمكان واحد، والأكثر إلحاحاً أولاً */
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { NudgeButton } from '@/components/notices/NudgeHost'
 import { AnimatedTabs } from '@/components/ui/AnimatedTabs'
 import { Icon } from '@/components/ui/Icon'
 import { PageHeader } from '@/components/ui/PageHeader'
@@ -48,7 +49,7 @@ export default function ClearancesClient({ initial, focusId }: { initial: Cleara
           <ul className="cl-list">
             {shown.map(({ row }) => (
               <li key={row.company_id} ref={row.company_id === focusId ? focusRef : undefined} className={`tk-card cl-card${row.company_id === focusId ? ' is-focus' : ''}`}>
-                <h2>{row.name}</h2>
+                <div className="cl-head"><h2>{row.name}</h2><NudgeButton iconOnly record={{ kind: 'clearance', id: row.company_id }} /></div>
                 {row.activity && <p className="cl-act">{row.activity}</p>}
                 <ClearanceTrack row={row} files onChange={next => setRows(list => list.map(r => (r.company_id === next.company_id ? next : r)))} />
               </li>

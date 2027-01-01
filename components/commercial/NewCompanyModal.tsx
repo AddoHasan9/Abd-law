@@ -1,4 +1,5 @@
 import { baghdadDay } from '@/lib/date'
+import { useRecordNotice } from '@/components/notices/useRecordNotice'
 import { useState, useEffect } from 'react'
 import { toast } from 'sonner'
 import { Mi } from '@/components/ui/Mi'
@@ -25,6 +26,7 @@ interface Props {
 export default function NewCompanyModal({ isOpen, onClose }: Props) {
   useModalBodyLock(isOpen)
   const router = useRouter()
+  const notice = useRecordNotice()
   const [mounted, setMounted] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -172,6 +174,7 @@ export default function NewCompanyModal({ isOpen, onClose }: Props) {
 
     if (res.success) {
       toast.success('تم إنشاء معاملة التأسيس بنجاح')
+      if (res.company) notice.send({ kind: 'formation', id: res.company.id })
       router.refresh()
       onClose()
       if (clearance.required && res.company) void checkClearance(res.company.id)
@@ -202,6 +205,7 @@ export default function NewCompanyModal({ isOpen, onClose }: Props) {
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="cs-form">
           <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+          {notice.field}
           {/* 1. بيانات الشركة الأساسية */}
           <div style={{ borderBottom: '1px solid var(--line-soft)', paddingBottom: '16px' }}>
             <h4 style={{ fontSize: 'var(--fs-3)', fontWeight: 700, color: 'var(--text)', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>

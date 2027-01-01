@@ -1,6 +1,8 @@
 'use client'
 
 import { useState, useMemo } from 'react'
+import { useOpenParam } from '@/lib/hooks/useOpenParam'
+import { NudgeButton } from '@/components/notices/NudgeHost'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import { PageHeader } from '@/components/ui/PageHeader'
@@ -84,6 +86,7 @@ export default function LLCClient({ transactions = [], companies = [], lawyers =
     setSelectedTxForEdit(tx)
     setIsEditModalOpen(true)
   }
+  useOpenParam(llcTransactions, openEditModal)
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
@@ -245,6 +248,7 @@ export default function LLCClient({ transactions = [], companies = [], lawyers =
                           <button type="button" onClick={() => openEditModal(tx)} className="id-icon-btn" title="فتح المعاملة" aria-label="فتح المعاملة">
                             <span className="material-symbols-outlined" aria-hidden>edit</span>
                           </button>
+                          <NudgeButton iconOnly record={{ kind: 'llc', id: tx.id }} />
                           <button type="button" onClick={() => handleDelete(tx.id)} className="id-icon-btn is-danger" title="حذف المعاملة" aria-label="حذف المعاملة">
                             <span className="material-symbols-outlined" aria-hidden>delete</span>
                           </button>

@@ -1,6 +1,7 @@
 'use client'
 
 import { activeManagerName } from '@/lib/company-manager'
+import { useRecordNotice } from '@/components/notices/useRecordNotice'
 import { baghdadDay } from '@/lib/date'
 import { useState, useEffect, useRef } from 'react'
 import { AttachmentField } from '@/components/ui/AttachmentField'
@@ -80,6 +81,7 @@ export default function AddIDModal({
   const [grade, setGrade] = useState('الأولى')
   const [status, setStatus] = useState<CompanyIDStatus>('in_progress')
   const [lawyerId, setLawyerId] = useState('db13125d-3aa1-46ab-9159-8fad18746623')
+  const notice = useRecordNotice()
   const [notes, setNotes] = useState('')
 
   const [lawyers, setLawyers] = useState<Array<{ id: string; name: string }>>([
@@ -194,6 +196,7 @@ export default function AddIDModal({
           return
         }
         toast.success('تم حفظ تعديلات الهوية')
+        notice.send({ kind: 'id', id: record.id })
 
         if (res.record && onSaved) onSaved(res.record)
       } else {
@@ -218,6 +221,7 @@ export default function AddIDModal({
           return
         }
         toast.success('تمت إضافة الهوية بنجاح')
+        if (res.record) notice.send({ kind: 'id', id: res.record.id })
 
         if (res.record && onSaved) onSaved(res.record)
       }
@@ -271,6 +275,7 @@ export default function AddIDModal({
                 {error}
               </div>
             )}
+            {notice.field}
 
             {/* Type Selector */}
             {!isEditMode && (

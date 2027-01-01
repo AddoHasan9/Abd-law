@@ -75,6 +75,7 @@ export default function CaseDetailsModal({ item: c, today, onClose, onChange, on
               : <p><b>{c.client_name}</b> ({CLIENT_ROLES[c.client_role]}){c.opponent_name && <> ضد {c.opponent_name}</>}</p>}
           </div>
           <span className={`tag tag-${status.tone === 'neutral' ? 'gray' : status.tone}`}>{status.label}</span>
+          <NudgeButton record={{ kind: 'case', id: c.id }} className="btn btn-ghost btn-sm nz-head" />
           <button type="button" onClick={onClose} className="icon-btn" aria-label="إغلاق"><Icon name="x" /></button>
         </div>
 
@@ -193,7 +194,6 @@ export default function CaseDetailsModal({ item: c, today, onClose, onChange, on
             {c.status !== 'closed' && can('transactions', 'close') && <button type="button" className="btn btn-ghost" disabled={busy} onClick={() => setStatus('closed', 'أُغلقت الدعوى')}>إغلاق</button>}
             {can('transactions', 'delete') && <button type="button" className="btn btn-ghost cs-del" onClick={remove}>حذف</button>}
             </>}
-            <NudgeButton className="btn btn-ghost" subject={`دعوى ${caseTitle(c)}`} url={`/cases?c=${c.id}`} />
             <button type="button" className="btn btn-ghost" onClick={() => window.print()}>طباعة</button>
           </div></div>
         )}

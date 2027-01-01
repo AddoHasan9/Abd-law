@@ -8,7 +8,8 @@ import { createClient } from '@/lib/supabase/client'
 import { usePermissions } from '@/lib/context/UserRoleContext'
 import { answerNoticeAction } from '@/app/(app)/notifications/notice-actions'
 import { NudgeButton } from '@/components/notices/NudgeHost'
-import { UrgentNotices } from '@/components/notices/UrgentNotices'
+import { NoticeStack } from '@/components/notices/NoticeStack'
+import { needsAck } from '@/lib/notices/model'
 import { runAction } from '@/components/ui/ConfirmDialog'
 import { Icon } from '@/components/ui/Icon'
 import { Portal } from '@/components/ui/Portal'
@@ -50,10 +51,10 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
     setIsOpen(true)
   }
 
-  /** رسالة زميل جديدة: تظهر لحظة وصولها، أو أول ما يُفتح الموقع. العاجل له بطاقته الثابتة */
+  /** رسالة زميل جديدة: تظهر لحظة وصولها، أو أول ما يُفتح الموقع. وما ينتظر «استلمت» له بطاقته الثابتة */
   const known = useRef(new Set<string>())
   const announce = (list: NotificationItem[]) => {
-    const fresh = list.filter(n => n.sender_id && !n.urgent && !n.is_read && !known.current.has(n.id))
+    const fresh = list.filter(n => n.sender_id && !needsAck(n) && !n.acked_at && !n.is_read && !known.current.has(n.id))
     fresh.forEach(n => known.current.add(n.id))
     if (fresh.length > 2) { toast(`عندك ${fresh.length} رسائل جديدة من زملائك`, { action: { label: 'عرض', onClick: () => router.push('/me') } }); return }
     fresh.forEach(n => toast(n.title, { description: n.description || undefined, duration: 9000, action: { label: n.link_url ? 'فتح' : 'عرض', onClick: () => openItem(n) } }))
@@ -72,10 +73,11 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
   }
   const acknowledge = async (id: string) => {
     const res = await runAction(answerNoticeAction(id, 'ack'), 'الإشعارات · استلمت')
-    if (!res?.success) return
+    if (!res?.success) return false
     const wasUnread = notifications.some(n => n.id === id && !n.is_read)
     setNotifications(prev => prev.map(n => (n.id === id ? { ...n, is_read: true, acked_at: new Date().toISOString() } : n)))
     if (wasUnread) setUnreadCount(prev => Math.max(0, prev - 1))
+    return true
   }
 
   const fetchNotifications = async () => {
@@ -151,7 +153,7 @@ export default function NotificationCenter({ initialCount = 0 }: Props) {
 
   return (
     <div style={{ position: 'relative' }} ref={dropdownRef}>
-      <UrgentNotices items={notifications} onAck={acknowledge} />
+      <NoticeStack items={notifications} onAck={acknowledge} />
       {/* Bell Button */}
       <button
         type="button"

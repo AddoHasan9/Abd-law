@@ -1,6 +1,7 @@
 'use client'
 
 import { activeManagerName } from '@/lib/company-manager'
+import { useOpenParam } from '@/lib/hooks/useOpenParam'
 import { baghdadDay } from '@/lib/date'
 import { useState, useMemo, useEffect, useRef } from 'react'
 import { PageHeader } from '@/components/ui/PageHeader'
@@ -88,6 +89,7 @@ export default function CommercialClient({ heading = 'المعاملات الت�
   // Modals state
   const [assignLawyerTx, setAssignLawyerTx] = useState<TransactionFull | null>(null)
   const [editTx, setEditTx] = useState<TransactionFull | null>(null)
+  useOpenParam(rows, setEditTx)
   const [toastMsg, setToastMsg] = useState<string | null>(null)
   const [onlyIncompleteFilter, setOnlyIncompleteFilter] = useState(false)
 

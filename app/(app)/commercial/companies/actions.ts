@@ -218,8 +218,7 @@ export async function createCompanyFormationAction(payload: {
         services: txObj.services,
         phone: txObj.phone,
       }), 'transactions')
-      const me = await getCurrentUserProfile()
-      if (me) await notifyAssignee({ from: me, next: payload.lawyer_id, what: `تأسيس ${company.name}`, url: `/commercial/companies/${company.id}` })
+      await notifyAssignee({ kind: 'formation', id: company.id }, payload.lawyer_id)
     } catch (dbErr) {
       rethrowDbError(dbErr)
       // Ignored

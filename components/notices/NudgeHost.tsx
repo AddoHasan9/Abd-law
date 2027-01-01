@@ -1,47 +1,59 @@
 'use client'
-/** نافذة «نبّه زميل»: واحدة للموقع كله، تُفتح من أي زر NudgeButton وتحمل رابط الشي المفتوح */
+/** «نبّه زميل»: نافذة واحدة للموقع كله. من أي معاملة تُفتح مربوطة بها، ومن «مساحتي» والجرس تختار المعاملة أولاً */
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { toast } from 'sonner'
 import { Icon } from '@/components/ui/Icon'
 import { runAction } from '@/components/ui/ConfirmDialog'
 import { useModalBodyLock } from '@/lib/hooks/useModalBodyLock'
-import { nudgePeopleAction, sendNudgeAction } from '@/app/(app)/notifications/notice-actions'
-import { MESSAGE_MAX, type NudgePerson } from '@/lib/notices/model'
+import { findRecordsAction, recordCardAction, sendNudgeAction } from '@/app/(app)/notifications/notice-actions'
+import { MESSAGE_MAX, RECORD_ICONS, firstName, type RecordCard, type RecordRef } from '@/lib/notices/model'
+import { PeoplePicker, PhoneHint, usePeople } from './people'
+import { RecordSummary } from './RecordSummary'
 
-interface Target { subject?: string; url?: string }
 const EVENT = 'nudge-open', LABEL = 'نبّه زميل'
+type Found = Awaited<ReturnType<typeof findRecordsAction>>
 
-export function NudgeButton({ subject, url, className = 'btn btn-ghost btn-sm', iconOnly = false }: Target & { className?: string; iconOnly?: boolean }) {
+interface ButtonProps { record?: RecordRef | null; className?: string; iconOnly?: boolean }
+export function NudgeButton({ record = null, className, iconOnly = false }: ButtonProps) {
   return (
-    <button type="button" className={className} title={iconOnly ? LABEL : undefined} aria-label={subject ? `${LABEL}: ${subject}` : LABEL}
-      onClick={e => { e.stopPropagation(); window.dispatchEvent(new CustomEvent<Target>(EVENT, { detail: { subject, url } })) }}>
+    <button type="button" className={className || (iconOnly ? 'id-icon-btn nudge-ic' : 'btn btn-ghost btn-sm')} title={iconOnly ? LABEL : undefined} aria-label={LABEL}
+      onKeyDown={e => e.stopPropagation()}
+      onClick={e => { e.preventDefault(); e.stopPropagation(); window.dispatchEvent(new CustomEvent(EVENT, { detail: record })) }}>
       <Icon name="send" />{!iconOnly && ` ${LABEL}`}
     </button>
   )
 }
 
 export function NudgeHost() {
-  const [target, setTarget] = useState<Target | null>(null)
+  const [target, setTarget] = useState<{ record: RecordRef | null } | null>(null)
   useEffect(() => {
-    const open = (e: Event) => setTarget((e as CustomEvent<Target>).detail || {})
+    const open = (e: Event) => setTarget({ record: (e as CustomEvent<RecordRef | null>).detail })
     window.addEventListener(EVENT, open)
     return () => window.removeEventListener(EVENT, open)
   }, [])
-  return target ? createPortal(<NudgeDialog target={target} onClose={() => setTarget(null)} />, document.body) : null
+  return target ? createPortal(<NudgeDialog record={target.record} onClose={() => setTarget(null)} />, document.body) : null
 }
 
-function NudgeDialog({ target, onClose }: { target: Target; onClose: () => void }) {
+function NudgeDialog({ record: fixed, onClose }: { record: RecordRef | null; onClose: () => void }) {
   // فوق نافذة مفتوحة؟ القفل يخصها، فلا نحرره عند إغلاقنا
   const [lock] = useState(() => !document.body.classList.contains('modal-open'))
   useModalBodyLock(lock)
-  const [people, setPeople] = useState<NudgePerson[] | null>(null)
+  const people = usePeople()
+  const [record, setRecord] = useState<RecordRef | null>(fixed)
+  const [card, setCard] = useState<RecordCard | null | undefined>(undefined)
   const [to, setTo] = useState<string[]>([])
   const [message, setMessage] = useState('')
   const [urgent, setUrgent] = useState(false)
   const [busy, setBusy] = useState(false)
 
-  useEffect(() => { nudgePeopleAction().then(setPeople).catch(() => setPeople([])) }, [])
+  useEffect(() => {
+    if (!record) return
+    let on = true
+    setCard(undefined)
+    recordCardAction(record).then(c => { if (on) setCard(c) }).catch(() => { if (on) setCard(null) })
+    return () => { on = false }
+  }, [record])
   // Esc يغلق هذه النافذة وحدها، لا ملف الدعوى المفتوح تحتها
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopImmediatePropagation(); onClose() } }
@@ -49,18 +61,16 @@ function NudgeDialog({ target, onClose }: { target: Target; onClose: () => void 
     return () => window.removeEventListener('keydown', k, true)
   }, [onClose])
 
-  const all = !!people?.length && to.length === people.length
-  const toggle = (id: string) => setTo(l => (l.includes(id) ? l.filter(x => x !== id) : [...l, id]))
-  const noPhone = (people || []).filter(p => to.includes(p.id) && !p.hasPhone).map(p => p.name.split(' ')[0])
-
+  const ready = to.length > 0 && (record ? !!card : !!message.trim())
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (busy) return
+    e.stopPropagation() // النافذة قد تكون فوق نموذج معاملة
+    if (busy || !ready) return
     setBusy(true)
-    const r = await runAction(sendNudgeAction({ to, message, urgent, ...target }), 'تنبيه زميل')
+    const r = await runAction(sendNudgeAction({ to, message, urgent, record }), 'تنبيه زميل')
     setBusy(false)
     if (!r?.success) return
-    toast.success(to.length > 1 ? `وصل التنبيه لـ ${to.length} زملاء` : `وصل التنبيه لـ ${people?.find(p => p.id === to[0])?.name.split(' ')[0] || 'زميلك'}`)
+    toast.success(`وصل التنبيه لـ ${(people || []).filter(p => to.includes(p.id)).map(p => firstName(p.name)).join(' و')}`)
     window.dispatchEvent(new Event('notices-refresh'))
     onClose()
   }
@@ -71,40 +81,61 @@ function NudgeDialog({ target, onClose }: { target: Target; onClose: () => void 
       <div className="modal" style={{ '--modal-max-w': '480px' } as React.CSSProperties} role="dialog" aria-modal="true" aria-labelledby="nudge-h">
         <div className="modal-head">
           <div className="tk-head-ic"><Icon name="send" /></div>
-          <div className="cs-head"><h3 id="nudge-h">نبّه زميل</h3>{target.subject && <p>{target.subject}</p>}</div>
+          <h3 id="nudge-h">{LABEL}</h3>
           <button type="button" onClick={onClose} className="icon-btn" aria-label="إغلاق"><Icon name="x" /></button>
         </div>
         <form onSubmit={submit} className="nudge-form">
           <div className="modal-body tk-body">
+            {record ? (
+              <div className="nz-preview">
+                {card === undefined ? <div className="nz-loading" aria-label="جارٍ التحميل" /> : card ? <RecordSummary card={card} /> : <p className="tk-hint">ما لكينا هاي المعاملة. يمكن انحذفت.</p>}
+                {!fixed && <button type="button" className="btn btn-ghost btn-sm" onClick={() => setRecord(null)}>تغيير</button>}
+              </div>
+            ) : <RecordPicker onPick={setRecord} />}
             <div className="field">
               <span className="tk-label">لمن؟</span>
-              {people === null ? <p className="tk-hint">جارٍ التحميل…</p> : people.length === 0 ? <p className="tk-hint">لا يوجد زملاء بحساب فعّال. أضفهم من «المستخدمون».</p> : (
-                <div className="tk-chips" role="group" aria-label="المستلمون">
-                  {people.map(p => <button key={p.id} type="button" aria-pressed={to.includes(p.id)} className={`tk-chip${to.includes(p.id) ? ' on' : ''}`} onClick={() => toggle(p.id)}>{p.name}</button>)}
-                  {people.length > 1 && <button type="button" aria-pressed={all} className={`tk-chip${all ? ' on' : ''}`} onClick={() => setTo(all ? [] : people.map(p => p.id))}>الكل</button>}
-                </div>
-              )}
-              {noPhone.length > 0 && <p className="tk-hint">{noPhone.join(' و')} ما مفعّل إشعارات الهاتف: يشوف التنبيه أول ما يفتح الموقع.</p>}
+              {people === null ? <p className="tk-hint">جارٍ التحميل…</p> : people.length === 0 ? <p className="tk-hint">لا يوجد زملاء بحساب فعّال. أضفهم من «المستخدمون».</p> : <><PeoplePicker people={people} to={to} onChange={setTo} /><PhoneHint people={people} to={to} /></>}
             </div>
             <div className="field">
-              <label htmlFor="nudge-msg">رسالتك</label>
-              <textarea id="nudge-msg" className="input" rows={3} maxLength={MESSAGE_MAX} value={message} onChange={e => setMessage(e.target.value)} placeholder="مثلاً: راجع المحكمة باچر وشوف موعد الجلسة" />
+              <label htmlFor="nudge-msg">{record ? <>ملاحظة <span className="tk-opt">اختياري</span></> : 'رسالتك'}</label>
+              <textarea id="nudge-msg" className="input" rows={2} maxLength={MESSAGE_MAX} value={message} onChange={e => setMessage(e.target.value)} placeholder={record ? 'تفاصيل المعاملة توصله وحدها' : 'مثلاً: نجتمع باچر الساعة 10'} />
             </div>
-            <div className="field">
-              <span className="tk-label">النوع</span>
-              <div className="tk-chips" role="radiogroup" aria-label="نوع التنبيه">
-                <button type="button" role="radio" aria-checked={!urgent} className={`tk-chip${!urgent ? ' on' : ''}`} onClick={() => setUrgent(false)}>عادي</button>
-                <button type="button" role="radio" aria-checked={urgent} className={`tk-chip is-urgent${urgent ? ' on' : ''}`} onClick={() => setUrgent(true)}><i className="tk-dot" />عاجل</button>
-              </div>
-              <p className="tk-hint">{urgent ? 'يبقى ظاهر بالموقع عنده لحد ما يضغط «استلمت».' : 'يوصله مرة وحدة.'}</p>
+            <div className="nz-urgent-row">
+              <button type="button" aria-pressed={urgent} className={`tk-chip is-urgent${urgent ? ' on' : ''}`} onClick={() => setUrgent(v => !v)}><i className="tk-dot" />عاجل</button>
+              <p className="tk-hint">{record || urgent ? 'يبقى ظاهر عنده لحد ما يضغط «استلمت».' : 'رسالة عادية، تظهر له مرة وحدة.'}</p>
             </div>
           </div>
           <div className="modal-foot">
-            <button type="submit" className="btn btn-primary" disabled={busy || !to.length || !message.trim()}>{busy ? 'جارٍ الإرسال…' : 'إرسال'}</button>
+            <button type="submit" className="btn btn-primary" disabled={busy || !ready}>{busy ? 'جارٍ الإرسال…' : 'إرسال'}</button>
             <button type="button" className="btn btn-ghost" onClick={onClose}>إلغاء</button>
           </div>
         </form>
       </div>
+    </div>
+  )
+}
+
+/** اختيار الدعوى أو المعاملة: الأحدث تظهر فوراً، والبحث بالاسم */
+function RecordPicker({ onPick }: { onPick: (r: RecordRef) => void }) {
+  const [q, setQ] = useState('')
+  const [found, setFound] = useState<Found | null>(null)
+  useEffect(() => {
+    let on = true
+    const t = setTimeout(() => { findRecordsAction(q).then(r => { if (on) setFound(r) }).catch(() => { if (on) setFound([]) }) }, q ? 300 : 0)
+    return () => { on = false; clearTimeout(t) }
+  }, [q])
+  return (
+    <div className="field">
+      <label htmlFor="nudge-find">عن أي دعوى أو معاملة؟ <span className="tk-opt">اختياري</span></label>
+      <input id="nudge-find" type="search" className="input" value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث باسم الشركة أو الموظف" autoComplete="off" />
+      {found && found.length === 0 && <p className="tk-hint">{q ? 'لا نتائج لبحثك.' : 'لا توجد معاملات بعد.'}</p>}
+      {found && found.length > 0 && (
+        <ul className="nz-found">
+          {found.map(f => (
+            <li key={`${f.kind}-${f.id}`}><button type="button" onClick={() => onPick({ kind: f.kind, id: f.id })}><Icon name={RECORD_ICONS[f.kind]} /><b>{f.name}</b><small>{f.section}</small></button></li>
+          ))}
+        </ul>
+      )}
     </div>
   )
 }
