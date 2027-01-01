@@ -47,7 +47,6 @@ a.me-row:hover .me-main b { text-decoration: underline; text-underline-offset: 3
 /* المعاملة: أيقونة القسم، الاسم، والتفاصيل */
 .nz-record { display: flex; gap: 12px; min-width: 0; flex: 1; }
 .nz-ico { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--r-sm); background: var(--surface); color: var(--text-2); box-shadow: var(--hairline); }
-.nz-ico .icon { width: 22px; height: 22px; }
 .nz-rtext { min-width: 0; flex: 1; }
 .nz-rtext small { font-size: var(--fs-1); color: var(--text-3); }
 .nz-rtext b { display: block; font-size: var(--fs-4); font-weight: 700; line-height: 1.5; color: var(--text); overflow-wrap: anywhere; }
@@ -97,7 +96,7 @@ a.me-row:hover .me-main b { text-decoration: underline; text-underline-offset: 3
 .nz-av.is-lg { width: 40px; height: 40px; font-size: var(--fs-4); }
 .nz-av.is-lg i { position: absolute; bottom: -4px; inset-inline-end: -4px; width: 20px; height: 20px; display: grid; place-items: center; border-radius: var(--r-full); background: var(--accent-fill); color: var(--on-accent); }
 .nz-card.is-urgent .nz-av.is-lg i { background: var(--bad-fill); color: var(--on-fill); }
-html:root .nz-av.is-lg i svg.icon { width: 12px !important; height: 12px !important; }
+.nz-av.is-lg i .icon { width: 12px; height: 12px; min-width: 0; min-height: 0; }
 .nz-from { flex: 1; min-width: 0; }
 .nz-from b { display: flex; align-items: center; gap: 8px; font-size: var(--fs-4); font-weight: 700; color: var(--text); }
 .nz-from small { font-size: var(--fs-1); color: var(--text-3); }
@@ -109,7 +108,7 @@ html:root .nz-av.is-lg i svg.icon { width: 12px !important; height: 12px !import
 .nz-ack > span { display: inline-flex; align-items: center; gap: 8px; }
 html:root body .nz-ack.is-done:not(#_) { background: var(--ok-fill) !important; color: var(--on-fill) !important; opacity: 1; }
 .nz-pill { font: inherit; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px; border: 1px solid var(--line); border-radius: var(--r-full); background: var(--surface); color: var(--text); font-size: var(--fs-2); font-weight: 500; box-shadow: var(--sh-modal); cursor: pointer; }
-.nz-pill .icon { width: 16px; height: 16px; color: var(--accent); }
+.nz-pill .icon { color: var(--accent); }
 @media (max-width: 560px) { .nz-note-row { flex-wrap: wrap; } .nz-note-row .input { flex: 1 0 100%; } .nz-card footer { flex-direction: column; } }
 .me-list .nz-rtext b { font-size: var(--fs-3); font-weight: 500; }
 .me-list .nz-ico { width: 36px; height: 36px; background: var(--tile); box-shadow: none; }
