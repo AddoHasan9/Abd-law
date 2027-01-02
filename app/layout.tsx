@@ -17,6 +17,7 @@ import '@/styles/horizon.css'
 import '@/styles/sidebar.css'
 import '@/styles/tabbar.css'
 import '@/styles/dashboard-day.css'
+import '@/styles/clock.css'
 
 // خط الموقع: IBM Plex Sans Arabic للعربي، و Inter للأرقام واللاتيني (أقرب خط لخط Apple).
 // بلا خط بديل تلقائي لـ Inter: البديل (Arial) يحوي العربي فيسبق Plex

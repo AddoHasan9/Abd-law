@@ -1,37 +1,41 @@
 'use client'
-/** الوقت والتاريخ (ميلادي وهجري) بتوقيت بغداد. يُرسم بعد التحميل فقط حتى لا يختلف عن رسم الخادم */
-import { useEffect, useState } from 'react'
+/** بطاقة الساعة: أربعة أشكال بتوقيت بغداد، تتبدل بالسحب، ويُحفظ آخر اختيار على الجهاز. الرسم والحركة في lib/clock */
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { FACES, startPager } from '@/lib/clock/pager'
+import { clockParts, dateParts } from '@/lib/clock/time'
 
-const TZ = 'Asia/Baghdad'
-const timeFmt = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })
-const dayFmt = new Intl.DateTimeFormat('ar-IQ-u-nu-latn', { timeZone: TZ, weekday: 'long' })
-const gregFmt = new Intl.DateTimeFormat('ar-IQ-u-nu-latn', { timeZone: TZ, day: 'numeric', month: 'long', year: 'numeric' })
-const hijriFmt = new Intl.DateTimeFormat('ar-IQ-u-ca-islamic-umalqura-nu-latn', { timeZone: TZ, day: 'numeric', month: 'long', year: 'numeric' })
+/** نص لقارئ الشاشة، يتحدث كل دقيقة */
+function SpokenTime() {
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => { const t = setInterval(() => setNow(Date.now()), 30_000); return () => clearInterval(t) }, [])
+  const { hm, period } = clockParts(now), { day, greg, hijri } = dateParts(now)
+  return <p className="sr-only" role="timer" aria-live="off">{`${hm} ${period}، ${day}، ${greg}، ${hijri}`}</p>
+}
 
 export default function Clock() {
-  const [now, setNow] = useState<Date | null>(null)
+  const view = useRef<HTMLDivElement>(null), pager = useRef<ReturnType<typeof startPager> | null>(null)
+  const [face, setFace] = useState(0)
+
   useEffect(() => {
-    let t: ReturnType<typeof setTimeout>
-    const tick = () => { setNow(new Date()); t = setTimeout(tick, 1000 - (Date.now() % 1000)) }
-    tick()
-    return () => clearTimeout(t)
+    const p = pager.current = startPager(view.current!, setFace)
+    return () => { p.destroy(); pager.current = null }
   }, [])
 
-  const [h, m, s] = now ? timeFmt.format(now).split(':') : ['--', '--', '--']
-  const hour = Number(h) % 24
-  const h12 = now ? String(hour % 12 || 12).padStart(2, '0') : '--'
-  const period = now ? (hour < 12 ? 'صباحاً' : 'مساءً') : '\u00A0'
+  const keys = (e: KeyboardEvent) => {
+    if (e.key === 'ArrowLeft') pager.current?.step(1)
+    else if (e.key === 'ArrowRight') pager.current?.step(-1)
+  }
 
   return (
-    <div className="day-now">
-      <div className="day-time" role="timer" aria-live="off" aria-label={now ? `${h12}:${m} ${period}` : 'الوقت'}>
-        <span className="day-hm">{h12}:{m}</span><span className="day-s">{s}</span>
-      </div>
-      <div className="day-date">
-        <b>{now ? dayFmt.format(now) : '\u00A0'} <span>{period}</span></b>
-        <span>{now ? gregFmt.format(now) : '\u00A0'}</span>
-        <span>{now ? `${hijriFmt.format(now).replace(/\s*هـ$/, '')} هـ` : '\u00A0'}</span>
-        <small>بتوقيت بغداد</small>
+    <div className="clock-view" ref={view}>
+      <SpokenTime />
+      {/* محتوى الأشكال يكتبه lib/clock مباشرة (حتى 60 مرة بالثانية) فلا يمر على React */}
+      {FACES.map(f => <div key={f.key} className={`clock-slide is-${f.key}`} aria-hidden><div className="clock-face" /></div>)}
+      <div className="clock-foot">
+        <span>بتوقيت بغداد</span>
+        <div className="clock-dots" role="group" aria-label="شكل الساعة" onKeyDown={keys}>
+          {FACES.map((f, i) => <button key={f.key} type="button" aria-label={f.label} aria-pressed={i === face} onClick={() => pager.current?.show(i)}><i /></button>)}
+        </div>
       </div>
     </div>
   )

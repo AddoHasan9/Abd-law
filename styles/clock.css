@@ -1,0 +1,43 @@
+/* بطاقة الساعة: أربعة أشكال تتبدل بالسحب (الرسم والحركة في lib/clock) */
+html:root .day > .clock { position: relative; display: block; min-height: 268px; padding: 0; overflow: hidden; isolation: isolate; }
+.clock-view { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.clock-view:active { cursor: grabbing; }
+.clock-slide { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+.clock-face { position: absolute; inset: 0; }
+.clock-face canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* الوقت والتاريخ */
+.clock-hm { direction: ltr; font-size: var(--fs-clock); font-weight: 700; line-height: 1; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.clock-date { display: flex; flex-direction: column; line-height: 1.65; font-size: var(--fs-3); color: var(--text-2); white-space: nowrap; }
+.clock-date b { font-size: var(--fs-5); font-weight: 700; line-height: 1.4; color: var(--text); }
+.clock-date small { font-size: var(--fs-2); font-weight: 500; color: var(--text-3); }
+.clock-low, .clock-high, .clock-sun { position: absolute; inset-inline: 20px; display: flex; justify-content: space-between; gap: 12px; pointer-events: none; }
+.clock-low { bottom: 40px; align-items: flex-end; }
+.clock-high { top: 20px; align-items: flex-start; }
+.clock-sun { top: 16px; font-size: var(--fs-2); font-weight: 500; }
+
+/* المشاهد المرسومة داكنة بالوضعين: نصها أبيض */
+.clock-slide.is-sky, .clock-slide.is-globe { background: #000; color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, .35); }
+.is-sky .clock-date, .is-globe .clock-date, .is-sky .clock-date :is(b, small), .is-globe .clock-date :is(b, small) { color: inherit; }
+
+/* عتمة أسفل الكرة حتى تُقرأ النقاط والتسمية فوق اليابسة */
+.is-globe .clock-face::after { content: ''; position: absolute; inset: auto 0 0; height: 88px; background: linear-gradient(transparent, rgba(0, 0, 0, .78) 72%); pointer-events: none; }
+
+/* أرقام حية */
+.is-digits .clock-face { display: flex; flex-direction: column; justify-content: center; gap: 24px; padding: 16px 24px 48px; }
+.clock-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.is-digits .clock-hm { display: flex; color: var(--text); font-size: calc(var(--fs-clock) * 1.1); }
+.is-digits .clock-hm i { display: inline-block; font-style: normal; will-change: transform; }
+.clock-bars { display: flex; align-items: flex-end; justify-content: space-between; height: 32px; }
+.clock-bars i { width: 3px; height: 30px; border-radius: var(--r-full); background: var(--line); transform: scaleY(.27); transform-origin: bottom; }
+.clock-bars i.on { background: var(--text); }
+.clock-bars i.now { background: var(--accent-fill); }
+
+/* التسمية ونقاط الأشكال: النقطة تتمدد مع السحب */
+.clock-foot { position: absolute; inset: auto 20px 4px; display: flex; align-items: center; height: 32px; font-size: var(--fs-1); color: var(--text-3); transition: color .3s; }
+.clock-view[data-scene="true"] .clock-foot { color: rgba(255, 255, 255, .86); }
+.clock-dots { position: absolute; left: 50%; display: flex; transform: translateX(-50%); }
+.clock-dots button { display: grid; place-items: center; min-width: 24px; height: 32px; padding: 0 4px; border: 0; background: none; color: inherit; cursor: pointer; }
+.clock-dots i { width: calc(6px + 14px * var(--on, 0)); height: 6px; border-radius: var(--r-full); background: currentColor; opacity: calc(.4 + .6 * var(--on, 0)); }
+@media (min-width: 1181px) { html:root .day > .clock { min-height: 236px; } }
+@media (max-width: 380px) { .is-digits .clock-hm { font-size: var(--fs-clock); } .clock-low, .clock-high, .clock-sun { inset-inline: 16px; } }

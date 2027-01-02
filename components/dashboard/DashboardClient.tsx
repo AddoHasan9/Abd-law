@@ -2,6 +2,7 @@
 
 /** لوحة التحكم: الوقت والإضافة، أرقام الأقسام، المهل، المعاملات، التأسيس، النشاط، التذكيرات، الفريق */
 import { useMemo, useState } from 'react'
+import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { formatDate } from '@/lib/constants'
 import { getWorkflowStatusConfig } from '@/lib/workflow-status'
@@ -9,9 +10,11 @@ import type { DashboardStats } from '@/lib/data/dashboard'
 import type { ProfileWithStats } from '@/lib/data/profiles'
 import type { Company } from '@/types/database'
 import RemindersWidget from './RemindersWidget'
-import Clock from './Clock'
 import QuickAdd from './QuickAdd'
 import { KpiCard } from '@/components/ui/KpiCard'
+
+// رسم الساعة يُحمّل بعد اللوحة حتى لا يؤخر أرقامها
+const Clock = dynamic(() => import('./Clock'), { ssr: false })
 
 interface Props {
   stats: DashboardStats
@@ -103,7 +106,7 @@ export default function DashboardClient({ stats, profiles = [], companies = [] }
   return (
     <div className="bx relative z-10">
       <div className="day">
-        <section className="bx-card" aria-label="الوقت والتاريخ"><Clock /></section>
+        <section className="bx-card clock" aria-label="الوقت والتاريخ"><Clock /></section>
         <section className="bx-card" aria-label="إضافة سريعة"><QuickAdd /></section>
       </div>
 
